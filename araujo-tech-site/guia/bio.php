@@ -20,8 +20,8 @@ if (!$x) {
 }
 $n = (string)$x['n']; $d = trim((string)($x['dx'] ?? '') ?: (string)($x['d'] ?? '')); $self = $G . 'l/' . rawurlencode($id); $ficha = $G . 'negocio/' . rawurlencode($id);
 $lg = (string)($x['lg'] ?? ''); $lgU = $lg !== '' ? (preg_match('#^https?://#', $lg) ? $lg : 'https://guiadesantarita.com' . $lg) : '';
-$w = $wa($x['wa'] ?? '') ?: (preg_match('/^(\+?595|0)?9\d{8}$/', preg_replace('/\D/', '', (string)($x['tel'] ?? ''))) ? $wa($x['tel']) : '');
-$tel = preg_replace('/[^\d+]/', '', (string)($x['tel'] ?? ''));
+$w = $wa($x['wl'] ?? '') ?: $wa($x['wa'] ?? '') ?: /* 01/12: o link do cliente pode ter outro WhatsApp */ (preg_match('/^(\+?595|0)?9\d{8}$/', preg_replace('/\D/', '', (string)($x['tel'] ?? ''))) ? $wa($x['tel']) : '');
+$tel = preg_replace('/[^\d+]/', '', (string)($x['tel'] ?? '')); if (!empty($x['wl'])) $tel = '+' . $wa($x['wl']); // com número próprio do link, "Llamar" usa o mesmo
 $map = $safe($x['map'] ?? '') ?: 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($n . ' Santa Rita, Alto Paraná, Paraguay');
 $ig = trim((string)($x['ig'] ?? '')); $igU = $ig === '' ? '' : (preg_match('#^https://#', $ig) ? $safe($ig) : 'https://instagram.com/' . rawurlencode(ltrim($ig, '@')));
 $mu = $safe($x['mu'] ?? '');

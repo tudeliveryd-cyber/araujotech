@@ -4,7 +4,7 @@ const { sec, check, info } = L; const fs = require('fs'), path = require('path')
 (async () => {
   const ADM = ['admin@araujotechsistemas.com', 'AdminTeste#2026']; await L.signUp(...ADM);
   await L.fsReq(P, 'PATCH', 'platform/sitio', 'owner', L.fields({ gdir: [
-    { id: 'fis1', n: 'Ferretería Centro', g: 'shop', d: 'Ferretería', wa: '0981 300 001', tel: '', a: 'Av. Central 50', map: '', hrs: '', ig: '', lg: '', tu: [], td: false, pr: true, on: true },
+    { id: 'fis1', n: 'Ferretería Centro', g: 'shop', d: 'Ferretería', wa: '0981 300 001', wl: '0981 999 888', tel: '', a: 'Av. Central 50', map: '', hrs: '', ig: '', lg: '', tu: [], td: false, pr: true, on: true },
     { id: 'out1', n: 'Taller Monday', g: 'car', d: 'Taller mecánico', wa: '0981 300 002', tel: '', a: 'Ruta 6', map: '', hrs: '', ig: '', lg: '', tu: [], td: false, pr: true, on: true, ci: 'Santa Rosa del Monday' },
     { id: 'sina1', n: 'Cocina de Lu', g: 'food', d: 'Comidas por pedido', wa: '0981 300 005', tel: '', a: '', map: '', hrs: '', ig: '', lg: '', tu: [], td: true, pr: false, on: true },
     { id: 'mapa1', n: 'Bar del Lago', g: 'food', d: 'Bar', wa: '0981 300 007', tel: '', a: '', map: 'https://maps.app.goo.gl/abc123', hrs: '', ig: '', lg: '', tu: [], td: true, pr: false, on: true }] }));
@@ -33,6 +33,7 @@ const { sec, check, info } = L; const fs = require('fs'), path = require('path')
     check(r === '07:30,07:30,09:00,07:30', 'ficha completa (iPhone, só "input"): segunda salva e copia para os dias iguais, sem apagar o dia diferente', r); }
   await a.act('gusave'); await a.w(4000); d = await doc();
   check(((d.gdir || []).find(x => x.id === 'fis1') || {}).mo === '' && ((d.gdir || []).find(x => x.n === 'Dulces de Ana') || {}).mo === 'ped', 'ficha completa: trocar a forma de atender e voltar a "Establecimiento físico"');
+  check(((d.gdir || []).find(x => x.id === 'fis1') || {}).wl === '0981 999 888' && await a.evaluate(fi => !!document.getElementById(`gu_dir.${fi}.wl`), fi), 'ficha completa: campo "WhatsApp del link" aparece e o número fica salvo');
   { const tm = (d.gdir || []).find(x => x.id === 'out1') || {}; check(tm.ci === 'Santa Rosa del Monday', 'abrir e salvar a Guía completa não apaga a cidade de outras fichas', JSON.stringify(tm.ci)); }
   check(!a.errs.length, 'Central sem erros de JavaScript', a.errs.join(' | '));
 
@@ -46,6 +47,7 @@ const { sec, check, info } = L; const fs = require('fs'), path = require('path')
   const hv = h.replace(/'(Cómo llegar|Ubicación|Dirección)':/g, ''); check(/Venta por pedido/.test(h) && !/Cómo llegar/.test(hv) && !/class="sh2">Ubicación/.test(h) && !/"streetAddress":"/.test(h) && !/hasMap":"/.test(h) && /"areaServed":"Santa Rita"/.test(h), 'página do negócio: mostra "Venta por pedido", sem "Cómo llegar", sem mapa e sem endereço falso no Google');
   const hf = php(`$_SERVER['HTTP_HOST'] = 'guiadesantarita.com'; $_GET = ['k' => 'negocio', 'id' => '${fe.sl}']; include 'p.php';`, 'guia');
   check(/Cómo llegar/.test(hf) && /Av\. Central 50/.test(hf), 'loja física continua com "Cómo llegar" e endereço');
+  { const bf = php(`$_GET = ['id' => '${fe.sl}']; include 'bio.php';`, 'guia'); check(/wa\.me\/595981999888/.test(bf) && !/wa\.me\/595981300001/.test(bf) && /wa\.me\/595981300001/.test(hf), 'link do cliente (/l/) usa o WhatsApp próprio; a página da Guía continua com o da Guía'); }
   const lu = dir.find(x => x.id === 'sina1') || {}; const hl = php(`$_SERVER['HTTP_HOST'] = 'guiadesantarita.com'; $_GET = ['k' => 'negocio', 'id' => '${lu.sl}']; include 'p.php';`, 'guia');
   check(!/Cómo llegar/.test(hl.replace(/'(Cómo llegar|Ubicación)':/g, '')) && !/class="sh2">Ubicación/.test(hl) && !/output=embed/.test(hl) && /Cocina de Lu/.test(hl), 'sem endereço nem ubicación: página sem mapa adivinhado e sem "Cómo llegar"');
   { const bl = dir.find(x => x.id === 'mapa1') || {}; const hb = php(`$_SERVER['HTTP_HOST'] = 'guiadesantarita.com'; $_GET = ['k' => 'negocio', 'id' => '${bl.sl}']; include 'p.php';`, 'guia');
