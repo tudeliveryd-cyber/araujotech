@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Braz Farma · Farmacia de la Guía (prototipo)</title>
+<link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#0B2F8A">
+<script>try{var l=localStorage.getItem('at_lang');if(!l&&/^pt/i.test(navigator.language||''))l='pt';if(l==='pt')document.documentElement.lang='pt'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Farmacia da Guía (Braz Farma): PROTÓTIPO de loja própria, diferente do Vitrix. Produtos e preços de exemplo. */
+:root{--blue:#0B2F8A;--blue2:#0A2470;--sky:#EAF0FC;--red:#D71920;--rose:#FDECEC;--green:#15803D;--mint:#E7F6EE;--purple:#6A1FC2;--night:#24093F;--yellow:#FFC21A;--ink:#141B3A;--muted:#5D6482;--line:#E3E7F2;--bg:#F6F8FC;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font-family:var(--text);color:var(--ink);background:var(--bg);line-height:1.45;padding-bottom:96px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* faixa da Guía */
+.gbar{background:var(--night);color:#fff;font-size:13px}
+.gbar .wrap{display:flex;align-items:center;gap:10px;height:40px}
+.gbar a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700}
+.gbar a svg{width:16px;height:16px}.gbar img{height:24px;width:auto;display:block}.gbar .sp{flex:1}
+.lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}.lang button.on{background:#fff;color:var(--night)}
+.proto{background:#FFF7DB;color:#6B4E00;font-size:13px;text-align:center;padding:7px 12px;font-weight:500}
+/* cabeçalho da farmácia */
+.hd{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);object-fit:contain;background:#fff;flex:none}
+.brand b{font-family:var(--display);font-weight:900;font-size:19px;display:block;line-height:1.1}
+.brand small{display:flex;align-items:center;gap:5px;color:var(--green);font-weight:700;font-size:12.5px}
+.brand small i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.hd .sp{flex:1}
+.cartb{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--blue);color:#fff;font-weight:800;border-radius:14px;padding:10px 14px}
+.cartb svg{width:20px;height:20px}.cartb em{font-style:normal;min-width:22px;height:22px;border-radius:999px;background:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 6px}
+@media(max-width:520px){.cartb .lbl{display:none}}
+/* topo */
+.top{background:linear-gradient(160deg,var(--blue) 0%,var(--blue2) 70%);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,32,.55),transparent 70%)}
+.top h1{font-family:var(--display);font-weight:900;font-size:clamp(26px,5.6vw,40px);line-height:1.08;letter-spacing:-.4px;position:relative;z-index:1}
+.top p{color:#CAD6F5;margin-top:6px;font-size:15.5px;position:relative;z-index:1}
+.srch{position:relative;z-index:1;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 14px;margin-top:16px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.srch svg{width:22px;height:22px;color:var(--muted);flex:none}
+.srch input{flex:1;border:0;outline:0;font:inherit;font-size:16.5px;padding:15px 0;min-width:0;color:var(--ink);background:none}
+.srch button{border:0;background:none;color:var(--muted);padding:6px;display:none}.srch.has button{display:block}
+.sug{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sug button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700}
+/* ações principais */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-14px;position:relative;z-index:2}
+@media(max-width:640px){.acts{grid-template-columns:repeat(2,1fr)}}
+.act{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px;text-align:left;text-decoration:none;box-shadow:0 10px 24px -20px rgba(11,47,138,.6)}
+.act span.ic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.act svg{width:23px;height:23px}
+.act b{display:block;font-weight:800;font-size:14.5px;line-height:1.2}.act small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.25}
+.ic.r{background:var(--rose);color:var(--red)}.ic.b{background:var(--sky);color:var(--blue)}.ic.g{background:var(--mint);color:var(--green)}.ic.p{background:#F1EAFB;color:var(--purple)}
+/* seções */
+.sec{margin-top:26px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh h2{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:-.2px}
+.sh a,.sh button{border:0;background:none;color:var(--blue);font-weight:800;font-size:14px;text-decoration:none}
+/* necessidades */
+.needs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:720px){.needs{grid-template-columns:repeat(5,minmax(84px,1fr));overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}.needs::-webkit-scrollbar{display:none}}
+.need{border:1px solid var(--line);background:#fff;border-radius:18px;padding:13px 8px 11px;display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:700;font-size:13px;text-align:center;line-height:1.15}
+.need span{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.need svg{width:25px;height:25px}
+.need.on{border-color:var(--blue);background:var(--sky);box-shadow:inset 0 0 0 1px var(--blue)}
+/* ofertas */
+.offers{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px;scroll-snap-type:x mandatory}
+.offers::-webkit-scrollbar{display:none}
+.offer{scroll-snap-align:start;border-radius:22px;padding:18px;color:#fff;display:flex;gap:14px;align-items:center;min-height:132px;border:0;text-align:left}
+.offer b{font-family:var(--display);font-weight:900;font-size:21px;line-height:1.1;display:block}
+.offer small{display:block;opacity:.85;font-size:13.5px;margin-top:4px}
+.offer .pct{flex:none;width:70px;height:70px;border-radius:50%;background:var(--yellow);color:var(--night);font-family:var(--display);font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)}
+/* produtos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+@media(max-width:400px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;position:relative}
+.card .pk{border:0;padding:0;background:none;display:block;width:100%}
+.card .tags{position:absolute;top:16px;left:16px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;z-index:1}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;border-radius:6px;padding:3px 6px;line-height:1}
+.tag.rx{background:var(--red);color:#fff}.tag.gen{background:#fff;color:var(--green);border:1px solid #BFE5CF}.tag.off{background:var(--yellow);color:var(--night)}
+.card h3{font-size:14.5px;font-weight:800;line-height:1.2;margin-top:10px}
+.card .pres{color:var(--muted);font-size:12.5px;margin-top:2px}
+.card .pr{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.card .pr b{font-family:var(--display);font-weight:900;font-size:17px;color:var(--blue)}
+.card .pr s{color:var(--muted);font-size:12.5px}
+.add{margin-top:8px;border:0;background:var(--blue);color:#fff;font-weight:800;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;width:100%}
+.add svg{width:17px;height:17px}
+.qty{margin-top:8px;display:flex;align-items:center;justify-content:space-between;background:var(--sky);border-radius:12px;padding:3px}
+.qty button{width:36px;height:34px;border:0;border-radius:10px;background:#fff;color:var(--blue);font-weight:900;font-size:18px}
+.qty b{font-weight:800}
+/* embalagem desenhada */
+.box{position:relative;aspect-ratio:1/1;border-radius:14px;background:linear-gradient(180deg,#F3F5FA,#E9EDF6);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.box .pkg{width:68%;height:62%;border-radius:10px;background:#fff;box-shadow:8px 10px 0 -2px rgba(20,27,58,.08),0 12px 22px -14px rgba(20,27,58,.5);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:8%;transform:rotate(-4deg)}
+.box .pkg:before{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:var(--c)}
+.box .pkg:after{content:"";position:absolute;right:9%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;background:#fff;opacity:.9}
+.box .pkg i{font-style:normal;font-family:var(--display);font-weight:900;color:var(--c);font-size:clamp(11px,3.2vw,15px);line-height:1.05;display:block}
+.box .pkg u{text-decoration:none;font-size:clamp(9px,2.4vw,11px);color:#5D6482;font-weight:700;display:block;margin-top:2px}
+.box .pkg.bt{width:44%;height:70%;border-radius:12px 12px 14px 14px}
+.box .pkg.bt:before{height:22%}
+.box .pkg.tb{width:74%;height:40%;border-radius:8px 30px 30px 8px}
+.empty{background:#fff;border:1px dashed #C9D2EA;border-radius:18px;padding:26px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.empty button{margin-top:12px;border:0;background:var(--green);color:#fff;font-weight:800;border-radius:12px;padding:10px 14px}
+/* confiança */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.trust{grid-template-columns:1fr}}
+.trust div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.trust svg{width:24px;height:24px;color:var(--blue);flex:none;margin-top:2px}
+.trust b{display:block;font-size:14.5px}.trust small{color:var(--muted);font-size:13px}
+.legal{margin-top:18px;color:var(--muted);font-size:12.5px;text-align:center}
+/* barra fixa do carrinho */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(246,248,252,.96) 30%)}
+.bar button{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;border:0;background:var(--blue);color:#fff;border-radius:18px;padding:14px 18px;font-weight:800;font-size:16px;box-shadow:0 16px 30px -16px rgba(11,47,138,.8)}
+.bar em{font-style:normal;background:rgba(255,255,255,.18);border-radius:10px;padding:3px 9px}
+.bar .sp{flex:1;text-align:left}
+.bar[hidden]{display:none}
+/* folhas (ficha, carrinho, receita) */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .bg{position:absolute;inset:0;background:rgba(10,16,40,.55)}
+.sheet .in{position:relative;background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@media(min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:24px}}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){.sheet .in{animation:none}}
+.sx{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.sx svg{width:18px;height:18px}
+.in h2{font-family:var(--display);font-weight:900;font-size:22px;padding-right:44px;line-height:1.15}
+.pv .box{max-width:260px;margin:0 auto 14px}
+.pv .pres{color:var(--muted);margin-top:4px}
+.pv .pr{display:flex;align-items:baseline;gap:8px;margin-top:10px}.pv .pr b{font-family:var(--display);font-weight:900;font-size:26px;color:var(--blue)}.pv .pr s{color:var(--muted)}
+.info{margin-top:14px;display:grid;gap:10px}
+.info div{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.info b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px}
+.rxn{display:flex;gap:10px;align-items:flex-start;background:var(--rose);color:#7A1015;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.rxn svg{width:20px;height:20px;flex:none;margin-top:1px}
+.alt{display:flex;align-items:center;gap:12px;border:1px solid #BFE5CF;background:var(--mint);border-radius:14px;padding:10px 12px;margin-top:12px;width:100%;text-align:left}
+.alt .box{width:54px;flex:none;border-radius:10px}
+.alt b{display:block;font-size:14px}.alt small{color:var(--green);font-weight:700;font-size:13px}
+.big{margin-top:14px;width:100%;border:0;background:var(--blue);color:#fff;font-weight:800;font-size:16px;border-radius:16px;padding:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.big.wa{background:#1DA851}.big svg{width:20px;height:20px}
+.big:disabled{opacity:.5;cursor:not-allowed}
+.ghost{margin-top:8px;width:100%;border:1px solid var(--line);background:#fff;color:var(--blue);font-weight:800;border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.ghost svg{width:18px;height:18px}
+/* carrinho */
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .box{width:58px;flex:none;border-radius:12px}
+.li .t{flex:1;min-width:0}.li .t b{display:block;font-size:14.5px;line-height:1.2}.li .t small{color:var(--muted);font-size:13px}
+.li .qty{margin:0;flex:none}.li .qty button{width:30px;height:30px}.li .qty b{min-width:24px;text-align:center}
+.fl{margin-top:16px}
+.fl>b{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 8px;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.seg button svg{width:20px;height:20px;color:var(--blue)}
+.seg button.on{border-color:var(--blue);background:var(--sky);box-shadow:inset 0 0 0 1px var(--blue)}
+.fl input[type=text],.fl textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.fl textarea{min-height:70px;resize:vertical}
+.fl input+input{margin-top:8px}
+.up{display:flex;align-items:center;gap:12px;border:2px dashed #F3B7BA;background:#FFF8F8;border-radius:16px;padding:14px;cursor:pointer}
+.up svg{width:28px;height:28px;color:var(--red);flex:none}
+.up b{display:block;font-size:14.5px}.up small{color:var(--muted);font-size:13px}
+.up img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.up input{display:none}
+.tot{margin-top:16px;background:var(--bg);border-radius:16px;padding:14px}
+.tot div{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0}
+.tot div.g{font-weight:900;font-size:18px;font-family:var(--display);color:var(--blue);border-top:1px solid var(--line);margin-top:6px;padding-top:9px}
+.tot small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.ok{text-align:center;padding:10px 0}
+.ok .c{width:74px;height:74px;border-radius:50%;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;margin:6px auto 12px}.ok .c svg{width:38px;height:38px}
+.ok p{color:var(--muted);margin-top:6px}
+.steps{text-align:left;margin-top:14px;display:grid;gap:8px}
+.steps div{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+[data-l=pt]{display:none}html[lang=pt] [data-l=es]{display:none}html[lang=pt] [data-l=pt]{display:revert}
+</style></head>
+<body>
+<div class="gbar"><div class="wrap"><a href="/guia/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><img src="/img/guia/guia-logo-blanco.webp" alt="Guía de Santa Rita" width="50" height="24"></a><span class="sp"></span><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es">ES</button><button type="button" data-lang="pt">PT</button></div></div></div>
+<div class="proto" id="proto"></div>
+<header class="hd"><div class="wrap">
+ <a class="brand" href="#"><img src="/img/guia/braz-farma-cruz.webp" alt=""><span><b>Braz Farma</b><small><i></i><span id="open"></span></small></span></a>
+ <span class="sp"></span>
+ <button type="button" class="cartb" id="cartb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="lbl" data-t="cart"></span><em id="cartn">0</em></button>
+</div></header>
+
+<section class="top"><div class="wrap">
+ <h1 data-t="h1"></h1><p data-t="sub"></p>
+ <label class="srch" id="srchw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh" data-t="ph"></span><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="x"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+ <div class="sug" id="sug"></div>
+</div></section>
+
+<main class="wrap">
+ <div class="acts">
+  <button type="button" class="act" id="a-rx"><span class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><span><b data-t="a_rx"></b><small data-t="a_rx_s"></small></span></button>
+  <a class="act" id="a-q" target="_blank" rel="noopener"><span class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><span><b data-t="a_q"></b><small data-t="a_q_s"></small></span></a>
+  <button type="button" class="act" id="a-re"><span class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span><b data-t="a_re"></b><small data-t="a_re_s" id="a-re-s"></small></span></button>
+  <a class="act" href="/guia/#farmacias"><span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span><b data-t="a_tu"></b><small data-t="a_tu_s"></small></span></a>
+ </div>
+
+ <section class="sec" id="s-needs"><div class="sh"><h2 data-t="needs"></h2><button type="button" id="nall" hidden data-t="all"></button></div><div class="needs" id="needs"></div></section>
+ <section class="sec" id="s-off"><div class="sh"><h2 data-t="offers"></h2></div><div class="offers" id="offers"></div></section>
+ <section class="sec"><div class="sh"><h2 id="lt"></h2><small id="lc" style="color:var(--muted);font-weight:700"></small></div><div class="grid" id="grid"></div></section>
+
+ <section class="sec"><div class="trust">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b data-t="t1"></b><small data-t="t1s"></small></span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg><span><b data-t="t2"></b><small data-t="t2s"></small></span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span><b data-t="t3"></b><small data-t="t3s"></small></span></div>
+ </div>
+ <p class="legal" data-t="legal"></p></section>
+</main>
+
+<div class="bar" id="bar" hidden><button type="button" id="barb"><em id="barn"></em><span class="sp" data-t="see_cart"></span><b id="bart"></b></button></div>
+
+<div class="sheet" id="sh" hidden><div class="bg" data-x></div><div class="in" role="dialog" aria-modal="true"><button type="button" class="sx" data-x aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="shc"></div></div></div>
+
+<script>
+(function(){
+var WA='595981000135';
+var T={
+es:{proto:'Prototipo para ver cómo va a quedar · productos y precios de ejemplo',open:'Abierto · delivery en Santa Rita',cart:'Carrito',h1:'¿Qué necesitás hoy?',sub:'Medicamentos y productos de farmacia con delivery, sin salir de la Guía.',ph:'Buscá por remedio, síntoma o marca',
+ a_rx:'Enviar receta',a_rx_s:'Mandá la foto y armamos tu pedido',a_q:'Consultar',a_q_s:'Hablá con el farmacéutico',a_re:'Repetir pedido',a_re_s:'Tu último pedido en 1 toque',a_re_n:'Todavía no hiciste pedidos',a_tu:'De turno',a_tu_s:'Farmacia de turno hoy',
+ needs:'¿Qué estás sintiendo?',all:'Ver todo',offers:'Ofertas de la semana',all_p:'Todos los productos',res:'Resultados para',n_p:' productos',
+ t1:'Farmacéutico responsable',t1s:'Cada pedido lo revisa un profesional.',t2:'Receta segura',t2s:'Bajo receta: foto al pedir y la original al recibir.',t3:'Delivery en Santa Rita',t3s:'Por la farmacia o por Tu Delivery.',
+ legal:'Ante cualquier duda, consultá a tu médico o farmacéutico. Los medicamentos de venta bajo receta se entregan solo con la receta.',
+ rx:'Bajo receta',gen:'Genérico',off:'Oferta',add:'Agregar',see_cart:'Ver carrito',
+ what:'Para qué sirve',how:'Cómo usar',how_t:'Seguí la indicación de tu médico o del prospecto.',rx_note:'Este medicamento es de venta bajo receta. Al pedir mandás la foto de la receta, y el repartidor retira la receta original al entregar.',alt:'Opción más económica',alt_s:'Mismo principio activo · ahorrás ',
+ empty:'No encontramos ese producto',empty_s:'Escribile al farmacéutico: si lo tienen, te lo separan.',ask:'Preguntar por WhatsApp',
+ c_h:'Tu pedido',c_empty:'Tu carrito está vacío',c_empty_s:'Buscá un producto o mandá la foto de tu receta.',
+ c_rx:'Foto de la receta',c_rx_s:'Necesaria para los productos bajo receta',c_rx_ok:'Receta adjunta',c_rx_ch:'Tocá para cambiar',c_rx_need:'Tu pedido tiene productos bajo receta.',
+ c_how:'¿Cómo lo recibís?',del:'Delivery',pick:'Retiro en la farmacia',c_addr:'Dirección o referencia',c_name:'Tu nombre',
+ c_pay:'¿Cómo pagás?',cash:'Efectivo',transf:'Transferencia',card:'Tarjeta (POS)',c_note:'Observación (opcional)',
+ sub_t:'Subtotal',del_t:'Delivery',del_v:'a confirmar',tot:'Total',tot_s:'La farmacia te confirma el total y el tiempo de entrega por WhatsApp.',
+ send:'Enviar pedido por WhatsApp',back:'Seguir comprando',
+ rx_h:'Enviar receta',rx_p:'Sacale una foto a tu receta. El farmacéutico arma tu pedido y te responde con el precio.',rx_up:'Sacar o elegir foto',rx_up_s:'Que se lean bien el nombre del remedio y la firma',rx_send:'Enviar al farmacéutico',
+ ok_h:'¡Pedido listo para enviar!',ok_p:'Se abrió el WhatsApp de Braz Farma con tu pedido. Solo tocá enviar.',ok_rx:'Adjuntá también la foto de la receta en el chat.',ok1:'La farmacia confirma el pedido y el total',ok2:'Sale el delivery',ok3:'Recibís y pagás',ok3rx:'Recibís, pagás y entregás la receta original',
+ msg_h:'Hola Braz Farma, quiero hacer este pedido desde la Guía de Santa Rita:',msg_rx:'Tengo receta: les mando la foto ahora. Entrego la original al recibir.',msg_del:'Entrega',msg_pay:'Pago',msg_nm:'Nombre',msg_ob:'Obs.',msg_tot:'Subtotal',msg_q:'Hola Braz Farma, los vi en la Guía de Santa Rita y quería hacer una consulta:',msg_rxonly:'Hola Braz Farma, les mando la foto de mi receta para que me armen el pedido (desde la Guía de Santa Rita).',msg_ask:'Hola Braz Farma, ¿tienen ',
+ gs:'Gs. '},
+pt:{proto:'Protótipo para ver como vai ficar · produtos e preços de exemplo',open:'Aberto · entrega em Santa Rita',cart:'Carrinho',h1:'Do que você precisa hoje?',sub:'Remédios e produtos de farmácia com entrega, sem sair da Guia.',ph:'Busque por remédio, sintoma ou marca',
+ a_rx:'Enviar receita',a_rx_s:'Mande a foto e a gente monta o pedido',a_q:'Consultar',a_q_s:'Fale com o farmacêutico',a_re:'Repetir pedido',a_re_s:'Seu último pedido em 1 toque',a_re_n:'Você ainda não fez pedidos',a_tu:'De plantão',a_tu_s:'Farmácia de plantão hoje',
+ needs:'O que você está sentindo?',all:'Ver tudo',offers:'Ofertas da semana',all_p:'Todos os produtos',res:'Resultados para',n_p:' produtos',
+ t1:'Farmacêutico responsável',t1s:'Cada pedido é conferido por um profissional.',t2:'Receita segura',t2s:'Com receita: foto no pedido e a original na entrega.',t3:'Entrega em Santa Rita',t3s:'Pela farmácia ou pela Tu Delivery.',
+ legal:'Em caso de dúvida, consulte seu médico ou farmacêutico. Remédios com receita só são entregues com a receita.',
+ rx:'Com receita',gen:'Genérico',off:'Oferta',add:'Adicionar',see_cart:'Ver carrinho',
+ what:'Para que serve',how:'Como usar',how_t:'Siga a orientação do seu médico ou da bula.',rx_note:'Este remédio é vendido com receita. No pedido você manda a foto da receita, e o entregador recolhe a receita original na entrega.',alt:'Opção mais barata',alt_s:'Mesmo princípio ativo · economize ',
+ empty:'Não encontramos esse produto',empty_s:'Fale com o farmacêutico: se tiver, eles separam para você.',ask:'Perguntar pelo WhatsApp',
+ c_h:'Seu pedido',c_empty:'Seu carrinho está vazio',c_empty_s:'Busque um produto ou mande a foto da receita.',
+ c_rx:'Foto da receita',c_rx_s:'Necessária para os produtos com receita',c_rx_ok:'Receita anexada',c_rx_ch:'Toque para trocar',c_rx_need:'Seu pedido tem produtos com receita.',
+ c_how:'Como você quer receber?',del:'Entrega',pick:'Retirar na farmácia',c_addr:'Endereço ou referência',c_name:'Seu nome',
+ c_pay:'Como vai pagar?',cash:'Dinheiro',transf:'Transferência',card:'Cartão (maquininha)',c_note:'Observação (opcional)',
+ sub_t:'Subtotal',del_t:'Entrega',del_v:'a confirmar',tot:'Total',tot_s:'A farmácia confirma o total e o tempo de entrega pelo WhatsApp.',
+ send:'Enviar pedido pelo WhatsApp',back:'Continuar comprando',
+ rx_h:'Enviar receita',rx_p:'Tire uma foto da receita. O farmacêutico monta o pedido e responde com o preço.',rx_up:'Tirar ou escolher foto',rx_up_s:'O nome do remédio e a assinatura precisam estar legíveis',rx_send:'Enviar ao farmacêutico',
+ ok_h:'Pedido pronto para enviar!',ok_p:'Abrimos o WhatsApp da Braz Farma com seu pedido. É só tocar em enviar.',ok_rx:'Anexe também a foto da receita na conversa.',ok1:'A farmácia confirma o pedido e o total',ok2:'Sai a entrega',ok3:'Você recebe e paga',ok3rx:'Você recebe, paga e entrega a receita original',
+ msg_h:'Olá Braz Farma, quero fazer este pedido pela Guia de Santa Rita:',msg_rx:'Tenho receita: mando a foto agora. Entrego a original na entrega.',msg_del:'Entrega',msg_pay:'Pagamento',msg_nm:'Nome',msg_ob:'Obs.',msg_tot:'Subtotal',msg_q:'Olá Braz Farma! Vi vocês na Guia de Santa Rita e queria fazer uma consulta:',msg_rxonly:'Olá Braz Farma, mando a foto da minha receita para vocês montarem o pedido (pela Guia de Santa Rita).',msg_ask:'Olá Braz Farma, vocês têm ',
+ gs:'Gs. '}};
+/* necessidades (ícones Lucide) */
+var NEEDS=[
+ {id:'dolor',c:'#D71920',bg:'#FDECEC',es:'Dolor y fiebre',pt:'Dor e febre',i:'<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>'},
+ {id:'gripe',c:'#0B2F8A',bg:'#EAF0FC',es:'Gripe y tos',pt:'Gripe e tosse',i:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>'},
+ {id:'esto',c:'#B45309',bg:'#FEF3E2',es:'Estómago',pt:'Estômago',i:'<path d="M12 22c-4 0-7-3-7-7 0-3 2-4 2-7V3h4v5c0 2 3 2 5 2a4 4 0 0 1 4 4c0 4-4 8-8 8z"/>'},
+ {id:'aler',c:'#15803D',bg:'#E7F6EE',es:'Alergia',pt:'Alergia',i:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>'},
+ {id:'cora',c:'#BE185D',bg:'#FCE7F3',es:'Presión y corazón',pt:'Pressão e coração',i:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>'},
+ {id:'vita',c:'#C2410C',bg:'#FFEDD5',es:'Vitaminas',pt:'Vitaminas',i:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'},
+ {id:'bebe',c:'#7C3AED',bg:'#F1EAFB',es:'Bebé y mamá',pt:'Bebê e mamãe',i:'<path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>'},
+ {id:'piel',c:'#0E7490',bg:'#E0F2F7',es:'Piel y dermo',pt:'Pele e dermo',i:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'},
+ {id:'higi',c:'#2563EB',bg:'#E6EEFE',es:'Higiene',pt:'Higiene',i:'<path d="M9 2h6v4H9z"/><path d="M7 6h10l1 4v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10z"/><path d="M10 13h4M12 11v4"/>'},
+ {id:'auxi',c:'#DC2626',bg:'#FDECEC',es:'Primeros auxilios',pt:'Primeiros socorros',i:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M12 10v6M9 13h6"/>'}];
+/* produtos de exemplo: k = tipo de embalagem (cx caixa, bt frasco, tb bisnaga) */
+var P=[
+ {id:'p1',n:'Paracetamol 500 mg',pt:'Paracetamol 500 mg',pr:'Caja x 20 comprimidos',prp:'Caixa com 20 comprimidos',need:'dolor',p:12000,c:'#D71920',k:'cx',gen:1,best:1,u:'Fiebre y dolores leves a moderados.',up:'Febre e dores leves a moderadas.',kw:'fiebre febre dolor dor cabeza cabeça'},
+ {id:'p2',n:'Dipirona 500 mg',pt:'Dipirona 500 mg',pr:'Caja x 10 comprimidos',prp:'Caixa com 10 comprimidos',need:'dolor',p:9000,c:'#0B2F8A',k:'cx',gen:1,u:'Dolor y fiebre.',up:'Dor e febre.',kw:'fiebre febre dolor dor novalgina'},
+ {id:'p3',n:'Ibuprofeno 400 mg',pt:'Ibuprofeno 400 mg',pr:'Caja x 10 comprimidos',prp:'Caixa com 10 comprimidos',need:'dolor',p:15000,o:12000,c:'#E8590C',k:'cx',u:'Dolor, inflamación y fiebre.',up:'Dor, inflamação e febre.',kw:'dolor dor inflamacion inflamação muela dente'},
+ {id:'p4',n:'Antigripal día y noche',pt:'Antigripal dia e noite',pr:'Caja x 12 cápsulas',prp:'Caixa com 12 cápsulas',need:'gripe',p:28000,o:23000,c:'#0B2F8A',k:'cx',best:1,u:'Alivia los síntomas de la gripe.',up:'Alivia os sintomas da gripe.',kw:'gripe resfrio resfriado congestion nariz'},
+ {id:'p5',n:'Jarabe para la tos 120 ml',pt:'Xarope para tosse 120 ml',pr:'Frasco 120 ml',prp:'Frasco 120 ml',need:'gripe',p:32000,c:'#7C3AED',k:'bt',u:'Tos seca e irritativa.',up:'Tosse seca e irritativa.',kw:'tos tosse jarabe xarope garganta'},
+ {id:'p6',n:'Pastillas para la garganta',pt:'Pastilhas para garganta',pr:'Caja x 16 pastillas',prp:'Caixa com 16 pastilhas',need:'gripe',p:14000,c:'#15803D',k:'cx',u:'Alivio del dolor de garganta.',up:'Alívio da dor de garganta.',kw:'garganta pastilla pastilha'},
+ {id:'p7',n:'Omeprazol 20 mg',pt:'Omeprazol 20 mg',pr:'Caja x 14 cápsulas',prp:'Caixa com 14 cápsulas',need:'esto',p:22000,c:'#B45309',k:'cx',gen:1,u:'Acidez y gastritis.',up:'Azia e gastrite.',kw:'acidez azia gastritis estomago estômago'},
+ {id:'p8',n:'Sales de rehidratación',pt:'Sais de reidratação',pr:'Sobre x 4',prp:'Envelope com 4',need:'esto',p:8000,c:'#0E7490',k:'cx',u:'Diarrea y deshidratación.',up:'Diarreia e desidratação.',kw:'diarrea diarreia suero soro'},
+ {id:'p9',n:'Loratadina 10 mg',pt:'Loratadina 10 mg',pr:'Caja x 10 comprimidos',prp:'Caixa com 10 comprimidos',need:'aler',p:14000,c:'#15803D',k:'cx',gen:1,u:'Alergias, rinitis y picazón.',up:'Alergias, rinite e coceira.',kw:'alergia rinitis rinite picazon coceira'},
+ {id:'p10',n:'Losartán 50 mg',pt:'Losartana 50 mg',pr:'Caja x 30 comprimidos',prp:'Caixa com 30 comprimidos',need:'cora',p:35000,c:'#BE185D',k:'cx',rx:1,alt:'p11',u:'Presión arterial alta.',up:'Pressão alta.',kw:'presion pressão hipertension losartana'},
+ {id:'p11',n:'Losartán 50 mg genérico',pt:'Losartana 50 mg genérico',pr:'Caja x 30 comprimidos',prp:'Caixa com 30 comprimidos',need:'cora',p:24000,c:'#475569',k:'cx',rx:1,gen:1,u:'Presión arterial alta.',up:'Pressão alta.',kw:'presion pressão hipertension losartana'},
+ {id:'p12',n:'Tensiómetro digital',pt:'Medidor de pressão digital',pr:'De brazo, con estuche',prp:'De braço, com estojo',need:'cora',p:280000,o:240000,c:'#0B2F8A',k:'cx',u:'Medí tu presión en casa.',up:'Meça sua pressão em casa.',kw:'presion pressão aparato medidor'},
+ {id:'p13',n:'Amoxicilina 500 mg',pt:'Amoxicilina 500 mg',pr:'Caja x 21 cápsulas',prp:'Caixa com 21 cápsulas',need:'gripe',p:38000,c:'#DC2626',k:'cx',rx:1,u:'Antibiótico. Solo con receta.',up:'Antibiótico. Só com receita.',kw:'antibiotico antibiótico infeccion infecção'},
+ {id:'p14',n:'Vitamina C 1 g efervescente',pt:'Vitamina C 1 g efervescente',pr:'Tubo x 10',prp:'Tubo com 10',need:'vita',p:15000,o:12500,c:'#EA580C',k:'bt',best:1,u:'Refuerza las defensas.',up:'Reforça a imunidade.',kw:'vitamina c defensas imunidade'},
+ {id:'p15',n:'Multivitamínico A-Z',pt:'Multivitamínico A-Z',pr:'Frasco x 30 comprimidos',prp:'Frasco com 30 comprimidos',need:'vita',p:58000,c:'#C2410C',k:'bt',u:'Vitaminas y minerales para el día a día.',up:'Vitaminas e minerais para o dia a dia.',kw:'vitamina multivitaminico cansancio cansaço'},
+ {id:'p16',n:'Pañales talle M x 30',pt:'Fraldas tamanho M x 30',pr:'Paquete x 30',prp:'Pacote com 30',need:'bebe',p:75000,c:'#7C3AED',k:'cx',best:1,u:'Suaves y con gel absorbente.',up:'Macias e com gel absorvente.',kw:'pañal fralda bebe bebê'},
+ {id:'p17',n:'Crema para paspaduras',pt:'Pomada para assaduras',pr:'Pomo 45 g',prp:'Bisnaga 45 g',need:'bebe',p:26000,c:'#DB2777',k:'tb',u:'Protege la piel del bebé.',up:'Protege a pele do bebê.',kw:'paspadura assadura bebe bebê crema pomada'},
+ {id:'p18',n:'Protector solar FPS 50',pt:'Protetor solar FPS 50',pr:'Pomo 120 ml',prp:'Bisnaga 120 ml',need:'piel',p:85000,o:72000,c:'#F59E0B',k:'tb',u:'Rostro y cuerpo, uso diario.',up:'Rosto e corpo, uso diário.',kw:'sol protector protetor solar piel pele'},
+ {id:'p19',n:'Crema hidratante 200 g',pt:'Creme hidratante 200 g',pr:'Pote 200 g',prp:'Pote 200 g',need:'piel',p:48000,c:'#0E7490',k:'bt',u:'Piel seca y sensible.',up:'Pele seca e sensível.',kw:'crema creme hidratante piel pele'},
+ {id:'p20',n:'Alcohol en gel 500 ml',pt:'Álcool em gel 500 ml',pr:'Frasco con dosificador',prp:'Frasco com válvula',need:'higi',p:18000,c:'#2563EB',k:'bt',u:'70%, para manos.',up:'70%, para as mãos.',kw:'alcohol álcool gel manos mãos'},
+ {id:'p21',n:'Cepillo dental suave',pt:'Escova de dente macia',pr:'Unidad',prp:'Unidade',need:'higi',p:9000,c:'#0891B2',k:'cx',u:'Cerdas suaves.',up:'Cerdas macias.',kw:'cepillo escova dientes dente'},
+ {id:'p22',n:'Curitas x 20',pt:'Curativos x 20',pr:'Caja x 20, surtidas',prp:'Caixa com 20, sortidos',need:'auxi',p:8000,c:'#DC2626',k:'cx',u:'Para pequeñas heridas.',up:'Para pequenos machucados.',kw:'curita curativo band aid herida machucado'},
+ {id:'p23',n:'Termómetro digital',pt:'Termômetro digital',pr:'Lectura en 60 segundos',prp:'Leitura em 60 segundos',need:'auxi',p:35000,c:'#0B2F8A',k:'cx',u:'Con alarma de fiebre.',up:'Com alarme de febre.',kw:'termometro termômetro fiebre febre'},
+ {id:'p24',n:'Agua oxigenada 10 vol.',pt:'Água oxigenada 10 vol.',pr:'Frasco 100 ml',prp:'Frasco 100 ml',need:'auxi',p:6000,c:'#64748B',k:'bt',u:'Limpieza de heridas.',up:'Limpeza de machucados.',kw:'agua oxigenada herida machucado'}];
+var OFF=[{id:'p4',bg:'linear-gradient(135deg,#0B2F8A,#2747B5)',es:'Antigripal día y noche',pt:'Antigripal dia e noite',s:'Para pasar el frío tranquilo',sp:'Para passar o frio tranquilo'},{id:'p14',bg:'linear-gradient(135deg,#D71920,#F0502E)',es:'Vitamina C efervescente',pt:'Vitamina C efervescente',s:'Defensas altas toda la semana',sp:'Imunidade alta a semana toda'},{id:'p18',bg:'linear-gradient(135deg,#0E7490,#22A3BF)',es:'Protector solar FPS 50',pt:'Protetor solar FPS 50',s:'El verano ya llegó',sp:'O verão já chegou'}];
+var SUG={es:['fiebre','gripe','presión','vitamina c','pañales'],pt:['febre','gripe','pressão','vitamina c','fraldas']};
+var L=document.documentElement.lang==='pt'?'pt':'es',t=function(k){return T[L][k]||k};
+var CART={},NEED='',Q='',RXIMG='',HOW='del',PAY='cash';
+try{CART=JSON.parse(localStorage.getItem('bz_cart')||'{}')||{}}catch(e){}
+var $=function(id){return document.getElementById(id)},byId={};P.forEach(function(p){byId[p.id]=p});
+var gs=function(v){return t('gs')+String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+var nm=function(p){return L==='pt'?p.pt:p.n},prs=function(p){return L==='pt'?p.prp:p.pr},price=function(p){return p.o||p.p};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+function box(p){var w=nm(p).split(' '),a=w[0],b=w.slice(1).join(' ');return '<div class="box" style="--c:'+p.c+'"><div class="pkg '+(p.k==='cx'?'':p.k)+'"><i>'+esc(a)+'</i><u>'+esc(b)+'</u></div></div>'}
+function tags(p){return '<div class="tags">'+(p.o?'<span class="tag off">-'+Math.round(100-p.o*100/p.p)+'%</span>':'')+(p.rx?'<span class="tag rx">'+t('rx')+'</span>':'')+(p.gen?'<span class="tag gen">'+t('gen')+'</span>':'')+'</div>'}
+function ctl(p){var q=CART[p.id]||0;return q?'<div class="qty"><button type="button" data-m="'+p.id+'" aria-label="-">−</button><b>'+q+'</b><button type="button" data-p="'+p.id+'" aria-label="+">+</button></div>':'<button type="button" class="add" data-p="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'+t('add')+'</button>'}
+function card(p){return '<div class="card">'+tags(p)+'<button type="button" class="pk" data-v="'+p.id+'" aria-label="'+esc(nm(p))+'">'+box(p)+'</button><h3>'+esc(nm(p))+'</h3><div class="pres">'+esc(prs(p))+'</div><div class="pr"><b>'+gs(price(p))+'</b>'+(p.o?'<s>'+gs(p.p)+'</s>':'')+'</div>'+ctl(p)+'</div>'}
+function texts(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});$('q').placeholder=t('ph');$('proto').textContent=t('proto');$('open').textContent=t('open');
+ document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===L)});
+ $('a-q').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t('msg_q'));
+ $('sug').innerHTML=SUG[L].map(function(s){return '<button type="button" data-s="'+s+'">'+s+'</button>'}).join('');
+ $('needs').innerHTML=NEEDS.map(function(n){return '<button type="button" class="need'+(NEED===n.id?' on':'')+'" data-n="'+n.id+'"><span style="background:'+n.bg+';color:'+n.c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+n.i+'</svg></span>'+n[L]+'</button>'}).join('');
+ $('offers').innerHTML=OFF.map(function(o){var p=byId[o.id];return '<button type="button" class="offer" style="background:'+o.bg+'" data-v="'+o.id+'"><span style="flex:1"><b>'+o[L]+'</b><small>'+(L==='pt'?o.sp:o.s)+'</small><small style="margin-top:10px;opacity:1;font-weight:800">'+gs(p.o)+' <s style="opacity:.7;font-weight:500">'+gs(p.p)+'</s></small></span><span class="pct">-'+Math.round(100-p.o*100/p.p)+'%</span></button>'}).join('');
+ var last=null;try{last=JSON.parse(localStorage.getItem('bz_last')||'null')}catch(e){}$('a-re-s').textContent=last?t('a_re_s'):t('a_re_n');
+ list();cartUI()}
+function list(){var q=norm(Q),ps=P.filter(function(p){if(NEED&&p.need!==NEED)return false;if(!q)return true;return norm(p.n+' '+p.pt+' '+p.kw+' '+p.u+' '+p.up).indexOf(q)>=0});
+ var title=Q?t('res')+' "'+Q+'"':NEED?NEEDS.filter(function(n){return n.id===NEED})[0][L]:t('all_p');$('lt').textContent=title;$('lc').textContent=ps.length+t('n_p');$('nall').hidden=!NEED;
+ $('s-off').hidden=!!(Q||NEED);
+ $('grid').innerHTML=ps.length?ps.map(card).join(''):'<div class="empty" style="grid-column:1/-1"><b>'+t('empty')+'</b>'+t('empty_s')+'<br><button type="button" data-ask>'+t('ask')+'</button></div>'}
+function count(){var n=0;for(var k in CART)n+=CART[k];return n}
+function subtotal(){var s=0;for(var k in CART)if(byId[k])s+=price(byId[k])*CART[k];return s}
+function hasRx(){for(var k in CART)if(byId[k]&&byId[k].rx)return true;return false}
+function save(){try{localStorage.setItem('bz_cart',JSON.stringify(CART))}catch(e){}}
+function cartUI(){var n=count();$('cartn').textContent=n;$('bar').hidden=!n||!$('sh').hidden;$('barn').textContent=n;$('bart').textContent=gs(subtotal())}
+function setQ(id,d){var q=(CART[id]||0)+d;if(q<=0)delete CART[id];else CART[id]=q;save();list();cartUI();if(!$('sh').hidden&&SHEET==='cart')openCart();if(!$('sh').hidden&&SHEET==='view')openView(VIEW)}
+var SHEET='',VIEW='';
+function open(html,kind){$('shc').innerHTML=html;SHEET=kind;$('sh').hidden=false;$('bar').hidden=true;document.body.style.overflow='hidden'}
+function close(){$('sh').hidden=true;SHEET='';document.body.style.overflow='';cartUI()}
+function openView(id){var p=byId[id];VIEW=id;var a=p.alt&&byId[p.alt];
+ open('<div class="pv">'+box(p)+'<h2>'+esc(nm(p))+'</h2><div class="pres">'+esc(prs(p))+'</div>'+tags(p).replace('class="tags"','class="tags" style="position:static;flex-direction:row;margin-top:8px"')+'<div class="pr"><b>'+gs(price(p))+'</b>'+(p.o?'<s>'+gs(p.p)+'</s>':'')+'</div>'+
+ (p.rx?'<div class="rxn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>'+t('rx_note')+'</span></div>':'')+
+ '<div class="info"><div><b>'+t('what')+'</b>'+esc(L==='pt'?p.up:p.u)+'</div><div><b>'+t('how')+'</b>'+t('how_t')+'</div></div>'+
+ (a?'<button type="button" class="alt" data-v="'+a.id+'">'+box(a)+'<span><small>'+t('alt')+'</small><b>'+esc(nm(a))+'</b><small>'+t('alt_s')+gs(price(p)-price(a))+'</small></span></button>':'')+
+ '<div style="margin-top:6px">'+ctl(p).replace('class="add"','class="add big"')+'</div>'+(CART[p.id]?'<button type="button" class="big" data-cart>'+t('see_cart')+' · '+gs(subtotal())+'</button>':'')+'</div>','view')}
+function upBox(){return '<label class="up">'+(RXIMG?'<img src="'+RXIMG+'" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>')+'<span><b>'+(RXIMG?t('c_rx_ok'):t('rx_up'))+'</b><small>'+(RXIMG?t('c_rx_ch'):t('rx_up_s'))+'</small></span><input type="file" accept="image/*" data-rxf></label>'}
+var F={nm:'',ad:'',ob:''};
+function openCart(){var ks=Object.keys(CART).filter(function(k){return byId[k]});
+ if(!ks.length){open('<h2>'+t('c_h')+'</h2><div class="empty" style="margin-top:14px"><b>'+t('c_empty')+'</b>'+t('c_empty_s')+'</div><button type="button" class="big" data-x>'+t('back')+'</button>','cart');return}
+ var rx=hasRx(),seg=function(v,cur,k,ic){return '<button type="button" class="'+(cur===v?'on':'')+'" data-'+k+'="'+v+'">'+ic+t(v)+'</button>'};
+ var ICD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',ICP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M10 20v-5h4v5"/></svg>';
+ open('<h2>'+t('c_h')+'</h2>'+ks.map(function(k){var p=byId[k];return '<div class="li">'+box(p)+'<div class="t"><b>'+esc(nm(p))+'</b><small>'+gs(price(p))+(p.rx?' · <span style="color:var(--red);font-weight:700">'+t('rx')+'</span>':'')+'</small></div><div class="qty"><button type="button" data-m="'+k+'">−</button><b>'+CART[k]+'</b><button type="button" data-p="'+k+'">+</button></div></div>'}).join('')+
+ (rx?'<div class="fl"><b>'+t('c_rx')+'</b><div class="rxn" style="margin:0 0 8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><span>'+t('c_rx_need')+' '+t('rx_note').split('. ').slice(1).join('. ')+'</span></div>'+upBox()+'</div>':'')+
+ '<div class="fl"><b>'+t('c_how')+'</b><div class="seg">'+seg('del',HOW,'how',ICD)+seg('pick',HOW,'how',ICP)+'</div></div>'+
+ '<div class="fl"><input type="text" data-f="nm" placeholder="'+t('c_name')+'" value="'+esc(F.nm)+'">'+(HOW==='del'?'<input type="text" data-f="ad" placeholder="'+t('c_addr')+'" value="'+esc(F.ad)+'">':'')+'</div>'+
+ '<div class="fl"><b>'+t('c_pay')+'</b><div class="seg three">'+['cash','transf','card'].map(function(v){return '<button type="button" class="'+(PAY===v?'on':'')+'" data-pay="'+v+'">'+t(v)+'</button>'}).join('')+'</div></div>'+
+ '<div class="fl"><textarea data-f="ob" placeholder="'+t('c_note')+'">'+esc(F.ob)+'</textarea></div>'+
+ '<div class="tot"><div><span>'+t('sub_t')+'</span><span>'+gs(subtotal())+'</span></div>'+(HOW==='del'?'<div><span>'+t('del_t')+'</span><span>'+t('del_v')+'</span></div>':'')+'<div class="g"><span>'+t('tot')+'</span><span>'+gs(subtotal())+(HOW==='del'?' +':'')+'</span></div><small>'+t('tot_s')+'</small></div>'+
+ '<button type="button" class="big wa" data-send><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>'+t('send')+'</button><button type="button" class="ghost" data-x>'+t('back')+'</button>','cart')}
+function send(){var ks=Object.keys(CART).filter(function(k){return byId[k]}),rx=hasRx();
+ var m=[t('msg_h'),''].concat(ks.map(function(k){var p=byId[k];return '• '+CART[k]+' x '+nm(p)+' ('+prs(p)+')'+(p.rx?' ['+t('rx')+']':'')+' — '+gs(price(p)*CART[k])}));
+ m.push('',t('msg_tot')+': '+gs(subtotal()),t('msg_del')+': '+(HOW==='del'?t('del')+(F.ad?' — '+F.ad:''):t('pick')),t('msg_pay')+': '+t(PAY));if(F.nm)m.push(t('msg_nm')+': '+F.nm);if(F.ob)m.push(t('msg_ob')+': '+F.ob);if(rx)m.push('','📄 '+t('msg_rx'));
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m.join('\n')),'_blank');
+ try{localStorage.setItem('bz_last',JSON.stringify(CART))}catch(e){}
+ open('<div class="ok"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h2 style="padding:0">'+t('ok_h')+'</h2><p>'+t('ok_p')+(rx?' <b>'+t('ok_rx')+'</b>':'')+'</p><div class="steps"><div><i>1</i>'+t('ok1')+'</div><div><i>2</i>'+t(HOW==='del'?'ok2':'pick')+'</div><div><i>3</i>'+t(rx?'ok3rx':'ok3')+'</div></div><button type="button" class="big" data-done>'+t('back')+'</button></div>','ok')}
+function openRx(){open('<h2>'+t('rx_h')+'</h2><p style="color:var(--muted);margin:6px 0 14px">'+t('rx_p')+'</p>'+upBox()+'<button type="button" class="big wa" data-rxsend'+(RXIMG?'':' disabled')+'><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>'+t('rx_send')+'</button><p class="legal" style="margin-top:10px">'+t('rx_note').split('. ').slice(1).join('. ')+'</p>','rx')}
+document.addEventListener('click',function(e){var x=e.target.closest('[data-p],[data-m],[data-v],[data-n],[data-s],[data-x],[data-cart],[data-how],[data-pay],[data-send],[data-rxsend],[data-done],[data-ask],[data-lang]');if(!x)return;var d=x.dataset;
+ if(d.lang){L=d.lang;try{localStorage.setItem('at_lang',L)}catch(er){}texts();if(!$('sh').hidden)close();return}
+ if(d.p){setQ(d.p,1);return}if(d.m){setQ(d.m,-1);return}
+ if(d.v){openView(d.v);return}
+ if(d.n){NEED=NEED===d.n?'':d.n;texts();document.getElementById('lt').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(d.s!==undefined){Q=d.s;$('q').value=Q;$('srchw').classList.add('has');NEED='';texts();return}
+ if(d.x!==undefined){close();return}
+ if(d.cart!==undefined){openCart();return}
+ if(d.how){HOW=d.how;openCart();return}if(d.pay){PAY=d.pay;openCart();return}
+ if(d.send!==undefined){send();return}
+ if(d.rxsend!==undefined){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t('msg_rxonly')),'_blank');close();return}
+ if(d.done!==undefined){CART={};save();RXIMG='';close();list();return}
+ if(d.ask!==undefined){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t('msg_ask')+Q+'?'),'_blank')}});
+document.addEventListener('input',function(e){var f=e.target.dataset&&e.target.dataset.f;if(f)F[f]=e.target.value});
+document.addEventListener('change',function(e){if(e.target.matches('[data-rxf]')&&e.target.files[0]){var r=new FileReader();r.onload=function(){RXIMG=r.result;SHEET==='rx'?openRx():openCart()};r.readAsDataURL(e.target.files[0])}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sh').hidden)close()});
+$('cartb').onclick=openCart;$('barb').onclick=openCart;$('a-rx').onclick=openRx;$('nall').onclick=function(){NEED='';texts()};
+$('a-re').onclick=function(){var last=null;try{last=JSON.parse(localStorage.getItem('bz_last')||'null')}catch(er){}if(!last)return;CART=last;save();list();openCart()};
+var tm;$('q').addEventListener('input',function(){clearTimeout(tm);var v=this.value;$('srchw').classList.toggle('has',!!v);tm=setTimeout(function(){Q=v.trim();if(Q)NEED='';texts()},150)});
+$('qx').onclick=function(e){e.preventDefault();$('q').value='';Q='';$('srchw').classList.remove('has');texts()};
+texts();
+})();
+</script>
+</body></html>
