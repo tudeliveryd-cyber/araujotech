@@ -49,7 +49,7 @@ jobs:
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate yes;
-            set ssl:verify-certificate/CC:40:F0:6A:08:0C:63:04:01:05:A9:20:7B:23:53:CA:60:35:A7:05 no;
+            set ssl:verify-certificate/CC:40:F0:6A:08:0C:63:04:01:05:A9:20:7B:23:53:CA:60:35:A7:05 no; set ssl:verify-certificate/D2:EA:C0:54:A5:D4:6A:7F:1F:B1:67:BC:76:AF:CE:E6:C7:C3:E3:60 no;
             set ftp:passive-mode true;
             set net:max-retries 3;
             set net:timeout 30;
@@ -62,7 +62,7 @@ jobs:
         if: env.SITE_FTP_USERNAME != '' && env.SITE_FTP_PASSWORD != ''
         run: |
           export LFTP_PASSWORD="$SITE_FTP_PASSWORD"
-          L="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes; set ssl:verify-certificate/CC:40:F0:6A:08:0C:63:04:01:05:A9:20:7B:23:53:CA:60:35:A7:05 no; set ftp:passive-mode true; set net:max-retries 3; set net:timeout 30; open --env-password -u $SITE_FTP_USERNAME ftp://$FTP_SERVER"
+          L="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes; set ssl:verify-certificate/CC:40:F0:6A:08:0C:63:04:01:05:A9:20:7B:23:53:CA:60:35:A7:05 no; set ssl:verify-certificate/D2:EA:C0:54:A5:D4:6A:7F:1F:B1:67:BC:76:AF:CE:E6:C7:C3:E3:60 no; set ftp:passive-mode true; set net:max-retries 3; set net:timeout 30; open --env-password -u $SITE_FTP_USERNAME ftp://$FTP_SERVER"
           rm -f ht_old
           # Baixa o .htaccess que já existe (o do cPanel) para não perder nada dele.
           if ! lftp -e "$L; get .htaccess -o ht_old; bye"; then

@@ -29,5 +29,5 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           export LFTP_PASSWORD="$GUIA_FTP_PASSWORD"; SRV="${GUIA_FTP_SERVER:-ftp.guiadesantarita.com}"
           PIN=""; [ -n "$GUIA_FTP_FINGERPRINT" ] && PIN="set ssl:verify-certificate/$GUIA_FTP_FINGERPRINT no;"
-          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes; set ssl:verify-certificate/CC:40:F0:6A:08:0C:63:04:01:05:A9:20:7B:23:53:CA:60:35:A7:05 no; $PIN set ftp:passive-mode true; set net:max-retries 3; set net:timeout 30; open --env-password -u $GUIA_FTP_USERNAME ftp://$SRV; put -O sitio out/sitio/cot.json; bye"
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes; set ssl:verify-certificate/CC:40:F0:6A:08:0C:63:04:01:05:A9:20:7B:23:53:CA:60:35:A7:05 no; set ssl:verify-certificate/D2:EA:C0:54:A5:D4:6A:7F:1F:B1:67:BC:76:AF:CE:E6:C7:C3:E3:60 no; $PIN set ftp:passive-mode true; set net:max-retries 3; set net:timeout 30; open --env-password -u $GUIA_FTP_USERNAME ftp://$SRV; put -O sitio out/sitio/cot.json; bye"
           sleep 3; curl -s "https://guiadesantarita.com/sitio/cot.json"; echo
