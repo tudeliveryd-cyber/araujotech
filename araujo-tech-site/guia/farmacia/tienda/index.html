@@ -221,7 +221,7 @@ a{color:inherit}
 (function(){
 var WA='595981000135';
 var T={
-es:{proto:'Prototipo para ver cómo va a quedar · productos y precios de ejemplo',open:'Abierto · delivery en Santa Rita',cart:'Carrito',h1:'¿Qué necesitás hoy?',sub:'Medicamentos y productos de farmacia con delivery, sin salir de la Guía.',ph:'Buscá por remedio, síntoma o marca',
+es:{proto:'Prototipo para ver cómo va a quedar · productos y precios de ejemplo',proto_r:'Vista previa · la tienda todavía no está abierta al público',open:'Abierto · delivery en Santa Rita',cart:'Carrito',h1:'¿Qué necesitás hoy?',sub:'Medicamentos y productos de farmacia con delivery, sin salir de la Guía.',ph:'Buscá por remedio, síntoma o marca',
  a_rx:'Enviar receta',a_rx_s:'Mandá la foto y armamos tu pedido',a_q:'Consultar',a_q_s:'Hablá con el farmacéutico',a_re:'Repetir pedido',a_re_s:'Tu último pedido en 1 toque',a_re_n:'Todavía no hiciste pedidos',a_tu:'De turno',a_tu_s:'Farmacia de turno hoy',
  needs:'¿Qué estás sintiendo?',all:'Ver todo',offers:'Ofertas de la semana',all_p:'Todos los productos',res:'Resultados para',n_p:' productos',
  t1:'Farmacéutico responsable',t1s:'Cada pedido lo revisa un profesional.',t2:'Receta segura',t2s:'Bajo receta: foto al pedir y la original al recibir.',t3:'Delivery en Santa Rita',t3s:'Por la farmacia o por Tu Delivery.',
@@ -239,7 +239,7 @@ es:{proto:'Prototipo para ver cómo va a quedar · productos y precios de ejempl
  ok_h:'¡Pedido listo para enviar!',ok_p:'Se abrió el WhatsApp de Braz Farma con tu pedido. Solo tocá enviar.',ok_rx:'Adjuntá también la foto de la receta en el chat.',ok1:'La farmacia confirma el pedido y el total',ok2:'Sale el delivery',ok3:'Recibís y pagás',ok3rx:'Recibís, pagás y entregás la receta original',
  msg_h:'Hola Braz Farma, quiero hacer este pedido desde la Guía de Santa Rita:',msg_rx:'Tengo receta: les mando la foto ahora. Entrego la original al recibir.',msg_del:'Entrega',msg_pay:'Pago',msg_nm:'Nombre',msg_ob:'Obs.',msg_tot:'Subtotal',msg_q:'Hola Braz Farma, los vi en la Guía de Santa Rita y quería hacer una consulta:',msg_rxonly:'Hola Braz Farma, les mando la foto de mi receta para que me armen el pedido (desde la Guía de Santa Rita).',msg_ask:'Hola Braz Farma, ¿tienen ',
  gs:'Gs. '},
-pt:{proto:'Protótipo para ver como vai ficar · produtos e preços de exemplo',open:'Aberto · entrega em Santa Rita',cart:'Carrinho',h1:'Do que você precisa hoje?',sub:'Remédios e produtos de farmácia com entrega, sem sair da Guia.',ph:'Busque por remédio, sintoma ou marca',
+pt:{proto:'Protótipo para ver como vai ficar · produtos e preços de exemplo',proto_r:'Prévia · a loja ainda não está aberta ao público',open:'Aberto · entrega em Santa Rita',cart:'Carrinho',h1:'Do que você precisa hoje?',sub:'Remédios e produtos de farmácia com entrega, sem sair da Guia.',ph:'Busque por remédio, sintoma ou marca',
  a_rx:'Enviar receita',a_rx_s:'Mande a foto e a gente monta o pedido',a_q:'Consultar',a_q_s:'Fale com o farmacêutico',a_re:'Repetir pedido',a_re_s:'Seu último pedido em 1 toque',a_re_n:'Você ainda não fez pedidos',a_tu:'De plantão',a_tu_s:'Farmácia de plantão hoje',
  needs:'O que você está sentindo?',all:'Ver tudo',offers:'Ofertas da semana',all_p:'Todos os produtos',res:'Resultados para',n_p:' produtos',
  t1:'Farmacêutico responsável',t1s:'Cada pedido é conferido por um profissional.',t2:'Receita segura',t2s:'Com receita: foto no pedido e a original na entrega.',t3:'Entrega em Santa Rita',t3s:'Pela farmácia ou pela Tu Delivery.',
@@ -297,6 +297,21 @@ var P=[
  {id:'p24',n:'Agua oxigenada 10 vol.',pt:'Água oxigenada 10 vol.',pr:'Frasco 100 ml',prp:'Frasco 100 ml',need:'auxi',p:6000,c:'#64748B',k:'bt',u:'Limpieza de heridas.',up:'Limpeza de machucados.',kw:'agua oxigenada herida machucado'}];
 var OFF=[{id:'p4',bg:'linear-gradient(135deg,#0B2F8A,#2747B5)',es:'Antigripal día y noche',pt:'Antigripal dia e noite',s:'Para pasar el frío tranquilo',sp:'Para passar o frio tranquilo'},{id:'p14',bg:'linear-gradient(135deg,#D71920,#F0502E)',es:'Vitamina C efervescente',pt:'Vitamina C efervescente',s:'Defensas altas toda la semana',sp:'Imunidade alta a semana toda'},{id:'p18',bg:'linear-gradient(135deg,#0E7490,#22A3BF)',es:'Protector solar FPS 50',pt:'Protetor solar FPS 50',s:'El verano ya llegó',sp:'O verão já chegou'}];
 var SUG={es:['fiebre','gripe','presión','vitamina c','pañales'],pt:['febre','gripe','pressão','vitamina c','fraldas']};
+var REAL=false;if(window.BZ_DATA&&window.BZ_DATA.wa&&window.BZ_DATA.wa.length>=11)WA=window.BZ_DATA.wa;
+(function(D){if(!D||!D.products||!D.products.length)return;REAL=true;
+ var nz=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'')};
+ var pre={};NEEDS.forEach(function(n){pre[nz(n.es)]=n;pre[nz(n.pt)]=n});
+ var PAL=['#0B2F8A','#D71920','#15803D','#7C3AED','#0E7490','#B45309','#BE185D','#2563EB','#C2410C','#475569'];
+ var used={};D.products.forEach(function(p){used[p.cat]=1});
+ NEEDS=(D.cats||[]).filter(function(c){return used[c.id]}).map(function(c,i){var k=pre[nz(c.es)]||pre[nz(c.pt)];return {id:c.id,es:c.es||c.pt,pt:c.pt||c.es,c:k?k.c:PAL[i%PAL.length],bg:k?k.bg:'#EAF0FC',i:k?k.i:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>'}});
+ var col={};NEEDS.forEach(function(n){col[n.id]=n.c});
+ P=D.products.map(function(p,i){return {id:p.id,n:p.n,pt:p.pt||p.n,pr:p.d||'',prp:p.dp||p.d||'',need:p.cat,p:p.price,o:p.promo&&p.promo<p.price?p.promo:0,c:col[p.cat]||PAL[i%PAL.length],k:'cx',rx:p.rx?1:0,gen:p.gen?1:0,ph:p.ph||'',u:'',up:'',kw:'',best:p.best?1:0}});
+ var fw=function(s){return String(s).toLowerCase().split(' ')[0]};
+ P.forEach(function(p){if(p.gen)return;var g=P.filter(function(q){return q.gen&&q.id!==p.id&&fw(q.n)===fw(p.n)&&(q.o||q.p)<(p.o||p.p)}).sort(function(a,b){return (a.o||a.p)-(b.o||b.p)})[0];if(g)p.alt=g.id});
+ var G=['linear-gradient(135deg,#0B2F8A,#2747B5)','linear-gradient(135deg,#D71920,#F0502E)','linear-gradient(135deg,#0E7490,#22A3BF)'];
+ OFF=P.filter(function(p){return p.o}).slice(0,3).map(function(p,i){return {id:p.id,bg:G[i],es:p.n,pt:p.pt,s:p.pr,sp:p.prp}});
+ SUG={es:NEEDS.slice(0,5).map(function(n){return n.es.toLowerCase()}),pt:NEEDS.slice(0,5).map(function(n){return n.pt.toLowerCase()})};
+})(window.BZ_DATA);
 var L=document.documentElement.lang==='pt'?'pt':'es',t=function(k){return T[L][k]||k};
 var CART={},NEED='',Q='',RXIMG='',HOW='del',PAY='cash';
 try{CART=JSON.parse(localStorage.getItem('bz_cart')||'{}')||{}}catch(e){}
@@ -305,11 +320,11 @@ var gs=function(v){return t('gs')+String(Math.round(v)).replace(/\B(?=(\d{3})+(?
 var nm=function(p){return L==='pt'?p.pt:p.n},prs=function(p){return L==='pt'?p.prp:p.pr},price=function(p){return p.o||p.p};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
-function box(p){var w=nm(p).split(' '),a=w[0],b=w.slice(1).join(' ');return '<div class="box" style="--c:'+p.c+'"><div class="pkg '+(p.k==='cx'?'':p.k)+'"><i>'+esc(a)+'</i><u>'+esc(b)+'</u></div></div>'}
+function box(p){if(p.ph)return '<div class="box"><img src="'+esc(p.ph)+'" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply"></div>';var w=nm(p).split(' '),a=w[0],b=w.slice(1).join(' ');return '<div class="box" style="--c:'+p.c+'"><div class="pkg '+(p.k==='cx'?'':p.k)+'"><i>'+esc(a)+'</i><u>'+esc(b)+'</u></div></div>'}
 function tags(p){return '<div class="tags">'+(p.o?'<span class="tag off">-'+Math.round(100-p.o*100/p.p)+'%</span>':'')+(p.rx?'<span class="tag rx">'+t('rx')+'</span>':'')+(p.gen?'<span class="tag gen">'+t('gen')+'</span>':'')+'</div>'}
 function ctl(p){var q=CART[p.id]||0;return q?'<div class="qty"><button type="button" data-m="'+p.id+'" aria-label="-">−</button><b>'+q+'</b><button type="button" data-p="'+p.id+'" aria-label="+">+</button></div>':'<button type="button" class="add" data-p="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'+t('add')+'</button>'}
 function card(p){return '<div class="card">'+tags(p)+'<button type="button" class="pk" data-v="'+p.id+'" aria-label="'+esc(nm(p))+'">'+box(p)+'</button><h3>'+esc(nm(p))+'</h3><div class="pres">'+esc(prs(p))+'</div><div class="pr"><b>'+gs(price(p))+'</b>'+(p.o?'<s>'+gs(p.p)+'</s>':'')+'</div>'+ctl(p)+'</div>'}
-function texts(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});$('q').placeholder=t('ph');$('proto').textContent=t('proto');$('open').textContent=t('open');
+function texts(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});$('q').placeholder=t('ph');$('proto').textContent=REAL?t('proto_r'):t('proto');$('open').textContent=t('open');
  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===L)});
  $('a-q').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t('msg_q'));
  $('sug').innerHTML=SUG[L].map(function(s){return '<button type="button" data-s="'+s+'">'+s+'</button>'}).join('');
@@ -317,7 +332,7 @@ function texts(){document.documentElement.lang=L;document.querySelectorAll('[dat
  $('offers').innerHTML=OFF.map(function(o){var p=byId[o.id];return '<button type="button" class="offer" style="background:'+o.bg+'" data-v="'+o.id+'"><span style="flex:1"><b>'+o[L]+'</b><small>'+(L==='pt'?o.sp:o.s)+'</small><small style="margin-top:10px;opacity:1;font-weight:800">'+gs(p.o)+' <s style="opacity:.7;font-weight:500">'+gs(p.p)+'</s></small></span><span class="pct">-'+Math.round(100-p.o*100/p.p)+'%</span></button>'}).join('');
  var last=null;try{last=JSON.parse(localStorage.getItem('bz_last')||'null')}catch(e){}$('a-re-s').textContent=last?t('a_re_s'):t('a_re_n');
  list();cartUI()}
-function list(){var q=norm(Q),ps=P.filter(function(p){if(NEED&&p.need!==NEED)return false;if(!q)return true;return norm(p.n+' '+p.pt+' '+p.kw+' '+p.u+' '+p.up).indexOf(q)>=0});
+function list(){var q=norm(Q),ps=P.filter(function(p){if(NEED&&p.need!==NEED)return false;if(!q)return true;return norm(p.n+' '+p.pt+' '+p.kw+' '+p.u+' '+p.up+' '+p.pr+' '+(NEEDS.filter(function(n){return n.id===p.need}).map(function(n){return n.es+' '+n.pt})[0]||'')).indexOf(q)>=0});
  var title=Q?t('res')+' "'+Q+'"':NEED?NEEDS.filter(function(n){return n.id===NEED})[0][L]:t('all_p');$('lt').textContent=title;$('lc').textContent=ps.length+t('n_p');$('nall').hidden=!NEED;
  $('s-off').hidden=!!(Q||NEED);
  $('grid').innerHTML=ps.length?ps.map(card).join(''):'<div class="empty" style="grid-column:1/-1"><b>'+t('empty')+'</b>'+t('empty_s')+'<br><button type="button" data-ask>'+t('ask')+'</button></div>'}
@@ -333,7 +348,7 @@ function close(){$('sh').hidden=true;SHEET='';document.body.style.overflow='';ca
 function openView(id){var p=byId[id];VIEW=id;var a=p.alt&&byId[p.alt];
  open('<div class="pv">'+box(p)+'<h2>'+esc(nm(p))+'</h2><div class="pres">'+esc(prs(p))+'</div>'+tags(p).replace('class="tags"','class="tags" style="position:static;flex-direction:row;margin-top:8px"')+'<div class="pr"><b>'+gs(price(p))+'</b>'+(p.o?'<s>'+gs(p.p)+'</s>':'')+'</div>'+
  (p.rx?'<div class="rxn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>'+t('rx_note')+'</span></div>':'')+
- '<div class="info"><div><b>'+t('what')+'</b>'+esc(L==='pt'?p.up:p.u)+'</div><div><b>'+t('how')+'</b>'+t('how_t')+'</div></div>'+
+ '<div class="info">'+((L==='pt'?p.up:p.u)?'<div><b>'+t('what')+'</b>'+esc(L==='pt'?p.up:p.u)+'</div>':'')+'<div><b>'+t('how')+'</b>'+t('how_t')+'</div></div>'+
  (a?'<button type="button" class="alt" data-v="'+a.id+'">'+box(a)+'<span><small>'+t('alt')+'</small><b>'+esc(nm(a))+'</b><small>'+t('alt_s')+gs(price(p)-price(a))+'</small></span></button>':'')+
  '<div style="margin-top:6px">'+ctl(p).replace('class="add"','class="add big"')+'</div>'+(CART[p.id]?'<button type="button" class="big" data-cart>'+t('see_cart')+' · '+gs(subtotal())+'</button>':'')+'</div>','view')}
 function upBox(){return '<label class="up">'+(RXIMG?'<img src="'+RXIMG+'" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>')+'<span><b>'+(RXIMG?t('c_rx_ok'):t('rx_up'))+'</b><small>'+(RXIMG?t('c_rx_ch'):t('rx_up_s'))+'</small></span><input type="file" accept="image/*" data-rxf></label>'}
