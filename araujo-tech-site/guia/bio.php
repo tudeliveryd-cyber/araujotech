@@ -11,6 +11,7 @@ $id = (string)($_GET['id'] ?? '');
 $x = preg_match('/^[a-z0-9-]{2,90}$/', $id) ? guia_item('negocio', $id) : null;
 $e = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
 $G = 'https://guiadesantarita.com/';
+if ($x && ($x['sl'] ?? '') !== '' && $x['sl'] !== $id) { header('Location: ' . $G . 'l/' . rawurlencode($x['sl']), true, 302); exit; } // 01/12: link antigo (antes do nome personalizado) leva para o novo
 $wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' && $n[0] === '0') $n = '595' . substr($n, 1); elseif ($n !== '' && strpos($n, '595') !== 0 && strlen($n) <= 10) $n = '595' . $n; return $n; };
 $safe = function ($u) { return preg_match('#^https://[^\s"\'<>]+$#i', (string)$u) ? (string)$u : ''; };
 if (!$x) {

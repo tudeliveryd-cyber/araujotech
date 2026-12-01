@@ -262,7 +262,7 @@ function guia_pub() {
     $m = (string)($x['map'] ?? ''); if (!preg_match('#^https://[^\s"\'<>]+$#i', $m)) $m = '';
     $g = (string)($x['g'] ?? 'serv'); if (!in_array($g, $negk, true)) $g = 'serv';
     $dir[] = ['id' => $id, 'n' => mb_substr(trim((string)$x['n']), 0, 80), 'g' => $g, 'sub' => preg_match('/^[a-z][a-z0-9]{0,15}$/', (string)($x['sub'] ?? '')) ? (string)$x['sub'] : '', 'd' => mb_substr(trim((string)($x['d'] ?? '')), 0, 60), 'tel' => preg_replace('/[^\d+ ()-]/', '', (string)($x['tel'] ?? '')), 'wa' => preg_replace('/[^\d+]/', '', (string)($x['wa'] ?? '')), 'a' => mb_substr(trim((string)($x['a'] ?? '')), 0, 140), 'map' => $m, 'hrs' => mb_substr(trim((string)($x['hrs'] ?? '')), 0, 80), 'ig' => preg_replace('/[^\w.]/', '', (string)($x['ig'] ?? '')), 'td' => !empty($x['td']), 'rc' => !empty($x['rc']) && !empty($x['pr']), // 25/11: pacote Recomendado/Portada (só com plano pago)
-       'po' => !empty($x['po']) && !empty($x['pr']), 'ci' => mb_substr(trim((string)($x['ci'] ?? '')), 0, 40), 'mo' => in_array($x['mo'] ?? '', ['dom', 'ped', 'cit', 'del'], true) ? $x['mo'] : '', 'wl' => preg_replace('/\D/', '', (string)($x['wl'] ?? '')), // 01/12: WhatsApp só do link /l/ do cliente // 26/11: sem local físico (a domicilio, por pedido, con cita, solo delivery) // rev3: Portada e cidade (vazio = Santa Rita)
+       'po' => !empty($x['po']) && !empty($x['pr']), 'ci' => mb_substr(trim((string)($x['ci'] ?? '')), 0, 40), 'mo' => in_array($x['mo'] ?? '', ['dom', 'ped', 'cit', 'del'], true) ? $x['mo'] : '', 'ls' => substr(guia_nslug($x['ls'] ?? ''), 0, 60), /* 01/12: nome personalizado do link (vazio = nome da Guía) */ 'wl' => preg_replace('/\D/', '', (string)($x['wl'] ?? '')), // 01/12: WhatsApp só do link /l/ do cliente // 26/11: sem local físico (a domicilio, por pedido, con cita, solo delivery) // rev3: Portada e cidade (vazio = Santa Rita)
        'dy' => guia_dy($x['dy'] ?? null), 'mt' => (($x['mt'] ?? '') === 'cat') ? 'cat' : 'menu', 'mu' => preg_match('#^https://[^\s"\'<>]+$#i', (string)($x['mu'] ?? '')) ? (string)$x['mu'] : '', 'tu' => array_values(array_intersect(['de', 'al', 'me', 'ce'], array_map('strval', (array)($x['tu'] ?? [])))), 'lg' => preg_match('#^gimg:[A-Za-z0-9_]{1,60}:([a-f0-9]{1,16})$#', (string)($x['lgh'] ?? ''), $hm) ? '/sitio/gimg.php?d=' . $id . '&k=h&v=' . $hm[1] : (preg_match('#^data:image/(jpeg|png|webp);base64,#', (string)($x['lg'] ?? '')) ? '/sitio/gimg.php?d=' . $id . '&v=' . substr(md5((string)$x['lg']), 0, 8) : ''), 'ph' => preg_match('#^data:image/(jpeg|png|webp);base64,#', (string)($x['ph'] ?? '')) ? '/sitio/gimg.php?d=' . $id . '&k=ph&v=' . substr(md5((string)$x['ph']), 0, 8) : ''];
     { $li = count($dir) - 1; if (!empty($x['pr'])) { $dir[$li]['pr'] = 1; // 25/11 (etapa 3): plano pago — capa em boa resolução e galeria de até 6 fotos (imagens guardadas à parte, em platform/sitio/gimg)
         if (preg_match('#^gimg:[A-Za-z0-9_]{1,60}:([a-f0-9]{1,16})$#', (string)($x['phh'] ?? ''), $cm)) $dir[$li]['phh'] = '/sitio/gimg.php?d=' . $id . '&k=c&v=' . $cm[1];
@@ -297,6 +297,10 @@ function guia_pub() {
   // endereço próprio de cada negócio sem catálogo: /negocio/<nome> (único; se repetir, leva o começo do id)
   $seen = [];
   foreach ($dir as $i => $x) { $sl = guia_nslug($x['sn'] ?? $x['n']); unset($dir[$i]['sn']); if ($sl === '') $sl = 'negocio'; if (isset($seen[$sl])) $sl .= '-' . strtolower(substr($x['id'], 0, 5)); $seen[$sl] = 1; $dir[$i]['sl'] = $sl; }
+  // 01/12: nome personalizado do link (ls). Os endereços pelo nome continuam reservados (o link antigo vira 'sa' e leva para o novo);
+  // se o nome escolhido já for de outro negócio, leva o começo do id, como acima
+  foreach ($dir as $i => $x) { $c = (string)($x['ls'] ?? ''); unset($dir[$i]['ls']); if ($c === '' || $c === $x['sl']) continue;
+    if (isset($seen[$c])) $c .= '-' . strtolower(substr($x['id'], 0, 5)); if (isset($seen[$c])) continue; $seen[$c] = 1; $dir[$i]['sa'] = $x['sl']; $dir[$i]['sl'] = $c; }
   foreach ($dir as $i => $x) if ($ll = guia_dir_ll($x['map'] ?? '')) $dir[$i]['ll'] = $ll; // ponto no mapa e 'Cerca de mí' (link curto do Maps convertido no servidor)
   foreach ($dir as &$dd) foreach (['d' => 'dP', 'hrs' => 'hP'] as $a => $b) { $tp = guia_tr($dd[$a] ?? ''); if ($tp !== '' && $tp !== ($dd[$a] ?? '')) $dd[$b] = $tp; } unset($dd); // português automático (ver guia_tr)
   return ['ads' => $ads, 'util' => $util, 'pros' => $pros, 'bus' => $bus, 'turno' => $turno, 'ev' => array_slice($ev, 0, 30), 'dir' => $dir, 'soc' => (object)$soc, 'clas' => $clas, 'fu' => $fu, 'rv' => (object)$acc['rv'], 'at' => substr((string)($d['at'] ?? ''), 0, 10), 'cat' => $cat, 'atl' => $atl, 'promo' => $promo];
@@ -575,7 +579,7 @@ function guia_nov() {
 // uma vaga, um aviso ou um evento pelo id (página própria /vacante/<id>, /aviso/<id>, /evento/<id>)
 function guia_item($k, $id) {
   if ($k === 'lugar') { foreach (guia_lugares() as $l) if ($l['slug'] === $id) return $l; return null; }
-  if ($k === 'negocio') { foreach (guia_pub()['dir'] as $x) if (($x['sl'] ?? '') === $id) return $x; return null; }
+  if ($k === 'negocio') { $d = guia_pub()['dir']; foreach ($d as $x) if (($x['sl'] ?? '') === $id) return $x; foreach ($d as $x) if (($x['sa'] ?? '') === $id) return $x; return null; } // 'sa': link antigo, de antes do nome personalizado
   if ($k === 'vacante') { foreach (guia_jobs(false) as $j) if ($j['id'] === $id) return $j; return null; }
   $p = guia_pub();
   if ($k === 'aviso') { foreach ($p['clas'] as $c) if ($c['id'] === $id) return $c; return null; }

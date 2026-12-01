@@ -14,6 +14,7 @@ $e = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 $host = preg_match('/(^|\.)guiadesantarita\.com$/i', (string)($_SERVER['HTTP_HOST'] ?? '')) ? 'https://guiadesantarita.com' : 'https://araujotechsistemas.com/guia';
 $G = $host . '/';
 $self = $host . '/' . $k . '/' . rawurlencode($rid);
+if ($x && $k === 'negocio' && ($x['sl'] ?? '') !== '' && $x['sl'] !== $id) { header('Location: ' . $host . '/negocio/' . rawurlencode($x['sl']), true, 302); exit; } // 01/12: endereço antigo (antes do nome personalizado) leva para o novo
 $CK = ['per' => 'Perdidos y encontrados', 'inm' => 'Inmueble', 'veh' => 'Vehículo', 'var' => 'Productos y varios', 'ser' => 'Servicios'];
 $TRPT = []; // textos do Jean em espanhol → português (guia_tr), usados quando a pessoa escolheu português
 $COP = ['venta' => 'Venta', 'alq' => 'Alquiler', 'perd' => 'Se perdió', 'enc' => 'Se encontró'];
