@@ -79,7 +79,7 @@ body{font-family:var(--text);color:#fff;min-height:100vh;line-height:1.45;backgr
 .lg b{font-family:var(--display);font-weight:900;font-size:48px;color:var(--deep)}
 .vf{position:absolute;right:-8px;bottom:-8px;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--night);display:grid;place-items:center;box-shadow:0 0 0 4px var(--night)}
 .vf svg{width:18px;height:18px}
-h1{font-family:var(--display);font-weight:900;font-size:29px;line-height:1.1;letter-spacing:-.4px;margin-top:22px;text-wrap:balance}
+h1{font-family:var(--display);font-weight:900;font-size:29px;line-height:1.1;letter-spacing:-.4px;margin-top:22px;text-wrap:balance}.h1s{display:block;font-size:20px;font-weight:800;letter-spacing:-.2px;margin-top:4px;opacity:.82}
 .kd{margin-top:6px;color:var(--yellow);font-weight:700;font-size:13.5px;letter-spacing:.3px}
 .d{color:var(--mist);font-size:15.5px;margin-top:8px;max-width:36ch;white-space:pre-line}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
@@ -119,7 +119,8 @@ h1{font-family:var(--display);font-weight:900;font-size:29px;line-height:1.1;let
  <div class="lng" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="pt" aria-pressed="false">PT</button></div>
  <header class="hero">
   <div class="lgw"><div class="lg"><?= $lgU ? '<img src="' . $e($lgU) . '" alt="Logo de ' . $e($n) . '">' : '<b>' . $e($ini) . '</b>' ?></div><span class="vf" title="En la Guía de Santa Rita"><?= $ic($I['ok']) ?></span></div>
-  <h1><?= $e($n) ?></h1>
+  <?php $np = !empty($x['nl']) ? preg_split('#\s*[/|·]\s*#u', $n, 2) : [$n]; /* 01/12: "Mercado Confianza / Carnicería": a parte depois da barra vira uma linha menor */ ?>
+  <h1><?= $e(trim($np[0])) ?><?php if (isset($np[1]) && trim($np[1]) !== '' && trim($np[0]) !== ''): ?><span class="h1s"><?= $e(trim($np[1])) ?></span><?php endif; ?></h1>
   <?= $kind !== '' ? '<p class="kd">' . $e($kind) . '</p>' : '' ?>
   <?= $d !== '' ? '<p class="d">' . $e($d) . '</p>' : '' ?>
   <div class="chips"><span class="st" id="st" hidden><i></i><b></b></span><span class="chip"><?= $ic($I['pin']) ?><span>Santa Rita</span></span></div>
