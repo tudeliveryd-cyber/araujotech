@@ -19,7 +19,7 @@ if (!$x) {
   echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía de Santa Rita</title><meta name="robots" content="noindex"><style>body{font-family:system-ui,sans-serif;background:#24093F;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:#FFC21A;font-weight:700}</style></head><body><p>Este enlace ya no está disponible.<br><br><a href="' . $G . '">Ver la Guía de Santa Rita</a></p></body></html>';
   exit;
 }
-$n = (string)$x['n']; $d = trim((string)($x['dx'] ?? '') ?: (string)($x['d'] ?? '')); $self = $G . 'l/' . rawurlencode($id); $ficha = $G . 'negocio/' . rawurlencode($id);
+$n = (string)(($x['nl'] ?? '') ?: $x['n']); /* 01/12: nome personalizado do link */ $d = trim((string)($x['dx'] ?? '') ?: (string)($x['d'] ?? '')); $self = $G . 'l/' . rawurlencode($id); $ficha = $G . 'negocio/' . rawurlencode($id);
 $lg = (string)($x['lg'] ?? ''); $lgU = $lg !== '' ? (preg_match('#^https?://#', $lg) ? $lg : 'https://guiadesantarita.com' . $lg) : '';
 $w = $wa($x['wl'] ?? '') ?: $wa($x['wa'] ?? '') ?: /* 01/12: o link do cliente pode ter outro WhatsApp */ (preg_match('/^(\+?595|0)?9\d{8}$/', preg_replace('/\D/', '', (string)($x['tel'] ?? ''))) ? $wa($x['tel']) : '');
 $tel = preg_replace('/[^\d+]/', '', (string)($x['tel'] ?? '')); if (!empty($x['wl'])) $tel = '+' . $wa($x['wl']); // com número próprio do link, "Llamar" usa o mesmo
