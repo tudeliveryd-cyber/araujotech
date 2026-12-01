@@ -89,7 +89,14 @@ jobs:
                'background:#FFC21A;color:#24093F;font:700 13px/1.2 system-ui,sans-serif;padding:7px 14px;border-radius:999px;'
                'box-shadow:0 4px 14px -6px rgba(0,0,0,.4);pointer-events:none">Versión de revisión · todavía no publicada</div>')
           s=s.replace('</body>',bar+'</body>',1)
+          s=s.replace('href="/guia/farmacia/"','href="/revision/farmacia/"')
           open(sys.argv[2],'w',encoding='utf8').write(s)
+          # página da Farmacia online (aviso "muy pronto") também na revisão
+          import os
+          f=open(sys.argv[1].replace('index.html','farmacia/index.html'),encoding='utf8').read()
+          f=f.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>window.GSR_REV=1</script>',1).replace('</body>',bar+'</body>',1)
+          os.makedirs(os.path.dirname(sys.argv[2])+'/farmacia',exist_ok=True)
+          open(os.path.dirname(sys.argv[2])+'/farmacia/index.html','w',encoding='utf8').write(f)
           PY
           echo "Destino: $DESTINO"
       - name: Certificado do servidor FTP

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Farmacia online de la Guía · Muy pronto | Guía de Santa Rita</title>
+<meta name="description" content="Muy pronto: comprá medicamentos y productos de farmacia dentro de la Guía de Santa Rita, con receta por foto, consulta al farmacéutico y delivery a tu casa.">
+<link rel="canonical" href="https://guiadesantarita.com/farmacia/">
+<meta property="og:title" content="Farmacia online de la Guía · Muy pronto"><meta property="og:description" content="Medicamentos y productos de farmacia con delivery en Santa Rita, sin salir de la Guía."><meta property="og:image" content="https://araujotechsistemas.com/img/vitrix/og.jpg"><meta property="og:url" content="https://guiadesantarita.com/farmacia/">
+<link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#24093F">
+<script>try{var l=localStorage.getItem('at_lang');if(!l&&/^pt/i.test(navigator.language||''))l='pt';if(l==='pt')document.documentElement.lang='pt'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* Farmacia online da Guía: por enquanto só o aviso "muy pronto". A venda abre quando todos os produtos estiverem carregados. */
+:root{--purple:#8A12D6;--deep:#4A0A80;--night:#24093F;--lilac:#F3ECFB;--yellow:#FFC21A;--green:#0F9D58;--mint:#E6F6EE;--ink:#1A1222;--muted:#5F566B;--line:#E4DAF0;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}body{font-family:var(--text);color:var(--ink);background:#FBF8FE;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hdr{background:var(--night);color:#fff}.nav{display:flex;align-items:center;gap:12px;height:64px}
+.bk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px 7px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff}.bk svg{width:18px;height:18px}
+.nav .sp{flex:1}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}.lang button{font:inherit;font-weight:700;font-size:13px;color:#fff;background:transparent;border:0;border-radius:999px;padding:5px 11px;cursor:pointer}.lang button.on{background:#fff;color:var(--night)}
+@media(max-width:420px){.bk span{display:none}.bk{padding:7px}}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#5B16A8 0%,transparent 60%),linear-gradient(180deg,var(--night),#3B0F6B);color:#fff;padding:34px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;gap:22px;align-items:center}
+@media(min-width:760px){.hero .wrap{grid-template-columns:1.4fr 1fr}}
+.soon{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--night);font-weight:800;font-size:13px;letter-spacing:.4px;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+.soon i{width:8px;height:8px;border-radius:50%;background:var(--night);animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.soon i{animation:none}}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,7vw,52px);line-height:1.02;letter-spacing:-.6px;margin-top:14px}
+.hero h1 b{color:var(--yellow)}
+.hero p{margin-top:12px;font-size:clamp(16px,2.3vw,19px);color:#E3D3FA;max-width:560px}
+.badge{justify-self:center;width:min(220px,58vw);aspect-ratio:1;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px -24px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.badge svg{width:62%;height:62%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:-38px;position:relative}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.ci{width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center}.ci svg{width:24px;height:24px}
+.card h2{font-family:var(--display);font-size:18px;font-weight:900;margin-top:10px;line-height:1.2}
+.card p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.sec{margin-top:30px}.sec>h2{font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:-.2px}
+.steps{list-style:none;padding:0;margin-top:12px;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.steps li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}.steps span{color:var(--muted);font-size:14.5px}
+.note{margin-top:14px;background:var(--lilac);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--deep)}
+.cta{background:var(--night);color:#fff;border-radius:22px;padding:22px;margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.cta div{flex:1 1 260px}.cta b{font-family:var(--display);font-weight:900;font-size:22px;display:block}.cta p{color:#E3D3FA;font-size:15px;margin-top:4px}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#15803D;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:13px 18px}.wa svg{width:20px;height:20px}
+.tur{display:flex;align-items:center;gap:12px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tur svg{width:22px;height:22px;color:var(--purple);flex:none}.tur span{flex:1;font-size:14.5px}.tur b{color:var(--deep)}
+main{padding-bottom:10px}
+html:not([lang=pt]) [data-l=pt],html[lang=pt] [data-l=es]{display:none!important}
+</style></head>
+<body>
+<header class="hdr"><div class="wrap nav"><a class="bk" href="/guia/" aria-label="Volver a la Guía"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-l="es">Volver a la Guía</span><span data-l="pt">Voltar à Guia</span></a><span class="sp"></span><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es">ES</button><button type="button" data-lang="pt">PT</button></div><a href="/guia/" aria-label="Guía de Santa Rita" style="display:flex"><img src="/img/guia/guia-logo-s.webp" alt="Guía de Santa Rita" width="83" height="40" style="height:40px;width:auto;display:block"></a></div></header>
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="soon"><i></i><span data-l="es">Muy pronto</span><span data-l="pt">Em breve</span></span>
+  <h1 data-l="es">Farmacia online <b>dentro de la Guía</b></h1><h1 data-l="pt">Farmácia online <b>dentro da Guia</b></h1>
+  <p data-l="es">Muy pronto vas a poder comprar medicamentos y productos de farmacia sin salir de la Guía de Santa Rita, y recibirlos en tu casa.</p>
+  <p data-l="pt">Em breve você vai poder comprar remédios e produtos de farmácia sem sair da Guia de Santa Rita, e receber em casa.</p>
+ </div>
+ <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="22" fill="#0F9D58"/><path d="M40 24h20v16h16v20H60v16H40V60H24V40h16z" fill="#fff"/></svg></div>
+</div></section>
+<main class="wrap">
+ <div class="cards">
+  <div class="card"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="5" transform="rotate(-35 12 12)"/><path d="M9.2 8.3l5.6 7.4"/></svg></div><h2 data-l="es">Catálogo completo</h2><h2 data-l="pt">Catálogo completo</h2><p data-l="es">Medicamentos, vitaminas, bebés, higiene y perfumería, con precios a la vista.</p><p data-l="pt">Remédios, vitaminas, bebês, higiene e perfumaria, com preços à vista.</p></div>
+  <div class="card"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h2 data-l="es">Enviá tu receta</h2><h2 data-l="pt">Envie sua receita</h2><p data-l="es">Sacale una foto a la receta y mandala junto con tu pedido.</p><p data-l="pt">Tire uma foto da receita e mande junto com o pedido.</p></div>
+  <div class="card"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg></div><h2 data-l="es">Consultá al farmacéutico</h2><h2 data-l="pt">Consulte o farmacêutico</h2><p data-l="es">¿Dudas sobre un remedio? Preguntá antes de comprar.</p><p data-l="pt">Dúvida sobre um remédio? Pergunte antes de comprar.</p></div>
+  <div class="card"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><h2 data-l="es">Delivery a tu casa</h2><h2 data-l="pt">Entrega em casa</h2><p data-l="es">Recibí tu pedido en Santa Rita sin salir de casa.</p><p data-l="pt">Receba seu pedido em Santa Rita sem sair de casa.</p></div>
+ </div>
+
+ <section class="sec"><h2 data-l="es">Así va a funcionar</h2><h2 data-l="pt">Como vai funcionar</h2>
+  <ol class="steps">
+   <li><div><b data-l="es">Buscá lo que necesitás</b><b data-l="pt">Busque o que precisa</b><span data-l="es">Por nombre del remedio o por categoría.</span><span data-l="pt">Pelo nome do remédio ou por categoria.</span></div></li>
+   <li><div><b data-l="es">Agregá al carrito</b><b data-l="pt">Coloque no carrinho</b><span data-l="es">Elegí delivery o retiro en la farmacia.</span><span data-l="pt">Escolha entrega ou retirada na farmácia.</span></div></li>
+   <li><div><b data-l="es">Si es con receta, mandá la foto</b><b data-l="pt">Se for com receita, mande a foto</b><span data-l="es">El farmacéutico revisa y confirma tu pedido.</span><span data-l="pt">O farmacêutico confere e confirma o pedido.</span></div></li>
+   <li><div><b data-l="es">Recibí en casa</b><b data-l="pt">Receba em casa</b><span data-l="es">Al entregar, el repartidor retira la receta original cuando el medicamento la exige.</span><span data-l="pt">Na entrega, o entregador recolhe a receita original quando o remédio exige.</span></div></li>
+  </ol>
+  <p class="note" data-l="es">Los medicamentos bajo receta solo se entregan con la receta. Ante cualquier duda, consultá a tu médico.</p>
+  <p class="note" data-l="pt">Remédios com receita só são entregues com a receita. Em caso de dúvida, consulte seu médico.</p>
+ </section>
+
+ <section class="cta"><div><b data-l="es">¿Querés que te avisemos?</b><b data-l="pt">Quer que a gente avise?</b><p data-l="es">Escribinos y te mandamos un mensaje el día que abra la farmacia.</p><p data-l="pt">Mande uma mensagem e a gente avisa no dia que a farmácia abrir.</p></div><a class="wa" id="avisar" href="https://wa.me/595982086171" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-l="es">Avisame cuando abra</span><span data-l="pt">Me avise quando abrir</span></a></section>
+
+ <a class="tur" href="/guia/#farmacias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-l="es"><b>¿Necesitás algo ahora?</b> Mirá la farmacia de turno de hoy.</span><span data-l="pt"><b>Precisa de algo agora?</b> Veja a farmácia de plantão de hoje.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</main>
+<footer id="gft"></footer><script src="/guia/rodape.js" defer></script>
+<script>(function(){var h=document.documentElement,bs=document.querySelectorAll('.lang button'),wa=document.getElementById('avisar');function set(){var pt=h.lang==='pt';bs.forEach(function(b){b.classList.toggle('on',b.dataset.lang===(pt?'pt':'es'))});document.title=pt?'Farmácia online da Guia · Em breve | Guia de Santa Rita':'Farmacia online de la Guía · Muy pronto | Guía de Santa Rita';wa.href='https://wa.me/595982086171?text='+encodeURIComponent(pt?'Olá! Quero que me avisem quando abrir a Farmácia online da Guia de Santa Rita.':'¡Hola! Quiero que me avisen cuando abra la Farmacia online de la Guía de Santa Rita.')}bs.forEach(function(b){b.addEventListener('click',function(){h.lang=b.dataset.lang;try{localStorage.setItem('at_lang',b.dataset.lang)}catch(e){}set()})});set();try{if(!window.GSR_REV&&!navigator.webdriver&&navigator.sendBeacon)navigator.sendBeacon((location.hostname.endsWith('guiadesantarita.com')?'https://araujotechsistemas.com':'')+'/sitio/guia_hit.php?t=p&id=farmacia')}catch(e){}})();</script>
+</body></html>

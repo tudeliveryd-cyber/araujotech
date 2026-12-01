@@ -8,7 +8,7 @@ RewriteBase /guia/
 RewriteCond %{THE_REQUEST} \s/guia/?(index\.(php|html))?(\?\S*)?\s [NC]
 RewriteRule ^(index\.(php|html))?$ https://guiadesantarita.com/ [R=301,L]
 RewriteCond %{THE_REQUEST} \s/guia/ [NC]
-RewriteRule ^(negocios|llegar|terminos|sobre)(/(index\.html)?)?$ https://guiadesantarita.com/$1/ [R=301,L]
+RewriteRule ^(negocios|llegar|terminos|sobre|farmacia)(/(index\.html)?)?$ https://guiadesantarita.com/$1/ [R=301,L]
 RewriteCond %{THE_REQUEST} \s/guia/ [NC]
 RewriteRule ^aparecer/?$ https://guiadesantarita.com/negocios/ [R=301,L]
 RewriteCond %{HTTP_HOST} araujotechsistemas\.com$ [NC]
