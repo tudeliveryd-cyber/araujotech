@@ -21,8 +21,10 @@ const { sec, check, info } = L; const fs = require('fs'), path = require('path')
   await a.fill('#qk_n', 'Dulces de Ana'); await a.fill('#qk_d', 'Tortas y bocaditos por encargo'); await a.locator('#qk_g').selectOption('food'); await a.w(200); await a.fill('#qk_tel', '0981 300 003');
   await a.act('qkmo', '[data-k="ped"]'); await a.w(300);
   check(/no son obligatorias/.test(await a.txt()) && await a.evaluate(() => document.getElementById('qk_n').value) === 'Dulces de Ana', 'aviso de que endereço/ubicação não são obrigatórios, sem perder o que foi digitado');
+  await a.fill('#qk_wl', '0981 777 666');
   await a.act('qksave'); await a.w(3500);
   let d = await doc(); const ana = (d.gdir || []).find(x => x.n === 'Dulces de Ana');
+  check(ana && ana.wl === '0981 777 666', 'registro rápido: "WhatsApp del link" fica salvo', JSON.stringify(ana && ana.wl));
   check(ana && ana.mo === 'ped' && !ana.map && !ana.a && ana.on === true, 'salva sem endereço nem ubicación, como "Venta por pedido"', JSON.stringify(ana && { mo: ana.mo, map: ana.map, a: ana.a }));
   await a.evaluate(() => { closeSheet(); ui.gu = null; render(); }); await a.w(300);
   await a.act('gusite'); await a.w(2500); await a.evaluate(() => { ui.guSt = null; ui.guNav = { sec: 'neg', g: 'shop', t: '*' }; guSheet(); }); await a.w(600);
