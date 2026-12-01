@@ -1,13 +1,13 @@
 // somente leitura: flyer "Nuevo en la Guía" de um negócio publicado (logo, descrição e WhatsApp da ficha). Arg: "<slug> es|pt"
 const { chromium } = require('playwright');
-(async () => { const [sl, l0] = (process.argv[2] || '').trim().split(/\s+/); const lg = l0 === 'pt' ? 'pt' : 'es';
+(async () => { const [sl, l0, ...dw] = (process.argv[2] || '').trim().split(/\s+/); const dOv = dw.join(' '); const lg = l0 === 'pt' ? 'pt' : 'es';
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto('https://araujotechsistemas.com/admin/?v=' + Date.now(), { waitUntil: 'networkidle' });
-  const info = await p.evaluate(async ([sl, lg]) => {
+  const info = await p.evaluate(async ([sl, lg, dOv]) => {
     const j = await (await fetch('/sitio/guia.php?g=1&v=' + Date.now())).json(); const x = (j.dir || []).find(y => y && y.sl === sl); if (!x) return 'nao achei ' + sl;
     const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const wa = String(x.wa || x.tel || '').replace(/\D/g, '').replace(/^595/, '0'); const waF = wa.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
-    const T = lg === 'pt' ? { k: 'Novo no Guia de Santa Rita', d: x.dP || x.d, h: 'Dê as boas-vindas a', c: 'Fale direto pelo WhatsApp', u: 'Veja no Guia' } : { k: 'Nuevo en la Guía de Santa Rita', d: x.d, h: 'Dale la bienvenida a', c: 'Escribiles directo por WhatsApp', u: 'Miralo en la Guía' };
+    const T = lg === 'pt' ? { k: 'Novo no Guia de Santa Rita', d: dOv || x.dP || x.d, h: 'Dê as boas-vindas a', c: 'Fale direto pelo WhatsApp', u: 'Veja no Guia' } : { k: 'Nuevo en la Guía de Santa Rita', d: dOv || x.d, h: 'Dale la bienvenida a', c: 'Escribiles directo por WhatsApp', u: 'Miralo en la Guía' };
     const css = `@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&display=swap');*{box-sizing:border-box;margin:0}body{background:#000}
     .f{width:1080px;position:relative;overflow:hidden;font-family:'Red Hat Display',system-ui,sans-serif;color:#fff;background:radial-gradient(800px 600px at 100% 0%,#7B1FA2 0%,transparent 60%),linear-gradient(165deg,#4A0A80 0%,#33075C 60%,#1E0438 100%);padding:76px 80px 70px;display:flex;flex-direction:column;align-items:center;text-align:center}
     .fe{height:1350px}.st{height:1920px;padding:150px 80px 130px}
@@ -27,6 +27,6 @@ const { chromium } = require('playwright');
       <div class="ft">${wa ? `<div class="wa"><small>${T.c}</small>${waF}</div>` : '<div></div>'}<div class="r"><img src="/img/guia/guia-logo-blanco-hd.png"><p>${T.u}<b>guiadesantarita.com</b></p></div></div></div>`;
     document.head.innerHTML = `<meta charset="utf-8"><style>${css}</style>`; document.body.innerHTML = one('fe') + one('st');
     await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); await new Promise(r => setTimeout(r, 800));
-    return x.n + ' | ' + waF + ' | imgs ' + [...document.images].filter(i => i.naturalWidth).length + '/' + document.images.length; }, [sl, lg]);
+    return x.n + ' | ' + waF + ' | imgs ' + [...document.images].filter(i => i.naturalWidth).length + '/' + document.images.length; }, [sl, lg, dOv]);
   console.log('INFO ' + info); const fs = await p.$$('.f'); if (fs.length) { console.log('IMG-feed<<' + (await fs[0].screenshot()).toString('base64') + '>>'); console.log('IMG-status<<' + (await fs[1].screenshot()).toString('base64') + '>>'); }
   await b.close(); })().catch(e => { console.log('ERRO', e.message); process.exit(1); });
