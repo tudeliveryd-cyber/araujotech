@@ -53,7 +53,7 @@ if (!$x) {
     foreach (guia_cat(guia_doc()['gcat'] ?? [])['neg'] as $cg) { if ($cg['n']['es'] !== '') $NG[$cg['k']] = $cg['n']['es']; foreach ($cg['tabs'] as $ct) if ($ct['n']['es'] !== '' && $ct['k'] === ($x['sub'] ?? '')) $NG['_sub'] = $ct['n']['es']; }
     $kind = $NG['_sub'] ?? ($NG[$x['g']] ?? 'Negocio'); $cty = trim((string)($x['ci'] ?? '')) ?: 'Santa Rita'; // rev3: cidade da ficha (vazio = Santa Rita)
     $MOL = ['dom' => 'Servicio a domicilio', 'ped' => 'Venta por pedido', 'cit' => 'Con cita previa', 'del' => 'Solo delivery']; $mo = $MOL[$x['mo'] ?? ''] ?? ''; // 26/11: sem local físico → sem mapa nem "cómo llegar"
-    foreach ([$kind, $x['d'] ?? '', $x['hrs'] ?? ''] as $tt) if (($tp = guia_tr($tt)) !== '') $TRPT[$tt] = $tp; // português automático
+    foreach (array_merge([$kind, $x['d'] ?? '', $x['dx'] ?? '', $x['hrs'] ?? ''], array_map(function ($v) { return trim((string)($v['t'] ?? '')); }, (array)($x['sv'] ?? []))) as $tt) if (($tp = guia_tr($tt)) !== '') $TRPT[$tt] = $tp; // português automático
     $x['t'] = $x['n'];
     if (($x['phh'] ?? '') !== '') $x['ph'] = $x['phh']; // 25/11 (etapa 3): capa em boa resolução (plano pago)
     $nll = null; if (is_array($x['ll'] ?? null) && count($x['ll']) === 2) $nll = [(float)$x['ll'][0], (float)$x['ll'][1]]; elseif (preg_match('/[?&](?:q|query)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/', (string)$x['map'], $mm) || preg_match('/@(-?\d+\.\d+),(-?\d+\.\d+)/', (string)$x['map'], $mm)) $nll = [(float)$mm[1], (float)$mm[2]];
@@ -95,7 +95,7 @@ if (!$x) {
     $PC = ['gob' => 'Gobierno y trámites', 'doc' => 'Documentos', 'salud' => 'Salud', 'far' => 'Farmacia', 'seg' => 'Seguridad', 'ocio' => 'Plazas y recreación', 'trans' => 'Transporte', 'serv' => 'Servicios públicos', 'edu' => 'Educación', 'gua' => 'Guardería y jardín', 'escpub' => 'Escuela o colegio público', 'escpri' => 'Colegio privado', 'unipub' => 'Universidad pública', 'unipri' => 'Universidad privada', 'inst' => 'Instituto, cursos e idiomas', 'igl' => 'Iglesia', 'com' => 'Comunidad y ONGs', 'dep' => 'Deportes y clubes', 'ani' => 'Animales y adopción', 'fin' => 'Bancos y finanzas'];
     foreach (guia_cat(guia_doc()['gcat'] ?? [])['pub'] as $cg) { if (!$cg['tabs'] && $cg['n']['es'] !== '') $PC[$cg['k']] = $cg['n']['es']; foreach ($cg['tabs'] as $ct) if ($ct['n']['es'] !== '') $PC[$ct['k']] = $ct['n']['es']; } // nomes das pastas e abas do painel
     $kind = $PC[$x['c']] ?? 'Lugar público';
-    foreach ([$kind, $x['h'] ?? '', $x['d'] ?? ''] as $tt) if (($tp = guia_tr($tt)) !== '') $TRPT[$tt] = $tp;
+    foreach ([$kind, $x['h'] ?? '', $x['d'] ?? '', $x['dx'] ?? ''] as $tt) if (($tp = guia_tr($tt)) !== '') $TRPT[$tt] = $tp;
     $x['t'] = $x['n'];
     $title = $x['n'] . ' — Santa Rita';
     $desc = trim($kind . ' en Santa Rita, Alto Paraná.' . ($x['a'] ? ' ' . $x['a'] . '.' : '') . ($x['h'] ? ' Horario: ' . $x['h'] . '.' : '') . ($x['tel'] ? ' Tel. ' . $x['tel'] . '.' : ''));

@@ -34,7 +34,7 @@ $sv = array_values(array_filter((array)($x['sv'] ?? []), 'is_array'));
 $cz = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['cz'] ?? '')) ? (string)$x['cz'] : '';
 $COR = ['pur' => ['#24093F', '#8A12D6', '#4A0A80'], 'azu' => ['#0A1E3F', '#1F6FD1', '#123D7A'], 'ver' => ['#062B22', '#169B62', '#0B5A3E'], 'roj' => ['#2E0710', '#D12A3F', '#7A1424'], 'nar' => ['#2E1405', '#E8711A', '#8A3B0B'], 'neg' => ['#121014', '#55525C', '#2A272F']];
 $C = $COR[$x['cor'] ?? ''] ?? $COR['pur'];
-$TR = []; foreach ([$d, $hrs] as $tt) if (($tp = guia_tr($tt)) !== '') $TR[$tt] = $tp; // português automático
+$TR = []; foreach (array_merge([$d, $hrs], array_map(function ($v) { return trim((string)($v['t'] ?? '')); }, $sv)) as $tt) if (($tp = guia_tr($tt)) !== '') $TR[$tt] = $tp; // português automático
 $DN = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 $rows = [];
 if ($dy) foreach ([1, 2, 3, 4, 5, 6, 0] as $k) { $o = $dy[$k]; $r = [];

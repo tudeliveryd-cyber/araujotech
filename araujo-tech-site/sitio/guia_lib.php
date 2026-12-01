@@ -155,22 +155,45 @@ function guia_dy($dy) {
 // 24/11 (Jean): "quando a pessoa coloca em português, traduz tudo". O que o Jean escreve só em espanhol (nome de categoria
 // sem versão em português, "qué hace", horário em texto) ganha tradução automática para o português (MyMemory, grátis),
 // guardada para sempre no servidor. Nunca traduz nomes de empresas. Se a tradução falhar, mostra o espanhol.
+// 01/12 (Jean): "traduz completamente tudo": textos longos (descrição grande da ficha, até 2000 letras) vão por partes
+// de até 450 letras (limite do MyMemory), mantendo as quebras de linha. Cada parte fica guardada; se faltar alguma
+// (limite de traduções novas por visita), mostra o espanhol desta vez e completa nas próximas visitas.
 function guia_tr($t) {
+  $t = trim((string)$t); if ($t === '' || !preg_match('/\pL{3}/u', $t)) return '';
+  if (mb_strlen($t) <= 160) return guia_tr1($t);
+  if (mb_strlen($t) > 2000) return '';
+  $out = ''; $ok = true; $mudou = false;
+  foreach (preg_split('/(\R+)/u', $t, -1, PREG_SPLIT_DELIM_CAPTURE) as $ln) {
+    if ($ln === '' || preg_match('/^\R+$/u', $ln)) { $out .= $ln; continue; }
+    $parts = []; $cur = '';
+    foreach (preg_split('/(?<=[.!?;])\s+/u', $ln) as $fr) { // frases; uma frase enorme é cortada no espaço
+      while (mb_strlen($fr) > 450) { $cut = mb_strrpos(mb_substr($fr, 0, 450), ' ') ?: 450; if ($cur !== '') { $parts[] = $cur; $cur = ''; } $parts[] = mb_substr($fr, 0, $cut); $fr = ltrim(mb_substr($fr, $cut)); }
+      if ($cur !== '' && mb_strlen($cur) + 1 + mb_strlen($fr) > 450) { $parts[] = $cur; $cur = ''; }
+      $cur = $cur === '' ? $fr : $cur . ' ' . $fr;
+    }
+    if (trim($cur) !== '') $parts[] = $cur;
+    $tl = [];
+    foreach ($parts as $pt) { $pt = trim($pt); if (!preg_match('/\pL{3}/u', $pt)) { $tl[] = $pt; continue; } $tp = guia_tr1($pt); if ($tp === '') { $ok = false; break 2; } if ($tp !== $pt) $mudou = true; $tl[] = $tp; }
+    $out .= implode(' ', $tl);
+  }
+  return $ok ? ($mudou ? $out : $t) : '';
+}
+function guia_tr1($t) {
   static $C = null, $file = null, $novas = 0, $mud = false;
-  $t = trim((string)$t); if ($t === '' || mb_strlen($t) > 160 || !preg_match('/\pL{3}/u', $t)) return '';
+  $t = trim((string)$t); if ($t === '' || mb_strlen($t) > 450 || !preg_match('/\pL{3}/u', $t)) return '';
   if ($C === null) { $file = sys_get_temp_dir() . '/at_tr_pt1.json'; $C = is_file($file) ? (json_decode((string)@file_get_contents($file), true) ?: []) : [];
     register_shutdown_function(function () use (&$C, &$file, &$mud) { if ($mud) @file_put_contents($file, json_encode($C, JSON_UNESCAPED_UNICODE), LOCK_EX); }); }
   $k = md5(mb_strtolower($t));
   if (isset($C[$k])) { if ($C[$k]['p'] !== '' || time() - (int)$C[$k]['t'] < 3600) return $C[$k]['p']; }
-  if (getenv('GUIA_FS_BASE') || $novas >= 4 || !function_exists('curl_init')) return '';
+  if (getenv('GUIA_FS_BASE') || $novas >= 6 || !function_exists('curl_init')) return '';
   $novas++;
   $c = curl_init('https://api.mymemory.translated.net/get?langpair=es%7Cpt-BR&q=' . rawurlencode($t));
   curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 4, CURLOPT_CONNECTTIMEOUT => 2]);
   $r = curl_exec($c); $code = curl_getinfo($c, CURLINFO_HTTP_CODE); curl_close($c);
   $j = ($r !== false && $code === 200) ? json_decode((string)$r, true) : null; $p = '';
   if (is_array($j) && (int)($j['responseStatus'] ?? 0) === 200) { $p = trim(html_entity_decode((string)($j['responseData']['translatedText'] ?? ''), ENT_QUOTES, 'UTF-8'));
-    if ($p === '' || mb_strlen($p) > 200 || preg_match('/MYMEMORY|QUERY LENGTH|INVALID/i', $p)) $p = ''; elseif (mb_strtolower($p) === mb_strtolower($t)) $p = $t; }
-  $C[$k] = ['p' => mb_substr($p, 0, 160), 't' => time()]; $mud = true;
+    if ($p === '' || mb_strlen($p) > mb_strlen($t) * 2 + 40 || preg_match('/MYMEMORY|QUERY LENGTH|INVALID/i', $p)) $p = ''; elseif (mb_strtolower($p) === mb_strtolower($t)) $p = $t; }
+  $C[$k] = ['p' => mb_substr($p, 0, 600), 't' => time()]; $mud = true;
   return $C[$k]['p'];
 }
 function guia_cat($raw) {
