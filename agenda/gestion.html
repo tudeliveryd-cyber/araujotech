@@ -174,6 +174,9 @@ textarea.inp{height:auto;min-height:70px;padding:9px 11px;resize:vertical}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
 .st-pending{--c:var(--warn)} .st-confirmed{--c:var(--info)} .st-done{--c:var(--good)} .st-cancelled{--c:var(--idle)} .st-noshow{--c:var(--bad)} .st-low{--c:var(--bad)} .st-ok{--c:var(--good)}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--surface2);color:var(--muted)}
+.tag.ex{background:var(--accent-soft);color:var(--accent)}
+.hist-d{display:flex;flex-direction:column;gap:2px;margin-top:3px;font-size:12px;color:var(--muted);white-space:normal}
+.hist-d s{opacity:.75}
 .steps-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--fg)}
 
 /* Tables */
@@ -416,7 +419,7 @@ const P={
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.2-9-8.2z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
- sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'
+ sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'
 };
 const ic=(n,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 
@@ -460,7 +463,7 @@ const T={
   brand:"Color de la marca",brandHelp:"Se aplica a botones, menús, comprobantes y a la página de reservas.",
   uploadLogo:"Subir logo",changeLogo:"Cambiar logo",bookingPage:"Página de reservas",instagram:"Instagram (usuario)",maps:"Enlace de Google Maps",
   photos:"Fotos del local y de trabajos",photosHelp:"Hasta 6 fotos. Aparecen en la página de reservas.",addPhotos:"Agregar fotos",
-  undo:"Deshacer",undone:"Cambio deshecho",ticket:"Comprobante",sendTicket:"Enviar por WhatsApp",thanks:"¡Gracias por su visita!",attendedBy:"Atendió",paidWith:"Pago",paidToday:"Total pagado",
+  extraBtn:"Atención extra",extraNew:"Registrar atención extra",extraHelp:"Para clientes atendidos sin turno previo. Se cuenta en caja, reportes e historial.",extraS:"Extra",extraSaved:"Atención extra registrada",schedS:"Agendado",sched:"Agendados",extras:"Extras",doneN:"Concluidos",totalAt:"Total de atenciones",svcHist:"Historial de servicios realizados",type:"Tipo",value:"Valor",changes:"Historial",changesT:"Cambios recientes",trash:"Eliminados",restore:"Restaurar",restored:"Turno restaurado",noChanges:"Todavía no hay cambios registrados.",noTrash:"No hay turnos eliminados.",delAsk:"El turno sale de la agenda. Si fue un error, puede restaurarlo en Agenda → Historial → Eliminados.",delAskDone:"Esta atención ya se realizó. Sale de la agenda, pero sigue en la caja, los reportes y el historial del cliente.",undoAsk:"Este turno cambió después de esto. ¿Volver igual a la versión anterior?",undoneTag:"Deshecho",deletedTag:"Eliminado de la agenda",lastN:"Se guardan los cambios de los últimos 60 días.",lg_create:"Creó el turno",lg_edit:"Editó el turno",lg_status:"Cambió el estado",lg_delete:"Eliminó el turno",lg_restore:"Restauró el turno",lg_pay:"Registró el pago",lg_extra:"Registró atención extra",lg_undo:"Deshizo un cambio",paidF:"Pago",yesS:"sí",noS:"no",undo:"Deshacer",undone:"Cambio deshecho",ticket:"Comprobante",sendTicket:"Enviar por WhatsApp",thanks:"¡Gracias por su visita!",attendedBy:"Atendió",paidWith:"Pago",paidToday:"Total pagado",
   saving:"Guardando…",cloudSaved:"Guardado en la nube",localOnly:"Solo en este equipo",cloudErr:"Error de conexión",
   welcome:"Bienvenido",welcomeSub:"Agenda, clientes, caja y reservas online para salones, barberías y centros de estética.",
   setup:"Configurar mi negocio",setupSub:"Nombre, logo, color, servicios y equipo en 4 pasos.",demo:"Ver demostración",demoSub:"Recorrer el sistema con datos de ejemplo.",backToData:"Volver a mis datos",backToDataSub:"Seguir con la información que ya cargó.",
@@ -520,7 +523,7 @@ const T={
   brand:"Cor da marca",brandHelp:"Aplica-se a botões, menus, comprovantes e à página de reservas.",
   uploadLogo:"Enviar logo",changeLogo:"Trocar logo",bookingPage:"Página de reservas",instagram:"Instagram (usuário)",maps:"Link do Google Maps",
   photos:"Fotos do local e de trabalhos",photosHelp:"Até 6 fotos. Aparecem na página de reservas.",addPhotos:"Adicionar fotos",
-  undo:"Desfazer",undone:"Alteração desfeita",ticket:"Comprovante",sendTicket:"Enviar pelo WhatsApp",thanks:"Obrigado pela visita!",attendedBy:"Atendeu",paidWith:"Pagamento",paidToday:"Total pago",
+  extraBtn:"Atendimento extra",extraNew:"Registrar atendimento extra",extraHelp:"Para clientes atendidos sem horário marcado. Entra no caixa, nos relatórios e no histórico.",extraS:"Extra",extraSaved:"Atendimento extra registrado",schedS:"Agendado",sched:"Agendados",extras:"Extras",doneN:"Concluídos",totalAt:"Total de atendimentos",svcHist:"Histórico de serviços realizados",type:"Tipo",value:"Valor",changes:"Histórico",changesT:"Alterações recentes",trash:"Excluídos",restore:"Restaurar",restored:"Horário restaurado",noChanges:"Ainda não há alterações registradas.",noTrash:"Não há horários excluídos.",delAsk:"O horário sai da agenda. Se foi engano, dá para restaurar em Agenda → Histórico → Excluídos.",delAskDone:"Este atendimento já foi realizado. Ele sai da agenda, mas continua no caixa, nos relatórios e no histórico do cliente.",undoAsk:"Este horário mudou depois disso. Voltar mesmo assim para a versão anterior?",undoneTag:"Desfeito",deletedTag:"Excluído da agenda",lastN:"Ficam guardadas as alterações dos últimos 60 dias.",lg_create:"Criou o horário",lg_edit:"Editou o horário",lg_status:"Mudou o status",lg_delete:"Excluiu o horário",lg_restore:"Restaurou o horário",lg_pay:"Registrou o pagamento",lg_extra:"Registrou atendimento extra",lg_undo:"Desfez uma alteração",paidF:"Pagamento",yesS:"sim",noS:"não",undo:"Desfazer",undone:"Alteração desfeita",ticket:"Comprovante",sendTicket:"Enviar pelo WhatsApp",thanks:"Obrigado pela visita!",attendedBy:"Atendeu",paidWith:"Pagamento",paidToday:"Total pago",
   saving:"Salvando…",cloudSaved:"Salvo na nuvem",localOnly:"Só neste aparelho",cloudErr:"Erro de conexão",
   welcome:"Bem-vindo",welcomeSub:"Agenda, clientes, caixa e reservas online para salões, barbearias e centros de estética.",
   setup:"Configurar meu negócio",setupSub:"Nome, logo, cor, serviços e equipe em 4 passos.",demo:"Ver demonstração",demoSub:"Conhecer o sistema com dados de exemplo.",backToData:"Voltar aos meus dados",backToDataSub:"Continuar com as informações já cadastradas.",
@@ -583,7 +586,7 @@ function baseCfg(lang){const pt=lang==="pt";return{name:"Mi negocio",sub:"",phon
   remTpl:pt?"Olá {cliente}, lembramos seu horário de {servicio} com {profesional} amanhã, {fecha}, às {hora} no {salon}. Responda SIM para confirmar. Obrigado!":"Hola {cliente}, le recordamos su turno de {servicio} con {profesional} mañana {fecha} a las {hora} en {salon}. Responda SÍ para confirmar. ¡Gracias!",
   promoTpl:"",loyalty:{on:true,every:10,reward:pt?"1 serviço grátis":"1 servicio gratis"},sb:{url:"",key:""}}}
 function normalize(d){d.v=2;d.cfg=Object.assign(baseCfg(d.cfg&&d.cfg.lang),d.cfg||{});if(!d.cfg.loyalty)d.cfg.loyalty={on:false,every:10,reward:""};if(!d.cfg.sb)d.cfg.sb={url:"",key:""};if(!Array.isArray(d.cfg.photos))d.cfg.photos=[];if(!Array.isArray(d.cfg.ownerEmails))d.cfg.ownerEmails=[];
-  ["users","pros","services","products","clients","appts","sales","expenses"].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});if(!d.closings)d.closings={};
+  ["users","pros","services","products","clients","appts","sales","expenses","log"].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});if(!d.closings)d.closings={};
   if(!d.users.length)d.users=[{id:"u1",name:"Responsable",role:"owner",pin:"1234"}];return d}
 
 /* ---------- Datos de ejemplo ---------- */
@@ -678,8 +681,10 @@ const svcNames=a=>a.serviceIds.map(id=>(S.services.find(s=>s.id===id)||{}).name)
 const activePros=()=>S.pros.filter(p=>p.active!==false).slice(0,proLimit());
 const isOwner=()=>ui.user&&ui.user.role==="owner";
 const visiblePros=()=>isOwner()?activePros():S.pros.filter(p=>p.id===ui.user.proId);
-const live=a=>a.status!=="cancelled"&&a.status!=="noshow";
-const dayAppts=d=>S.appts.filter(a=>a.date===d&&(isOwner()||a.proId===ui.user.proId)).sort((a,b)=>a.start.localeCompare(b.start));
+/* Turno excluido: sale de la agenda (a.del) pero no se borra; si ya se atendió/cobró sigue en caja, reportes e historial */
+const live=a=>!a.del&&a.status!=="cancelled"&&a.status!=="noshow";
+const isDone=a=>!!a.paid||a.status==="done";
+const dayAppts=(d,all)=>S.appts.filter(a=>a.date===d&&(all||!a.del)&&(isOwner()||a.proId===ui.user.proId)).sort((a,b)=>a.start.localeCompare(b.start));
 const pill=s=>`<span class="pill st-${s}">${t(s)}</span>`;
 const proHours=(p,dow)=>(p.hours&&p.hours[dow]!==undefined)?p.hours[dow]:[S.cfg.open,S.cfg.close];
 const payTotal=a=>a.paid?a.paid.amount+(a.paid.items||[]).reduce((s,i)=>s+i.price*i.qty,0):0;
@@ -687,6 +692,47 @@ const visitsOf=cid=>S.appts.filter(a=>a.clientId===cid&&a.paid).length;
 const loyaltyReady=cid=>can("loyalty")&&S.cfg.loyalty.on&&visitsOf(cid)>0&&(visitsOf(cid)+1)%(S.cfg.loyalty.every||10)===0;
 const snap=()=>JSON.stringify(S);
 const ML={cash:"cashM",transfer:"transfer",card:"card"};
+
+/* ---------- Historial de cambios de los turnos (deshacer) ----------
+   Cada cambio guarda cómo era el turno antes (b) y cómo quedó (f). Deshacer vuelve a "b" y también queda registrado,
+   así nada se pierde. Se guarda dentro de los mismos datos del negocio (se sincroniza igual que los turnos). */
+const LOG_DAYS=60,LOG_MAX=300;
+const cl=o=>o?JSON.parse(JSON.stringify(o)):null;
+function pruneLog(){const cut=new Date(Date.now()-LOG_DAYS*864e5).toISOString();S.log=S.log.filter(e=>e.at>=cut).slice(-LOG_MAX);
+  S.appts=S.appts.filter(a=>!(a.del&&!isDone(a)&&a.del.at<cut))}
+function logA(k,before,after,ref){const e={id:uid(),at:new Date().toISOString(),by:(ui.user&&ui.user.name)||"",k,a:(after||before).id,b:cl(before),f:cl(after)};if(ref)e.r=ref;S.log.push(e);pruneLog();return e}
+function stockIn(items){items.forEach(i=>{const p=S.products.find(x=>x.id===i.id);if(p)p.stock+=i.qty})}
+function undoLog(e,quiet){
+  const i=S.appts.findIndex(x=>x.id===e.a),cur=i>=0?S.appts[i]:null;
+  const go=()=>{const before=cl(cur),to=cl(e.b),it=x=>(x&&x.paid&&x.paid.items)||[];
+    if(to){if(i>=0)S.appts[i]=to;else S.appts.push(to)}else if(i>=0)S.appts.splice(i,1);
+    if(cur&&cur.paid&&!(to&&to.paid))stockIn(it(cur));else if(to&&to.paid&&!(cur&&cur.paid))stockOut(it(to));
+    e.u={at:new Date().toISOString(),by:(ui.user&&ui.user.name)||""};
+    if(before||to)logA("undo",before,to,e.id);
+    save();closeM();if(to)ui.date=to.date;render();toast(t("undone"))};
+  if(!quiet&&JSON.stringify(cur)!==JSON.stringify(e.f))return ask(t("undoAsk"),go);
+  go();
+}
+const LOG_F=[["clientId","client",v=>cliOf(v).name],["serviceIds","svc",v=>svcNames({serviceIds:v||[]})],["proId","pro",v=>proOf(v).name],["date","date",v=>v?short(v):"—"],["start","hour",v=>v||"—"],
+  ["dur","duration",v=>v||"—"],["price","price",v=>gs(v)],["deposit","depositS",v=>gs(v)],["status","status",v=>t(v||"pending")],["notes","notes",v=>v||"—"],["paid","paidF",v=>v?t("yesS"):t("noS")],["del","deletedTag",v=>v?t("yesS"):t("noS")]];
+function logDiff(e){if(!e.b||!e.f)return [];const j=x=>JSON.stringify(x==null?null:x);
+  return LOG_F.filter(([k])=>j(e.b[k])!==j(e.f[k])).map(([k,l,f])=>`${t(l)}: <s>${esc(f(e.b[k]))}</s> → ${esc(f(e.f[k]))}`)}
+const logWhen=iso=>{const d=new Date(iso);return short(ymd(d))+" "+toHM(d.getHours()*60+d.getMinutes())};
+function logRow(e){const a=e.f||e.b||{},d=logDiff(e).slice(0,5);
+  return `<div class="li"><span class="num" style="width:76px;flex:none;color:var(--muted);font-size:13px">${logWhen(e.at)}</span><div class="grow"><div class="t1">${t("lg_"+e.k)} · ${esc(cliOf(a.clientId).name)}</div>
+    <div class="t2">${a.date?short(a.date)+" "+(a.start||"")+" · ":""}${esc(svcNames({serviceIds:a.serviceIds||[]}))}${e.by?" · "+esc(e.by):""}</div>${d.length?`<div class="hist-d">${d.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div>
+    ${e.u?`<span class="pill st-cancelled">${t("undoneTag")}</span>`:`<button class="btn sm" data-act="undoLog" data-id="${e.id}">${ic("undo")}${t("undo")}</button>`}</div>`}
+function apptHistModal(a){const l=S.log.filter(e=>e.a===a.id).slice().reverse();
+  modal(t("changes")+" · "+cliOf(a.clientId).name,`<div class="panel"><div class="list">${l.length?l.map(logRow).join(""):`<div class="empty">${t("noChanges")}</div>`}</div></div><small class="help">${t("lastN")}</small>`,
+    `<button class="btn" data-act="openAppt" data-id="${a.id}">${t("back")}</button><button class="btn pri" data-act="closeM">${t("close")}</button>`)}
+function histModal(tab){ui.histTab=tab||ui.histTab||"log";const own=a=>isOwner()||a.proId===ui.user.proId;
+  const l=S.log.filter(e=>own(e.f||e.b||{})).slice(-80).reverse();
+  const del=S.appts.filter(a=>a.del&&own(a)).sort((x,y)=>String(y.del.at).localeCompare(String(x.del.at)));
+  const body=`<div class="seg" style="margin-bottom:12px;flex:none;align-self:flex-start"><button data-act="histTab" data-t="log" class="${ui.histTab==="log"?"on":""}">${t("changesT")}</button><button data-act="histTab" data-t="del" class="${ui.histTab==="del"?"on":""}">${t("trash")} (${del.length})</button></div>
+    <div class="panel"><div class="list">${ui.histTab==="del"
+      ?(del.length?del.map(a=>`<div class="li"><span class="num" style="width:76px;flex:none;color:var(--muted);font-size:13px">${short(a.date)} ${a.start}</span><div class="grow" data-act="openAppt" data-id="${a.id}" style="cursor:pointer"><div class="t1">${esc(cliOf(a.clientId).name)}${a.extra?` <span class="tag ex">${t("extraS")}</span>`:""}</div><div class="t2">${esc(svcNames(a))} · ${esc(proOf(a.proId).name)}${a.del.by?" · "+t("lg_delete").toLowerCase()+": "+esc(a.del.by):""}</div></div>${isDone(a)?pill("done"):""}<button class="btn sm" data-act="restoreAppt" data-id="${a.id}">${ic("undo")}${t("restore")}</button></div>`).join(""):`<div class="empty">${t("noTrash")}</div>`)
+      :(l.length?l.map(logRow).join(""):`<div class="empty">${t("noChanges")}</div>`)}</div></div><small class="help">${t("lastN")}</small>`;
+  modal(t("changes"),body,`<button class="btn pri" data-act="closeM">${t("close")}</button>`)}
 
 /* ---------- Bienvenida y asistente ---------- */
 function hasRealData(){return !S.sample&&(S.pros.length||S.clients.length||S.appts.length)}
@@ -843,9 +889,9 @@ const banner=()=>(S.sample&&isOwner()?`<div class="banner"><span>${t("sampleBann
 /* ---------- Vistas ---------- */
 const V={};
 V.dash=()=>{
-  const d=today(), list=dayAppts(d), lv=list.filter(live);
+  const d=today(), list=dayAppts(d), lv=list.filter(live), paidD=dayAppts(d,true).filter(a=>a.paid), nx=lv.filter(a=>a.extra).length;
   const done=lv.filter(a=>a.status==="done").length;
-  const rev=list.filter(a=>a.paid).reduce((s,a)=>s+payTotal(a),0);
+  const rev=paidD.reduce((s,a)=>s+payTotal(a),0);
   const now=new Date().getHours()*60+new Date().getMinutes();
   const next=lv.find(a=>a.status!=="done"&&toMin(a.start)>=now-10);
   const week=[...Array(7)].map((_,i)=>addDays(d,i).slice(5));
@@ -854,13 +900,13 @@ V.dash=()=>{
   const low=S.products.filter(p=>p.stock<=(p.min||0));
   return dashHero()+banner()+`
   <div class="kpis">
-    <div class="kpi"><span class="eyebrow">${t("kToday")}</span><b>${lv.length}</b><small>${list.length-lv.length} ${t("cancelled").toLowerCase()}</small></div>
+    <div class="kpi"><span class="eyebrow">${t("kToday")}</span><b>${lv.length}</b><small>${list.length-lv.length} ${t("cancelled").toLowerCase()}${nx?` · ${nx} ${t("extras").toLowerCase()}`:""}</small></div>
     <div class="kpi"><span class="eyebrow">${t("kDone")}</span><b>${done}</b><small>${lv.length?Math.round(done/lv.length*100):0}%</small></div>
-    <div class="kpi"><span class="eyebrow">${isOwner()?t("kRevenue"):t("commissions")}</span><b>${gs(isOwner()?rev:list.filter(a=>a.paid).reduce((s,a)=>s+a.paid.amount*proOf(a.proId).commission/100,0))}</b><small>${list.filter(a=>a.paid).length} ${t("attended").toLowerCase()}</small></div>
+    <div class="kpi"><span class="eyebrow">${isOwner()?t("kRevenue"):t("commissions")}</span><b>${gs(isOwner()?rev:paidD.reduce((s,a)=>s+a.paid.amount*proOf(a.proId).commission/100,0))}</b><small>${paidD.length} ${t("attended").toLowerCase()}</small></div>
     <div class="kpi"><span class="eyebrow">${t("kNext")}</span><b style="font-size:17px">${next?esc(cliOf(next.clientId).name):t("none")}</b><small>${next?next.start+" · "+esc(svcNames(next)):"—"}</small></div>
   </div>
   <div class="cols">
-    <section class="panel"><div class="panel-h"><h2>${t("upcoming")}</h2><button class="btn sm ghost" data-act="go" data-v="agenda">${t("agenda")} ${ic("right")}</button></div>
+    <section class="panel"><div class="panel-h"><h2>${t("upcoming")}</h2><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="newExtra">${ic("plus")}${t("extraS")}</button><button class="btn sm ghost" data-act="go" data-v="agenda">${t("agenda")} ${ic("right")}</button></div></div>
       <div class="list">${list.length?list.map(apptRow).join(""):`<div class="empty">${t("noAppts")}</div>`}</div></section>
     <div class="stack">
       ${isOwner()?`<section class="panel"><div class="panel-h"><h2>${t("occupancy")}</h2></div><div class="panel-b" style="display:flex;flex-direction:column;gap:14px">
@@ -879,7 +925,7 @@ function apptRow(a){
   const acts=a.status==="pending"?`<button class="btn sm" data-act="setStatus" data-id="${a.id}" data-s="confirmed">${t("confirm")}</button>`
     :(live(a)&&!a.paid)?`<button class="btn sm" data-act="checkout" data-id="${a.id}">${t("charge")}</button>`:a.paid?`<button class="btn sm icon" data-act="showTicket" data-id="${a.id}" title="${t("ticket")}" aria-label="${t("ticket")}">${ic("receipt")}</button>`:"";
   return `<div class="li"><span class="time">${a.start}</span><span class="dot" style="background:${p.color}"></span>
-    <div class="grow" data-act="openAppt" data-id="${a.id}" style="cursor:pointer"><div class="t1">${esc(c.name)}${a.deposit?` <span class="tag">${t("depositS")} ${gs(a.deposit)}</span>`:""}</div><div class="t2">${esc(svcNames(a))} · ${esc(p.name)}</div></div>
+    <div class="grow" data-act="openAppt" data-id="${a.id}" style="cursor:pointer"><div class="t1">${esc(c.name)}${a.extra?` <span class="tag ex">${t("extraS")}</span>`:""}${a.deposit?` <span class="tag">${t("depositS")} ${gs(a.deposit)}</span>`:""}</div><div class="t2">${esc(svcNames(a))} · ${esc(p.name)}</div></div>
     ${pill(a.status)}<div class="row" style="flex-wrap:nowrap;gap:6px">${acts}<button class="btn sm icon" title="${t("whats")}" aria-label="${t("whats")}" data-act="waAppt" data-id="${a.id}">${ic("chat")}</button></div></div>`;
 }
 
@@ -891,6 +937,7 @@ V.agenda=()=>{
     <button class="btn icon" data-act="day" data-n="1" aria-label="Siguiente">${ic("right")}</button>
     <input class="inp" type="date" id="agDate" value="${d}" style="width:auto" aria-label="${t("date")}">
     <span class="date-t">${fmtDate(d)}</span><span style="flex:1"></span>
+    <button class="btn" data-act="newExtra">${ic("plus")}${t("extraBtn")}</button><button class="btn icon" data-act="hist" title="${t("changes")}" aria-label="${t("changes")}">${ic("clock")}</button>
     <div class="seg"><button data-act="agMode" data-m="grid" class="${ui.agMode==="grid"?"on":""}">${t("grid")}</button><button data-act="agMode" data-m="list" class="${ui.agMode==="list"?"on":""}">${t("list")}</button></div></div>`;
   if(ui.agMode==="list"||!pros.length) return top(t("agenda"),"")+banner()+bar+`<section class="panel"><div class="list">${list.length?list.map(apptRow).join(""):`<div class="empty">${t("noAppts")}</div>`}</div></section>`;
   const open=toMin(S.cfg.open), close=toMin(S.cfg.close), step=+S.cfg.step||30, rowH=step===15?22:34, H=(close-open)/step*rowH;
@@ -907,7 +954,7 @@ V.agenda=()=>{
     list.filter(a=>a.proId===p.id).forEach(a=>{
       const tp=(toMin(a.start)-open)/step*rowH, hh=Math.max(rowH-2,a.dur/step*rowH-3);
       html+=`<button class="appt ${a.status}" style="--pc:${p.color};top:${tp+1}px;height:${hh}px" data-act="openAppt" data-id="${a.id}">
-        ${a.paid?`<span class="ok">${ic("check")}</span>`:""}<b>${a.start} ${esc(cliOf(a.clientId).name)}</b>${hh>30?`<span>${esc(svcNames(a))}</span>`:""}${hh>48?`<span>${t(a.status)}${a.deposit?" · "+gs(a.deposit):""}</span>`:""}</button>`;
+        ${a.paid?`<span class="ok">${ic("check")}</span>`:""}<b>${a.start} ${esc(cliOf(a.clientId).name)}</b>${hh>30?`<span>${esc(svcNames(a))}</span>`:""}${hh>48?`<span>${a.extra?t("extraS")+" · ":""}${t(a.status)}${a.deposit?" · "+gs(a.deposit):""}</span>`:""}</button>`;
     });
     html+=nowLine+`</div>`;
   });
@@ -967,7 +1014,7 @@ V.reminders=()=>{
 };
 
 V.cash=()=>{
-  const d=ui.cashDate, list=dayAppts(d);
+  const d=ui.cashDate, list=dayAppts(d,true);
   const paid=list.filter(a=>a.paid), unpaid=list.filter(a=>live(a)&&!a.paid);
   const sales=S.sales.filter(s=>s.date===d&&(isOwner()||s.by===ui.user.id));
   const exps=S.expenses.filter(e=>e.date===d);
@@ -1019,7 +1066,9 @@ V.reports=()=>{
   const[a,b]=range();
   const inR=S.appts.filter(x=>x.date>=a&&x.date<=b);
   const paid=inR.filter(x=>x.paid), rev=paid.reduce((s,x)=>s+payTotal(x),0)+S.sales.filter(s=>s.date>=a&&s.date<=b).reduce((s,x)=>s+x.total,0);
-  const ns=inR.filter(x=>x.status==="noshow").length, past=inR.filter(x=>x.date<=today()&&x.status!=="cancelled").length;
+  const ns=inR.filter(x=>!x.del&&x.status==="noshow").length, past=inR.filter(x=>!x.del&&x.date<=today()&&x.status!=="cancelled").length;
+  const U=inR.filter(x=>isDone(x)||live(x)), uS=U.filter(x=>!x.extra), uX=U.filter(x=>x.extra), dn=U.filter(isDone);
+  const hist=dn.slice().sort((x,y)=>(y.date+y.start).localeCompare(x.date+x.start)), HMAX=200;
   const newC=S.clients.filter(c=>c.created>=a&&c.created<=b).length;
   const days=[];for(let d=a;d<=b;d=addDays(d,1))days.push(d);
   const perDay=days.map(d=>paid.filter(x=>x.date===d).reduce((s,x)=>s+payTotal(x),0)+S.sales.filter(s=>s.date===d).reduce((s,x)=>s+x.total,0));
@@ -1035,6 +1084,12 @@ V.reports=()=>{
     <div class="kpi"><span class="eyebrow">${t("ticketAvg")}</span><b>${gs(paid.length?rev/paid.length:0)}</b></div>
     <div class="kpi"><span class="eyebrow">${t("noshowRate")}</span><b>${past?Math.round(ns/past*100):0}%</b><small>${ns}</small></div>
   </div>
+  <div class="kpis">
+    <div class="kpi"><span class="eyebrow">${t("totalAt")}</span><b>${U.length}</b><small>${uS.length} ${t("sched").toLowerCase()} · ${uX.length} ${t("extras").toLowerCase()}</small></div>
+    <div class="kpi"><span class="eyebrow">${t("sched")}</span><b>${uS.length}</b><small>${uS.filter(isDone).length} ${t("doneN").toLowerCase()}</small></div>
+    <div class="kpi"><span class="eyebrow">${t("extras")}</span><b>${uX.length}</b><small>${gs(uX.reduce((s,x)=>s+(x.paid?payTotal(x):x.price||0),0))}</small></div>
+    <div class="kpi"><span class="eyebrow">${t("doneN")}</span><b>${dn.length}</b><small>${U.length?Math.round(dn.length/U.length*100):0}%</small></div>
+  </div>
   ${days.length>1?`<section class="panel" style="margin-bottom:16px"><div class="panel-h"><h2>${t("perDay")}</h2></div><div class="panel-b">${chart(days,perDay)}</div></section>`:""}
   <div class="cols">
     <section class="panel"><div class="panel-h"><h2>${t("byPro")}</h2></div><div class="tbl-wrap"><table><thead><tr><th>${t("pro")}</th><th class="r">${t("attended")}</th><th class="r">${t("revenue")}</th><th class="r">${t("commissions")}</th></tr></thead><tbody>
@@ -1043,7 +1098,10 @@ V.reports=()=>{
     <section class="panel"><div class="panel-h"><h2>${t("topSvc")}</h2></div><div class="panel-b" style="display:flex;flex-direction:column;gap:14px">
       ${top5.length?top5.map(s=>`<div><div class="row" style="justify-content:space-between;margin-bottom:6px;flex-wrap:nowrap"><span style="font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.name)} <span style="color:var(--muted);font-weight:500">· ${s.n}</span></span><span class="num">${gs(s.v)}</span></div><div class="bar"><i style="width:${s.v/maxS*100}%"></i></div></div>`).join(""):`<div class="empty">${t("noData")}</div>`}
     </div></section>
-  </div>`;
+  </div>
+  <section class="panel tbl-wrap" style="margin-top:16px"><div class="panel-h"><h2>${t("svcHist")}</h2><span class="num" style="color:var(--muted)">${hist.length}</span></div><table><thead><tr><th>${t("date")}</th><th>${t("hour")}</th><th>${t("client")}</th><th>${t("svc")}</th><th>${t("pro")}</th><th>${t("type")}</th><th class="r">${t("value")}</th></tr></thead><tbody>
+    ${hist.length?hist.slice(0,HMAX).map(x=>`<tr class="click" data-act="openAppt" data-id="${x.id}"><td class="num">${short(x.date)}</td><td class="num">${x.start}</td><td>${esc(cliOf(x.clientId).name)}</td><td style="white-space:normal;min-width:140px">${esc(svcNames(x))}${x.del?` <span class="tag">${t("deletedTag")}</span>`:""}</td><td>${esc(proOf(x.proId).name)}</td><td>${x.extra?`<span class="tag ex">${t("extraS")}</span>`:`<span class="tag">${t("schedS")}</span>`}</td><td class="r num">${gs(x.paid?payTotal(x):x.price)}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">${t("noData")}</td></tr>`}
+  </tbody></table></section>`;
 };
 function chart(days,vals){
   const W=Math.max(560,days.length*26),H=220,L=56,B=26,Tp=10,max=Math.max(...vals,1);
@@ -1191,12 +1249,12 @@ function ask(msg,yes){
 }
 
 function apptForm(a){
-  const isNew=!a.id;
+  const isNew=!a.id, ex=!!a.extra, gone=!!a.del;
   const step=+S.cfg.step||30, open=toMin(S.cfg.open), close=toMin(S.cfg.close);
   const times=[];for(let m=open;m<close;m+=step)times.push(toHM(m));
   if(a.start&&!times.includes(a.start))times.push(a.start),times.sort();
   const cats=[...new Set(S.services.map(s=>s.cat||t("general")))];
-  const body=`
+  const body=`${ex&&isNew?`<div class="infobox">${ic("plus")}<span>${t("extraHelp")}</span></div>`:""}${gone?`<div class="warnbox">${ic("trash")}<span>${t("deletedTag")}${a.del.by?" · "+esc(a.del.by):""}</span></div>`:""}
    <div class="field"><label for="f-client">${t("client")}</label>
     <select class="inp" id="f-client"><option value="">—</option><option value="__new">+ ${t("newClient")}</option>
      ${[...S.clients].sort((x,y)=>x.name.localeCompare(y.name)).map(c=>`<option value="${c.id}" ${a.clientId===c.id?"selected":""}>${esc(c.name)}${c.phone?" · "+esc(c.phone):""}</option>`).join("")}</select></div>
@@ -1205,17 +1263,20 @@ function apptForm(a){
      ${cats.map(cat=>S.services.filter(s=>(s.cat||t("general"))===cat).map(s=>`<label><input type="checkbox" value="${s.id}" ${a.serviceIds?.includes(s.id)?"checked":""}><span class="grow">${esc(s.name)}<br><small>${esc(cat)} · ${s.dur} ${t("min")}</small></span><span class="num">${gs(s.price)}</span></label>`).join("")).join("")}
    </div></div>
    <div class="grid2"><div class="field"><label for="f-pro">${t("pro")}</label><select class="inp" id="f-pro" ${isOwner()?"":"disabled"}>${S.pros.filter(p=>p.active!==false||p.id===a.proId).map(p=>`<option value="${p.id}" ${a.proId===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div>
-   <div class="field"><label for="f-status">${t("status")}</label><select class="inp" id="f-status">${["pending","confirmed","done","cancelled","noshow"].map(s=>`<option value="${s}" ${a.status===s?"selected":""}>${t(s)}</option>`).join("")}</select></div></div>
+   ${ex?"":`<div class="field"><label for="f-status">${t("status")}</label><select class="inp" id="f-status">${["pending","confirmed","done","cancelled","noshow"].map(s=>`<option value="${s}" ${a.status===s?"selected":""}>${t(s)}</option>`).join("")}</select></div>`}</div>
    <div class="grid2"><div class="field"><label for="f-date">${t("date")}</label><input class="inp" type="date" id="f-date" value="${a.date}"></div>
-   <div class="field"><label for="f-time">${t("hour")}</label><select class="inp" id="f-time">${times.map(h=>`<option ${a.start===h?"selected":""}>${h}</option>`).join("")}</select></div></div>
+   <div class="field"><label for="f-time">${t("hour")}</label>${ex?`<input class="inp num" type="time" id="f-time" value="${a.start||""}">`:`<select class="inp" id="f-time">${times.map(h=>`<option ${a.start===h?"selected":""}>${h}</option>`).join("")}</select>`}</div></div>
    <div class="grid3"><div class="field"><label for="f-dur">${t("duration")}</label><input class="inp num" type="number" min="5" step="5" id="f-dur" value="${a.dur||""}"></div>
    <div class="field"><label for="f-price">${t("price")} (₲)</label><input class="inp num" type="number" min="0" step="1000" id="f-price" value="${a.price||""}"></div>
-   <div class="field"><label for="f-dep">${t("deposit")}</label><input class="inp num" type="number" min="0" step="1000" id="f-dep" value="${a.deposit||0}"></div></div>
+   <div class="field" ${ex?"hidden":""}><label for="f-dep">${t("deposit")}</label><input class="inp num" type="number" min="0" step="1000" id="f-dep" value="${a.deposit||0}"></div></div>
    <div id="f-warn"></div>
    <div class="field"><label for="f-notes">${t("notes")}</label><textarea class="inp" id="f-notes" rows="2">${esc(a.notes||"")}</textarea></div>`;
-  const foot=`${isNew?"":`<div class="left"><button class="btn danger" data-act="delAppt" data-id="${a.id}" aria-label="${t("del")}">${ic("trash")}</button><button class="btn" data-act="waAppt" data-id="${a.id}">${ic("chat")}${t("whats")}</button>${live(a)&&!a.paid?`<button class="btn" data-act="checkout" data-id="${a.id}">${ic("cash")}${t("charge")}</button>`:""}${a.paid?`<button class="btn" data-act="showTicket" data-id="${a.id}">${ic("receipt")}${t("ticket")}</button>`:""}</div>`}
+  const hb=isNew?"":`<button class="btn icon" data-act="apptHist" data-id="${a.id}" title="${t("changes")}" aria-label="${t("changes")}">${ic("clock")}</button>`;
+  const foot=gone?`<div class="left">${hb}</div><button class="btn" data-act="closeM">${t("close")}</button><button class="btn pri" data-act="restoreAppt" data-id="${a.id}">${ic("undo")}${t("restore")}</button>`
+    :`${isNew?"":`<div class="left"><button class="btn danger" data-act="delAppt" data-id="${a.id}" aria-label="${t("del")}">${ic("trash")}</button>${hb}<button class="btn" data-act="waAppt" data-id="${a.id}">${ic("chat")}${t("whats")}</button>${live(a)&&!a.paid?`<button class="btn" data-act="checkout" data-id="${a.id}">${ic("cash")}${t("charge")}</button>`:""}${a.paid?`<button class="btn" data-act="showTicket" data-id="${a.id}">${ic("receipt")}${t("ticket")}</button>`:""}</div>`}
     <button class="btn" data-act="closeM">${t("cancel")}</button><button class="btn pri" id="f-save">${t("save")}</button>`;
-  modal(isNew?t("newAppt"):t("editAppt"),body,foot);
+  modal(ex?(isNew?t("extraNew"):t("extraBtn")):isNew?t("newAppt"):t("editAppt"),body,foot);
+  if(gone){$("#layer .m-b").querySelectorAll("input,select,textarea").forEach(x=>x.disabled=true);return}
   const sel=$("#f-client"), recalc=()=>{
     const ids=[...document.querySelectorAll("#f-svcs input:checked")].map(i=>i.value);
     const svs=ids.map(id=>S.services.find(s=>s.id===id));
@@ -1223,7 +1284,8 @@ function apptForm(a){
   }, check=()=>{
     const pro=$("#f-pro").value,date=$("#f-date").value,st=toMin($("#f-time").value),en=st+(+$("#f-dur").value||0);
     const w=[];
-    if(live({status:$("#f-status").value})){
+    /* atención extra: ya ocurrió, no se avisa choque de horario */
+    if(!ex&&live({status:$("#f-status").value})){
       const clash=S.appts.find(x=>x.id!==a.id&&x.proId===pro&&x.date===date&&live(x)&&st<toMin(x.start)+x.dur&&en>toMin(x.start));
       if(clash)w.push(`${t("conflict")} (${clash.start} · ${esc(cliOf(clash.clientId).name)})`);
       const h=date?proHours(proOf(pro),parse(date).getDay()):null;
@@ -1233,7 +1295,7 @@ function apptForm(a){
   };
   sel.onchange=()=>{$("#newCli").hidden=sel.value!=="__new"};
   $("#f-svcs").onchange=recalc;
-  ["#f-pro","#f-date","#f-time","#f-dur","#f-status"].forEach(s=>$(s).addEventListener("change",check));
+  ["#f-pro","#f-date","#f-time","#f-dur","#f-status"].forEach(s=>{const x=$(s);if(x)x.addEventListener("change",check)});
   check();
   $("#f-save").onclick=()=>{
     let cid=sel.value;
@@ -1242,10 +1304,17 @@ function apptForm(a){
     if(!cid){toast(t("pickClient"));return}
     const ids=[...document.querySelectorAll("#f-svcs input:checked")].map(i=>i.value);
     if(!ids.length){toast(t("pickSvc"));return}
+    if(!/^\d{4}-\d{2}-\d{2}$/.test($("#f-date").value)||!/^\d{2}:\d{2}$/.test($("#f-time").value)){toast(t("date")+" / "+t("hour"));return}
+    const before=isNew?null:cl(a);
     const rec=Object.assign(a,{clientId:cid,serviceIds:ids,proId:$("#f-pro").value,date:$("#f-date").value,start:$("#f-time").value,
-      dur:+$("#f-dur").value||30,price:+$("#f-price").value||0,deposit:+$("#f-dep").value||0,status:$("#f-status").value,notes:$("#f-notes").value.trim()});
-    if(isNew){rec.id=uid();rec.paid=null;S.appts.push(rec)}
-    save();closeM();ui.date=rec.date;render();toast(t("saved"));
+      dur:+$("#f-dur").value||30,price:+$("#f-price").value||0,deposit:ex?0:(+$("#f-dep").value||0),status:ex?"done":$("#f-status").value,notes:$("#f-notes").value.trim()});
+    if(isNew){rec.id=uid();rec.paid=null;if(ex)rec.extra=true;S.appts.push(rec)}
+    if(!isNew&&JSON.stringify(before)===JSON.stringify(rec)){closeM();return}
+    const onlySt=before&&LOG_F.every(([k])=>k==="status"||JSON.stringify(before[k])===JSON.stringify(rec[k]));
+    const e=logA(isNew?(ex?"extra":"create"):onlySt?"status":"edit",before,rec);
+    save();closeM();ui.date=rec.date;render();
+    if(isNew&&ex&&rec.price>0&&!rec.paid){checkout(rec);toast(t("extraSaved"),()=>undoLog(e,true));return}
+    toast(isNew&&ex?t("extraSaved"):t("saved"),()=>undoLog(e,true));
   };
 }
 function prodPicker(items){
@@ -1276,8 +1345,8 @@ function checkout(a){
   $("#k-disc").oninput=upd;bindPicker(items,upd);
   if(reward)$("#k-reward").onclick=()=>{$("#k-disc").value=Math.min(...svs.map(s=>s.price));upd()};
   $("#k-m").onclick=e=>{const b=e.target.closest("button");if(!b)return;method=b.dataset.m;[...$("#k-m").children].forEach(x=>x.classList.toggle("on",x===b))};
-  $("#k-ok").onclick=()=>{const u=snap();a.status="done";a.paid={method,amount:svcTot()+(a.deposit||0),discount:+$("#k-disc").value||0,at:today(),time:nowHM(),items:[...items],by:ui.user.id};
-    stockOut(items);save();closeM();render();ticketModal(a);undoable(t("paidOk"),u)};
+  $("#k-ok").onclick=()=>{const before=cl(a);a.status="done";a.paid={method,amount:svcTot()+(a.deposit||0),discount:+$("#k-disc").value||0,at:today(),time:nowHM(),items:[...items],by:ui.user.id};
+    stockOut(items);const e=logA("pay",before,a);save();closeM();render();ticketModal(a);toast(t("paidOk"),()=>undoLog(e,true))};
 }
 function ticketData(a){
   const svs=a.serviceIds.map(id=>S.services.find(s=>s.id===id)).filter(Boolean);const items=a.paid.items||[];
@@ -1346,7 +1415,7 @@ function fillTpl(tpl,a){
     .replace(/\{fecha\}/g,fmtDate(a.date)).replace(/\{hora\}/g,a.start);
 }
 function clientModal(c){
-  const h=S.appts.filter(a=>a.clientId===c.id).sort((x,y)=>(y.date+y.start).localeCompare(x.date+x.start));
+  const h=S.appts.filter(a=>a.clientId===c.id&&(!a.del||isDone(a))).sort((x,y)=>(y.date+y.start).localeCompare(x.date+x.start));
   const paid=h.filter(a=>a.paid), sum=paid.reduce((s,a)=>s+payTotal(a),0);
   const L=S.cfg.loyalty, n=L.on?paid.length%L.every:0;
   const body=`<div class="row" style="flex-wrap:nowrap"><div class="avatar" style="width:48px;height:48px;font-size:16px">${initials(c.name)}</div><div style="min-width:0"><b style="font-size:16px">${esc(c.name)}</b><div style="color:var(--muted)" class="num">${esc(c.phone||"—")}${c.birth?" · "+t("birth")+": "+short(c.birth):""}</div></div></div>
@@ -1442,7 +1511,7 @@ function editPro(p){
 
 
 /* ---------- Nube Araújo Tech (Firebase) ---------- */
-function fbApi(A,F,U,app,db,auth){const {doc,getDoc,setDoc,updateDoc,collection,query,where,onSnapshot}=F;const base=["agendas",AG_ID];
+function fbApi(A,F,U,app,db,auth){const {doc,getDoc,setDoc,updateDoc,collection,query,where,onSnapshot,runTransaction}=F;const base=["agendas",AG_ID];
  return {
   onAuth:cb=>U.onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:u.email}:null)),
   login:async(e,p)=>{const c=await U.signInWithEmailAndPassword(auth,e,p);return {uid:c.user.uid,email:c.user.email}},
@@ -1450,6 +1519,8 @@ function fbApi(A,F,U,app,db,auth){const {doc,getDoc,setDoc,updateDoc,collection,
   myAccess:async uid=>{const s=await getDoc(doc(db,"agendaUsers",uid));return s.exists()?s.data():null},
   getState:async()=>{const s=await getDoc(doc(db,...base,"state","main"));return s.exists()?s.data().json:null},
   putState:j=>setDoc(doc(db,...base,"state","main"),{json:j,at:new Date().toISOString()}),
+  /* lee y graba en una transacción: si otro equipo guardó en el mismo instante, Firestore repite la mezcla y no se pierde ningún cambio */
+  txState:fn=>runTransaction(db,async tx=>{const ref=doc(db,...base,"state","main");const s=await tx.get(ref);const j=await fn(s.exists()?s.data().json:null);tx.set(ref,{json:j,at:new Date().toISOString()})}),
   putPub:j=>setDoc(doc(db,"agendaPub",AG_ID),{json:j,at:new Date().toISOString()}),
   getImg:async h=>{const s=await getDoc(doc(db,...base,"img",h));return s.exists()?s.data().d:""},
   putImg:(h,d)=>setDoc(doc(db,...base,"img",h),{d}),
@@ -1475,9 +1546,15 @@ async function upImgs(imgs){for(const h in imgs){if(IMG_UP.has(h))continue;await
 async function fbPush(){
   try{let data=localPlain(),json=JSON.stringify(data);
     if(json===lastRemote){setCloud("on");return}
-    const cur=await FA.getState();const remote=cur?await resImgs(JSON.parse(cur)):null;
-    if(remote&&lastRemote&&JSON.stringify(remote)!==lastRemote){data=merge3(JSON.parse(lastRemote),data,remote);json=JSON.stringify(data);adoptMerged(JSON.parse(json))}
-    const e1=extImgs(data);await upImgs(e1.imgs);await FA.putState(JSON.stringify(e1.o));lastRemote=json;
+    /* mine = lo de este equipo; base0 = la última versión de la nube que este equipo conocía cuando hizo esos cambios */
+    const mine=data,base0=lastRemote;let merged=false;
+    const build=async cur=>{const remote=cur?await resImgs(JSON.parse(cur)):null;data=mine;merged=false;
+      if(remote&&base0&&JSON.stringify(remote)!==base0){data=merge3(JSON.parse(base0),mine,remote);merged=true}
+      json=JSON.stringify(data);const e1=extImgs(data);await upImgs(e1.imgs);return JSON.stringify(e1.o)};
+    if(FA.txState)await FA.txState(build);else await FA.putState(await build(await FA.getState()));
+    lastRemote=json;
+    /* lo que se cambió en este equipo mientras se guardaba no se pierde: se aplica encima de lo mezclado y se vuelve a guardar */
+    if(merged){const now=localPlain(),again=JSON.stringify(now)!==JSON.stringify(mine);adoptMerged(again?merge3(mine,now,JSON.parse(json)):JSON.parse(json));if(again)cloudPush()}
     const e2=extImgs(publicInfo());await upImgs(e2.imgs);await FA.putPub(JSON.stringify(e2.o));setCloud("on");
   }catch(e){console.warn(e);setCloud("err")}
 }
@@ -1537,7 +1614,7 @@ function cloudPush(){
 }
 /* Junta tres versiones: la última sincronizada (base), la de este equipo (local) y la de la nube (remote).
    Gana el cambio de cada uno en lo que tocó: dos personas pueden guardar al mismo tiempo sin borrar lo del otro. */
-const SYNC_COLS=["users","pros","services","products","clients","appts","sales","expenses"];
+const SYNC_COLS=["users","pros","services","products","clients","appts","sales","expenses","log"];
 function merge3(base,local,remote){
   const j=x=>JSON.stringify(x),out=JSON.parse(j(remote)),strip=c=>{const o=Object.assign({},c||{});delete o.sb;return o};
   if(j(strip(local.cfg))!==j(strip(base.cfg)))out.cfg=Object.assign({},local.cfg);
@@ -1658,8 +1735,18 @@ const A={
     apptForm({date:ui.view==="agenda"?ui.date:today(),start:toHM(m),proId:isOwner()?activePros()[0]?.id:ui.user.proId,status:"confirmed",serviceIds:[],clientId:el.dataset.client||"",deposit:0})},
   slot:el=>apptForm({date:ui.date,start:el.dataset.t,proId:el.dataset.pro,status:"confirmed",serviceIds:[],deposit:0}),
   openAppt:el=>{const a=S.appts.find(x=>x.id===el.dataset.id);if(a)apptForm(a)},
-  delAppt:el=>{const u=snap();S.appts=S.appts.filter(x=>x.id!==el.dataset.id);save();closeM();render();undoable(t("deleted"),u)},
-  setStatus:el=>{const a=S.appts.find(x=>x.id===el.dataset.id);a.status=el.dataset.s;save();render();toast(t("saved"))},
+  delAppt:el=>{const a=S.appts.find(x=>x.id===el.dataset.id);if(!a)return;
+    ask(isDone(a)?t("delAskDone"):t("delAsk"),()=>{const before=cl(a);a.del={at:new Date().toISOString(),by:(ui.user&&ui.user.name)||""};
+      const e=logA("delete",before,a);save();closeM();render();toast(t("deleted"),()=>undoLog(e,true))})},
+  restoreAppt:el=>{const a=S.appts.find(x=>x.id===el.dataset.id);if(!a||!a.del)return;const before=cl(a);delete a.del;const e=logA("restore",before,a);
+    const clash=live(a)&&S.appts.find(x=>x.id!==a.id&&x.proId===a.proId&&x.date===a.date&&live(x)&&toMin(a.start)<toMin(x.start)+x.dur&&toMin(a.start)+a.dur>toMin(x.start));
+    save();closeM();ui.date=a.date;render();toast(clash?t("restored")+" · "+t("conflict"):t("restored"),()=>undoLog(e,true))},
+  apptHist:el=>{const a=S.appts.find(x=>x.id===el.dataset.id);if(a)apptHistModal(a)},
+  hist:()=>histModal(),
+  histTab:el=>histModal(el.dataset.t),
+  undoLog:el=>{const e=S.log.find(x=>x.id===el.dataset.id);if(e&&!e.u)undoLog(e)},
+  newExtra:()=>apptForm({extra:true,date:ui.view==="agenda"?ui.date:today(),start:nowHM(),proId:isOwner()?activePros()[0]?.id:ui.user.proId,status:"done",serviceIds:[],deposit:0}),
+  setStatus:el=>{const a=S.appts.find(x=>x.id===el.dataset.id);const before=cl(a);a.status=el.dataset.s;const e=logA("status",before,a);save();render();toast(t("saved"),()=>undoLog(e,true))},
   checkout:el=>checkout(S.appts.find(x=>x.id===el.dataset.id)),
   showTicket:el=>{const a=S.appts.find(x=>x.id===el.dataset.id);if(a&&a.paid)ticketModal(a)},
   sell:()=>sellModal(),addExpense:()=>expenseModal(),closeCash:()=>closeCashModal(),

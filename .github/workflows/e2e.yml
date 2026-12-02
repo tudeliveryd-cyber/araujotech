@@ -109,6 +109,7 @@ jobs:
           echo "######## AGENDA";                                      tools/e2e/run.sh e2e_agenda.js || F=1
           echo "######## AGENDA · regras novas (v11)";                 tools/e2e/run.sh e2e_agenda.js firestore-v11.rules || F=1
           echo "######## AGENDA · regras v12";                         tools/e2e/run.sh e2e_agenda.js firestore-v12.rules || F=1
+          echo "######## AGENDA: EXCLUIR SEM PERDER HISTÓRICO, DESFAZER, ATENDIMENTOS EXTRAS E RELATÓRIOS (2 aparelhos)"; tools/e2e/run.sh e2e_agenda_hist.js || F=1
           echo "######## MEU PÚLPITO";  RULES_SRC=$PULPITO_DIR/firestore.rules tools/e2e/run.sh e2e_pulpito.js x meu-pulpito-app || F=1
           echo "######## CAJA DE ENTREGAS"; RULES_SRC=$CAJA_DIR/firestore.rules tools/e2e/run.sh e2e_caja.js x tu-delivery-1eb61 || F=1
           exit $F
