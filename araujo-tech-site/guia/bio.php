@@ -66,7 +66,7 @@ $ini = mb_strtoupper(mb_substr(preg_replace('/^(dr|dra|lic|ing)\.?\s+/i', '', $n
 ?><!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title><?= $e($n) ?> · Guía de Santa Rita</title>
+<title><?= $GU ? 'Guía de Santa Rita · Link oficial' : $e($n) . ' · Guía de Santa Rita' ?></title>
 <meta name="description" content="<?= $e($desc) ?>">
 <link rel="canonical" href="<?= $e($ficha) ?>">
 <meta property="og:type" content="profile"><meta property="og:title" content="<?= $e($n) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($self) ?>"><meta property="og:image" content="<?= $e(!$GU && $lgU ? $lgU : 'https://araujotechsistemas.com/img/guia/og-guia.jpg?v=3') ?>">
