@@ -71,6 +71,7 @@ jobs:
           echo "######## CATÁLOGO · regras v12 (etapa seguinte: limite de pedidos)"; tools/e2e/run.sh e2e_catalogo.js firestore-v12.rules || F=1
           echo "######## CATÁLOGO · regras v13 (v11 + contatos pelo WhatsApp)"; tools/e2e/run.sh e2e_catalogo.js firestore-v13.rules || F=1
           echo "######## CONTATOS PELO WHATSAPP · regras v13"; tools/e2e/run.sh e2e_cliques.js firestore-v13.rules || F=1
+          echo "######## EMPRESA CAPA BLOQUEADA E LIBERADA PELO PAINEL COMERCIAL · regras v19"; tools/e2e/run.sh e2e_capa_comercial.js firestore-v19.rules || F=1
           echo "######## COBRANÇA COM DADOS DE PAGAMENTO · regras v13"; tools/e2e/run.sh e2e_cobro.js firestore-v13.rules || F=1
           echo "######## RUBRO OTRO E CATEGORIAS PRÓPRIAS · regras v13"; tools/e2e/run.sh e2e_otro.js firestore-v13.rules || F=1
           echo "######## CIDADE DO CLIENTE (Santa Rita, Santa Rosa, outra) · regras v13"; tools/e2e/run.sh e2e_cidade.js firestore-v13.rules || F=1
