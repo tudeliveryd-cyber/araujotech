@@ -98,6 +98,7 @@ jobs:
           os.makedirs(os.path.dirname(sys.argv[2])+'/farmacia',exist_ok=True)
           open(os.path.dirname(sys.argv[2])+'/farmacia/index.html','w',encoding='utf8').write(f)
           PY
+          cp $S/guia/bio.php $R/bio.php # prévia do link (guiadesantarita.com/revision/bio.php?id=guia); usa /sitio/ do site
           echo "Destino: $DESTINO"
       - name: Certificado do servidor FTP
         if: env.GUIA_FTP_USERNAME != '' && env.GUIA_FTP_PASSWORD != ''

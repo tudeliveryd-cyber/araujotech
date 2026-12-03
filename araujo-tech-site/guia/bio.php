@@ -8,6 +8,12 @@ header('Cache-Control: public, max-age=300');
 require __DIR__ . '/../sitio/prods_lib.php';
 require __DIR__ . '/../sitio/guia_lib.php';
 $id = (string)($_GET['id'] ?? '');
+$GU = in_array($id, ['guia', 'guiadesantarita'], true); // 03/12 (Jean): o link da própria Guía, para mostrar como exemplo quando apresenta o serviço
+if ($GU) { $so = (array)(guia_doc()['gsoc'] ?? []); $id = 'guia';
+  $x = ['n' => 'Guía de Santa Rita', 'd' => 'Todo Santa Rita en un solo lugar: negocios, delivery, lugares, eventos y novedades de la ciudad.', 'lg' => '/img/guia/guia-logo-blanco-hd.png',
+    'wa' => preg_replace('/\D/', '', (string)($so['wa'] ?? '')) ?: '0982086171', 'ig' => trim((string)($so['ig'] ?? '')) ?: 'https://www.instagram.com/guia.desantarita/', 'web' => 'https://guiadesantarita.com/', 'mo' => 'dom',
+    'sv' => [['t' => 'Negocios y profesionales de Santa Rita'], ['t' => 'Delivery con Tu Delivery'], ['t' => 'Lugares, eventos y novedades'], ['t' => 'Link personalizado para tu negocio']]];
+} else
 $x = preg_match('/^[a-z0-9-]{2,90}$/', $id) ? guia_item('negocio', $id) : null;
 $e = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
 $G = 'https://guiadesantarita.com/';
@@ -19,7 +25,7 @@ if (!$x) {
   echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía de Santa Rita</title><meta name="robots" content="noindex"><style>body{font-family:system-ui,sans-serif;background:#24093F;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:#FFC21A;font-weight:700}</style></head><body><p>Este enlace ya no está disponible.<br><br><a href="' . $G . '">Ver la Guía de Santa Rita</a></p></body></html>';
   exit;
 }
-$n = (string)(($x['nl'] ?? '') ?: $x['n']); /* 01/12: nome personalizado do link */ $d = trim((string)($x['dx'] ?? '') ?: (string)($x['d'] ?? '')); $self = $G . 'l/' . rawurlencode($id); $ficha = $G . 'negocio/' . rawurlencode($id);
+$n = (string)(($x['nl'] ?? '') ?: $x['n']); /* 01/12: nome personalizado do link */ $d = trim((string)($x['dx'] ?? '') ?: (string)($x['d'] ?? '')); $self = $G . 'l/' . rawurlencode($id); $ficha = $GU ? $G : $G . 'negocio/' . rawurlencode($id);
 $lg = (string)($x['lg'] ?? ''); $lgU = $lg !== '' ? (preg_match('#^https?://#', $lg) ? $lg : 'https://guiadesantarita.com' . $lg) : '';
 $w = $wa($x['wl'] ?? '') ?: $wa($x['wa'] ?? '') ?: /* 01/12: o link do cliente pode ter outro WhatsApp */ (preg_match('/^(\+?595|0)?9\d{8}$/', preg_replace('/\D/', '', (string)($x['tel'] ?? ''))) ? $wa($x['tel']) : '');
 $tel = preg_replace('/[^\d+]/', '', (string)($x['tel'] ?? '')); if (!empty($x['wl'])) $tel = '+' . $wa($x['wl']); // com número próprio do link, "Llamar" usa o mesmo
@@ -48,10 +54,14 @@ $msg = 'Hola, te encontré en la Guía de Santa Rita y quiero más información.
 $I += ['ok' => '<path d="m5 12.5 4.5 4.5L19 7.5"/>', 'pin' => '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', 'ct' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M19 3v4M17 5h4"/>', 'sv' => '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>', 'go' => '<path d="M7 17 17 7M9 7h8v8"/>', 'st' => '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M10 20v-5h4v5"/>'];
 $NG = ['food' => 'Comida y bebidas', 'shop' => 'Tiendas y moda', 'health' => 'Salud y belleza', 'home' => 'Hogar y construcción', 'car' => 'Autos, motos y náutica', 'serv' => 'Servicios'];
 foreach (guia_cat(guia_doc()['gcat'] ?? [])['neg'] as $cg) { if ($cg['n']['es'] !== '') $NG[$cg['k']] = $cg['n']['es']; foreach ($cg['tabs'] as $ct) if ($ct['n']['es'] !== '' && $ct['k'] === ($x['sub'] ?? '')) $NG['_sub'] = $ct['n']['es']; }
-$kind = $NG['_sub'] ?? ($NG[$x['g'] ?? ''] ?? '');
+$kind = $GU ? 'La guía comercial de la ciudad' : ($NG['_sub'] ?? ($NG[$x['g'] ?? ''] ?? ''));
 if ($kind !== '' && ($tp = guia_tr($kind)) !== '') $TR[$kind] = $tp;
 $nolocal = in_array($x['mo'] ?? '', ['dom', 'ped', 'cit', 'del'], true) || (trim((string)($x['a'] ?? '')) === '' && !preg_match('#^https://#i', trim((string)($x['map'] ?? ''))) && !is_array($x['ll'] ?? null)); // 26/11 (Jean): "Cómo llegar" só com endereço físico // 26/11: sem local físico
 $addr = $nolocal ? '' : trim((string)($x['a'] ?? ''));
+if ($GU) { $msg = 'Hola, vi el link de la Guía de Santa Rita y quiero más información.';
+  $TR = ['La guía comercial de la ciudad' => 'O guia comercial da cidade', $d => 'Toda Santa Rita num só lugar: negócios, delivery, lugares, eventos e novidades da cidade.', 'Negocios y profesionales de Santa Rita' => 'Negócios e profissionais de Santa Rita', 'Delivery con Tu Delivery' => 'Delivery com a Tu Delivery', 'Lugares, eventos y novedades' => 'Lugares, eventos e novidades', 'Link personalizado para tu negocio' => 'Link personalizado para o seu negócio', 'Qué encontrás en la Guía' => 'O que tem no Guia', 'Canal de WhatsApp' => 'Canal do WhatsApp', 'Anunciar mi negocio' => 'Anunciar meu negócio', 'Ver negocios' => 'Ver negócios', 'Abrir la Guía de Santa Rita' => 'Abrir o Guia de Santa Rita', 'Negocios, delivery, lugares y novedades' => 'Negócios, delivery, lugares e novidades', 'Guía de Santa Rita' => 'Guia de Santa Rita'];
+  $I += ['ch' => '<path d="M4 11a8 8 0 0 1 16 0v5"/><path d="M4 16v-5"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>', 'ad' => '<path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>', 'fb' => '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>', 'tt' => '<path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 5 5"/>', 'yt' => '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>', 'td' => '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h3l3-6h4l2 6M12 11 10 7H7"/>'];
+}
 $ini = mb_strtoupper(mb_substr(preg_replace('/^(dr|dra|lic|ing)\.?\s+/i', '', $n), 0, 1));
 ?><!doctype html>
 <html lang="es"><head>
@@ -59,8 +69,8 @@ $ini = mb_strtoupper(mb_substr(preg_replace('/^(dr|dra|lic|ing)\.?\s+/i', '', $n
 <title><?= $e($n) ?> · Guía de Santa Rita</title>
 <meta name="description" content="<?= $e($desc) ?>">
 <link rel="canonical" href="<?= $e($ficha) ?>">
-<meta property="og:type" content="profile"><meta property="og:title" content="<?= $e($n) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($self) ?>"><meta property="og:image" content="<?= $e($lgU ?: 'https://araujotechsistemas.com/img/guia/og-guia.jpg?v=3') ?>">
-<link rel="icon" href="<?= $e($lgU ?: '/img/guia/favicon.png?v=4') ?>"><meta name="theme-color" content="<?= $C[0] ?>">
+<meta property="og:type" content="profile"><meta property="og:title" content="<?= $e($n) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($self) ?>"><meta property="og:image" content="<?= $e(!$GU && $lgU ? $lgU : 'https://araujotechsistemas.com/img/guia/og-guia.jpg?v=3') ?>">
+<link rel="icon" href="<?= $e(!$GU && $lgU ? $lgU : '/img/guia/favicon.png?v=4') ?>"><meta name="theme-color" content="<?= $C[0] ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -76,6 +86,7 @@ body{font-family:var(--text);color:#fff;min-height:100vh;line-height:1.45;backgr
 .lgw{position:relative}
 .lg{width:116px;height:116px;border-radius:32px;background:#fff;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 0 10px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.5)}
 .lg img{width:100%;height:100%;object-fit:cover;display:block}
+.lg.gl{width:220px;height:120px;border-radius:30px;background:linear-gradient(145deg,#8A12D6,#4A0A80)}.lg.gl img{object-fit:contain;padding:16px 20px}
 .lg b{font-family:var(--display);font-weight:900;font-size:48px;color:var(--deep)}
 .vf{position:absolute;right:-8px;bottom:-8px;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--night);display:grid;place-items:center;box-shadow:0 0 0 4px var(--night)}
 .vf svg{width:18px;height:18px}
@@ -85,6 +96,7 @@ h1{font-family:var(--display);font-weight:900;font-size:29px;line-height:1.1;let
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .st,.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
 .chip svg{width:15px;height:15px;color:var(--yellow)}
+.st[hidden]{display:none}
 .st i{width:8px;height:8px;border-radius:50%;background:#9CA3AF}.st.on{background:rgba(22,163,74,.2);border-color:rgba(74,222,128,.35)}.st.on i{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
 .st.cz{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.35)}.st.cz i{background:#F87171}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:26px;padding:17px 18px;border-radius:18px;background:var(--ok);color:#fff;text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 14px 34px -12px rgba(22,163,74,.75)}
@@ -118,7 +130,7 @@ h1{font-family:var(--display);font-weight:900;font-size:29px;line-height:1.1;let
 <main class="w">
  <div class="lng" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="pt" aria-pressed="false">PT</button></div>
  <header class="hero">
-  <div class="lgw"><div class="lg"><?= $lgU ? '<img src="' . $e($lgU) . '" alt="Logo de ' . $e($n) . '">' : '<b>' . $e($ini) . '</b>' ?></div><span class="vf" title="En la Guía de Santa Rita"><?= $ic($I['ok']) ?></span></div>
+  <div class="lgw"><div class="lg<?= $GU ? ' gl' : '' ?>"><?= $lgU ? '<img src="' . $e($lgU) . '" alt="Logo de ' . $e($n) . '">' : '<b>' . $e($ini) . '</b>' ?></div><span class="vf" title="<?= $GU ? 'Oficial' : 'En la Guía de Santa Rita' ?>"><?= $ic($I['ok']) ?></span></div>
   <?php $np = !empty($x['nl']) ? preg_split('#\s*[/|·]\s*#u', $n, 2) : [$n]; /* 01/12: "Mercado Confianza / Carnicería": a parte depois da barra vira uma linha menor */ ?>
   <h1><?= $e(trim($np[0])) ?><?php if (isset($np[1]) && trim($np[1]) !== '' && trim($np[0]) !== ''): ?><span class="h1s"><?= $e(trim($np[1])) ?></span><?php endif; ?></h1>
   <?= $kind !== '' ? '<p class="kd">' . $e($kind) . '</p>' : '' ?>
@@ -137,14 +149,21 @@ if (!$nolocal) $T[] = $tl('map', $map, 'Cómo llegar');
 if ($mu) $T[] = $tl('mu', $mu, 'Ver menú');
 if ($igU) $T[] = $tl('ig', $igU, 'Instagram');
 if ($web) $T[] = $tl('web', $web, 'Sitio web');
+if ($GU) {
+  $T[] = $tl('ch', 'https://whatsapp.com/channel/0029Vb9bJeb72WTrwQA0OH0g', 'Canal de WhatsApp');
+  foreach (['fb' => 'Facebook', 'tt' => 'TikTok', 'yt' => 'YouTube'] as $sk => $sn) if ($safe($so[$sk] ?? '')) $T[] = $tl($sk, $so[$sk], $sn);
+  $T[] = $tl('st', $G . 'negocios/', 'Ver negocios', false);
+  $T[] = $tl('td', $G . 'tu-delivery/', 'Tu Delivery', false);
+  $T[] = $tl('ad', $G . 'anunciar/', 'Anunciar mi negocio', false);
+}
 if ($w || $tel !== '') $T[] = '<button class="tl" type="button" id="vc"><i>' . $ic($I['ct']) . '</i><span>Guardar contacto</span></button>';
 $T[] = '<button class="tl" type="button" id="sh"><i>' . $ic($I['sh']) . '</i><span>Compartir</span></button>';
 echo ' <div class="tiles">' . implode('', $T) . "</div>\n";
 ?>
- <?php if ($sv): ?><section class="card"><h2><?= $ic($I['sv']) ?><span>Servicios</span></h2><ul class="sv"><?php foreach ($sv as $v): ?><li><span><?= $e($v['t'] ?? '') ?></span><?= ($v['p'] ?? '') !== '' ? '<b>' . $e($v['p']) . '</b>' : '' ?></li><?php endforeach; ?></ul></section><?php endif; ?>
+ <?php if ($sv): ?><section class="card"><h2><?= $ic($I['sv']) ?><span><?= $GU ? 'Qué encontrás en la Guía' : 'Servicios' ?></span></h2><ul class="sv"><?php foreach ($sv as $v): ?><li><span><?= $e($v['t'] ?? '') ?></span><?= ($v['p'] ?? '') !== '' ? '<b>' . $e($v['p']) . '</b>' : '' ?></li><?php endforeach; ?></ul></section><?php endif; ?>
  <?php if ($rows || $hrs !== ''): ?><section class="card"><h2><?= $ic($I['clk']) ?><span>Horarios</span></h2><?php if ($rows): ?><table><?php foreach ($rows as [$k, $dn, $v]): ?><tr data-d="<?= $k ?>"><td><?= $e($dn) ?></td><td><?= $e($v) ?></td></tr><?php endforeach; ?></table><?php endif; ?><?= $hrs !== '' ? '<p' . ($rows ? ' style="margin-top:8px"' : '') . '>' . $e($hrs) . '</p>' : '' ?></section><?php endif; ?>
  <?php if ($addr !== ''): ?><section class="card"><h2><?= $ic($I['pin']) ?><span>Dirección</span></h2><div class="ad"><p><?= $e($addr) ?></p><a href="<?= $e($map) ?>" target="_blank" rel="noopener"><span>Abrir mapa</span><?= $ic($I['go']) ?></a></div></section><?php endif; ?>
- <a class="gu" data-c="gu" href="<?= $e($ficha) ?>"><img src="/img/guia/guia-logo-s.webp" alt="" width="62" height="30"><span><b>Ver en la Guía de Santa Rita</b>Opiniones, fotos y más negocios de la ciudad</span><?= $ic($I['go']) ?></a>
+ <a class="gu" data-c="gu" href="<?= $e($ficha) ?>"><img src="/img/guia/guia-logo-s.webp" alt="" width="62" height="30"><span><?= $GU ? '<b>Abrir la Guía de Santa Rita</b>Negocios, delivery, lugares y novedades' : '<b>Ver en la Guía de Santa Rita</b>Opiniones, fotos y más negocios de la ciudad' ?></span><?= $ic($I['go']) ?></a>
  <p class="ft">¿Tenés un negocio en Santa Rita? <a href="<?= $G ?>anunciar/">Quiero mi link como este</a></p>
 </main>
 <p class="tst" id="tst">Enlace copiado</p>
@@ -166,7 +185,7 @@ echo ' <div class="tiles">' . implode('', $T) . "</div>\n";
   const a=document.createElement('a');a.href='data:text/vcard;charset=utf-8,'+encodeURIComponent(card);a.download=(VC.n||'contacto').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')+'.vcf';document.body.appendChild(a);a.click();a.remove();beacon('t=c&id='+encodeURIComponent(('bio-'+SL).slice(0,70)))});
  if(L==='pt'){document.documentElement.lang='pt';const U={'Escribir por WhatsApp':'Escrever pelo WhatsApp','Llamar':'Ligar','Ver menú':'Ver menu','Cómo llegar':'Como chegar','Ver en la Guía de Santa Rita':'Ver no Guia de Santa Rita','Opiniones, fotos y más negocios de la ciudad':'Opiniões, fotos e mais negócios da cidade','Compartir':'Compartilhar','Guardar contacto':'Salvar contato','Sitio web':'Site','Servicios':'Serviços','Horarios':'Horários','Dirección':'Endereço','Abrir mapa':'Abrir mapa','Domingo':'Domingo','Lunes':'Segunda','Martes':'Terça','Miércoles':'Quarta','Jueves':'Quinta','Viernes':'Sexta','Sábado':'Sábado','Cerrado':'Fechado','¿Tenés un negocio en Santa Rita?':'Tem um negócio em Santa Rita?','Quiero mi link como este':'Quero meu link como este'};
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(n=>{const k=n.nodeValue.trim();const v=TR[k]||U[k];if(k&&v)n.nodeValue=n.nodeValue.replace(k,v)});
-  document.querySelectorAll('a[href*="wa.me"]').forEach(x=>x.href=x.href.replace(/text=[^&]*/,'text='+encodeURIComponent('Olá, te encontrei no Guia de Santa Rita e quero mais informações.')))}
+  document.querySelectorAll('a[href*="wa.me"]').forEach(x=>x.href=x.href.replace(/text=[^&]*/,'text='+encodeURIComponent(SL==='guia'?'Olá, vi o link do Guia de Santa Rita e quero mais informações.':'Olá, te encontrei no Guia de Santa Rita e quero mais informações.')))}
 })();
 </script>
 </body></html>
