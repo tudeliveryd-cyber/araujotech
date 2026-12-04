@@ -65,7 +65,15 @@ if (isset($_GET['top'])) { // 'Lo más buscado': as buscas da Guía com resultad
     if ($bad || !$okw) continue;
     $o[] = $t; if (count($o) >= 8) break;
   }
-  header('Cache-Control: public, max-age=900'); echo json_encode(['q' => $o], JSON_UNESCAPED_UNICODE); exit;
+  // 04/12: prova social com números reais (nada inventado): visitas e contatos desde o lançamento, os mais procurados da semana
+  // (toques em WhatsApp/telefone dos últimos 7 dias, só ids de negócios) e os contatos do mês por ficha (só a partir de 5).
+  $tv = 0; $tc = 0; foreach (glob(__DIR__ . '/datos/hits-*.json') ?: [] as $hf) { $hd = json_decode((string)@file_get_contents($hf), true); if (!is_array($hd)) continue; $tv += (int)($hd['v'] ?? 0); foreach ((array)($hd['c'] ?? []) as $n) $tc += (int)$n; }
+  $pop = []; $ct = []; $lim = (clone $now)->modify('-6 days')->format('Y-m-d');
+  foreach ([(clone $now)->modify('-6 days')->format('Y-m'), $now->format('Y-m')] as $m) { $d = json_decode((string)@file_get_contents(__DIR__ . '/datos/hits-' . $m . '.json'), true); if (!is_array($d)) continue;
+    foreach ((array)($d['cd'] ?? []) as $day => $ids) if ($m . '-' . $day >= $lim && is_array($ids)) foreach ($ids as $id => $n) if (preg_match('/^[a-z0-9][a-z0-9-]{1,70}$/', (string)$id)) $pop[$id] = ($pop[$id] ?? 0) + (int)$n;
+    if ($m === $now->format('Y-m')) foreach ((array)($d['c'] ?? []) as $id => $n) if (strpos((string)$id, 'd-') === 0 && (int)$n >= 5 && preg_match('/^[a-z0-9-]{3,72}$/', (string)$id)) $ct[$id] = (int)$n; }
+  arsort($pop); $pp = []; foreach ($pop as $id => $n) { if ($n < 3 || count($pp) >= 8) break; $pp[] = (string)$id; }
+  header('Cache-Control: public, max-age=900'); echo json_encode(['q' => $o, 'tv' => $tv, 'tc' => $tc, 'pop' => $pp, 'ct' => (object)$ct], JSON_UNESCAPED_UNICODE); exit;
 }
 if (isset($_GET['hoy'])) { // 'Hoy en Santa Rita': clima (MET Norway) e câmbio de referência (ExchangeRate-API), buscados pelo servidor e guardados em cache
   $get = function ($url) { if (!function_exists('curl_init')) return null; $c = curl_init($url); curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_ENCODING => '', CURLOPT_USERAGENT => 'GuiaVitrix/1.0 (https://araujotechsistemas.com/guia/)']); $r = curl_exec($c); $code = curl_getinfo($c, CURLINFO_HTTP_CODE); return ($r !== false && $code === 200) ? $r : null; };
