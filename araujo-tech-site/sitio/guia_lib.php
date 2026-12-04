@@ -4,7 +4,7 @@
 function guia_doc() {
   $cache = sys_get_temp_dir() . '/at_guia8.json';
   if (is_file($cache) && time() - filemtime($cache) < 60) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; }
-  $r = at_get((getenv('GUIA_FS_BASE') ?: 'https://firestore.googleapis.com') . '/v1/projects/araujotech-catalogos/databases/(default)/documents/platform/sitio?key=' . AT_KEY . '&mask.fieldPaths=gads&mask.fieldPaths=gatl&mask.fieldPaths=gcat&mask.fieldPaths=gutil&mask.fieldPaths=gpro&mask.fieldPaths=gbus&mask.fieldPaths=gturno&mask.fieldPaths=gev&mask.fieldPaths=gnews&mask.fieldPaths=gdir&mask.fieldPaths=gsoc&mask.fieldPaths=gjobs&mask.fieldPaths=gjobx&mask.fieldPaths=gclas&mask.fieldPaths=gpromo&mask.fieldPaths=gvid&mask.fieldPaths=gnotas&mask.fieldPaths=gadsAt');
+  $r = at_get((getenv('GUIA_FS_BASE') ?: 'https://firestore.googleapis.com') . '/v1/projects/araujotech-catalogos/databases/(default)/documents/platform/sitio?key=' . AT_KEY . '&mask.fieldPaths=gads&mask.fieldPaths=gatl&mask.fieldPaths=gcat&mask.fieldPaths=gutil&mask.fieldPaths=gpro&mask.fieldPaths=gbus&mask.fieldPaths=gturno&mask.fieldPaths=gev&mask.fieldPaths=gnews&mask.fieldPaths=gdir&mask.fieldPaths=gsoc&mask.fieldPaths=gjobs&mask.fieldPaths=gjobx&mask.fieldPaths=gclas&mask.fieldPaths=gpromo&mask.fieldPaths=genc&mask.fieldPaths=gvid&mask.fieldPaths=gnotas&mask.fieldPaths=gadsAt');
   if ($r === null) { if (is_file($cache)) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; } return []; }
   $f = json_decode($r, true)['fields'] ?? [];
   $val = function ($v) use (&$val) {
@@ -16,7 +16,7 @@ function guia_doc() {
     if (isset($v['arrayValue'])) return array_map($val, $v['arrayValue']['values'] ?? []);
     return null;
   };
-  $d = ['gcat' => $val($f['gcat'] ?? null) ?: [], 'gatl' => $val($f['gatl'] ?? null) ?: [], 'gads' => $val($f['gads'] ?? null) ?: [], 'gutil' => isset($f['gutil']) ? ($val($f['gutil']) ?: []) : null, 'gpro' => $val($f['gpro'] ?? null) ?: [], 'gbus' => $val($f['gbus'] ?? null) ?: [], 'gturno' => $val($f['gturno'] ?? null) ?: [], 'gev' => $val($f['gev'] ?? null) ?: [], 'gdir' => $val($f['gdir'] ?? null) ?: [], 'gnews' => $val($f['gnews'] ?? null) ?: null, 'gsoc' => $val($f['gsoc'] ?? null) ?: [], 'gjobs' => $val($f['gjobs'] ?? null) ?: [], 'gjobx' => $val($f['gjobx'] ?? null) ?: [], 'gclas' => $val($f['gclas'] ?? null) ?: [], 'gpromo' => $val($f['gpromo'] ?? null) ?: [], 'gvid' => $val($f['gvid'] ?? null) ?: [], 'gnotas' => $val($f['gnotas'] ?? null) ?: [], 'at' => (string)($val($f['gadsAt'] ?? null) ?? '')];
+  $d = ['gcat' => $val($f['gcat'] ?? null) ?: [], 'gatl' => $val($f['gatl'] ?? null) ?: [], 'gads' => $val($f['gads'] ?? null) ?: [], 'gutil' => isset($f['gutil']) ? ($val($f['gutil']) ?: []) : null, 'gpro' => $val($f['gpro'] ?? null) ?: [], 'gbus' => $val($f['gbus'] ?? null) ?: [], 'gturno' => $val($f['gturno'] ?? null) ?: [], 'gev' => $val($f['gev'] ?? null) ?: [], 'gdir' => $val($f['gdir'] ?? null) ?: [], 'gnews' => $val($f['gnews'] ?? null) ?: null, 'gsoc' => $val($f['gsoc'] ?? null) ?: [], 'gjobs' => $val($f['gjobs'] ?? null) ?: [], 'gjobx' => $val($f['gjobx'] ?? null) ?: [], 'gclas' => $val($f['gclas'] ?? null) ?: [], 'gpromo' => $val($f['gpromo'] ?? null) ?: [], 'genc' => $val($f['genc'] ?? null) ?: [], 'gvid' => $val($f['gvid'] ?? null) ?: [], 'gnotas' => $val($f['gnotas'] ?? null) ?: [], 'at' => (string)($val($f['gadsAt'] ?? null) ?? '')];
   @file_put_contents($cache, json_encode($d));
   return $d;
 }
@@ -232,6 +232,15 @@ function guia_pub() {
     $promo[] = ['k' => $pm[1], 'id' => $pm[2], 't' => mb_substr($tx, 0, 90)];
     if (count($promo) >= 12) break;
   }
+  $enc = []; // 04/12: ofertas da semana (encarte dos mercados): cada item com preço, até a data escolhida; só ficha com plano pago ou Aliado
+  foreach (array_slice((array)($d['genc'] ?? []), 0, 80) as $x) {
+    if (!is_array($x) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['ate'] ?? '')) || $x['ate'] < $day) continue;
+    if (!preg_match('/^([vd]):([A-Za-z0-9_-]{1,70})$/', (string)($x['fid'] ?? ''), $pm)) continue;
+    $tx = trim((string)($x['t'] ?? '')); if ($tx === '') continue;
+    if ($pm[1] === 'd') { $okp = false; foreach ((array)($d['gdir'] ?? []) as $y) if (is_array($y) && preg_replace('/[^a-z0-9]/i', '', (string)($y['id'] ?? '')) === $pm[2]) { $okp = !empty($y['td']) || !empty($y['pr']); break; } if (!$okp) continue; }
+    $enc[] = ['k' => $pm[1], 'id' => $pm[2], 't' => mb_substr($tx, 0, 60), 'p' => mb_substr(trim((string)($x['p'] ?? '')), 0, 24), 'de' => mb_substr(trim((string)($x['de'] ?? '')), 0, 24), 'ate' => $x['ate']];
+    if (count($enc) >= 40) break;
+  }
   $util = null;
   if (is_array($d['gutil'] ?? null)) {
     $util = [];
@@ -305,8 +314,9 @@ function guia_pub() {
     if (!is_array($x) || empty($x['on'])) continue; $u = (string)($x['until'] ?? ''); $wa = preg_replace('/\D/', '', (string)($x['wa'] ?? '')); $t = trim((string)($x['t'] ?? ''));
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $u) || $u < $day || strlen($wa) < 8 || mb_strlen($t) < 3) continue;
     $id = preg_replace('/[^a-z0-9]/i', '', (string)($x['id'] ?? '')); if ($id === '') continue;
-    $clas[] = ['id' => $id, 'k' => in_array($x['k'] ?? '', ['per', 'inm', 'veh', 'var', 'ser'], true) ? $x['k'] : 'var', 'op' => in_array($x['op'] ?? '', ['venta', 'alq', 'perd', 'enc', 'na'], true) ? $x['op'] : 'na', 't' => mb_substr($t, 0, 80), 'pr' => mb_substr(trim((string)($x['pr'] ?? '')), 0, 40), 'z' => mb_substr(trim((string)($x['z'] ?? '')), 0, 60), 'd' => mb_substr(trim((string)($x['d'] ?? '')), 0, 500), 'wa' => $wa, 'until' => $u, 'ph' => preg_match('#^data:image/(jpeg|png|webp);base64,#', (string)($x['ph'] ?? '')) ? '/sitio/gimg.php?c=' . $id . '&v=' . substr(md5((string)$x['ph']), 0, 8) : ''];
+    $clas[] = ['id' => $id, 'k' => in_array($x['k'] ?? '', ['per', 'inm', 'veh', 'var', 'ser'], true) ? $x['k'] : 'var', 'op' => in_array($x['op'] ?? '', ['venta', 'alq', 'perd', 'enc', 'na'], true) ? $x['op'] : 'na', 't' => mb_substr($t, 0, 80), 'pr' => mb_substr(trim((string)($x['pr'] ?? '')), 0, 40), 'z' => mb_substr(trim((string)($x['z'] ?? '')), 0, 60), 'd' => mb_substr(trim((string)($x['d'] ?? '')), 0, 500), 'wa' => $wa, 'until' => $u, 'top' => (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['top'] ?? '')) && $x['top'] >= $day) ? 1 : 0, 'ph' => preg_match('#^data:image/(jpeg|png|webp);base64,#', (string)($x['ph'] ?? '')) ? '/sitio/gimg.php?c=' . $id . '&v=' . substr(md5((string)$x['ph']), 0, 8) : ''];
   }
+  usort($clas, function ($a, $b) { return ($b['top'] ?? 0) <=> ($a['top'] ?? 0); }); // 04/12: aviso com destaque pago primeiro (publicar continua grátis)
   foreach ($acc['fichas'] as $x) foreach ($x['cla'] ?? [] as $c) { $clas[] = $c; if (count($clas) >= 60) break 2; } // avisos das contas grátis
   $so = (array)($d['gsoc'] ?? []); $soc = []; // redes da Guía (rodapé), configuradas no painel
   $w = preg_replace('/\D/', '', (string)($so['wa'] ?? '')); if (strlen($w) >= 8) $soc['wa'] = $w;
@@ -328,7 +338,7 @@ function guia_pub() {
     if (isset($seen[$c])) $c .= '-' . strtolower(substr($x['id'], 0, 5)); if (isset($seen[$c])) continue; $seen[$c] = 1; $dir[$i]['sa'] = $x['sl']; $dir[$i]['sl'] = $c; }
   foreach ($dir as $i => $x) if ($ll = guia_dir_ll($x['map'] ?? '')) $dir[$i]['ll'] = $ll; // ponto no mapa e 'Cerca de mí' (link curto do Maps convertido no servidor)
   foreach ($dir as &$dd) foreach (['d' => 'dP', 'hrs' => 'hP'] as $a => $b) { $tp = guia_tr($dd[$a] ?? ''); if ($tp !== '' && $tp !== ($dd[$a] ?? '')) $dd[$b] = $tp; } unset($dd); // português automático (ver guia_tr)
-  return ['ads' => $ads, 'util' => $util, 'pros' => $pros, 'bus' => $bus, 'turno' => $turno, 'ev' => array_slice($ev, 0, 30), 'dir' => $dir, 'soc' => (object)$soc, 'clas' => $clas, 'fu' => $fu, 'rv' => (object)$acc['rv'], 'at' => substr((string)($d['at'] ?? ''), 0, 10), 'cat' => $cat, 'atl' => $atl, 'promo' => $promo];
+  return ['ads' => $ads, 'util' => $util, 'pros' => $pros, 'bus' => $bus, 'turno' => $turno, 'ev' => array_slice($ev, 0, 30), 'dir' => $dir, 'soc' => (object)$soc, 'clas' => $clas, 'fu' => $fu, 'rv' => (object)$acc['rv'], 'at' => substr((string)($d['at'] ?? ''), 0, 10), 'cat' => $cat, 'atl' => $atl, 'promo' => $promo, 'enc' => $enc];
 }
 
 // Vídeos de um negócio (painel da Guía → Videos de los negocios): só links do Instagram, TikTok e YouTube, mostrados embutidos.
@@ -498,7 +508,7 @@ function guia_news() {
 // Clientes publicados pelo Panel Araújo Tech (platform/sitio → clientes), só catálogos. Cache de 10 minutos.
 // Empleos: vagas publicadas pelos próprios negócios no painel (cfg.jobs) + vagas cadastradas pela Guía (gjobs). Só as ativas e dentro da data.
 function guia_jobs($all = false) {
-  $cache = sys_get_temp_dir() . '/at_gjobs2_' . ($all ? 'a' : 'p') . '.json';
+  $cache = sys_get_temp_dir() . '/at_gjobs3_' . ($all ? 'a' : 'p') . '.json';
   if (is_file($cache) && time() - filemtime($cache) < 300) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; }
   $today = (new DateTime('now', new DateTimeZone('America/Asuncion')))->format('Y-m-d');
   $doc = guia_doc(); $hide = array_flip(array_map('strval', (array)($doc['gjobx'] ?? [])));
@@ -509,7 +519,7 @@ function guia_jobs($all = false) {
     if (mb_strlen($t) < 3 || mb_strlen($d) < 10 || strlen($wa) < 8 || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $u) || $u < $today) return null;
     $id = $src . ':' . preg_replace('/[^a-z0-9]/i', '', (string)($x['id'] ?? ''));
     if (isset($hide[$id]) && !$all) return null;
-    return ['id' => $id, 't' => mb_substr($t, 0, 70), 'a' => in_array($x['a'] ?? '', $A, true) ? $x['a'] : 'otr', 'k' => in_array($x['k'] ?? '', $K, true) ? $x['k'] : 'full', 'd' => mb_substr($d, 0, 700), 'r' => mb_substr(trim((string)($x['r'] ?? '')), 0, 400), 'sal' => mb_substr(trim((string)($x['sal'] ?? '')), 0, 40), 'n' => max(1, min(999, (int)($x['n'] ?? 1))), 'wa' => $wa, 'until' => $u, 'co' => $co, 'hid' => isset($hide[$id])];
+    return ['id' => $id, 't' => mb_substr($t, 0, 70), 'a' => in_array($x['a'] ?? '', $A, true) ? $x['a'] : 'otr', 'k' => in_array($x['k'] ?? '', $K, true) ? $x['k'] : 'full', 'd' => mb_substr($d, 0, 700), 'r' => mb_substr(trim((string)($x['r'] ?? '')), 0, 400), 'sal' => mb_substr(trim((string)($x['sal'] ?? '')), 0, 40), 'n' => max(1, min(999, (int)($x['n'] ?? 1))), 'wa' => $wa, 'until' => $u, 'top' => (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['top'] ?? '')) && $x['top'] >= $today) ? 1 : 0, 'co' => $co, 'hid' => isset($hide[$id])];
   };
   $out = [];
   foreach (guia_clients() as $c) {
@@ -518,7 +528,7 @@ function guia_jobs($all = false) {
   }
   foreach (array_slice((array)($doc['gjobs'] ?? []), 0, 100) as $x) { $j = $one($x, ['n' => mb_substr(trim((string)($x['co'] ?? '')), 0, 80), 'id' => '', 'logo' => ''], 'g'); if ($j && $j['co']['n'] !== '') $out[] = $j; }
   foreach (guia_acc()['fichas'] as $f) foreach ($f['jobs'] as $x) { $j = $one($x, ['n' => $f['n'], 'id' => '', 'logo' => $f['lg']], 'f' . $f['uid']); if ($j) $out[] = $j; }
-  usort($out, function ($a, $b) { return strcmp($a['until'], $b['until']); });
+  usort($out, function ($a, $b) { return (($b['top'] ?? 0) <=> ($a['top'] ?? 0)) ?: strcmp($a['until'], $b['until']); }); // 04/12: vaga com destaque pago primeiro
   @file_put_contents($cache, json_encode($out));
   return $out;
 }
