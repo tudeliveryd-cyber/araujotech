@@ -21,7 +21,7 @@ const { sec, check, info } = L; const fs = require('fs'), path = require('path')
   await a.evaluate(() => { ui.guSt = null; ui.guNav = { sec: 'neg', g: 'food', t: '*' }; guSheet(); }); await a.w(800);
   const di = await a.evaluate(() => ui.gu.dir.findIndex(x => x.id === 'gx1')), dj = await a.evaluate(() => ui.gu.dir.findIndex(x => x.id === 'gx2'));
   check(await a.locator(`input[data-gudirgl="${di}"]`).count() === 1 && await a.locator(`input[data-gudirgl="${dj}"]`).count() === 0, 'galeria aparece só na ficha com plano pago');
-  check(/Plan pago activo \(Presencia, Recomendado o Portada\)/.test(await a.txt()) && /Negocios destacados con foto de portada/.test(await a.txt()), 'rótulos dos planos iguais aos pacotes novos');
+  check(/Plan pago activo \(Recomendado, Destacado, Slider/.test(await a.txt()) && /Negocios destacados con foto de portada/.test(await a.txt()), 'rótulos dos planos iguais aos pacotes novos');
   await a.locator(`input[data-gudirph="${di}"]`).setInputFiles(cover); await a.w(2500);
   await a.locator(`input[data-gudirgl="${di}"]`).setInputFiles(ph); await a.w(4000);
   const pre = await a.evaluate(i => { const x = ui.gu.dir[i]; return { ph: (x.ph || '').length, phh: (x.phh || '').slice(0, 15), gl: (x.gl || []).length, th: document.querySelectorAll(`[data-act="gudirglrm"][data-i="${i}"]`).length }; }, di);
@@ -64,7 +64,7 @@ const { sec, check, info } = L; const fs = require('fs'), path = require('path')
   const G = await L.open(); const g = G.p;
   await g.goto('https://araujotechsistemas.com/guia/'); await g.w(3000);
   const r = await g.evaluate(async (dd) => { const W = ms => new Promise(f => setTimeout(f, ms)); G.dir = dd; CAT = 'home'; render(); await W(80);
-    const o = { fd: [...document.querySelectorAll('#destacados .fc-t b')].map(b => b.textContent), tag: (document.querySelector('#destacados .fc-tg.rcg') || {}).textContent || '', cv: (document.querySelector('#destacados .fc-cv > img') || { getAttribute: () => '' }).getAttribute('src') || '' };
+    const o = { fd: [...document.querySelectorAll('#destacados .fc-t b')].map(b => b.textContent), tag: '', cv: '' }; { const pc = [...document.querySelectorAll('#destacados .fc')].find(x => /Panadería Galería/.test(x.textContent)); if (pc) { o.tag = (pc.querySelector('.fc-tg') || {}).textContent || ''; o.cv = (pc.querySelector('.fc-cv > img') || { getAttribute: () => '' }).getAttribute('src') || ''; } } /* 04/12: o 1º cartão é a Tu Delivery; olha o cartão da Panadería */
     CAT = 'food'; render(); await W(80); o.rec = [...document.querySelectorAll('.cpr .fc-t b')].map(b => b.textContent);
     const c = [...document.querySelectorAll('.cc.dir')].find(x => /Panadería Galería/.test(x.textContent)); o.card = c ? { open: !!c.querySelector('.bd.on'), seal: !!c.querySelector('.bd.st, .bd.tt-po'), cover: !!c.querySelector('.cc-ph img[src*="k=c"]'), vn: (c.querySelector('a.vn') || { getAttribute: () => '' }).getAttribute('href'), ad: /Av\. Central 123/.test(c.textContent), nb: c.querySelectorAll('.bd').length } : null;
     CAT = 'home'; render(); return o; }, dir);
