@@ -369,7 +369,7 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
   const v2 = await gr3.evaluate(async () => { const r = {}; const W = ms => new Promise(f => setTimeout(f, ms)); goHome(); render(); await W(30);
     r.cat = !!document.querySelector('#cats .atl [data-a]') && /Categor/.test((document.querySelector('#cats h2') || {}).textContent || '');
     r.info = [...document.querySelectorAll('.infr .ic-c')].map(x => x.className.replace('ic-c ', ''));
-    r.tel = [...document.querySelectorAll('.ic-tel a[href^="tel:"]')].map(a => a.getAttribute('href'));
+    r.tel = [...document.querySelectorAll('#atl .emq a[href^="tel:"]')].map(a => a.getAttribute('href'));
     r.pb = (document.querySelector('.pbn') || {}).getAttribute ? document.querySelector('.pbn').getAttribute('href') : '';
     r.vfOk = (LIST || []).length ? !!document.querySelector('#destacados .vf, #aliados .vf') || !document.querySelector('#destacados, #aliados') : true; r.vfFn = typeof vfB === 'function' && /verificado/.test(vfB()) && !/\bvf\b/.test(dirCard({ id: 'd-x', name: 'Sin selo', _dir: 1, segEs: '', td: false, acc: false })) && /class="vf"/.test(dirCard({ id: 'd-y', name: 'Aliado', _dir: 1, segEs: '', td: true }));
     { const A0 = G.ads, S0 = G.soc; G.ads = [{ id: 'z1', img: '/img/guia/tu-delivery.jpg' }, { id: 'z2', img: '/img/guia/tu-delivery.jpg' }, { id: 'z3', img: '/img/guia/tu-delivery.jpg' }]; G.soc = Object.assign({}, S0, { slo: 'list' }); SL.ord = {}; r.ord = slItems().filter(x => x.k === 'ad').map(x => x.a.id).join(','); G.ads = A0; G.soc = S0; SL.sig = ''; slRender(); }
@@ -379,7 +379,7 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
     CAT = 'all'; render(); document.querySelector('.mnav [data-go=home]').click(); await W(30); r.home = CAT === 'home';
     return r; });
   info(JSON.stringify(v2));
-  check(v2.cat && v2.info.includes('ic-ev') && v2.info.includes('ic-tel') && v2.tel[0] === 'tel:911', 'início novo: Categorías principales e a linha com eventos e teléfonos útiles (911 para ligar)');
+  check(v2.cat && v2.info.includes('ic-ev') && !v2.info.includes('ic-tel') && v2.tel[0] === 'tel:911', 'início novo: Categorías principales, a linha com os eventos e os teléfonos só uma vez (faixa de emergências, 911 para ligar)');
   check(v2.ord === 'z1,z2,z3', 'slider na ordem da lista quando o painel pede (' + v2.ord + ')');
   check(v2.vfOk && v2.vfFn, 'selo verificado: clientes Vitrix e aliados Tu Delivery têm; ficha simples sem relação não tem');
   check(v2.pb === '/guia/anunciar/' && v2.hq >= 3 && /Santa Rita/.test(v2.h1), 'início novo: os 3 blocos (Dónde comer, Qué hacer, Dónde quedarse), cartão Publicá tu negocio e o título da página (h1)');
