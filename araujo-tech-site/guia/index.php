@@ -18,7 +18,8 @@ try {
       $ld[] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => $u, 'name' => $c['name']];
     }
     try { foreach (guia_pub()['dir'] as $x) if (!empty($x['sl'])) { $li .= '<li><a href="/guia/negocio/' . $e($x['sl']) . '">' . $e($x['n']) . '</a>' . ($x['d'] ? ' · ' . $e($x['d']) : '') . '</li>'; $ld[] = ['@type' => 'ListItem', 'position' => count($ld) + 1, 'url' => 'https://guiadesantarita.com/negocio/' . $x['sl'], 'name' => $x['n']]; } } catch (Throwable $e2) {}
-    $seo = '<nav class="seo-l" aria-label="Negocios de la Guía"><p class="empty" data-t="loading"></p><ul>' . $li . '</ul></nav>';
+    $tp = ''; try { require_once __DIR__ . '/../sitio/guia_seo.php'; foreach (guia_seo_topics() as $k => $t) $tp .= '<li><a href="/santa-rita/' . $e($k) . '">' . $e($t['es']) . ' en Santa Rita</a></li>'; } catch (Throwable $e3) {} // 04/12: links para as páginas por busca
+    $seo = '<nav class="seo-l" aria-label="Negocios de la Guía"><p class="empty" data-t="loading"></p><ul>' . $li . $tp . '</ul></nav>';
     $html = str_replace('<div id="list"><p class="empty" data-t="loading"></p></div>', '<div id="list">' . $seo . '</div>', $html);
     $j = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Guía de Santa Rita · Negocios', 'itemListElement' => $ld];
     $ws = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'Guía de Santa Rita', 'url' => 'https://guiadesantarita.com/', 'inLanguage' => ['es', 'pt'], 'publisher' => ['@type' => 'Organization', 'name' => 'Guía de Santa Rita', 'url' => 'https://guiadesantarita.com/', 'logo' => 'https://guiadesantarita.com/guia/icon-512.png']];

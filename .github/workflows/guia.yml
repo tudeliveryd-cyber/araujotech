@@ -17,6 +17,7 @@ on:
       - 'araujo-tech-site/img/**'
       - 'araujo-tech-site/sitio/guia.php'
       - 'araujo-tech-site/sitio/guia_lib.php'
+      - 'araujo-tech-site/sitio/guia_seo.php'
       - 'araujo-tech-site/sitio/prods_lib.php'
       - 'araujo-tech-site/sitio/gimg.php'
       - 'araujo-tech-site/sitio/pimg.php'
@@ -69,7 +70,7 @@ jobs:
         run: |
           S=araujo-tech-site; D=out; rm -rf $D; mkdir -p $D/sitio
           cp -r $S/guia $S/img $D/
-          for f in guia.php guia_lib.php prods_lib.php gimg.php pimg.php img.php img_lib.php img_busca.php img_traer.php; do cp $S/sitio/$f $D/sitio/; done
+          for f in guia.php guia_lib.php guia_seo.php prods_lib.php gimg.php pimg.php img.php img_lib.php img_busca.php img_traer.php; do cp $S/sitio/$f $D/sitio/; done
           # busca de fotos do painel Vitrix: fica neste domínio porque o painel no subdomínio não pode chamar
           # araujotechsistemas.com no iPhone (erro 421). A chave vem do secret e nunca entra no repositório.
           mkdir -p $D/sitio/datos/imgq; : > $D/sitio/datos/index.html; : > $D/sitio/datos/imgq/index.html
@@ -98,6 +99,7 @@ jobs:
           os.makedirs(os.path.dirname(sys.argv[2])+'/farmacia',exist_ok=True)
           open(os.path.dirname(sys.argv[2])+'/farmacia/index.html','w',encoding='utf8').write(f)
           PY
+          cp $S/guia/busca.php $R/busca.php # 04/12: prévia das páginas por busca (revision/busca.php?s=pizzerias)
           cp $S/guia/bio.php $R/bio.php # prévia do link (guiadesantarita.com/revision/bio.php?id=guia); usa /sitio/ do site
           echo "Destino: $DESTINO"
       - name: Certificado do servidor FTP
