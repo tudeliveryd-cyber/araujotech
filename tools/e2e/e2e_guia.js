@@ -728,11 +728,11 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
     await a.evaluate(() => { ui.gu.dir = ui.gu.dir.filter(x => !/^bs[12]$/.test(x.id)); ui.gu.promo = []; guSheet(); }); await a.act('gusave'); await a.w(1500);
     const TQ = await g4.evaluate(async () => { const W = ms => new Promise(f => setTimeout(f, ms)); const all = [0,1,2,3,4,5,6].map(() => ({ on: true, a: ['06:00', '23:59'], b: ['', ''] }));
       G.dir = [{ id: 'q1', n: 'Café Mañana', g: 'food', d: 'Cafetería', wa: '0981 1', td: true, dy: all, tu: ['de'] }, { id: 'q2', n: 'Cena Noche', g: 'food', d: 'Pizzería', wa: '0981 2', td: true, dy: all, tu: ['ce'] }, { id: 'q3', n: 'Básica Sin Pago', g: 'food', d: 'Cafetería', bas: 1 }]; G.promo = []; applyCat(); document.getElementById('q').value = ''; SPV = ''; CAT = 'home'; render(); await W(60);
-      const r = { inAtl: !!document.querySelector('#atl #comer'), inList: !!document.querySelector('#list #comer'), order: [...document.querySelectorAll('#atl > section, #atl > nav')].map(e => e.id || e.className).slice(0, 4).join(','), qcaHasBas: /Básica Sin Pago/.test((document.getElementById('comer') || {}).textContent || '') };
+      const r = { inAtl: !!document.querySelector('#atl #comer'), inList: !!document.querySelector('#list #comer'), order: [...document.querySelectorAll('#atl > section, #atl > nav')].map(e => e.id || e.className).slice(0, 9).join(','), qcaHasBas: /Básica Sin Pago/.test((document.getElementById('comer') || {}).textContent || '') };
       CAT = 'food'; CPT = ''; render(); await W(40); r.chips = [...document.querySelectorAll('.cpt button')].map(b => b.textContent).join('|'); document.querySelector('[data-cpt="de"]').click(); await W(40);
       r.de = [...document.querySelectorAll('.cpg .card.dir h3, .cpg .cc h3')].map(h => h.textContent.trim()).filter(x => /Café|Cena|Básica/.test(x)); r.cnt = (document.querySelector('.cpb span') || {}).textContent; const bc = [...document.querySelectorAll('.cpg .card.dir, .cpg .cc.dir')].find(c => /Básica/.test(c.textContent)); r.basNoHrs = bc ? !/Horario no informado/.test(bc.textContent) : null; CPT = ''; CAT = 'home'; render(); return r; });
     info(JSON.stringify(TQ));
-    check(TQ.inAtl && !TQ.inList && /^tt,emq,cats,comer$/.test(TQ.order) && !TQ.qcaHasBas, '"¿Qué comer ahora?" logo depois das categorias; ficha básica não entra no destaque');
+    check(TQ.inAtl && !TQ.inList && /^tt,emq,(abiertos,)?cats,(portada,)?(destacados,)?(recomendados,)?(catalogos,)?comer(,|$)/.test(TQ.order) && !TQ.qcaHasBas, '"¿Qué comer ahora?" logo depois das categorias e das vitrines (Destacados, Recomendados, Catálogos); ficha básica não entra no destaque', TQ.order);
     check(/^Todo\|Desayuno\|.*Cena$/.test(TQ.chips) && TQ.de.includes('Café Mañana') && !TQ.de.includes('Cena Noche') && TQ.basNoHrs !== false, 'página de Comida com os turnos (Desayuno, Almuerzo, Merienda, Cena) filtrando a lista; ficha básica sem "Horario no informado"', JSON.stringify(TQ)); }
   { const NU = await g4.evaluate(async () => { const W = ms => new Promise(f => setTimeout(f, ms)); const U0 = G.util; G.util = [{ c: 'seg', n: 'Comisaría Prueba', tel: '0673 999 000', map: 'https://www.google.com/maps?q=-25.79,-55.08' }, { c: 'fin', n: 'Banco Prueba', tel: '021 111 222' }]; CAT = 'home'; SPV = ''; UFULL = true; render(); await W(60);
       const u = document.getElementById('util'); const hs = u ? [...u.querySelectorAll('.uh')].map(h => h.textContent.trim()) : []; const loc = u ? [...u.querySelectorAll('.ugrid.emg')][1] : null; const r = { hs, loc: loc ? loc.textContent : '', ueno: OSMP.some(p => /^ueno bank/.test(p.n)) && !OSMP.some(p => p.n === 'Visión Banco'), bancop: OSMP.some(p => /Bancop/.test(p.n) && p.tel) };
@@ -890,7 +890,7 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
     check(fp && fp.pr === true && !fp.qk && fp.on === true && !fp.map && ncat && fp.g === ncat.k, 'empresa con plan pago: Premium, sin ubicación, en la categoría nueva "Taxis"', JSON.stringify({ fp: fp && { pr: fp.pr, qk: fp.qk, g: fp.g }, ncat }));
     // 26/11: opção "Aliado Tu Delivery" no registro rápido (e Portada marca po)
     await a.act('qkclose'); await a.w(200); await a.act('guquick'); await a.w(800); await a.act('qknew'); await a.w(300);
-    check(await a.locator('[data-act="qktipo"][data-k="td"]').count() === 1 && /Presencia, Recomendado o Portada/.test(await a.txt()), 'registro rápido: opção Aliado Tu Delivery e plano pago com os nomes novos');
+    check(await a.locator('[data-act="qktipo"][data-k="td"]').count() === 1 && /Recomendado, Destacado o Slider/.test(await a.txt()), 'registro rápido: opção Aliado Tu Delivery e plano pago com os nomes novos');
     await a.act('qktipo', '[data-k="td"]'); await a.w(300); await a.fill('#qk_n', 'Aliado Rapido'); await a.fill('#qk_tel', '0971 555 777'); await a.act('qksave'); await a.w(3500);
     { const ar = (await doc()).gdir.find(x => x.n === 'Aliado Rapido'); check(ar && ar.td === true && !ar.pr && !ar.qk && ar.on === true, 'Aliado Tu Delivery salvo como aliado (td), sem plano pago', JSON.stringify(ar && { td: ar.td, pr: ar.pr, qk: ar.qk })); }
     await a.act('qkclose'); await a.w(200); await a.act('guquick'); await a.w(800); await a.act('qknew'); await a.w(300);
@@ -1033,7 +1033,7 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
     await a.fill('#qk_tel', '0983 111 223'); await a.act('qksave'); await a.w(3500);
     check(JSON.stringify((await doc()).gdir.find(x => x.n === 'Hotel Sol').dy) === JSON.stringify(hsd.dy), 'corregir otra cosa no borra el horario');
     check(await a.evaluate(() => qkDyTxt([0,1,2,3,4,5,6].map(() => ({ on: true, a: ['08:00', '18:00'], b: ['', ''] }))) .includes('08:00–18:00')), 'horario de catálogos (mismo formato) se lee igual');
-    check(hsd.dy[(wd + 2) % 7].a.join('-') === '07:00-12:00' && hsd.dy[(wd + 2) % 7].b.join('-') === '14:00-19:00', 'poner el horario en un día lo copia a los demás días abiertos');
+    { const o2 = hsd.dy[(wd + 2) % 7]; const cp = o2.a.join('-') === '07:00-12:00' && o2.b.join('-') === '14:00-19:00'; check(wd === 1 ? cp : !cp, 'só o horário da segunda copia para os outros dias abertos; outro dia muda só ele (regra de 01/12)', JSON.stringify({ wd, o2 })); }
     // 24 horas e sem horário fixo (táxi)
     await a.evaluate(() => { ui.qk = qkNew(null); ui.qkV = 'form'; ui.qkBack = 'home'; qkSheet(); }); await a.w(300);
     await a.fill('#qk_n', 'Taxi Nocturno Test'); await a.w(700); await a.act('qkhm', '[data-m="24"]'); await a.w(300);
@@ -1053,7 +1053,7 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
     // pacote Recomendado no plano pago
     { await a.evaluate(() => { ui.qk = qkNew(null); ui.qkV = 'form'; ui.qkBack = 'home'; qkSheet(); }); await a.w(300);
       await a.act('qktipo', '[data-k="paga"]'); await a.w(300); await a.fill('#qk_n', 'Clinica Recomendada Test'); await a.w(700);
-      check(await a.evaluate(() => document.querySelectorAll('[data-act="qkpk"]').length === 3), 'plano pago mostra os pacotes Presencia, Recomendado e Portada');
+      check(await a.evaluate(() => document.querySelectorAll('[data-act="qkpk"]').length === 4), 'plano pago mostra os pacotes Recomendado, Destacado, Slider e Presencia');
       await a.act('qkpk', '[data-k="rec"]'); await a.w(200); await a.fill('#qk_tel', '0981 555 666'); await a.act('qksave'); await a.w(3500);
       const cr = (await doc()).gdir.find(x => x.n === 'Clinica Recomendada Test');
       check(cr && cr.pr === true && cr.rc === true, 'pacote Recomendado grava o selo (rc) junto com o plano pago');
