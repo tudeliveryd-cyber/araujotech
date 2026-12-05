@@ -40,6 +40,7 @@ const { info, sec, check } = L;
   check(!/Anillo/.test(r.other), 'o cliente sem Tu Delivery não foi mexido');
   check(/Tabla copiada a 1 local/.test(tt), 'aviso "Tabla copiada a 1 local(es)"');
   sec('C. Tabla Tu Delivery fora das empresas (mapa na Central, dia e noite) e cópia a partir dela');
+  await a.evaluate(() => { const b = document.querySelector('.cg-nav button[data-k="gu"]'); if (b) b.click(); }); await a.w(800); /* 05/12: o botão fica na aba da Guía */
   check(await a.evaluate(() => !!document.querySelector('[data-act="tdtmap"]')), 'a Central tem o botão "Mapa de envíos Tu Delivery"');
   if (process.env.SHOT_DIR) { await a.evaluate(() => { closeSheet && closeSheet(); window.scrollTo(0, 0); const b = document.querySelector('[data-act="tdtmap"]'); b.style.outline = '4px solid #FFC21A'; b.style.outlineOffset = '3px'; }); await a.w(500); await a.screenshot({ path: process.env.SHOT_DIR + '/central-boton.png', clip: { x: 0, y: 0, width: 1366, height: 260 } }); }
   await a.evaluate(() => closeSheet && closeSheet()); await a.w(300);

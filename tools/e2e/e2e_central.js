@@ -21,16 +21,17 @@ const { sec, check, info } = L;
 
   sec('A. Casca e visão geral');
   const h = await a.evaluate(() => ({ cgm: document.body.classList.contains('cgm'), top: getComputedStyle(document.getElementById('top')).display, nav: [...document.querySelectorAll('.cg-nav button')].map(b => b.dataset.k), kp: [...document.querySelectorAll('.cg-kpis .cg-k b')].map(b => b.textContent), real: (() => { const sh = PL.shops; return [sh.length, sh.filter(s => s.status !== 'suspenso').length, sh.filter(s => s.status === 'suspenso').length]; })() }));
-  check(h.cgm && h.top === 'none' && h.nav.join(',') === 'home,cx,cli,dg,sis,pla,sub,fin,dom,sup,rep,usr,sec,cfg', 'Central abre com menu lateral de 14 módulos (com o Diagnóstico e o Conecta)');
+  check(h.cgm && h.top === 'none' && h.nav.join(',') === 'home,gu,cx,cli,dg,sis,pla,sub,fin,dom,sup,rep,usr,sec,cfg', 'Central abre com menu lateral de 15 módulos (com a Guía, o Conecta e o Diagnóstico)');
   check(+h.kp[0] === h.real[0] && +h.kp[1] === h.real[1] && +h.kp[2] === h.real[2], 'números da visão geral = dados reais (' + h.kp.slice(0, 3).join('/') + ')');
   const rev = await a.evaluate(() => { const m = new Date().toISOString().slice(0, 7); return PL.shops.reduce((t, s) => t + (s.pays || []).filter(p => String(p.date).slice(0, 7) === m).reduce((x, p) => x + (+p.v || 0), 0), 0); });
   check(h.kp[4] === 'Gs. ' + rev.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'), 'cobrado no mês = soma dos pagamentos registrados');
 
-  await a.w(1500);
+  await a.click('.cg-nav button[data-k="gu"]'); await a.w(1500); /* 05/12: a Guía tem aba própria na Central */
+  check(await a.evaluate(() => ui.cgv === 'gu' && !!document.querySelector('.cg-gu')), 'menu da Central tem a aba "Guía de Santa Rita" com o painel da Guía');
   const gu = await a.evaluate(() => [...document.querySelectorAll('.cg-gu .cg-kpis:not(.cg-guc) .cg-k:not(#cg-on) b')].map(x => x.textContent));
   check(gu.join(',') === '7,50,13,130,4', 'visão geral mostra os números da Guía (hoje, 30 dias, toques, anúncios, Conocé): ' + gu.join(','));
   const con = await a.evaluate(async () => { const f0 = window.fetch; window.fetch = (x, o) => /guia_stats/.test(String(x)) && /"on":1/.test(String((o || {}).body || '')) ? Promise.resolve(new Response(JSON.stringify({ ok: true, n: 4, pk: 9, at: '10:15', h: {}, hh: { '2026-11-15': { '20': 3, '21': 3 }, '2026-11-16': { '20': 5, '21': 4 }, '2026-11-17': { '20': 4 } } }))) : f0(x, o); await guOnLoad(); window.fetch = f0; const e = document.getElementById('cg-on'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; });
-  check(await a.evaluate(() => !!document.querySelector('.cg-gu [data-act="tdtmap"]')), 'na Visión general, a Guía tem o botão "Mapa de envíos Tu Delivery"');
+  check(await a.evaluate(() => !!document.querySelector('.cg-gu [data-act="tdtmap"]')), 'na aba da Guía, o botão "Mapa de envíos Tu Delivery"');
   if (process.env.SHOT_DIR) { await a.evaluate(() => { const b = document.querySelector('.cg-gu [data-act="tdtmap"]'); b.scrollIntoView({ block: 'center' }); b.style.outline = '4px solid #FFC21A'; b.style.outlineOffset = '3px'; }); await a.w(400); await a.screenshot({ path: process.env.SHOT_DIR + '/vision-boton.png' }); }
   const zz = await a.evaluate(() => (document.querySelector('.cg-gu .cg-z') || {}).innerText || '');
   check(/Buscaron y no encontraron: borracharia \(3\) · chaveiro \(1\)/.test(zz), 'Central mostra "Buscaron y no encontraron" (buscas sem resultado, juntando o que foi digitado pela metade)', zz);
@@ -47,14 +48,18 @@ const { sec, check, info } = L;
   const wq = await a.evaluate(() => (document.querySelector('.cg-wk') || {}).innerText || '');
   check(/almuerzo \(3\)/.test(wq) && /pizza \(2\)/.test(wq) && !/alm \(/.test(wq), 'lo más buscado junta alm/almuer/almuerzo (' + wq.replace(/\n/g, ' ') + ')');
   check(await a.locator('.cg-gu [data-act="gusite"]').count() === 1 && await a.locator('.cg-gu [data-act="cggur"]').count() === 1, 'botões Ver detalles e Actualizar na Guía');
-  const md = await a.evaluate(() => { const e = document.querySelector('.cg-mod'); return e ? e.innerText : ''; });
-  check(/1 para revisar/.test(md) && /Cajero/.test(md), 'aviso de publicações esperando revisão na visão geral');
   check(/Últimos 7 días: 7 visitas/.test(await a.txt('.cg-gu')), 'resumo da semana com as visitas dos últimos 7 dias');
+  await a.click('.cg-nav button[data-k="home"]'); await a.w(1500);
+  const md = await a.evaluate(() => { const e = document.querySelector('.cg-mod'); return e ? e.innerText : ''; });
+  check(/1 para revisar/.test(md) && /Conecta: 1/.test(md) && !/Cajero/.test(md), 'visão geral só avisa (Conecta: 1); a lista fica na aba Conecta', md.replace(/\n/g, ' '));
+  check(await a.evaluate(() => !document.querySelector('.cg-gu') && document.querySelectorAll('.cg-divs [data-act="cgv"]').length === 2), 'visão geral mostra os atalhos para Guía e Conecta (sem o painel da Guía)');
+  await a.click('.cg-nav button[data-k="cx"]'); await a.w(2500);
+  check(/Envíos sin cuenta para aprobar \(1\)/.test(await a.txt('.cg-mod') || ''), 'aba Conecta mostra os envios sem conta para aprovar');
   check(await a.locator('.cg-mi', { hasText: 'Cajero' }).count() === 1, 'a publicação aparece na própria Central, com Aprobar e Rechazar');
   { const wh = await a.evaluate(() => [...document.querySelectorAll('.cg-mi a[href*="wa.me"]')].map(x => decodeURIComponent(x.href))); L.info(JSON.stringify(wh)); check(wh.every(h => /\?text=¡Hola.*Guía de Santa Rita: «.+»/.test(h)), 'WhatsApp de quem enviou já abre com a mensagem pronta', String(wh.length)); }
   await a.click('.cg-mi [data-act="cgsubok"]'); await a.w(3000);
   const st1 = L.unfields((await L.fsReq(P, 'GET', 'platform/sitio', 'owner')).json) || {};
-  check((st1.gjobs || []).some(j => j.t === 'Cajero' && j.co === 'Empresa X' && j.on) && ((await L.fsReq(P, 'GET', 'gsub?pageSize=20', 'owner')).json.documents || []).length === 0 && !(await a.evaluate(() => !!document.querySelector('.cg-mod'))), 'aprovar pela Central publica a vaga e tira da fila');
+  check((st1.gjobs || []).some(j => j.t === 'Cajero' && j.co === 'Empresa X' && j.on) && ((await L.fsReq(P, 'GET', 'gsub?pageSize=20', 'owner')).json.documents || []).length === 0 && !(await a.evaluate(() => [...document.querySelectorAll('.cg-mi')].some(x => /Cajero/.test(x.textContent)))), 'aprovar pela Central publica a vaga e tira da fila');
   await a.route('**/sitio/guia.php?jobs=1*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ jobs: [{ id: 'g:1', t: 'Cajera', co: { n: 'Super Sol' }, k: 'part', until: day(9) }, { id: 'g:2', t: 'Repartidor con moto', co: { n: 'Tu Delivery' }, k: 'full', until: day(20) }] }) }));
   await a.click('[data-act="cgflyer"]'); await a.w(2500);
   const fl = await a.evaluate(() => { const sh = document.querySelector('.sheet[data-k="cgflyer"]'); const im = sh && sh.querySelector('img'); const dl = sh && sh.querySelector('a[download]'); return { ok: !!(im && im.naturalWidth === 1080 && im.naturalHeight === 1920), dl: dl && dl.getAttribute('download') }; });
@@ -63,6 +68,7 @@ const { sec, check, info } = L;
   const PX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
   const mdir = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ id: 'm' + i, n: 'Café ' + i, g: 'food', tu: ['de'], d: '', lg: i % 2 ? PX : '' })).concat([{ id: 'x1', n: 'Pizzería Noche', g: 'food', tu: ['ce'], d: '' }, { id: 'x2', n: 'Panadería Sol', g: 'food', tu: [], d: 'Desayunos y meriendas' }]);
   await a.route('**/sitio/guia.php?g=1*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ dir: mdir }) }));
+  await a.click('.cg-nav button[data-k="gu"]'); await a.w(1500);
   check(await a.locator('.cg-ph [data-act="cgmeal"][data-k=""]').count() === 1, 'Central: botão Flyer del horario na Guía');
   await a.evaluate(() => { document.querySelector('.cg-ph [data-act="cgmeal"][data-k=""]').dataset.k = 'de'; });
   await a.click('.cg-ph [data-act="cgmeal"][data-k="de"]'); await a.w(2500);
@@ -167,7 +173,7 @@ const { sec, check, info } = L;
   check(r.side === 'none' && r.bn === 'grid' && r.sw <= r.cw, 'celular: menu de baixo, sem menu lateral, sem rolagem para o lado (' + r.sw + ')');
   for (const k of ['cli', 'fin', 'home']) { await m.click(`.cg-bnav button[data-k="${k}"]`); await m.w(300); check(await m.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'celular: ' + k + ' sem cortes'); }
   await m.click('.cg-bnav [data-act="cgmore"]'); await m.w(300);
-  check(await m.locator('.cg-morel button').count() === 14 && await m.locator('.cg-morel button[data-k="dg"]').count() === 1, '"Más" mostra os 14 módulos, com o Diagnóstico');
+  check(await m.locator('.cg-morel button').count() === 15 && await m.locator('.cg-morel button[data-k="dg"]').count() === 1, '"Más" mostra os 14 módulos, com o Diagnóstico');
   await m.click('.cg-morel button[data-k="sup"]'); await m.w(400);
   check(/Cambiar logo/.test(await m.txt('.cg-body')), 'celular vê os mesmos dados (atendimento)');
   check(m.errs.length === 0, 'sem erros de JavaScript no celular', m.errs.join(' | '));

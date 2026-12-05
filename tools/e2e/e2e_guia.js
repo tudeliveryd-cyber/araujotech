@@ -17,7 +17,7 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
   await a.act('gusite'); await a.w(2000);
   check(await a.evaluate(() => !!ui.gu && ui.gu.ads.length === 0 && ui.gu.util.length === 0), 'abre vazio (sem banners e sem lugares)');
   { const GG = await a.evaluate(async () => { const W = ms => new Promise(f => setTimeout(f, ms)); const sh = document.querySelector('.sheet[data-k="gu"]'); const r = {};
-      r.tabs = [...sh.querySelectorAll('.gg-bar [data-gg]')].map(b => b.dataset.gg).join(','); r.n = sh.querySelectorAll('.card').length; r.tagged = sh.querySelectorAll('.card[data-gg]').length; r.other = sh.querySelectorAll('.card[data-gg="other"]').length;
+      r.tabs = [...sh.querySelectorAll('.gg-bar [data-gg]')].map(b => b.dataset.gg).join(','); r.n = sh.querySelectorAll('.card:not([data-cx])').length; r.tagged = sh.querySelectorAll('.card[data-gg]').length; r.other = sh.querySelectorAll('.card[data-gg="other"]').length;
       sh.querySelector('.gg-bar [data-gg="pub"]').click(); await W(50); r.pub = [...sh.querySelectorAll('.card[data-gg]')].filter(c => !c.hidden).map(c => c.dataset.gg).join(',');
       guSheet(); await W(50); const sh2 = document.querySelector('.sheet[data-k="gu"]'); r.keep = (sh2.querySelector('.gg-bar [aria-selected="true"]') || {}).dataset.gg; r.bars = sh2.querySelectorAll('.gg-bar').length;
       sh2.querySelector('.gg-bar [data-gg="all"]').click(); await W(50); r.all = [...sh2.querySelectorAll('.card[data-gg]')].filter(c => !c.hidden).length; return r; });
@@ -72,6 +72,10 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
   check(d.gsoc && d.gsoc.slo === 'list' && d.gsoc.slt === 8 && d.gsoc.ig === 'https://instagram.com/guiadesantarita', 'slider: ordem da lista e troca a cada 8 s salvas junto com as redes');
   const jc = await a.evaluate(() => { const ok = jbClean([{ t: 'Cajero', d: 'Atención al cliente en caja', wa: '0981 123 456', until: jbDay(10), on: true }]); const bad1 = jbClean([{ t: 'X', d: 'corto', wa: '1', until: jbDay(10), on: true }]); const bad2 = jbClean([{ t: 'Cajero', d: 'Atención al cliente en caja', wa: '0981123456', until: jbDay(200), on: true }]); const off = jbClean([{ t: '', d: '', wa: '', until: '', on: false }]); return { ok: !ok.bad && ok.out[0].wa === '0981123456', bad1: bad1.bad, bad2: bad2.bad, off: !off.bad }; });
   check(jc.ok && jc.bad1 && jc.bad2 && jc.off, 'vaga: valida cargo, descrição, WhatsApp e data (até 90 dias); vaga pausada não trava');
+  check(!(await a.act('gujobadd')) && !(await a.act('guclsadd')) && !(await a.act('guadd', '[data-k="ev"]')), 'editor da Guía não mostra mais vagas, avisos e agenda (foram para a aba Conecta)');
+  const dAds0 = ((await doc()).gads || []).length;
+  await a.act('close'); await a.evaluate(() => acts.cxed()); await a.w(2000);
+  check(await a.evaluate(() => ui.guMode === 'cx' && [...document.querySelectorAll('.sheet[data-k="gu"] .gu-m-cx > .card')].filter(c => c.offsetParent !== null).length === 3), 'aba Conecta abre o editor só com vagas, avisos e agenda');
   await a.act('gujobadd'); await a.evaluate(() => { const j = ui.gu.jobs[ui.gu.jobs.length - 1]; Object.assign(j, { co: 'Panadería Teste', t: 'Ayudante de cocina', d: 'Ayudar en la cocina y limpieza', wa: '0981000111', until: jbDay(15), on: true }); });
   await a.act('gusave'); await a.w(2000); d = await doc();
   check((d.gjobs || []).length === 1 && d.gjobs[0].co === 'Panadería Teste' && d.gjobs[0].wa === '0981000111', 'vaga de empresa sem catálogo salva pela Guía no painel');
@@ -79,6 +83,8 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
   check((d.gjobx || []).join() === 'g:abc1234', 'moderação: vaga ocultada fica salva');
   await a.act('guclsadd'); await a.evaluate(() => { const c = ui.gu.clas[ui.gu.clas.length - 1]; Object.assign(c, { t: 'Casa en alquiler', pr: 'Gs. 2.500.000', z: 'Centro', wa: '0981000444' }); }); await a.act('gusave'); await a.w(1800); d = await doc();
   check((d.gclas || []).length === 1 && d.gclas[0].t === 'Casa en alquiler' && d.gclas[0].k === 'inm' && d.gclas[0].wa === '0981000444', 'clasificado/inmueble salvo pelo painel');
+  check((d.gads || []).length === dAds0, 'salvar vagas e avisos no Conecta não mexe nos banners da Guía');
+  await a.act('close'); await a.act('gusite'); await a.w(2000);
   await a.w(1500); const osm = await a.evaluate(() => [...document.querySelectorAll('[data-act="guosmadd"]')].length); check(osm >= 10, 'painel lista lugares sugeridos pelo mapa aberto para aprovar (' + osm + ')');
   const u0 = await a.evaluate(() => ui.gu.util.length); await a.act('guosmadd'); const u1 = await a.evaluate(() => ui.gu.util.length);
   check(u1 === u0 + 1 && await a.evaluate(() => /google\.com\/maps\?q=-25\./.test(ui.gu.util[ui.gu.util.length - 1].map)), 'aprovar uma sugestão do mapa adiciona o lugar com a localização');
@@ -146,6 +152,9 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
   await a.act('close'); await a.act('gusite'); await a.w(2000);
   await a.act('guadd', '[data-k="turno"]'); await a.w(300);
   await a.fill('[data-gu="turno.0.n"]', 'Farmacia Teste'); await a.fill('[data-gu="turno.0.tel"]', '0673 220 000'); await a.fill('[data-gu="turno.0.to"]', '2026-12-31');
+  await a.act('gusave'); await a.w(2000); d = await doc();
+  check((d.gturno || [])[0] && !(d.gev || []).length, 'salvar a Guía grava a farmácia e não mexe na agenda');
+  await a.act('close'); await a.evaluate(() => acts.cxed()); await a.w(2000);
   await a.act('guadd', '[data-k="ev"]'); await a.w(300);
   await a.fill('[data-gu="ev.0.t"]', 'Feria Teste'); await a.fill('[data-gu="ev.0.d"]', '2026-12-05'); await a.fill('[data-gu="ev.0.l"]', 'Plaza'); await a.fill('[data-gu="ev.0.u"]', 'ftp://x');
   await a.act('gusave'); await a.w(1500);
