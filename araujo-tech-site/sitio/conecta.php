@@ -1,0 +1,27 @@
+<?php
+@ini_set('display_errors', '0'); error_reporting(0); // avisos do PHP nunca aparecem na página
+// Conecta Santa Rita: conecta.php?l=1 → publicações aprovadas e no prazo (JSON)
+//                    conecta.php?u=<uid> → perfil público com as publicações da pessoa
+//                    conecta.php?f=<id>&k=<0..2>&v= → foto de uma publicação · conecta.php?p=<uid>&v= → foto do perfil
+require __DIR__ . '/prods_lib.php'; require __DIR__ . '/guia_lib.php'; require __DIR__ . '/conecta_lib.php';
+$img = function ($glob) {
+  $g = glob($glob); if (!$g) { http_response_code(404); exit; }
+  header('X-Content-Type-Options: nosniff'); header('Content-Type: image/jpeg'); header('Cache-Control: public, max-age=2592000'); header('Content-Length: ' . filesize($g[0])); readfile($g[0]); exit;
+};
+if (isset($_GET['f'])) {
+  $id = (string)$_GET['f']; $k = (string)($_GET['k'] ?? '0'); $v = (string)($_GET['v'] ?? '');
+  if (!preg_match('/^[A-Za-z0-9]{6,40}_\d{1,2}$/', $id) || !preg_match('/^[0-2]$/', $k) || !preg_match('/^[a-f0-9]{10}$/', $v)) { http_response_code(404); exit; }
+  $want = '/sitio/conecta.php?f=' . $id . '&k=' . $k . '&v=' . $v; $okp = false;
+  foreach (cx_pubs() as $x) if ($x['id'] === $id && in_array($want, $x['ph'], true)) { $okp = true; break; } // só foto de publicação no ar
+  if (!$okp) { http_response_code(404); exit; }
+  $img(sys_get_temp_dir() . '/at_cxf_' . $id . '_' . $k . '_' . $v . '.jpg');
+}
+if (isset($_GET['p'])) {
+  $u = (string)$_GET['p']; $v = (string)($_GET['v'] ?? '');
+  if (!preg_match('/^[A-Za-z0-9]{6,40}$/', $u) || !preg_match('/^[a-f0-9]{10}$/', $v)) { http_response_code(404); exit; }
+  $img(sys_get_temp_dir() . '/at_cxp_' . $u . '_' . $v . '.jpg');
+}
+header('Content-Type: application/json; charset=utf-8');
+if (isset($_GET['u'])) { header('Cache-Control: public, max-age=120'); $p = cx_perfil((string)$_GET['u']); if (!$p) { http_response_code(404); echo '{}'; exit; } echo json_encode($p, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
+header('Cache-Control: public, max-age=120');
+echo json_encode(['items' => cx_pubs()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mis publicaciones | Conecta Santa Rita</title>
+<meta name="description" content="Publicá gratis en Conecta Santa Rita: empleos, oportunidades, comunidad, clasificados, eventos y conexiones.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{--purple:#8A12D6;--deep:#4A0A80;--night:#24093F;--lilac:#F3ECFB;--ink:#1A1222;--muted:#5F566B;--line:#E4DAF0;--yellow:#FFC21A;--ok:#16A34A;--warn:#8A6200;--bad:#B91C1C;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}body{font-family:var(--text);color:var(--ink);background:#FBF8FE;line-height:1.5}a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.hdr{background:rgba(255,255,255,.97);border-bottom:1px solid #ECE6F3;position:sticky;top:0;z-index:60}
+.nav{display:flex;align-items:center;gap:12px;height:64px}.nav .sp{flex:1}
+.bk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px 7px 8px;border-radius:999px;border:1px solid var(--line);background:#F4F0F9;color:var(--deep)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang button{font:inherit;font-size:13px;font-weight:700;border:0;background:none;color:var(--muted);padding:6px 10px;cursor:pointer}.lang button[aria-pressed=true]{background:var(--deep);color:#fff}
+.nav img{height:38px;width:auto;display:block}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,38px);line-height:1.08;margin:30px 0 6px;letter-spacing:-.3px}
+.lead{color:var(--muted);font-size:16.5px;max-width:600px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 20px 44px -34px rgba(36,9,63,.5)}
+.box h2{font-family:var(--display);font-weight:900;font-size:21px;line-height:1.2;display:flex;align-items:center;gap:9px}
+.box h2 svg{color:var(--purple);flex:none}.box>p{color:var(--muted);margin-top:4px}
+.tabs{display:flex;gap:6px;background:var(--lilac);border-radius:14px;padding:5px;margin-bottom:6px}.tabs button{flex:1;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:10px;padding:10px;background:none;color:var(--deep);cursor:pointer}.tabs button[aria-selected=true]{background:#fff;box-shadow:0 2px 8px -4px rgba(36,9,63,.4)}
+.seg4{display:grid;grid-template-columns:1fr 1fr}.seg button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px -4px rgba(36,9,63,.4)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{margin-top:14px}.fld>label,.fld>span.l{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.fld label i,.fld span.l i{font-style:normal;font-weight:500;color:var(--muted)}
+.inp{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}.inp:focus{outline:2px solid var(--purple);outline-offset:1px;border-color:transparent}
+textarea.inp{min-height:96px;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--deep);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.wa{background:#15803D;border-color:#15803D;color:#fff}
+.btn.sm{font-size:13.5px;padding:8px 11px;border-radius:10px}.btn.dng{color:var(--bad);border-color:#F3C9C9}
+.btn:disabled{opacity:.55;cursor:default}.btn.full{width:100%;margin-top:18px;padding:14px}
+.lnk{background:none;border:0;font:inherit;font-weight:700;color:var(--deep);text-decoration:underline;cursor:pointer;padding:0}
+.msg{border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px;display:flex;gap:10px;align-items:flex-start}.msg svg{flex:none;margin-top:2px}
+.msg.e{background:#FEF2F2;color:var(--bad)}.msg.o{background:#ECFDF3;color:#166534}.msg.i{background:var(--lilac);color:var(--deep)}.msg.w{background:#FFF4CC;color:#4A3500}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}.st i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.fst{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}.fst>b{width:100%;font-size:14px}.fst span{display:flex;align-items:baseline;gap:6px}.fst strong{font-size:26px;font-weight:900;color:var(--deep)}.fst small{color:var(--muted);font-size:13px}.fst p{width:100%;font-size:12.5px;color:var(--muted);margin:0}
+.st.pend{background:#FFF4CC;color:var(--warn)}.st.ok{background:#ECFDF3;color:#166534}.st.off{background:#F1EEF4;color:var(--muted)}
+.tps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tps label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14px}.tps input{margin-top:4px;accent-color:var(--purple)}.tps b{display:block;font-size:14.5px}.tps small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}.tps label:has(input:checked){border-color:var(--purple);box-shadow:0 0 0 1px var(--purple) inset;background:#FCF9FF}
+.upl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.thumb{width:84px;height:84px;border-radius:14px;border:1px dashed var(--line);background:var(--lilac);display:grid;place-items:center;overflow:hidden;color:var(--purple)}.thumb.w{width:140px;height:96px}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.it{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#FDFBFF}.it .hd{display:flex;align-items:center;gap:8px}.it .hd b{flex:1;min-width:0}
+.sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sec>h3{font-family:var(--display);font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px}.sec>h3 .sp{flex:1}
+.stars{display:flex;gap:6px}.stars button{border:0;background:none;padding:2px;cursor:pointer;color:#D9CFE6}.stars button.on{color:#E8A400}.stars svg{width:36px;height:36px}
+.rv{border-top:1px solid var(--line);padding:12px 0}.rv:first-child{border-top:0}.rv .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rv p{color:var(--muted);font-size:14.5px;margin-top:4px;white-space:pre-line}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);flex-wrap:wrap}.who b{color:var(--ink)}
+.adm .it .meta{font-size:13.5px;color:var(--muted);margin-top:4px;word-break:break-word}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.filt button{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:6px 12px;cursor:pointer}.filt button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ld{color:var(--muted);padding:20px 0;text-align:center}
+.foot{margin:10px 0 40px;font-size:13.5px;color:var(--muted);text-align:center}
+@media (max-width:560px){.wrap{padding:0 16px}.g2,.tps{grid-template-columns:1fr}.box{padding:18px}.bk span{display:none}.bk{padding:7px}}
+
+/* 25/11: painel do cliente pago (Mi negocio en la Guía) */
+.dys{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dyr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.dyr.dyx{background:#F7F4FA}.dyr.dyx .dyt{opacity:.45}
+.dyn{display:flex;align-items:center;gap:8px;min-width:120px;font-size:15px}.dyn input,.btr input,.cor input{width:20px;height:20px;accent-color:var(--deep)}
+.dyt{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.dyt .pr{display:flex;align-items:center;gap:6px}.dyt span span,.dyt .pr>span{color:var(--muted);font-size:14px}.dya{min-width:12px}
+.inp.tm{width:auto;min-width:108px;padding:9px 10px;font-size:15px}
+.svr{display:flex;gap:8px;margin-top:8px}.svr .inp{flex:2}.svr .svp{flex:1;min-width:0}
+.bts{display:flex;flex-direction:column;gap:6px;margin-top:10px}.btr{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.btr label{flex:1;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}.btr .btn[disabled]{opacity:.35;cursor:default}
+.cors{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cor{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.cor i{width:22px;height:22px;border-radius:50%;display:block}.cor input{position:absolute;opacity:0;width:1px;height:1px}.cor:has(input:checked){border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset}.cor:has(input:focus-visible){outline:3px solid var(--purple);outline-offset:2px}
+.czd{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}.czd .inp{min-width:170px;padding:9px 10px}
+@media (max-width:520px){.dyn{min-width:100%}.dyt,.dyt .pr{width:100%}.inp.tm{min-width:0;flex:1 1 92px}.svr{flex-wrap:wrap}.svr .inp{flex:1 1 100%}.svr .svp{flex:1 1 60%}}
+</style></head>
+<body>
+<header class="hdr"><div class="wrap nav"><a class="bk" href="https://guiadesantarita.com/conecta/" id="back"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-t="back">Volver a Conecta</span></a><span class="sp"></span><span class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button></span><a href="https://guiadesantarita.com/conecta/" aria-label="Conecta Santa Rita"><img src="/img/guia/conecta-marca.webp" alt="Conecta Santa Rita" width="70" height="45" style="height:45px;width:auto"></a></div></header>
+<main class="wrap">
+<h1 id="ttl"></h1><p class="lead" id="lead"></p>
+<div id="app"><p class="ld">…</p></div>
+<p class="foot" id="foot"></p>
+</main>
+<footer id="gft"></footer><script src="/guia/rodape.js" defer></script>
+<script type="module">
+/* Conecta Santa Rita · Minhas publicações. Mesmas contas do "Mi cuenta" da Guía (Firebase, e-mail confirmado).
+   Cada publicação vai para revisão da Guía (cpub, st='pend'); fotos em cfoto/<id>; perfil público em cperfil/<uid>. Regras v22. */
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,reload} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,getDocs} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const FB_CFG={apiKey:"AIzaSyBCz2X9BOgO4UZKaXppxlGbiN59qBvUR_U",authDomain:"araujotech-catalogos.firebaseapp.com",projectId:"araujotech-catalogos",storageBucket:"araujotech-catalogos.firebasestorage.app",messagingSenderId:"501170505971",appId:"1:501170505971:web:fd3a1c1578b3e1b93bcf86"};
+const app=initializeApp(FB_CFG),auth=getAuth(app),db=getFirestore(app);
+const GUIA_WA='595982086171',CXU='https://guiadesantarita.com/conecta/';
+const Q=new URLSearchParams(location.search);
+const CATS=['emp','opo','com','cla','eve','con'];
+const SUB={emp:['vaga','procuro'],opo:['curso','bolsa','volunt','negocio'],com:['aviso','perd','enc','doacao','campanha','adocao'],cla:['venda','compra','aluguel','imovel','veiculo','servico'],eve:['rel','dep','cul','neg','inf','otr'],con:['carona','grupo','network','parceiro']};
+const MAXD={emp:60,opo:60,com:60,cla:60,eve:180,con:60},DEFD={emp:30,opo:30,com:30,cla:30,eve:30,con:30};
+const MAXPUB=30,MAXDAY=5; // limite por pessoa (as regras também limitam a 30) e por dia (contra spam)
+/* campos próprios de cada tipo: [chave, rótulo, tipo do campo, opções] */
+const XF={
+ vaga:[['area','f_area','sel','A'],['tipo','f_tipo','sel','K'],['sal','f_sal'],['nv','f_nv','num']],
+ procuro:[['prof','f_prof'],['exp','f_exp'],['disp','f_disp']],
+ curso:[['inst','f_inst'],['lim','f_lim','date'],['val','f_val'],['url','f_url','url']],
+ bolsa:[['inst','f_inst'],['lim','f_lim','date'],['url','f_url','url']],
+ volunt:[['inst','f_inst'],['quando','f_quando']],
+ negocio:[['val','f_valn']],
+ aviso:[],perd:[['quando','f_dperd','date']],enc:[['quando','f_denc','date']],doacao:[],campanha:[['inst','f_inst'],['url','f_url','url']],adocao:[['animal','f_animal']],
+ venda:[['est','f_est','sel','EST']],compra:[],aluguel:[],imovel:[['op','f_op','sel','OPI']],veiculo:[['ano','f_ano'],['est','f_est','sel','EST']],servico:[],
+ rel:'EV',dep:'EV',cul:'EV',neg:'EV',inf:'EV',otr:'EV',
+ carona:[['dest','f_dest'],['dia','f_dia','date'],['vagas','f_vagas','num']],
+ grupo:[['int','f_int'],['freq','f_freq']],network:[['int','f_area2']],parceiro:[['int','f_int'],['freq','f_freq']]};
+const XEV=[['data','f_data','date'],['hora','f_hora','time'],['local','f_local'],['ent','f_ent'],['url','f_url','url']];
+const xf=s=>XF[s]==='EV'?XEV:(XF[s]||[]);
+const PRC={cla:1,opo:0}; // campo preço só em Classificados
+let L=(()=>{try{const v=localStorage.getItem('gsr_cta_l')||localStorage.getItem('at_lang');if(v==='es'||v==='pt')return v}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'es'})();
+const TX={es:{
+ back:'Volver a Conecta',ttl:'Mis publicaciones en Conecta',lead:'Publicá gratis en Conecta Santa Rita. Usás la misma cuenta de la Guía. Cada publicación se revisa antes de aparecer.',foot:'Conecta Santa Rita es una división de la Guía de Santa Rita · WhatsApp 0982 086 171',
+ in:'Entrar',up:'Crear cuenta',email:'Correo electrónico',pass:'Contraseña',pass2:'mínimo 6 caracteres',forgot:'Olvidé mi contraseña',in_p:'Con el correo y la contraseña de tu cuenta de la Guía.',up_p:'Usá un correo que revisás: te mandamos un enlace para confirmarlo.',
+ reset_h:'Recuperar contraseña',reset_b:'Enviar enlace',reset_ok:'Listo. Revisá tu correo (también la carpeta de spam).',cancel:'Volver',
+ ver_h:'Confirmá tu correo',ver_p:'Te mandamos un enlace a {e}. Abrilo y después tocá "Ya confirmé".',ver_done:'Ya confirmé',ver_again:'Reenviar el correo',ver_sent:'Correo reenviado.',ver_not:'Todavía no figura confirmado.',
+ as:'Entraste como',out:'Salir',blk:'Tu cuenta no puede publicar en Conecta. Si creés que es un error, escribinos por WhatsApp.',
+ pf_h:'Tu perfil público',pf_p:'Es lo que la gente ve junto a tus publicaciones. Tu correo nunca aparece.',pf_n:'Nombre que se muestra',pf_z:'Barrio (opcional)',pf_b:'Sobre vos (opcional)',pf_ph:'Foto (opcional)',pf_save:'Guardar perfil',pf_ok:'Perfil guardado.',pf_need:'Primero completá tu nombre en el perfil.',
+ my_h:'Mis publicaciones',my_0:'Todavía no publicaste nada.',new:'Nueva publicación',
+ st:{pend:'En revisión',ok:'Publicada',rej:'No aprobada',pau:'Pausada',off:'Ocultada por la Guía',exp:'Vencida'},
+ soon:'Vence en {n} días',soon1:'Vence mañana',soon0:'Vence hoy',
+ a_edit:'Editar',a_renew:'Renovar',a_pause:'Pausar',a_del:'Borrar',a_share:'Compartir',a_view:'Ver',del_q:'¿Borrar esta publicación? No se puede deshacer.',renew_ok:'Renovada hasta {d}.',pause_ok:'Pausada. Para volver a publicarla, editala y enviala de nuevo.',
+ f_h:'¿Qué querés publicar?',f_cat:'Categoría',f_sub:'Tipo',f_t:'Título',f_d:'Descripción',f_d_h:'Contá los detalles. Sin números de documento ni datos de otras personas.',f_z:'Barrio o zona (opcional)',f_pr:'Precio (opcional)',
+ f_wa:'WhatsApp de contacto',f_wa_h:'Con el código del país, ej.: 595 983 123456. La gente te escribe tocando el botón.',f_tv:'Mostrar mi número escrito en la publicación',f_tv_h:'Si no marcás, el número no aparece escrito: solo el botón de WhatsApp.',
+ f_until:'Publicar hasta',f_until_h:'Máximo {n} días. Podés renovar cuando quieras.',f_ph:'Fotos (hasta 3, opcional)',f_ph_add:'Agregar foto',f_rm:'Quitar',
+ send:'Enviar para revisión',saving:'Enviando…',sent:'¡Listo! Tu publicación está en revisión. Aparece en Conecta en cuanto la Guía la apruebe.',notify:'Avisar a la Guía por WhatsApp',notify_m:'Hola, envié una publicación a Conecta Santa Rita para revisión: "{t}".',cancel2:'Cancelar',
+ e_t:'El título necesita al menos 3 letras.',e_d:'La descripción necesita al menos 10 letras.',e_wa:'Escribí un WhatsApp válido.',e_until:'Elegí una fecha entre hoy y {n} días.',e_url:'El enlace tiene que empezar con https://',e_max:'Llegaste al máximo de {n} publicaciones. Borrá alguna vieja para publicar otra.',e_day:'Por hoy ya enviaste {n} publicaciones. Probá de nuevo mañana.',e_save:'No se pudo guardar. Revisá la conexión y probá de nuevo.',e_big:'Las fotos quedaron muy pesadas. Probá con otras.',
+ nota:'Motivo',
+ C:{emp:'Empleos',opo:'Oportunidades',com:'Comunidad',cla:'Clasificados',eve:'Eventos',con:'Conexiones'},
+ S:{vaga:'Vacante de empleo',procuro:'Busco trabajo',curso:'Curso o capacitación',bolsa:'Beca o concurso',volunt:'Voluntariado',negocio:'Negocio o local a la venta, socio',aviso:'Aviso a la comunidad',perd:'Se perdió',enc:'Se encontró',doacao:'Donación',campanha:'Campaña solidaria',adocao:'Animal en adopción',venda:'Vendo',compra:'Compro',aluguel:'Alquilo',imovel:'Inmueble',veiculo:'Vehículo',servico:'Servicio',rel:'Religioso',dep:'Deportivo',cul:'Cultural',neg:'Feria o comercial',inf:'Infantil',otr:'Otro evento',carona:'Viaje compartido',grupo:'Grupo o club',network:'Contacto profesional',parceiro:'Busco compañero (deporte, estudio, proyecto)'},
+ f_area:'Área',f_tipo:'Tipo de trabajo',f_sal:'Salario (opcional)',f_nv:'Cantidad de vacantes',f_prof:'Profesión u oficio',f_exp:'Experiencia (opcional)',f_disp:'Disponibilidad (opcional)',f_inst:'Institución u organizador',f_lim:'Fecha límite (opcional)',f_val:'Valor (o "gratis")',f_url:'Enlace de inscripción o más información (opcional)',f_quando:'Cuándo (opcional)',f_valn:'Valor (opcional)',f_dperd:'Fecha en que se perdió',f_denc:'Fecha en que se encontró',f_animal:'Animal (perro, gato…)',f_est:'Estado',f_op:'Operación',f_ano:'Año (opcional)',f_data:'Fecha del evento',f_hora:'Hora (opcional)',f_local:'Lugar',f_ent:'Entrada (gratis o valor)',f_dest:'Destino (ej.: CDE, Asunción, Foz)',f_dia:'Día del viaje',f_vagas:'Lugares libres',f_int:'Interés (deporte, estudio, tema…)',f_freq:'Frecuencia (opcional)',f_area2:'Área profesional',
+ A:{ven:'Ventas y atención',coc:'Cocina y gastronomía',rep:'Reparto y delivery',adm:'Administración',ofi:'Oficios y construcción',lim:'Limpieza',sal:'Salud',edu:'Educación',tec:'Tecnología',agr:'Agro',otr:'Otra'},K:{full:'Tiempo completo',part:'Medio tiempo',temp:'Temporal',first:'Primer empleo'},EST:{novo:'Nuevo',usado:'Usado'},OPI:{venta:'Venta',alq:'Alquiler'},
+ auth_e:{'auth/invalid-email':'El correo no es válido.','auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'Correo o contraseña incorrectos.','auth/email-already-in-use':'Ya existe una cuenta con ese correo. Entrá con tu contraseña.','auth/weak-password':'La contraseña necesita al menos 6 caracteres.','auth/too-many-requests':'Demasiados intentos. Esperá unos minutos.','auth/network-request-failed':'Sin conexión. Probá de nuevo.'},auth_x:'No se pudo entrar. Probá de nuevo.'},
+pt:{
+ back:'Voltar ao Conecta',ttl:'Minhas publicações no Conecta',lead:'Publique grátis no Conecta Santa Rita. Você usa a mesma conta da Guia. Cada publicação é revisada antes de aparecer.',foot:'Conecta Santa Rita é uma divisão da Guia de Santa Rita · WhatsApp 0982 086 171',
+ in:'Entrar',up:'Criar conta',email:'E-mail',pass:'Senha',pass2:'mínimo 6 caracteres',forgot:'Esqueci minha senha',in_p:'Com o e-mail e a senha da sua conta da Guia.',up_p:'Use um e-mail que você confere: mandamos um link para confirmar.',
+ reset_h:'Recuperar senha',reset_b:'Enviar link',reset_ok:'Pronto. Confira seu e-mail (também o spam).',cancel:'Voltar',
+ ver_h:'Confirme seu e-mail',ver_p:'Mandamos um link para {e}. Abra e depois toque em "Já confirmei".',ver_done:'Já confirmei',ver_again:'Reenviar o e-mail',ver_sent:'E-mail reenviado.',ver_not:'Ainda não aparece confirmado.',
+ as:'Você entrou como',out:'Sair',blk:'Sua conta não pode publicar no Conecta. Se acha que é um erro, fale com a gente pelo WhatsApp.',
+ pf_h:'Seu perfil público',pf_p:'É o que as pessoas veem junto das suas publicações. Seu e-mail nunca aparece.',pf_n:'Nome que aparece',pf_z:'Bairro (opcional)',pf_b:'Sobre você (opcional)',pf_ph:'Foto (opcional)',pf_save:'Salvar perfil',pf_ok:'Perfil salvo.',pf_need:'Primeiro preencha seu nome no perfil.',
+ my_h:'Minhas publicações',my_0:'Você ainda não publicou nada.',new:'Nova publicação',
+ st:{pend:'Em revisão',ok:'Publicada',rej:'Não aprovada',pau:'Pausada',off:'Ocultada pela Guia',exp:'Vencida'},
+ soon:'Vence em {n} dias',soon1:'Vence amanhã',soon0:'Vence hoje',
+ a_edit:'Editar',a_renew:'Renovar',a_pause:'Pausar',a_del:'Apagar',a_share:'Compartilhar',a_view:'Ver',del_q:'Apagar esta publicação? Não dá para desfazer.',renew_ok:'Renovada até {d}.',pause_ok:'Pausada. Para publicar de novo, edite e envie outra vez.',
+ f_h:'O que você quer publicar?',f_cat:'Categoria',f_sub:'Tipo',f_t:'Título',f_d:'Descrição',f_d_h:'Conte os detalhes. Sem números de documento nem dados de outras pessoas.',f_z:'Bairro ou região (opcional)',f_pr:'Preço (opcional)',
+ f_wa:'WhatsApp de contato',f_wa_h:'Com o código do país, ex.: 595 983 123456. As pessoas chamam tocando no botão.',f_tv:'Mostrar meu número escrito na publicação',f_tv_h:'Se não marcar, o número não aparece escrito: só o botão do WhatsApp.',
+ f_until:'Publicar até',f_until_h:'Máximo {n} dias. Você pode renovar quando quiser.',f_ph:'Fotos (até 3, opcional)',f_ph_add:'Adicionar foto',f_rm:'Tirar',
+ send:'Enviar para revisão',saving:'Enviando…',sent:'Pronto! Sua publicação está em revisão. Ela aparece no Conecta assim que a Guia aprovar.',notify:'Avisar a Guia pelo WhatsApp',notify_m:'Olá, enviei uma publicação ao Conecta Santa Rita para revisão: "{t}".',cancel2:'Cancelar',
+ e_t:'O título precisa de pelo menos 3 letras.',e_d:'A descrição precisa de pelo menos 10 letras.',e_wa:'Escreva um WhatsApp válido.',e_until:'Escolha uma data entre hoje e {n} dias.',e_url:'O link tem que começar com https://',e_max:'Você chegou ao máximo de {n} publicações. Apague alguma antiga para publicar outra.',e_day:'Hoje você já enviou {n} publicações. Tente de novo amanhã.',e_save:'Não foi possível salvar. Confira a conexão e tente de novo.',e_big:'As fotos ficaram pesadas demais. Tente outras.',
+ nota:'Motivo',
+ C:{emp:'Empregos',opo:'Oportunidades',com:'Comunidade',cla:'Classificados',eve:'Eventos',con:'Conexões'},
+ S:{vaga:'Vaga de emprego',procuro:'Procuro trabalho',curso:'Curso ou capacitação',bolsa:'Bolsa ou concurso',volunt:'Voluntariado',negocio:'Negócio ou ponto à venda, sócio',aviso:'Aviso à comunidade',perd:'Perdeu-se',enc:'Foi encontrado',doacao:'Doação',campanha:'Campanha solidária',adocao:'Animal para adoção',venda:'Vendo',compra:'Compro',aluguel:'Alugo',imovel:'Imóvel',veiculo:'Veículo',servico:'Serviço',rel:'Religioso',dep:'Esportivo',cul:'Cultural',neg:'Feira ou comercial',inf:'Infantil',otr:'Outro evento',carona:'Carona e viagem',grupo:'Grupo ou clube',network:'Networking profissional',parceiro:'Procuro parceiro (esporte, estudo, projeto)'},
+ f_area:'Área',f_tipo:'Tipo de trabalho',f_sal:'Salário (opcional)',f_nv:'Quantidade de vagas',f_prof:'Profissão ou ofício',f_exp:'Experiência (opcional)',f_disp:'Disponibilidade (opcional)',f_inst:'Instituição ou organizador',f_lim:'Data limite (opcional)',f_val:'Valor (ou "grátis")',f_url:'Link de inscrição ou mais informações (opcional)',f_quando:'Quando (opcional)',f_valn:'Valor (opcional)',f_dperd:'Data em que se perdeu',f_denc:'Data em que foi encontrado',f_animal:'Animal (cachorro, gato…)',f_est:'Estado',f_op:'Operação',f_ano:'Ano (opcional)',f_data:'Data do evento',f_hora:'Hora (opcional)',f_local:'Local',f_ent:'Entrada (grátis ou valor)',f_dest:'Destino (ex.: CDE, Asunción, Foz)',f_dia:'Dia da viagem',f_vagas:'Lugares livres',f_int:'Interesse (esporte, estudo, tema…)',f_freq:'Frequência (opcional)',f_area2:'Área profissional',
+ A:{ven:'Vendas e atendimento',coc:'Cozinha e gastronomia',rep:'Entregas e delivery',adm:'Administração',ofi:'Ofícios e construção',lim:'Limpeza',sal:'Saúde',edu:'Educação',tec:'Tecnologia',agr:'Agro',otr:'Outra'},K:{full:'Tempo integral',part:'Meio período',temp:'Temporário',first:'Primeiro emprego'},EST:{novo:'Novo',usado:'Usado'},OPI:{venta:'Venda',alq:'Aluguel'},
+ auth_e:{'auth/invalid-email':'O e-mail não é válido.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/email-already-in-use':'Já existe uma conta com esse e-mail. Entre com sua senha.','auth/weak-password':'A senha precisa de pelo menos 6 caracteres.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/network-request-failed':'Sem conexão. Tente de novo.'},auth_x:'Não foi possível entrar. Tente de novo.'}};
+const t=()=>TX[L];
+const SV={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',ok:'<path d="M5 12l5 5 9-10"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',wa:'<path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'};
+const ic=(k,s=18)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${SV[k]||''}</svg>`;
+const msg=(k,x)=>`<div class="msg ${k}" role="${k==='e'?'alert':'status'}">${ic(k==='e'?'alert':k==='o'?'ok':'info')}<span>${x}</span></div>`;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Asuncion'});
+const addDays=n=>{const d=new Date(today()+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const daysTo=s=>Math.round((new Date(s+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
+const fmtD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):'';
+const waN=s=>{let d=String(s||'').replace(/\D/g,'');if(/^0\d{8,10}$/.test(d))d='595'+d.slice(1);return d};
+const app$=document.getElementById('app');
+let U,VIEW='in',NOTE='',BLK=false,PF=null,MY=null,FE=null,SENT='';
+
+function chrome(){const T=t();document.documentElement.lang=L==='pt'?'pt-BR':'es';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));document.getElementById('ttl').textContent=T.ttl;document.getElementById('lead').textContent=T.lead;document.getElementById('foot').textContent=T.foot;document.title=T.ttl+' | Conecta Santa Rita'}
+function authView(){const T=t();
+ if(VIEW==='rs')return `<div class="box"><h2>${ic('mail',22)}${T.reset_h}</h2><form id="frs"><div class="fld"><label for="re">${T.email}</label><input class="inp" id="re" type="email" autocomplete="email" required></div><div id="am">${NOTE}</div><button class="btn pri full" type="submit">${T.reset_b}</button></form><p style="margin-top:14px;text-align:center"><button class="lnk" type="button" data-v="in">${T.cancel}</button></p></div>`;
+ const up=VIEW==='up';
+ return `<div class="box"><div class="tabs" role="tablist"><button type="button" role="tab" data-v="in" aria-selected="${!up}">${T.in}</button><button type="button" role="tab" data-v="up" aria-selected="${up}">${T.up}</button></div><p>${up?T.up_p:T.in_p}</p><form id="fau"><div class="fld"><label for="ae">${T.email}</label><input class="inp" id="ae" type="email" autocomplete="email" required></div><div class="fld"><label for="ap">${T.pass} ${up?`<i>(${T.pass2})</i>`:''}</label><input class="inp" id="ap" type="password" minlength="6" autocomplete="${up?'new-password':'current-password'}" required></div><div id="am">${NOTE}</div><button class="btn pri full" type="submit">${up?T.up:T.in}</button></form>${up?'':`<p style="margin-top:14px;text-align:center"><button class="lnk" type="button" data-v="rs">${T.forgot}</button></p>`}</div>`}
+function verView(){const T=t();return `<div class="box"><h2>${ic('mail',22)}${T.ver_h}</h2><p>${T.ver_p.replace('{e}','<b>'+esc(U.email)+'</b>')}</p><div id="am">${NOTE}</div><div class="row"><button class="btn pri" type="button" data-a="verdone">${ic('ok')}${T.ver_done}</button><button class="btn" type="button" data-a="veragain">${T.ver_again}</button><button class="btn" type="button" data-a="out">${ic('out')}${T.out}</button></div></div>`}
+const whoBar=()=>`<div class="who">${ic('user')}<span>${t().as} <b>${esc(U.email)}</b></span><button class="lnk" type="button" data-a="out">${t().out}</button></div>`;
+function stOf(p){if(p.st==='ok'&&p.until<today())return 'exp';return p.st||'pend'}
+function myView(){const T=t();
+ if(BLK)return whoBar()+`<div class="box">${msg('e',T.blk)}</div>`;
+ const pf=PF||{n:'',z:'',b:'',ph:''};
+ const list=(MY||[]).slice().sort((a,b)=>String(b.up||b.at||'').localeCompare(String(a.up||a.at||'')));
+ const row=p=>{const s=stOf(p),dl=daysTo(p.until),soon=s==='ok'&&dl<=5?(dl<=0?T.soon0:dl===1?T.soon1:T.soon.replace('{n}',dl)):'';const u=CXU+'?p='+encodeURIComponent(p._id);
+  return `<div class="cxr"><div class="cxr-h"><span class="st ${s==='ok'?'ok':s==='pend'?'pend':'off'}"><i></i>${T.st[s]}</span><small>${esc(T.C[p.c])} · ${esc(T.S[p.s]||'')}</small></div><b>${esc(p.t)}</b><small>${T.f_until}: ${fmtD(p.until)}${soon?` · <strong class="soon">${soon}</strong>`:''}</small>${p.nota&&(s==='rej'||s==='off')?msg('w',T.nota+': '+esc(p.nota)):''}
+  <div class="row">${s==='ok'?`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${T.a_view}</a><a class="btn sm wa" href="https://wa.me/?text=${encodeURIComponent(p.t+' · Conecta Santa Rita\n'+u)}" target="_blank" rel="noopener">${ic('wa',15)}${T.a_share}</a>`:''}<button class="btn sm" type="button" data-a="edit" data-id="${p._id}">${T.a_edit}</button>${s==='ok'||s==='exp'?`<button class="btn sm" type="button" data-a="renew" data-id="${p._id}">${T.a_renew}</button>`:''}${s==='ok'||s==='pend'?`<button class="btn sm" type="button" data-a="pause" data-id="${p._id}">${T.a_pause}</button>`:''}<button class="btn sm dng" type="button" data-a="del" data-id="${p._id}">${T.a_del}</button></div></div>`};
+ return whoBar()+(SENT?`<div class="box">${msg('o',T.sent)}<div class="row" style="margin-top:12px"><a class="btn wa" href="https://wa.me/${GUIA_WA}?text=${encodeURIComponent(T.notify_m.replace('{t}',SENT))}" target="_blank" rel="noopener">${ic('wa')}${T.notify}</a></div></div>`:'')+
+ (FE?formView():`<div class="box"><h2>${ic('plus',22)}${T.my_h}</h2><div id="am">${NOTE}</div>${MY===null?'<p class="ld">…</p>':list.length?list.map(row).join(''):`<p>${T.my_0}</p>`}<button class="btn pri full" type="button" data-a="new">${ic('plus')}${T.new}</button></div>`)+
+ `<div class="box"><h2>${ic('user',22)}${T.pf_h}</h2><p>${T.pf_p}</p><form id="fpf"><div class="g2"><div class="fld"><label for="pn">${T.pf_n}</label><input class="inp" id="pn" maxlength="40" value="${esc(pf.n)}" required></div><div class="fld"><label for="pz">${T.pf_z}</label><input class="inp" id="pz" maxlength="60" value="${esc(pf.z||'')}"></div></div><div class="fld"><label for="pb">${T.pf_b}</label><textarea class="inp" id="pb" maxlength="300">${esc(pf.b||'')}</textarea></div><div class="fld"><span class="l">${T.pf_ph}</span><div class="row">${pf.ph?`<img src="${esc(pf.ph)}" alt="" width="64" height="64" style="border-radius:50%;object-fit:cover">`:''}<label class="btn sm">${ic('cam',15)}${T.f_ph_add}<input type="file" accept="image/*" id="pph" hidden></label>${pf.ph?`<button class="btn sm" type="button" data-a="pfrm">${T.f_rm}</button>`:''}</div></div><div id="pm"></div><button class="btn pri full" type="submit">${T.pf_save}</button></form></div>`}
+function sel(id,val,opts,lab){return `<select class="inp" id="${id}">${opts.map(([k,v])=>`<option value="${esc(k)}"${k===val?' selected':''}>${esc(v)}</option>`).join('')}</select>`}
+function formView(){const T=t(),f=FE,mx=MAXD[f.c];
+ const xs=xf(f.s).map(([k,lab,ty,op])=>{const v=f.x[k]||'';const id='x_'+k;let inp;
+  if(ty==='sel'){const o=T[op];inp=sel(id,v||Object.keys(o)[0],Object.entries(o))}
+  else inp=`<input class="inp" id="${id}" ${ty==='date'?'type="date"':ty==='time'?'type="time"':ty==='num'?'type="number" min="1" max="999"':ty==='url'?'type="url" placeholder="https://"':'maxlength="120"'} value="${esc(v)}">`;
+  return `<div class="fld"><label for="${id}">${T[lab]}</label>${inp}</div>`}).join('');
+ return `<div class="box"><h2>${ic('plus',22)}${T.f_h}</h2><form id="fcx" novalidate>
+ <div class="g2"><div class="fld"><label for="fc">${T.f_cat}</label>${sel('fc',f.c,CATS.map(c=>[c,T.C[c]]))}</div><div class="fld"><label for="fs">${T.f_sub}</label>${sel('fs',f.s,SUB[f.c].map(s=>[s,T.S[s]]))}</div></div>
+ <div class="fld"><label for="ft">${T.f_t}</label><input class="inp" id="ft" maxlength="90" value="${esc(f.t)}" required></div>
+ <div class="fld"><label for="fd">${T.f_d}</label><textarea class="inp" id="fd" maxlength="1500" required>${esc(f.d)}</textarea><p class="hint">${T.f_d_h}</p></div>
+ ${xs?`<div class="g2 cxx">${xs}</div>`:''}
+ <div class="g2">${f.c==='cla'?`<div class="fld"><label for="fp">${T.f_pr}</label><input class="inp" id="fp" maxlength="40" value="${esc(f.pr)}"></div>`:''}<div class="fld"><label for="fz">${T.f_z}</label><input class="inp" id="fz" maxlength="60" value="${esc(f.z)}"></div></div>
+ <div class="fld"><label for="fw">${T.f_wa}</label><input class="inp" id="fw" inputmode="tel" maxlength="20" value="${esc(f.wa)}" required><p class="hint">${T.f_wa_h}</p></div>
+ <div class="fld"><label class="chk"><input type="checkbox" id="ftv"${f.tv?' checked':''}> ${T.f_tv}</label><p class="hint">${T.f_tv_h}</p></div>
+ <div class="fld"><label for="fu">${T.f_until}</label><input class="inp" id="fu" type="date" min="${today()}" max="${addDays(mx)}" value="${esc(f.until)}"><p class="hint">${T.f_until_h.replace('{n}',mx)}</p></div>
+ <div class="fld"><span class="l">${T.f_ph}</span><div class="row">${f.f.map((u,i)=>`<span class="cxph"><img src="${esc(u)}" alt="" width="96" height="72"><button class="btn sm" type="button" data-a="phrm" data-i="${i}">${T.f_rm}</button></span>`).join('')}${f.f.length<3?`<label class="btn sm">${ic('cam',15)}${T.f_ph_add}<input type="file" accept="image/*" id="fph" hidden></label>`:''}</div></div>
+ <div id="am">${NOTE}</div>
+ <div class="row" style="margin-top:16px"><button class="btn pri" type="submit">${T.send}</button><button class="btn" type="button" data-a="cancel">${T.cancel2}</button></div></form></div>`}
+function render(){chrome();
+ if(U===undefined){app$.innerHTML='<p class="ld">…</p>';return}
+ if(!U){app$.innerHTML=authView();return}
+ if(!U.emailVerified){app$.innerHTML=verView();return}
+ app$.innerHTML=myView()}
+function readForm(){if(!FE)return;const g=id=>{const e=document.getElementById(id);return e?e.value:undefined};
+ const c=g('fc');if(c&&c!==FE.c){FE.c=c;FE.s=SUB[c][0];FE.x={};return}
+ const s=g('fs');if(s&&s!==FE.s){FE.s=s;FE.x={}}
+ ['t','d','z','wa','until'].forEach(k=>{const v=g({t:'ft',d:'fd',z:'fz',wa:'fw',until:'fu'}[k]);if(v!==undefined)FE[k]=v});
+ const p=g('fp');if(p!==undefined)FE.pr=p;const tv=document.getElementById('ftv');if(tv)FE.tv=tv.checked;
+ xf(FE.s).forEach(([k])=>{const v=g('x_'+k);if(v!==undefined)FE.x[k]=v})}
+async function loadMine(){try{BLK=(await getDoc(doc(db,'cblk',U.uid))).exists()}catch(e){BLK=false}
+ try{const s=await getDoc(doc(db,'cperfil',U.uid));PF=s.exists()?s.data():null}catch(e){PF=null}
+ try{const q=await getDocs(query(collection(db,'cpub'),where('u','==',U.uid)));MY=q.docs.map(d=>Object.assign({_id:d.id},d.data()))}catch(e){MY=[]}
+ render();
+ const c=Q.get('c');if(c&&CATS.includes(c)&&!FE&&!BLK){newPost(c);Q.delete('c')}}
+function newPost(c){const T=t();if(!(PF&&PF.n)){NOTE=msg('e',T.pf_need);render();document.getElementById('pn')&&document.getElementById('pn').focus();return}
+ if((MY||[]).length>=MAXPUB){NOTE=msg('e',T.e_max.replace('{n}',MAXPUB));render();return}
+ const td=today();if((MY||[]).filter(p=>String(p.at||'').slice(0,10)===td).length>=MAXDAY){NOTE=msg('e',T.e_day.replace('{n}',MAXDAY));render();return}
+ c=CATS.includes(c)?c:'cla';FE={_id:'',c,s:SUB[c][0],t:'',d:'',z:PF.z||'',pr:'',wa:'',tv:false,until:addDays(DEFD[c]),x:{},f:[],nf:0};SENT='';NOTE='';render();window.scrollTo({top:document.getElementById('fcx').offsetTop-80,behavior:'smooth'})}
+async function editPost(id){const p=(MY||[]).find(x=>x._id===id);if(!p)return;let f=[];if(p.nf){try{const s=await getDoc(doc(db,'cfoto',id));if(s.exists())f=(s.data().f||[]).slice(0,3)}catch(e){}}
+ FE={_id:id,c:p.c,s:p.s,t:p.t,d:p.d,z:p.z||'',pr:p.pr||'',wa:p.wa,tv:!!p.tv,until:p.until<today()?addDays(DEFD[p.c]):p.until,x:Object.assign({},p.x||{}),f,nf:p.nf||0,at:p.at};SENT='';NOTE='';render()}
+function freeSlot(){const used=new Set((MY||[]).map(p=>+String(p._id).split('_')[1]));for(let i=0;i<MAXPUB;i++)if(!used.has(i))return i;return -1}
+async function savePost(){readForm();const T=t(),f=FE,mx=MAXD[f.c];
+ const err=k=>{NOTE=msg('e',k);document.getElementById('am').innerHTML=NOTE};
+ f.t=f.t.trim();f.d=f.d.trim();const wa=waN(f.wa);
+ if(f.t.length<3)return err(T.e_t);if(f.d.length<10)return err(T.e_d);if(wa.length<8||wa.length>15)return err(T.e_wa);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(f.until)||f.until<today()||f.until>addDays(mx))return err(T.e_until.replace('{n}',mx));
+ const x={};for(const [k,,ty] of xf(f.s)){const v=String(f.x[k]||'').trim().slice(0,160);if(!v)continue;if(ty==='url'&&!/^https:\/\/\S+$/i.test(v))return err(T.e_url);x[k]=v}
+ const id=f._id||(U.uid+'_'+freeSlot());if(/_-1$/.test(id))return err(T.e_max.replace('{n}',MAXPUB));
+ const now=new Date().toISOString();
+ const d={u:U.uid,c:f.c,s:f.s,t:f.t.slice(0,90),d:f.d.slice(0,1500),wa,tv:!!f.tv,z:f.z.trim().slice(0,60),pr:f.c==='cla'?f.pr.trim().slice(0,40):'',x,nf:f.f.length,until:f.until,at:f.at||now,up:now,st:'pend',nm:(PF&&PF.n||'').slice(0,60)};
+ const old=(MY||[]).find(p=>p._id===id);if(old){if(old.top)d.top=old.top;if(old.nota)d.nota=old.nota}
+ if(f.f.reduce((a,u)=>a+u.length,0)>440000)return err(T.e_big);
+ const b=document.querySelector('#fcx button[type=submit]');b.disabled=true;b.textContent=T.saving;
+ try{if(f.f.length)await setDoc(doc(db,'cfoto',id),{f:f.f,at:now});else if(old&&old.nf)await deleteDoc(doc(db,'cfoto',id)).catch(()=>{});
+  await setDoc(doc(db,'cpub',id),d);
+  SENT=d.t;FE=null;NOTE='';const i=(MY||[]).findIndex(p=>p._id===id);const nd=Object.assign({_id:id},d);if(i>=0)MY[i]=nd;else MY.push(nd);render();window.scrollTo({top:0,behavior:'smooth'})}
+ catch(e){console.error(e);b.disabled=false;b.textContent=T.send;err(T.e_save)}}
+async function renew(id){const T=t(),p=MY.find(x=>x._id===id);if(!p)return;const u=addDays(DEFD[p.c]>MAXD[p.c]?MAXD[p.c]:Math.max(DEFD[p.c],0));const nu=u>p.until?u:p.until;const now=new Date().toISOString();
+ try{if(p.st==='ok')await updateDoc(doc(db,'cpub',id),{until:nu,up:now});else await updateDoc(doc(db,'cpub',id),{until:nu,up:now,st:'pend'});Object.assign(p,{until:nu,up:now},p.st==='ok'?{}:{st:'pend'});NOTE=msg('o',T.renew_ok.replace('{d}',fmtD(nu)))}catch(e){NOTE=msg('e',T.e_save)}render()}
+async function pause(id){const T=t(),p=MY.find(x=>x._id===id);const now=new Date().toISOString();try{await updateDoc(doc(db,'cpub',id),{st:'pau',up:now});Object.assign(p,{st:'pau',up:now});NOTE=msg('o',T.pause_ok)}catch(e){NOTE=msg('e',T.e_save)}render()}
+async function del(id){const T=t();if(!confirm(T.del_q))return;const p=MY.find(x=>x._id===id);try{if(p&&p.nf)await deleteDoc(doc(db,'cfoto',id)).catch(()=>{});await deleteDoc(doc(db,'cpub',id));MY=MY.filter(x=>x._id!==id)}catch(e){NOTE=msg('e',T.e_save)}render()}
+async function savePf(){const T=t(),n=document.getElementById('pn').value.trim();if(n.length<2){document.getElementById('pm').innerHTML=msg('e',T.pf_need);return}
+ const d={n:n.slice(0,40),z:document.getElementById('pz').value.trim().slice(0,60),b:document.getElementById('pb').value.trim().slice(0,300),ph:(PF&&PF.ph)||'',at:new Date().toISOString()};
+ try{await setDoc(doc(db,'cperfil',U.uid),d);PF=d;NOTE='';render();document.getElementById('pm').innerHTML=msg('o',T.pf_ok)}catch(e){document.getElementById('pm').innerHTML=msg('e',T.e_save)}}
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+async function fit(file,lim){for(const [m,q] of [[1280,.8],[1100,.72],[900,.68],[720,.62]]){const u=await shrink(file,m,q);if(u.length<=lim)return u}return ''}
+/* ===== eventos ===== */
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{readForm();L=b.dataset.l;try{localStorage.setItem('gsr_cta_l',L)}catch(e){}render()}));
+app$.addEventListener('change',async e=>{const el=e.target;
+ if(el.id==='fc'||el.id==='fs'){readForm();render();return}
+ if(el.id==='fph'&&el.files[0]&&FE){readForm();const u=await fit(el.files[0],148000);if(u){FE.f.push(u);render()}else{NOTE=msg('e',t().e_big);render()}return}
+ if(el.id==='pph'&&el.files[0]){const u=await fit(el.files[0],78000);if(u){PF=Object.assign({n:document.getElementById('pn').value},PF||{},{ph:u});render()}return}});
+app$.addEventListener('click',async e=>{const b=e.target.closest('[data-v],[data-a]');if(!b)return;
+ if(b.dataset.v){VIEW=b.dataset.v;NOTE='';render();return}
+ const a=b.dataset.a,id=b.dataset.id,T=t();
+ if(a==='out'){await signOut(auth);return}
+ if(a==='verdone'){await reload(U);U=auth.currentUser;if(U.emailVerified){await U.getIdToken(true);NOTE='';render();loadMine()}else{NOTE=msg('e',T.ver_not);render()}return}
+ if(a==='veragain'){try{await sendEmailVerification(U,{url:location.href})}catch(_){try{await sendEmailVerification(U)}catch(e2){}}NOTE=msg('o',T.ver_sent);render();return}
+ if(a==='new'){newPost(Q.get('c')||'cla');return}
+ if(a==='edit'){editPost(id);return}
+ if(a==='cancel'){FE=null;NOTE='';render();return}
+ if(a==='renew'){renew(id);return}
+ if(a==='pause'){pause(id);return}
+ if(a==='del'){del(id);return}
+ if(a==='phrm'&&FE){readForm();FE.f.splice(+b.dataset.i,1);render();return}
+ if(a==='pfrm'){PF=Object.assign({},PF||{},{ph:''});render();return}});
+app$.addEventListener('submit',async e=>{e.preventDefault();const T=t();
+ if(e.target.id==='fau'){const em=document.getElementById('ae').value.trim(),pw=document.getElementById('ap').value;try{if(VIEW==='up'){const c=await createUserWithEmailAndPassword(auth,em,pw);try{await sendEmailVerification(c.user,{url:location.href})}catch(_){await sendEmailVerification(c.user)}}else await signInWithEmailAndPassword(auth,em,pw)}catch(er){NOTE=msg('e',T.auth_e[er.code]||T.auth_x);render()}return}
+ if(e.target.id==='frs'){try{await sendPasswordResetEmail(auth,document.getElementById('re').value.trim());NOTE=msg('o',T.reset_ok)}catch(er){NOTE=msg('e',T.auth_e[er.code]||T.auth_x)}render();return}
+ if(e.target.id==='fcx'){savePost();return}
+ if(e.target.id==='fpf'){savePf();return}});
+onAuthStateChanged(auth,u=>{U=u||null;MY=null;PF=null;FE=null;SENT='';if(!U){render();return}if(!U.emailVerified){render();return}render();loadMine()});
+U=undefined;render();
+</script>
+<style>.cxr{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;display:flex;flex-direction:column;gap:4px}.cxr-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cxr-h small{color:var(--muted)}.cxr small{color:var(--muted);font-size:13.5px}.cxr .row{margin-top:6px}.soon{color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chk{display:flex;gap:8px;align-items:center;font-weight:700}.chk input{width:18px;height:18px}
+.cxph{display:inline-flex;flex-direction:column;gap:4px;align-items:center}.cxph img{border-radius:10px;object-fit:cover}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14px}.who svg{color:var(--purple)}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}</style>
+</body></html>

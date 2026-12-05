@@ -21,6 +21,7 @@ $ua = strtolower((string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
 if ($ua === '' || preg_match('/bot|crawl|spider|headless|lighthouse|preview|facebookexternalhit|whatsapp/', $ua)) { http_response_code(204); exit; }
 $t = (string)($_REQUEST['t'] ?? ''); $id = (string)($_REQUEST['id'] ?? ''); if ($t !== 'q' && $t !== 'z') $id = strtolower($id);
 if ($t === 'q' || $t === 'z') { $id = trim(preg_replace('/-+/', '-', preg_replace('/[^a-z0-9ñ]+/u', '-', mb_strtolower($id))), '-'); if (!preg_match('/^[a-zñ][a-z0-9ñ-]{2,23}$/u', $id) || preg_match('/\d{4,}/', $id)) { http_response_code(204); exit; } } // buscas (q = com resultado, z = sem resultado na Guía): só palavras curtas, sem números longos
+elseif ($t === 'x') { if (!preg_match('/^(v|cat-[a-z]{3}|[ows]-[a-z0-9]{6,40}_\d{1,2})$/', $id)) { http_response_code(204); exit; } } // 05/12: Conecta Santa Rita (v = visita, cat-emp = categoria aberta, o/w/s-<publicação> = aberta, WhatsApp, compartilhada)
 elseif ($t === 'p') { if (!in_array($id, ['llegar', 'conoce', 'fav', 'td', 'bio', 'farmacia'], true)) { http_response_code(204); exit; } } // páginas e ações: só nomes conhecidos
 elseif (!in_array($t, ['v', 'c', 's', 'k'], true) || ($t !== 'v' && !preg_match('/^[a-z0-9][a-z0-9-]{1,70}$/', $id))) { http_response_code(204); exit; }
 // freio por aparelho: no máximo 40 contagens por minuto vindas do mesmo endereço (evita inflar os números com um script)
@@ -35,6 +36,7 @@ if (flock($h, LOCK_EX)) {
   if ($t === 'v') { $d['v'] = ($d['v'] ?? 0) + 1; $d['vd'][$day] = ($d['vd'][$day] ?? 0) + 1;
     $g = guia_geo((string)($_SERVER['REMOTE_ADDR'] ?? '')); if ($g !== '' && (count($d['geo'] ?? []) < 500 || isset($d['geo'][$g]))) $d['geo'][$g] = ($d['geo'][$g] ?? 0) + 1; }
   elseif (count($d[$t] ?? []) < 2000 || isset($d[$t][$id])) $d[$t][$id] = ($d[$t][$id] ?? 0) + 1;
+  if ($t === 'x' && $id === 'v') $d['xd'][$day] = ($d['xd'][$day] ?? 0) + 1; // visitas do Conecta por dia
   if ($t === 'c' && (count($d['cd'][$day] ?? []) < 400 || isset($d['cd'][$day][$id]))) $d['cd'][$day][$id] = ($d['cd'][$day][$id] ?? 0) + 1; // toques por dia de cada negócio (relatório da semana)
   ftruncate($h, 0); rewind($h); fwrite($h, json_encode($d)); fflush($h); flock($h, LOCK_UN);
 }
