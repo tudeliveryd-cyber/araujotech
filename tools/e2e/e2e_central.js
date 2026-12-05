@@ -1,4 +1,4 @@
-// Central de Gestão (Panel Araújo Tech): menu com 13 módulos (com o Diagnóstico), números reais, busca geral, pagamentos com confirmação,
+// Central de Gestão (Panel Araújo Tech): menu com 14 módulos (com o Diagnóstico), números reais, busca geral, pagamentos com confirmação,
 // registro de atividades, despesas, hospedagens, suporte, sistemas, exportação e versão de celular.
 const L = require('./lib'); const P = 'araujotech-catalogos';
 const { sec, check, info } = L;
@@ -21,7 +21,7 @@ const { sec, check, info } = L;
 
   sec('A. Casca e visão geral');
   const h = await a.evaluate(() => ({ cgm: document.body.classList.contains('cgm'), top: getComputedStyle(document.getElementById('top')).display, nav: [...document.querySelectorAll('.cg-nav button')].map(b => b.dataset.k), kp: [...document.querySelectorAll('.cg-kpis .cg-k b')].map(b => b.textContent), real: (() => { const sh = PL.shops; return [sh.length, sh.filter(s => s.status !== 'suspenso').length, sh.filter(s => s.status === 'suspenso').length]; })() }));
-  check(h.cgm && h.top === 'none' && h.nav.join(',') === 'home,cli,dg,sis,pla,sub,fin,dom,sup,rep,usr,sec,cfg', 'Central abre com menu lateral de 13 módulos (com o Diagnóstico)');
+  check(h.cgm && h.top === 'none' && h.nav.join(',') === 'home,cx,cli,dg,sis,pla,sub,fin,dom,sup,rep,usr,sec,cfg', 'Central abre com menu lateral de 14 módulos (com o Diagnóstico e o Conecta)');
   check(+h.kp[0] === h.real[0] && +h.kp[1] === h.real[1] && +h.kp[2] === h.real[2], 'números da visão geral = dados reais (' + h.kp.slice(0, 3).join('/') + ')');
   const rev = await a.evaluate(() => { const m = new Date().toISOString().slice(0, 7); return PL.shops.reduce((t, s) => t + (s.pays || []).filter(p => String(p.date).slice(0, 7) === m).reduce((x, p) => x + (+p.v || 0), 0), 0); });
   check(h.kp[4] === 'Gs. ' + rev.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'), 'cobrado no mês = soma dos pagamentos registrados');
@@ -63,9 +63,9 @@ const { sec, check, info } = L;
   const PX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
   const mdir = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ id: 'm' + i, n: 'Café ' + i, g: 'food', tu: ['de'], d: '', lg: i % 2 ? PX : '' })).concat([{ id: 'x1', n: 'Pizzería Noche', g: 'food', tu: ['ce'], d: '' }, { id: 'x2', n: 'Panadería Sol', g: 'food', tu: [], d: 'Desayunos y meriendas' }]);
   await a.route('**/sitio/guia.php?g=1*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ dir: mdir }) }));
-  check(await a.locator('.cg-ph [data-act="cgmeal"]').count() === 1, 'Central: botão Flyer del horario na Guía');
-  await a.evaluate(() => { document.querySelector('.cg-ph [data-act="cgmeal"]').dataset.k = 'de'; });
-  await a.click('.cg-ph [data-act="cgmeal"]'); await a.w(2500);
+  check(await a.locator('.cg-ph [data-act="cgmeal"][data-k=""]').count() === 1, 'Central: botão Flyer del horario na Guía');
+  await a.evaluate(() => { document.querySelector('.cg-ph [data-act="cgmeal"][data-k=""]').dataset.k = 'de'; });
+  await a.click('.cg-ph [data-act="cgmeal"][data-k="de"]'); await a.w(2500);
   const mf = async () => a.evaluate(async () => { const sh = document.querySelector('.sheet[data-k="cgmeal"]'); if (!sh) return null; const ims = [...sh.querySelectorAll('figure img')]; for (const im of ims) { try { await im.decode(); } catch (e) {} } return { sz: ims.map(i => i.naturalWidth + 'x' + i.naturalHeight).join(','), dl: [...sh.querySelectorAll('a[download]')].map(x => x.getAttribute('download')).join(','), tx: sh.innerText, more: !!sh.querySelector('[data-act="cgmealn"]') }; });
   const m1 = await mf();
   check(m1 && m1.sz === '1080x1350,1080x1920', 'flyer do desayuno em feed 1080×1350 e status 1080×1920 (' + (m1 && m1.sz) + ')');
@@ -167,7 +167,7 @@ const { sec, check, info } = L;
   check(r.side === 'none' && r.bn === 'grid' && r.sw <= r.cw, 'celular: menu de baixo, sem menu lateral, sem rolagem para o lado (' + r.sw + ')');
   for (const k of ['cli', 'fin', 'home']) { await m.click(`.cg-bnav button[data-k="${k}"]`); await m.w(300); check(await m.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'celular: ' + k + ' sem cortes'); }
   await m.click('.cg-bnav [data-act="cgmore"]'); await m.w(300);
-  check(await m.locator('.cg-morel button').count() === 13 && await m.locator('.cg-morel button[data-k="dg"]').count() === 1, '"Más" mostra os 13 módulos, com o Diagnóstico');
+  check(await m.locator('.cg-morel button').count() === 14 && await m.locator('.cg-morel button[data-k="dg"]').count() === 1, '"Más" mostra os 14 módulos, com o Diagnóstico');
   await m.click('.cg-morel button[data-k="sup"]'); await m.w(400);
   check(/Cambiar logo/.test(await m.txt('.cg-body')), 'celular vê os mesmos dados (atendimento)');
   check(m.errs.length === 0, 'sem erros de JavaScript no celular', m.errs.join(' | '));

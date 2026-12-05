@@ -117,7 +117,7 @@ const TX={es:{
  my_h:'Mis publicaciones',my_0:'Todavía no publicaste nada.',new:'Nueva publicación',
  st:{pend:'En revisión',ok:'Publicada',rej:'No aprobada',pau:'Pausada',off:'Ocultada por la Guía',exp:'Vencida'},
  soon:'Vence en {n} días',soon1:'Vence mañana',soon0:'Vence hoy',
- a_edit:'Editar',a_renew:'Renovar',a_pause:'Pausar',a_del:'Borrar',a_share:'Compartir',a_view:'Ver',del_q:'¿Borrar esta publicación? No se puede deshacer.',renew_ok:'Renovada hasta {d}.',pause_ok:'Pausada. Para volver a publicarla, editala y enviala de nuevo.',
+ a_edit:'Editar',a_renew:'Renovar',a_pause:'Pausar',a_del:'Borrar',a_top:'Quiero destacar',topd:'Destacada hasta {d}',top_p:'Destacá tu publicación para que aparezca primero.',top_m:'Hola, quiero destacar mi publicación en Conecta Santa Rita: "{t}" {l}',a_share:'Compartir',a_view:'Ver',del_q:'¿Borrar esta publicación? No se puede deshacer.',renew_ok:'Renovada hasta {d}.',pause_ok:'Pausada. Para volver a publicarla, editala y enviala de nuevo.',
  f_h:'¿Qué querés publicar?',f_cat:'Categoría',f_sub:'Tipo',f_t:'Título',f_d:'Descripción',f_d_h:'Contá los detalles. Sin números de documento ni datos de otras personas.',f_z:'Barrio o zona (opcional)',f_pr:'Precio (opcional)',
  f_wa:'WhatsApp de contacto',f_wa_h:'Con el código del país, ej.: 595 983 123456. La gente te escribe tocando el botón.',f_tv:'Mostrar mi número escrito en la publicación',f_tv_h:'Si no marcás, el número no aparece escrito: solo el botón de WhatsApp.',
  f_until:'Publicar hasta',f_until_h:'Máximo {n} días. Podés renovar cuando quieras.',f_ph:'Fotos (hasta 3, opcional)',f_ph_add:'Agregar foto',f_rm:'Quitar',
@@ -139,7 +139,7 @@ pt:{
  my_h:'Minhas publicações',my_0:'Você ainda não publicou nada.',new:'Nova publicação',
  st:{pend:'Em revisão',ok:'Publicada',rej:'Não aprovada',pau:'Pausada',off:'Ocultada pela Guia',exp:'Vencida'},
  soon:'Vence em {n} dias',soon1:'Vence amanhã',soon0:'Vence hoje',
- a_edit:'Editar',a_renew:'Renovar',a_pause:'Pausar',a_del:'Apagar',a_share:'Compartilhar',a_view:'Ver',del_q:'Apagar esta publicação? Não dá para desfazer.',renew_ok:'Renovada até {d}.',pause_ok:'Pausada. Para publicar de novo, edite e envie outra vez.',
+ a_edit:'Editar',a_renew:'Renovar',a_pause:'Pausar',a_del:'Apagar',a_top:'Quero destacar',topd:'Destacada até {d}',top_p:'Destaque sua publicação para aparecer primeiro.',top_m:'Olá, quero destacar minha publicação no Conecta Santa Rita: "{t}" {l}',a_share:'Compartilhar',a_view:'Ver',del_q:'Apagar esta publicação? Não dá para desfazer.',renew_ok:'Renovada até {d}.',pause_ok:'Pausada. Para publicar de novo, edite e envie outra vez.',
  f_h:'O que você quer publicar?',f_cat:'Categoria',f_sub:'Tipo',f_t:'Título',f_d:'Descrição',f_d_h:'Conte os detalhes. Sem números de documento nem dados de outras pessoas.',f_z:'Bairro ou região (opcional)',f_pr:'Preço (opcional)',
  f_wa:'WhatsApp de contato',f_wa_h:'Com o código do país, ex.: 595 983 123456. As pessoas chamam tocando no botão.',f_tv:'Mostrar meu número escrito na publicação',f_tv_h:'Se não marcar, o número não aparece escrito: só o botão do WhatsApp.',
  f_until:'Publicar até',f_until_h:'Máximo {n} dias. Você pode renovar quando quiser.',f_ph:'Fotos (até 3, opcional)',f_ph_add:'Adicionar foto',f_rm:'Tirar',
@@ -162,7 +162,7 @@ const daysTo=s=>Math.round((new Date(s+'T12:00:00')-new Date(today()+'T12:00:00'
 const fmtD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):'';
 const waN=s=>{let d=String(s||'').replace(/\D/g,'');if(/^0\d{8,10}$/.test(d))d='595'+d.slice(1);return d};
 const app$=document.getElementById('app');
-let U,VIEW='in',NOTE='',BLK=false,PF=null,MY=null,FE=null,SENT='';
+let U,VIEW='in',NOTE='',BLK=false,PF=null,MY=null,FE=null,SENT='',CFG={};
 
 function chrome(){const T=t();document.documentElement.lang=L==='pt'?'pt-BR':'es';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));document.getElementById('ttl').textContent=T.ttl;document.getElementById('lead').textContent=T.lead;document.getElementById('foot').textContent=T.foot;document.title=T.ttl+' | Conecta Santa Rita'}
 function authView(){const T=t();
@@ -175,12 +175,13 @@ function stOf(p){if(p.st==='ok'&&p.until<today())return 'exp';return p.st||'pend
 function myView(){const T=t();
  if(BLK)return whoBar()+`<div class="box">${msg('e',T.blk)}</div>`;
  const pf=PF||{n:'',z:'',b:'',ph:''};
+ const tpl=['d7','d15','d30'].filter(k=>CFG.top&&CFG.top[k]).map(k=>({d7:'7',d15:'15',d30:'30'})[k]+' '+(L==='pt'?'dias':'días')+': '+CFG.top[k]).join(' · ');
  const list=(MY||[]).slice().sort((a,b)=>String(b.up||b.at||'').localeCompare(String(a.up||a.at||'')));
  const row=p=>{const s=stOf(p),dl=daysTo(p.until),soon=s==='ok'&&dl<=5?(dl<=0?T.soon0:dl===1?T.soon1:T.soon.replace('{n}',dl)):'';const u=CXU+'?p='+encodeURIComponent(p._id);
   return `<div class="cxr"><div class="cxr-h"><span class="st ${s==='ok'?'ok':s==='pend'?'pend':'off'}"><i></i>${T.st[s]}</span><small>${esc(T.C[p.c])} · ${esc(T.S[p.s]||'')}</small></div><b>${esc(p.t)}</b><small>${T.f_until}: ${fmtD(p.until)}${soon?` · <strong class="soon">${soon}</strong>`:''}</small>${p.nota&&(s==='rej'||s==='off')?msg('w',T.nota+': '+esc(p.nota)):''}
-  <div class="row">${s==='ok'?`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${T.a_view}</a><a class="btn sm wa" href="https://wa.me/?text=${encodeURIComponent(p.t+' · Conecta Santa Rita\n'+u)}" target="_blank" rel="noopener">${ic('wa',15)}${T.a_share}</a>`:''}<button class="btn sm" type="button" data-a="edit" data-id="${p._id}">${T.a_edit}</button>${s==='ok'||s==='exp'?`<button class="btn sm" type="button" data-a="renew" data-id="${p._id}">${T.a_renew}</button>`:''}${s==='ok'||s==='pend'?`<button class="btn sm" type="button" data-a="pause" data-id="${p._id}">${T.a_pause}</button>`:''}<button class="btn sm dng" type="button" data-a="del" data-id="${p._id}">${T.a_del}</button></div></div>`};
+  <div class="row">${s==='ok'?`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${T.a_view}</a><a class="btn sm wa" href="https://wa.me/?text=${encodeURIComponent(p.t+' · Conecta Santa Rita\n'+u)}" target="_blank" rel="noopener">${ic('wa',15)}${T.a_share}</a>`:''}${s==='ok'&&CFG.on&&!(p.top&&p.top>=today())?`<a class="btn sm" href="https://wa.me/${GUIA_WA}?text=${encodeURIComponent(T.top_m.replace('{t}',p.t).replace('{l}',u))}" target="_blank" rel="noopener">★ ${T.a_top}</a>`:''}${p.top&&p.top>=today()?`<span class="st ok"><i></i>★ ${T.topd.replace('{d}',fmtD(p.top))}</span>`:''}<button class="btn sm" type="button" data-a="edit" data-id="${p._id}">${T.a_edit}</button>${s==='ok'||s==='exp'?`<button class="btn sm" type="button" data-a="renew" data-id="${p._id}">${T.a_renew}</button>`:''}${s==='ok'||s==='pend'?`<button class="btn sm" type="button" data-a="pause" data-id="${p._id}">${T.a_pause}</button>`:''}<button class="btn sm dng" type="button" data-a="del" data-id="${p._id}">${T.a_del}</button></div></div>`};
  return whoBar()+(SENT?`<div class="box">${msg('o',T.sent)}<div class="row" style="margin-top:12px"><a class="btn wa" href="https://wa.me/${GUIA_WA}?text=${encodeURIComponent(T.notify_m.replace('{t}',SENT))}" target="_blank" rel="noopener">${ic('wa')}${T.notify}</a></div></div>`:'')+
- (FE?formView():`<div class="box"><h2>${ic('plus',22)}${T.my_h}</h2><div id="am">${NOTE}</div>${MY===null?'<p class="ld">…</p>':list.length?list.map(row).join(''):`<p>${T.my_0}</p>`}<button class="btn pri full" type="button" data-a="new">${ic('plus')}${T.new}</button></div>`)+
+ (FE?formView():`<div class="box"><h2>${ic('plus',22)}${T.my_h}</h2>${CFG.on&&tpl?`<p class="hint">★ ${T.top_p} ${esc(tpl)}</p>`:''}<div id="am">${NOTE}</div>${MY===null?'<p class="ld">…</p>':list.length?list.map(row).join(''):`<p>${T.my_0}</p>`}<button class="btn pri full" type="button" data-a="new">${ic('plus')}${T.new}</button></div>`)+
  `<div class="box"><h2>${ic('user',22)}${T.pf_h}</h2><p>${T.pf_p}</p><form id="fpf"><div class="g2"><div class="fld"><label for="pn">${T.pf_n}</label><input class="inp" id="pn" maxlength="40" value="${esc(pf.n)}" required></div><div class="fld"><label for="pz">${T.pf_z}</label><input class="inp" id="pz" maxlength="60" value="${esc(pf.z||'')}"></div></div><div class="fld"><label for="pb">${T.pf_b}</label><textarea class="inp" id="pb" maxlength="300">${esc(pf.b||'')}</textarea></div><div class="fld"><span class="l">${T.pf_ph}</span><div class="row">${pf.ph?`<img src="${esc(pf.ph)}" alt="" width="64" height="64" style="border-radius:50%;object-fit:cover">`:''}<label class="btn sm">${ic('cam',15)}${T.f_ph_add}<input type="file" accept="image/*" id="pph" hidden></label>${pf.ph?`<button class="btn sm" type="button" data-a="pfrm">${T.f_rm}</button>`:''}</div></div><div id="pm"></div><button class="btn pri full" type="submit">${T.pf_save}</button></form></div>`}
 function sel(id,val,opts,lab){return `<select class="inp" id="${id}">${opts.map(([k,v])=>`<option value="${esc(k)}"${k===val?' selected':''}>${esc(v)}</option>`).join('')}</select>`}
 function formView(){const T=t(),f=FE,mx=MAXD[f.c];
@@ -211,7 +212,8 @@ function readForm(){if(!FE)return;const g=id=>{const e=document.getElementById(i
  ['t','d','z','wa','until'].forEach(k=>{const v=g({t:'ft',d:'fd',z:'fz',wa:'fw',until:'fu'}[k]);if(v!==undefined)FE[k]=v});
  const p=g('fp');if(p!==undefined)FE.pr=p;const tv=document.getElementById('ftv');if(tv)FE.tv=tv.checked;
  xf(FE.s).forEach(([k])=>{const v=g('x_'+k);if(v!==undefined)FE.x[k]=v})}
-async function loadMine(){try{BLK=(await getDoc(doc(db,'cblk',U.uid))).exists()}catch(e){BLK=false}
+async function loadCfg(){try{const r=await fetch('https://firestore.googleapis.com/v1/projects/araujotech-catalogos/databases/(default)/documents/platform/sitio?mask.fieldPaths=cxcfg&key='+FB_CFG.apiKey);const j=await r.json();const m=((j.fields||{}).cxcfg||{}).mapValue;if(!m)return;const f=m.fields||{},tp=((f.top||{}).mapValue||{}).fields||{};CFG={on:!!(f.on&&f.on.booleanValue),top:Object.fromEntries(Object.entries(tp).map(([k,v])=>[k,v.stringValue||'']))}}catch(e){}}
+async function loadMine(){loadCfg().then(()=>{if(MY)render()});try{BLK=(await getDoc(doc(db,'cblk',U.uid))).exists()}catch(e){BLK=false}
  try{const s=await getDoc(doc(db,'cperfil',U.uid));PF=s.exists()?s.data():null}catch(e){PF=null}
  try{const q=await getDocs(query(collection(db,'cpub'),where('u','==',U.uid)));MY=q.docs.map(d=>Object.assign({_id:d.id},d.data()))}catch(e){MY=[]}
  render();
