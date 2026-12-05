@@ -15,6 +15,15 @@ if ($k === 'publicacion' && preg_match('/^[A-Za-z0-9]{6,40}_\d{1,2}$/', $rid)) {
   if (is_file($cxl)) { require_once $cxl; foreach (cx_pubs() as $cx) if ($cx['id'] === $rid) { $x = $cx; break; } }
 }
 $e = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
+// 05/12 (Eventos, etapa 2): eventos têm página própria no Conecta (/conecta/eventos/<nome>-<código>). Links antigos levam para lá.
+if ($k === 'evento' || ($k === 'publicacion' && $x && ($x['c'] ?? '') === 'eve')) {
+  $evsl = $k === 'evento' ? 'evento-g' . preg_replace('/[^a-f0-9]/', '', strtolower($rid)) : ($x['sl'] ?? ((function_exists('cx_slug') ? cx_slug($x['t']) . '-' . cx_ev_code($x['id']) : '')));
+  if ($evsl !== '' && $evsl !== 'evento-g') {
+    $evto = strpos((string)($_SERVER['SCRIPT_NAME'] ?? ''), '/revision/') === 0 ? '/revision/evento.php?id=' . rawurlencode($evsl)
+      : (preg_match('/(^|\.)guiadesantarita\.com$/i', (string)($_SERVER['HTTP_HOST'] ?? '')) ? 'https://guiadesantarita.com/conecta/eventos/' . $evsl : 'https://araujotechsistemas.com/guia/evento.php?id=' . rawurlencode($evsl));
+    header('Location: ' . $evto, true, 301); exit;
+  }
+}
 $host = preg_match('/(^|\.)guiadesantarita\.com$/i', (string)($_SERVER['HTTP_HOST'] ?? '')) ? 'https://guiadesantarita.com' : 'https://araujotechsistemas.com/guia';
 $G = $host . '/';
 $self = $host . '/' . $k . '/' . rawurlencode($rid);

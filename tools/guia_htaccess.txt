@@ -32,6 +32,9 @@ RewriteRule ^l/([a-z0-9-]{2,90})/?$ /guia/bio.php?id=$1 [L,QSA]
 # 05/12: Conecta Santa Rita: página de cada categoria (/conecta/empregos, /conecta/eventos...) usa a mesma página do Conecta
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^conecta/(empleos|empregos|oportunidades|comunidad|comunidade|clasificados|classificados|eventos|conexiones|conexoes)/?$ /guia/conecta/index.html [L,QSA]
+# 05/12 (Eventos, etapa 2): página de cada evento (/conecta/eventos/<nome>-<código>)
+RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
+RewriteRule ^conecta/eventos/([a-z0-9-]{3,90})/?$ /guia/evento.php?id=$1 [L,QSA]
 # 04/12: páginas por busca comum para o Google (/santa-rita/pizzerias, /santa-rita/farmacias...)
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^santa-rita/?$ /guia/busca.php [L,QSA]
