@@ -233,7 +233,7 @@ function card(it){
  </div></article>`;
 }
 function waLink(it){const x=t();return it.wa?`https://wa.me/${(it.wa.length<=10&&it.wa[0]==='0'?'595'+it.wa.slice(1):it.wa)}?text=${encodeURIComponent(x.wa_msg+it.t)}`:''}
-function shareLink(it){return 'https://wa.me/?text='+encodeURIComponent(it.t+' · Conecta Santa Rita\n'+sU(it.cid))}
+function shareLink(it){const ex=(it.cx&&it.cx.x)||{},ev=it.c==='eve'&&it.ev?'\n🗓 '+evWhen(it.ev,1)+(ex.local?'\n📍 '+ex.local:''):'';return 'https://wa.me/?text='+encodeURIComponent((ev?'📅 *'+it.t+'*'+ev:it.t+' · Conecta Santa Rita')+'\n'+sU(it.cid))}
 function detailHTML(){const x=t(),it=ITEMS.find(i=>i.cid===PID);const crumb=`<div class="crumb"><button type="button" data-home>${x.back}</button><span>›</span>${it?`<button type="button" data-cat="${it.c}">${esc(x.C[it.c][0])}</button>`:''}</div>`;
  if(!it)return `<section class="sec">${crumb}<div class="empty">${x.nf}</div></section>`;
  const p=it.cx,ex=p.x||{},fv=FAV.includes(it.id),sn=subName(it.c,p.s);

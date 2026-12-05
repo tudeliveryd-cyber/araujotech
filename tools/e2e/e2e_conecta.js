@@ -226,6 +226,16 @@ const { sec, check } = L;
   const s1 = out5.find(x => x.id === ev1._id), s2 = out5.find(x => x.id === ev2._id);
   check(s1 && s1.ph.length === 1 && /conecta\.php\?f=.*&k=1&/.test(s1.lg) && !('lg' in s1.x) && s1.nx === day(3), 'servidor separa o logotipo do cartaz e calcula a próxima data', JSON.stringify(s1 && { ph: s1.ph, lg: s1.lg, nx: s1.nx }));
   check(s2 && s2.nx === day(1) && !s2.np, 'repetido: próxima data certa; publicação com conta tem perfil');
+  // Eventos, etapa 3: "Difundí tu evento" no Mi cuenta depois de aprovado
+  await c.reload(); await c.w(3500); if (await c.locator('[data-a="cancel"]').count()) { await c.click('[data-a="cancel"]'); await c.w(400); }
+  check(await c.locator('[data-a="dif"][data-id="' + ev1._id + '"]').count() === 1, 'evento aprovado ganha o botão "Difundir" no Mi cuenta');
+  await c.click('[data-a="dif"][data-id="' + ev1._id + '"]'); await c.w(400);
+  const dw = await c.$eval('#dif-' + ev1._id + ' a.wa', e => decodeURIComponent(e.href.split('text=')[1] || '')), df = await c.$eval('#dif-' + ev1._id + ' a.fb', e => decodeURIComponent(e.href));
+  check(/^📅 \*Congreso de Familias 2026\*\n🗓 \d\d\/\d\d\/\d{4} – \d\d\/\d\d\/\d{4} · 08:00 – 18:00\n📍 Polideportivo Municipal, Calle 14 de Mayo 500\n🎟 Entrada: 20\.000 Gs\n👥 Organiza: Iglesia Vida Nueva\n\nMás información: https:\/\/guiadesantarita\.com\/publicacion\//.test(dw) && dw.endsWith(ev1._id), 'WhatsApp: mensagem pronta com nome, datas, horário, local, entrada, organizador e link', dw);
+  check(df.startsWith('https://www.facebook.com/sharer/sharer.php?u=https://guiadesantarita.com/publicacion/' + ev1._id) && /Instagram/.test(await c.txt('#dif-' + ev1._id)), 'Facebook e dica do Instagram', df);
+  await c.click('[data-a="difcp"][data-id="' + ev1._id + '"]'); await c.w(500);
+  check(/copiado/.test(await c.txt('#dif-' + ev1._id)), 'copiar link avisa que copiou');
+  check(await c.locator('[data-a="dif"][data-id="' + ev2._id + '"]').count() === 1 && c.errs.length === 0, 'cada evento aprovado tem o seu "Difundir", sem erros', c.errs.join(' | '));
   // Central: agenda antiga só leitura e evento novo direto no Conecta
   if (await ad.locator('.sheet [data-act="close"]').count()) { await ad.click('.sheet [data-act="close"]'); await ad.w(500); }
   await ad.click('[data-act="cxed"]'); await ad.w(2500);
@@ -254,7 +264,13 @@ const { sec, check } = L;
     const p1 = await get('/guia/evento.php?id=' + k1.sl);
     check(p1.st === 200 && /<title>Congreso de Familias 2026 · [a-zé]{3} \d+ [a-z]{3} — Conecta Santa Rita<\/title>/.test(p1.tx), 'página do evento abre, com o nome e a data no título', p1.st + ' ' + (p1.tx.match(/<title>[^<]*/) || [''])[0]);
     check(/og:site_name" content="Conecta Santa Rita"/.test(p1.tx) && /og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/conecta\.php\?f=[^"]*&amp;k=0&amp;/.test(p1.tx) && /og:image:width" content="2"/.test(p1.tx) && /og:url" content="https:\/\/guiadesantarita\.com\/conecta\/eventos\/congreso-de-familias-2026-/.test(p1.tx) && /og:description" content="[^"]*al [^"]*08:00 a 18:00 h · Polideportivo Municipal · Entrada: 20\.000 Gs/.test(p1.tx), 'prévia do WhatsApp: cartaz (com tamanho), nome, data, horário, local e entrada; marca Conecta Santa Rita');
-    check(/Organiza<\/small><b>Iglesia Vida Nueva/.test(p1.tx) && /alt="Logo de Iglesia Vida Nueva"/.test(p1.tx) && /alt="Cartel de Congreso de Familias 2026"/.test(p1.tx) && /Agregar a mi calendario/.test(p1.tx) && /calendar\.google\.com\/calendar\/render\?action=TEMPLATE/.test(p1.tx) && /Cómo llegar/.test(p1.tx) && /Calle 14 de Mayo 500/.test(p1.tx) && /Más información por WhatsApp/.test(p1.tx) && /wa\.me\/595981444555/.test(p1.tx) && /id="shb"/.test(p1.tx) && /Inscripción \/ más información/.test(p1.tx), 'página: cartaz, organizador com logotipo, agenda do celular, como chegar, WhatsApp, compartilhar e link');
+    check(/Organiza<\/small><b>Iglesia Vida Nueva/.test(p1.tx) && /alt="Logo de Iglesia Vida Nueva"/.test(p1.tx) && /alt="Cartel de Congreso de Familias 2026"/.test(p1.tx) && /Agregar a mi calendario/.test(p1.tx) && /calendar\.google\.com\/calendar\/render\?action=TEMPLATE/.test(p1.tx) && /Cómo llegar/.test(p1.tx) && /Calle 14 de Mayo 500/.test(p1.tx) && /Más información por WhatsApp/.test(p1.tx) && /wa\.me\/595981444555/.test(p1.tx) && /Inscripción \/ más información/.test(p1.tx), 'página: cartaz, organizador com logotipo, agenda do celular, como chegar, WhatsApp, compartilhar e link');
+    const sw = decodeURIComponent((p1.tx.match(/id="shw" href="https:\/\/wa\.me\/\?text=([^"]+)"/) || ['', ''])[1].replace(/&amp;/g, '&'));
+    check(/Difundí este evento/.test(p1.tx) && /^📅 \*Congreso de Familias 2026\*\n🗓 [^\n]+ al [^\n]+ · 08:00 a 18:00 h\n📍 Polideportivo Municipal, Calle 14 de Mayo 500\n🎟 Entrada: 20\.000 Gs\n👥 Organiza: Iglesia Vida Nueva\n\nMás información: https:\/\/guiadesantarita\.com\/conecta\/eventos\/congreso-de-familias-2026-[a-f0-9]{8}$/.test(sw), 'página: "Difundí este evento" com mensagem pronta para o WhatsApp', sw);
+    check(/id="shf" href="https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=https%3A%2F%2Fguiadesantarita\.com%2Fconecta%2Feventos%2Fcongreso-de-familias-2026-/.test(p1.tx) && /id="shc"/.test(p1.tx) && /Copiar enlace/.test(p1.tx) && /sticker de enlace/.test(p1.tx) && /data-id="[a-z0-9]+_\d"/.test(p1.tx), 'Facebook, copiar link, dica do Instagram e contador de compartilhamentos');
+    await c.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k1.sl); await c.w(1500); c.errs.length = 0;
+    await c.click('#shc'); await c.w(500);
+    check(/copiado/i.test(await c.txt('#dif')) && c.errs.length === 0, 'botão copiar link funciona na página', (await c.txt('#dif')) + ' ' + c.errs.join(' | '));
     check(/Otros eventos en Santa Rita/.test(p1.tx) && /Encuentro de jóvenes/.test(p1.tx) && /Feria del Libro/.test(p1.tx) && /Fiesta Patronal/.test(p1.tx) && (p1.tx.match(/Congreso de Familias 2026<\/b>/g) || []).length === 0, 'outros eventos (Conecta e agenda antiga), sem repetir o mesmo evento que veio das duas origens');
     check(/"@type":"Event"/.test(p1.tx) && /"endDate":"[0-9-]+T18:00:00-03:00"/.test(p1.tx) && /"isAccessibleForFree":false/.test(p1.tx) && /Publicado en Conecta Santa Rita/.test(p1.tx) && /Publicá tu evento gratis/.test(p1.tx) && /rel="canonical"/.test(p1.tx), 'Google (Event com fim e entrada), rodapé discreto do Conecta e "publicá tu evento gratis"');
     const p2 = await get('/guia/evento.php?id=' + k2.sl);
@@ -273,6 +289,7 @@ const { sec, check } = L;
     const oj = await get('/guia/p.php?k=publicacion&id=' + a.uid + '_1');
     check(oj.st === 200 && /JobPosting/.test(oj.tx), 'outras publicações (vaga) continuam na página de sempre');
     const rv = cp.execFileSync('php', ['-r', "$_SERVER['SCRIPT_NAME']='/revision/evento.php'; $_SERVER['HTTP_HOST']='guiadesantarita.com'; $_GET=['id'=>'" + k1.sl + "']; include 'evento.php';"], { cwd: path.join(L.DIRS.site, 'guia'), env: envk, timeout: 40000 }).toString();
+    check(/data-u="https:\/\/guiadesantarita\.com\/revision\/evento\.php\?id=congreso-de-familias-2026-/.test(rv), 'na prévia o link compartilhado é o da prévia (para testar)');
     check(/noindex/.test(rv) && /href="\/revision\/evento\.php\?id=encuentro-de-jovenes-/.test(rv) && /href="\/revision\/conecta\/\?c=eventos"/.test(rv) && /Versión de revisión/.test(rv), 'prévia: não indexa e os links ficam na prévia');
     check(cp.execFileSync('php', ['-r', "$_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'sitemap.php';"], { cwd: path.join(L.DIRS.site, 'guia'), env: envk, timeout: 40000 }).toString().includes('https://guiadesantarita.com/conecta/eventos/' + k1.sl), 'mapa do site para o Google usa o endereço novo do evento');
     const ht = fs.readFileSync(path.join(L.DIRS.site, '..', 'tools', 'guia_htaccess.txt'), 'utf8');
