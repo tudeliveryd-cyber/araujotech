@@ -207,13 +207,20 @@ const API='https://firestore.googleapis.com/v1/projects/araujotech-catalogos/dat
 const hit=id=>{try{if(navigator.webdriver||REV)return;const u=(GUIA?'https://araujotechsistemas.com':'')+'/sitio/guia_hit.php?t=x&id='+encodeURIComponent(String(id).toLowerCase());if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:'POST',keepalive:true})}catch(e){}};
 const evSl=id=>{const it=(ITEMS||[]).find(i=>i.cid===id);return it&&it.cx&&it.cx.sl||''}; // 05/12 (Eventos, etapa 2): evento tem página própria
 const pU=id=>BASE+'?p='+encodeURIComponent(id),sU=id=>{const sl=evSl(id);if(sl)return REV?location.origin+'/revision/evento.php?id='+encodeURIComponent(sl):GUIA?'https://guiadesantarita.com/conecta/eventos/'+sl:location.origin+'/guia/evento.php?id='+encodeURIComponent(sl);return GUIA&&!REV?'https://guiadesantarita.com/publicacion/'+encodeURIComponent(id):location.origin+pU(id)},uU=id=>BASE+'?u='+encodeURIComponent(id);
+// 05/12: o conteúdo de cada publicação no idioma escolhido (tradução automática feita uma vez no servidor; a Guía corrige na Central)
+let RAW=null,TR={};
+const TRU=(GUIA?'https://araujotechsistemas.com':'')+'/sitio/conecta.php?tr=1';
+function trO(k,o){const v=TR[k]&&TR[k][L];if(!v||!o)return o;const c=Object.assign({},o,{oq:[o.t,o.d].filter(Boolean).join(' ')});let ex=null;
+ Object.keys(v).forEach(f=>{if(f.indexOf('x.')===0){ex=ex||Object.assign({},o.x||{});ex[f.slice(2)]=v[f]}else c[f]=v[f]});if(ex)c.x=ex;return c}
+function rebuild(){if(!RAW)return;const [cx,g,j]=RAW;const gg=Object.assign({},g||{},{clas:((g&&g.clas)||[]).map(x=>trO('a:'+x.id,x)),ev:((g&&g.ev)||[]).map(e=>trO('e:'+e.id,e))});
+ ITEMS=build(gg,((j&&j.jobs)||[]).map(x=>trO('v:'+x.id,x)),((cx&&cx.items)||[]).map(x=>trO('c:'+x.id,x)))}
 function build(g,jobs,cx){
  const o=[];
- (cx||[]).forEach(x=>{const ex=x.x||{};o.push({c:x.c,sub:x.c==='emp'&&x.s==='vaga'&&ex.area?ex.area:x.s,id:'c:'+x.id,cid:x.id,cx:x,u:pU(x.id),t:x.t,d:x.d,wa:x.wa,top:x.top,ph:(x.ph||[])[0]||'',pr:x.pr,meta:[x.z,x.c==='emp'&&ex.tipo?'K:'+ex.tipo:'',ex.sal?'S:'+ex.sal:'',x.c==='eve'?'':ex.data?'D:'+ex.data:'',x.c==='eve'?ex.local||'':'',x.c==='eve'&&ex.ef==='gra'?'F:1':'',x.c==='eve'&&ex.ef==='pag'&&ex.val?ex.val:'',ex.dest||'',ex.inst||''],ev:x.c==='eve'&&ex.data?{d:x.nx||ex.data,h:ex.hora||'',d0:ex.data,df:ex.df||'',hf:ex.hf||'',rec:ex.rec||''}:null,_o:o.length})});
- (jobs||[]).forEach(j=>o.push({c:'emp',sub:j.a,id:'v:'+j.id,u:itemU('vacante',j.id),t:j.t,d:j.d,wa:j.wa,top:j.top,ph:'',meta:[j.co&&j.co.n,'K:'+j.k,j.sal?('S:'+j.sal):'',j.n>1?('N:'+j.n):''],until:j.until,_o:o.length}));
- ((g&&g.clas)||[]).forEach(x=>o.push({c:x.k==='per'?'com':'cla',sub:x.k==='per'?(x.op||''):x.k,id:'a:'+x.id,u:itemU('aviso',x.id),t:x.t,d:x.d,wa:x.wa,top:x.top,ph:x.ph||'',pr:x.pr,meta:[x.z,x.op&&x.op!=='na'?'O:'+x.op:''],until:x.until,_o:o.length}));
+ (cx||[]).forEach(x=>{const ex=x.x||{};o.push({c:x.c,sub:x.c==='emp'&&x.s==='vaga'&&ex.area?ex.area:x.s,id:'c:'+x.id,cid:x.id,cx:x,u:pU(x.id),t:x.t,d:x.d,oq:x.oq||'',wa:x.wa,top:x.top,ph:(x.ph||[])[0]||'',pr:x.pr,meta:[x.z,x.c==='emp'&&ex.tipo?'K:'+ex.tipo:'',ex.sal?'S:'+ex.sal:'',x.c==='eve'?'':ex.data?'D:'+ex.data:'',x.c==='eve'?ex.local||'':'',x.c==='eve'&&ex.ef==='gra'?'F:1':'',x.c==='eve'&&ex.ef==='pag'&&ex.val?ex.val:'',ex.dest||'',ex.inst||''],ev:x.c==='eve'&&ex.data?{d:x.nx||ex.data,h:ex.hora||'',d0:ex.data,df:ex.df||'',hf:ex.hf||'',rec:ex.rec||''}:null,_o:o.length})});
+ (jobs||[]).forEach(j=>o.push({c:'emp',sub:j.a,id:'v:'+j.id,u:itemU('vacante',j.id),t:j.t,d:j.d,oq:j.oq||'',wa:j.wa,top:j.top,ph:'',meta:[j.co&&j.co.n,'K:'+j.k,j.sal?('S:'+j.sal):'',j.n>1?('N:'+j.n):''],until:j.until,_o:o.length}));
+ ((g&&g.clas)||[]).forEach(x=>o.push({c:x.k==='per'?'com':'cla',sub:x.k==='per'?(x.op||''):x.k,id:'a:'+x.id,u:itemU('aviso',x.id),t:x.t,d:x.d,oq:x.oq||'',wa:x.wa,top:x.top,ph:x.ph||'',pr:x.pr,meta:[x.z,x.op&&x.op!=='na'?'O:'+x.op:''],until:x.until,_o:o.length}));
  const evSeen=new Set(o.filter(i=>i.c==='eve'&&i.cx&&i.ev).map(i=>String(i.t).trim().toLowerCase()+'|'+i.ev.d0)); // 05/12 (Eventos, etapa 5): o mesmo evento vindo da agenda antiga não aparece duas vezes
- ((g&&g.ev)||[]).filter(e=>!evSeen.has(String(e.t).trim().toLowerCase()+'|'+e.d)).forEach(e=>o.push({c:'eve',sub:e.k,id:'e:'+e.id,u:e.u||itemU('evento',e.id),ext:!!e.u,t:e.t,d:'',wa:'',ph:'',ev:e,meta:[e.h,e.l],_o:o.length}));
+ ((g&&g.ev)||[]).filter(e=>!evSeen.has(String(e.t).trim().toLowerCase()+'|'+e.d)).forEach(e=>o.push({c:'eve',sub:e.k,id:'e:'+e.id,u:e.u||itemU('evento',e.id),ext:!!e.u,t:e.t,oq:e.oq||'',d:'',wa:'',ph:'',ev:e,meta:[e.h,e.l],_o:o.length}));
  return o;
 }
 const isAlq=i=>['inm','aluguel','imovel'].includes(i.sub)||(i.meta||[]).includes('O:alq'); // links antigos #alquileres da Guía chegam com ?s=alq
@@ -277,7 +284,7 @@ function render(){
  if(PID){v.innerHTML=detailHTML();return}
  if(UID){v.innerHTML=profHTML();return}
  const lim=12+MORE*12;
- if(Q){const qq=nrm(Q).split(/\s+/).filter(Boolean);const l=ITEMS.filter(i=>(!CAT||i.c===CAT)&&qq.every(w=>nrm([i.t,i.d,i.pr,metaTxt(i.meta),subName(i.c,i.sub),x.C[i.c][0]].join(' ')).includes(w)));
+ if(Q){const qq=nrm(Q).split(/\s+/).filter(Boolean);const l=ITEMS.filter(i=>(!CAT||i.c===CAT)&&qq.every(w=>nrm([i.t,i.d,i.oq,i.pr,metaTxt(i.meta),subName(i.c,i.sub),x.C[i.c][0]].join(' ')).includes(w)));
   v.innerHTML=`<section class="sec"><div class="crumb"><button type="button" data-home>${x.back}</button><span>›</span><span>${x.res} “${esc(Q)}”${CAT?' · '+esc(x.C[CAT][0]):''}</span></div>${l.length?listHTML(mix(l),lim):`<div class="empty">${x.none_q}</div>`}</section>`;return}
  if(CAT){const all=ITEMS.filter(i=>i.c===CAT);const subs=[...new Set(all.map(i=>i.sub).filter(s=>s&&subName(CAT,s)))];if(CAT==='cla'&&(SUB==='alq'||all.some(isAlq)))subs.unshift('alq');const l=all.filter(i=>!SUB||i.sub===SUB||(SUB==='alq'&&isAlq(i))).sort((a,b)=>(b.top?1:0)-(a.top?1:0)||(a.ev&&b.ev?String(a.ev.d+a.ev.h).localeCompare(b.ev.d+b.ev.h):a._o-b._o));
   v.innerHTML=`<section class="sec"><div class="crumb"><button type="button" data-home>${x.back}</button><span>›</span></div><h2>${ic(CAT,2)}${esc(x.C[CAT][0])}</h2><p class="s">${esc(x.C[CAT][1])}</p>${CAT==='eve'?`<a class="agl" href="${esc(AGU)}">${ic('eve')}<span><b>${x.ag_all}</b><small>${x.ag_cta}</small></span></a>`:''}${subs.length>1?`<div class="chips">${['',...subs].map(s=>`<button type="button" data-sub="${s}" aria-pressed="${SUB===s}">${s?esc(subName(CAT,s)):x.all}</button>`).join('')}</div>`:''}${l.length?listHTML(l,lim):emptyHTML(CAT)}</section>`;return}
@@ -322,7 +329,7 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;FAV=FAV.includes(id)?FAV.filter(z=>z!==id):FAV.concat(id);saveFav();render();return}
  if(e.target.closest('[data-pub]')){const d=document.getElementById('dp');d.showModal?d.showModal():d.setAttribute('open','');return}
  if(e.target.closest('[data-close]')||e.target.id==='dp'){document.getElementById('dp').close();return}
- const lb=e.target.closest('.lang button');if(lb){L=lb.dataset.l;try{localStorage.setItem('at_lang',L)}catch(_){}if(CAT)history.replaceState(null,'',PRETTY?BASE+SLUG[CAT][L]:BASE+'?c='+SLUG[CAT][L]);texts();render()}
+ const lb=e.target.closest('.lang button');if(lb){L=lb.dataset.l;try{localStorage.setItem('at_lang',L)}catch(_){}if(CAT)history.replaceState(null,'',PRETTY?BASE+SLUG[CAT][L]:BASE+'?c='+SLUG[CAT][L]);texts();rebuild();render()}
 });
 function denOpen(id){const x=t(),d=document.getElementById('dden');d.querySelector('.dlg').innerHTML=`<h2>${x.den_h}</h2><p>${x.den_p}</p><form id="fden"><label class="lb" for="dm">${x.den_m}</label><select id="dm" class="inp2">${Object.entries(x.DM).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><label class="lb" for="dx">${x.den_x}</label><textarea id="dx" class="inp2" maxlength="400"></textarea><div id="dmsg"></div><button type="submit" class="pub" style="margin-top:12px;width:100%;justify-content:center">${x.den_s}</button></form><button type="button" class="cl" data-close2>${x.d_x}</button>`;d.dataset.id=id;d.showModal?d.showModal():d.setAttribute('open','')}
 document.addEventListener('submit',async e=>{if(e.target.id!=='fden')return;e.preventDefault();const x=t(),d=document.getElementById('dden'),b=e.target.querySelector('button');b.disabled=true;
@@ -335,7 +342,8 @@ fromURL();texts();render();
 if(new URLSearchParams(location.search).get('pub')==='1'){const d=document.getElementById('dp');try{d.showModal?d.showModal():d.setAttribute('open','')}catch(_){}} // a Guía manda ?pub=1 para abrir direto o "Publicar"
 hit('v');
 Promise.all([fetch('/sitio/conecta.php?l=1').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('/sitio/guia.php?g=1').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('/sitio/guia.php?jobs=1').then(r=>r.ok?r.json():{}).catch(()=>({}))])
- .then(([cx,g,j])=>{ITEMS=build(g,(j&&j.jobs)||[],(cx&&cx.items)||[]);render()});
+ .then(([cx,g,j])=>{RAW=[cx,g,j];rebuild();render()});
+fetch(TRU).then(r=>r.ok?r.json():{}).then(j=>{if(j&&j.tr&&typeof j.tr==='object'){TR=j.tr;if(RAW){rebuild();render()}}}).catch(()=>{});
 })();
 </script>
 </body>
