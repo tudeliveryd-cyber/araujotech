@@ -30,6 +30,12 @@ $self = $host . '/' . $k . '/' . rawurlencode($rid);
 if ($x && $k === 'negocio' && ($x['sl'] ?? '') !== '' && $x['sl'] !== $id) { header('Location: ' . $host . '/negocio/' . rawurlencode($x['sl']), true, 302); exit; } // 01/12: endereço antigo (antes do nome personalizado) leva para o novo
 $CK = ['per' => 'Perdidos y encontrados', 'inm' => 'Inmueble', 'veh' => 'Vehículo', 'var' => 'Productos y varios', 'ser' => 'Servicios'];
 $TRPT = []; // textos do Jean em espanhol → português (guia_tr), usados quando a pessoa escolheu português
+if ($k === 'publicacion' && $x && function_exists('cx_tr_pub')) { // 05/12: conteúdo da publicação em espanhol na página; quem escolheu português vê a versão em português
+  $x0 = $x; $x = cx_tr_pub($x0, 'es'); $xp = cx_tr_pub($x0, 'pt');
+  foreach (['t', 'd', 'pr', 'z'] as $fk) if (($x[$fk] ?? '') !== '' && ($xp[$fk] ?? '') !== '' && $x[$fk] !== $xp[$fk]) $TRPT[trim($x[$fk])] = trim($xp[$fk]);
+  if (!empty($x['tv']) && $x['d'] !== $xp['d']) $TRPT[trim($x['d'] . "\n\nWhatsApp: +" . $x['wa'])] = trim($xp['d'] . "\n\nWhatsApp: +" . $x['wa']); // descrição com o telefone embaixo
+  foreach ((array)$x['x'] as $fk => $tv) { $pv = ((array)$xp['x'])[$fk] ?? ''; if (is_string($tv) && $pv !== '' && $pv !== $tv) $TRPT[trim($tv)] = trim($pv); }
+}
 $COP = ['venta' => 'Venta', 'alq' => 'Alquiler', 'perd' => 'Se perdió', 'enc' => 'Se encontró'];
 $JK = ['full' => 'Tiempo completo', 'part' => 'Medio tiempo', 'temp' => 'Temporal', 'first' => 'Primer empleo'];
 $EK = ['rel' => 'Religioso', 'dep' => 'Deportivo', 'cul' => 'Cultural', 'com' => 'Comunitario', 'neg' => 'Feria o comercial', 'inf' => 'Infantil', 'otr' => 'Evento', 'fer' => 'Feriado'];

@@ -24,18 +24,20 @@ $wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' &
 
 // todos os eventos no ar, num formato só
 $all = []; $seen = [];
+$TRE = function_exists('cx_tr_all') ? cx_tr_all() : []; // 05/12: as páginas de evento e a Agenda estão em espanhol: o conteúdo vai traduzido para o espanhol
 foreach (cx_pubs() as $x) {
-  if ($x['c'] !== 'eve') continue; $ex = (array)$x['x']; if (!preg_match($D, (string)($ex['data'] ?? ''))) continue;
-  $sl = $x['sl'] ?? (cx_slug($x['t']) . '-' . cx_ev_code($x['id']));
+  if ($x['c'] !== 'eve') continue; $t0 = $x['t']; if ($TRE) $x = cx_tr_pub($x, 'es'); $ex = (array)$x['x']; if (!preg_match($D, (string)($ex['data'] ?? ''))) continue;
+  $sl = $x['sl'] ?? (cx_slug($t0) . '-' . cx_ev_code($x['id']));
   $all[] = ['code' => cx_ev_code($x['id']), 'sl' => $sl, 'id' => $x['id'], 'src' => 'c', 't' => $x['t'], 'k' => $x['s'] ?: 'otr', 'd0' => $ex['data'], 'df' => $ex['df'] ?? '', 'rec' => $ex['rec'] ?? '', 'nx' => $x['nx'] ?? $ex['data'],
     'h' => $ex['hora'] ?? '', 'hf' => $ex['hf'] ?? '', 'local' => $ex['local'] ?? '', 'end' => $ex['end'] ?? '', 'z' => $x['z'], 'ef' => $ex['ef'] ?? '', 'val' => $ex['val'] ?? ($ex['ent'] ?? ''), 'url' => $ex['url'] ?? '',
     'org' => $ex['org'] ?? ($x['nm'] ?? ''), 'lg' => $x['lg'] ?? '', 'ph' => (array)$x['ph'], 'desc' => $x['d'], 'wa' => $x['wa'], 'top' => $x['top'], 'until' => $x['until']];
-  $seen[mb_strtolower(trim($x['t'])) . '|' . $ex['data']] = 1;
+  $seen[mb_strtolower(trim($t0)) . '|' . $ex['data']] = 1;
 }
 foreach ((array)(guia_pub()['ev'] ?? []) as $x) { // agenda antiga (só leitura): aparece até passar a data
   if (!preg_match($D, (string)($x['d'] ?? '')) || isset($seen[mb_strtolower(trim($x['t'])) . '|' . $x['d']])) continue;
   $seen[mb_strtolower(trim($x['t'])) . '|' . $x['d']] = 1;
-  $all[] = ['code' => 'g' . $x['id'], 'sl' => cx_slug($x['t']) . '-g' . $x['id'], 'id' => $x['id'], 'src' => 'g', 't' => $x['t'], 'k' => $x['k'] ?: 'otr', 'd0' => $x['d'], 'df' => '', 'rec' => '', 'nx' => $x['d'],
+  $t0 = $x['t']; foreach ((array)(($TRE['e:' . $x['id']] ?? [])['es'] ?? []) as $fk => $tv) if ($fk === 't' || $fk === 'l') $x[$fk] = $tv;
+  $all[] = ['code' => 'g' . $x['id'], 'sl' => cx_slug($t0) . '-g' . $x['id'], 'id' => $x['id'], 'src' => 'g', 't' => $x['t'], 'k' => $x['k'] ?: 'otr', 'd0' => $x['d'], 'df' => '', 'rec' => '', 'nx' => $x['d'],
     'h' => $x['h'] ?? '', 'hf' => '', 'local' => $x['l'] ?? '', 'end' => '', 'z' => '', 'ef' => '', 'val' => '', 'url' => $x['u'] ?? '', 'org' => '', 'lg' => '', 'ph' => [], 'desc' => '', 'wa' => '', 'top' => 0, 'until' => $x['d']];
 }
 usort($all, function ($a, $b) { return strcmp($a['nx'] . $a['h'], $b['nx'] . $b['h']); });
