@@ -22,6 +22,18 @@ if (isset($_GET['p'])) {
   $img(sys_get_temp_dir() . '/at_cxp_' . $u . '_' . $v . '.jpg');
 }
 header('Content-Type: application/json; charset=utf-8');
+if (isset($_GET['den'])) { // denúncias: POST ?den=<publicação> soma um aparelho; GET ?den=1 devolve as horas (os outros servidores escondem as mesmas)
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $o = $_SERVER['HTTP_ORIGIN'] ?? ''; if ($o !== '' && !preg_match('#^https://(www\.)?(araujotechsistemas|guiadesantarita)\.com$#', $o)) { http_response_code(204); exit; }
+    $id = (string)$_GET['den']; if (!preg_match('/^[A-Za-z0-9]{6,40}_\d{1,2}$/', $id)) { http_response_code(204); exit; }
+    $rl = sys_get_temp_dir() . '/at_cxdl_' . md5(($_SERVER['REMOTE_ADDR'] ?? '') . '|' . date('YmdH'));
+    $rn = (int)@file_get_contents($rl); if ($rn >= 6) { http_response_code(204); exit; } @file_put_contents($rl, (string)($rn + 1)); // até 6 denúncias por hora do mesmo endereço
+    cx_den_add($id); http_response_code(204); exit;
+  }
+  header('Cache-Control: public, max-age=60'); $f = cx_den_file(); $d = is_file($f) ? json_decode((string)@file_get_contents($f), true) : [];
+  $out = []; foreach ((is_array($d) ? $d : []) as $p => $l) $out[$p] = array_values((array)$l);
+  echo json_encode(['den' => (object)$out]); exit;
+}
 if (isset($_GET['u'])) { header('Cache-Control: public, max-age=120'); $p = cx_perfil((string)$_GET['u']); if (!$p) { http_response_code(404); echo '{}'; exit; } echo json_encode($p, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
 header('Cache-Control: public, max-age=120');
 echo json_encode(['items' => cx_pubs()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

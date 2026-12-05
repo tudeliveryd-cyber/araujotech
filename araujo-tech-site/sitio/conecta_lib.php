@@ -26,15 +26,45 @@ function cx_photos($pid, $nf) { // baixa as fotos uma vez (só de publicação a
   }
   return $o;
 }
+const CX_DEN_MIN = 3; // denúncias de aparelhos diferentes que escondem a publicação até a Guía revisar
+function cx_den_file() { return getenv('CX_DEN_FILE') ?: __DIR__ . '/datos/cx-den.json'; }
+function cx_den_all() { // {id: [hora de cada aparelho que denunciou]}. As denúncias chegam só em araujotechsistemas.com; os outros servidores perguntam lá.
+  $f = cx_den_file();
+  if (is_file($f)) { $d = json_decode((string)@file_get_contents($f), true); return is_array($d) ? array_map(function ($l) { return array_values((array)$l); }, $d) : []; }
+  $cache = sys_get_temp_dir() . '/at_cxden1.json';
+  if (is_file($cache) && time() - filemtime($cache) < 120) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; }
+  $r = function_exists('at_get') ? at_get((getenv('CX_DEN_BASE') ?: 'https://araujotechsistemas.com') . '/sitio/conecta.php?den=1') : null;
+  $d = $r === null ? null : json_decode($r, true);
+  if (!is_array($d) || !isset($d['den']) || !is_array($d['den'])) { if (is_file($cache)) { @touch($cache); $d = json_decode((string)@file_get_contents($cache), true); return is_array($d) ? $d : []; } return []; }
+  @file_put_contents($cache, json_encode($d['den'])); return $d['den'];
+}
+function cx_den_hidden($id, $nota, $den) { // escondida: CX_DEN_MIN denúncias depois da última revisão da Guía (nota "rev:<hora>")
+  $rev = preg_match('/^rev:(\S+)/', (string)$nota, $m) ? $m[1] : '';
+  $n = 0; foreach ((array)($den[$id] ?? []) as $t) if ((string)$t > $rev) $n++;
+  return $n >= CX_DEN_MIN;
+}
+function cx_den_add($id) { // guarda só um código do aparelho (sem endereço) e a hora; um voto por aparelho e publicação
+  $f = cx_den_file(); $h = @fopen($f, 'c+'); if (!$h) return false;
+  $k = substr(md5(($_SERVER['REMOTE_ADDR'] ?? '') . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . $id), 0, 12);
+  if (flock($h, LOCK_EX)) {
+    $d = json_decode((string)stream_get_contents($h), true); if (!is_array($d)) $d = [];
+    $old = gmdate('Y-m-d\TH:i:s', time() - 90 * 86400);
+    foreach ($d as $p => $l) { $d[$p] = array_filter((array)$l, function ($t) use ($old) { return (string)$t > $old; }); if (!$d[$p]) unset($d[$p]); }
+    if (count($d) < 3000 || isset($d[$id])) { $d[$id] = (array)($d[$id] ?? []); if (count($d[$id]) < 50) $d[$id][$k] = gmdate('Y-m-d\TH:i:s\Z'); }
+    ftruncate($h, 0); rewind($h); fwrite($h, json_encode($d)); fflush($h); flock($h, LOCK_UN);
+  }
+  fclose($h); @unlink(sys_get_temp_dir() . '/at_cxpub1.json'); return true;
+}
 function cx_pubs() {
   $cache = sys_get_temp_dir() . '/at_cxpub1.json';
   if (is_file($cache) && time() - filemtime($cache) < 120) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; }
   $rows = guia_fsq('cpub', 500);
   if ($rows === null) { if (is_file($cache)) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) { @touch($cache); return $d; } } return []; }
-  $day = cx_today(); $out = [];
+  $day = cx_today(); $out = []; $den = cx_den_all();
   foreach ($rows as $x) {
     $id = (string)$x['_id']; if (!preg_match('/^[A-Za-z0-9]{6,40}_\d{1,2}$/', $id)) continue;
     $c = (string)($x['c'] ?? ''); if (!in_array($c, CX_CATS, true)) continue;
+    if (cx_den_hidden($id, $x['nota'] ?? '', $den)) continue; // muitas denúncias: fora do ar até a Guía revisar
     $u = (string)($x['until'] ?? ''); if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $u) || $u < $day) continue; // vencida: some sozinha
     $t = trim((string)($x['t'] ?? '')); $wa = preg_replace('/\D/', '', (string)($x['wa'] ?? '')); if (mb_strlen($t) < 3 || strlen($wa) < 8) continue;
     $s = (string)($x['s'] ?? ''); if (!in_array($s, CX_SUB[$c], true)) $s = '';
