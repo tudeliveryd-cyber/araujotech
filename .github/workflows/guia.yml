@@ -91,6 +91,7 @@ jobs:
                'box-shadow:0 4px 14px -6px rgba(0,0,0,.4);pointer-events:none">Versión de revisión · todavía no publicada</div>')
           s=s.replace('</body>',bar+'</body>',1)
           s=s.replace('href="/guia/farmacia/"','href="/revision/farmacia/"')
+          s=s.replace('href="/guia/conecta/"','href="/revision/conecta/"')
           open(sys.argv[2],'w',encoding='utf8').write(s)
           # página da Farmacia online (aviso "muy pronto") também na revisão
           import os
@@ -98,6 +99,11 @@ jobs:
           f=f.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>window.GSR_REV=1</script>',1).replace('</body>',bar+'</body>',1)
           os.makedirs(os.path.dirname(sys.argv[2])+'/farmacia',exist_ok=True)
           open(os.path.dirname(sys.argv[2])+'/farmacia/index.html','w',encoding='utf8').write(f)
+          # 05/12: Conecta Santa Rita também na revisão (as categorias usam ?c=, sem regra de endereço)
+          f=open(sys.argv[1].replace('index.html','conecta/index.html'),encoding='utf8').read()
+          f=f.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>window.GSR_REV=1</script>',1).replace('</body>',bar+'</body>',1)
+          os.makedirs(os.path.dirname(sys.argv[2])+'/conecta',exist_ok=True)
+          open(os.path.dirname(sys.argv[2])+'/conecta/index.html','w',encoding='utf8').write(f)
           PY
           cp $S/guia/busca.php $R/busca.php # 04/12: prévia das páginas por busca (revision/busca.php?s=pizzerias)
           cp $S/guia/bio.php $R/bio.php # prévia do link (guiadesantarita.com/revision/bio.php?id=guia); usa /sitio/ do site

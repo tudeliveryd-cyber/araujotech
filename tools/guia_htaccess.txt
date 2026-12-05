@@ -14,7 +14,7 @@ RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^guia/?$ / [R=301,L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^guia/(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia)/?$ /$1/ [R=301,L]
+RewriteRule ^guia/(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia|conecta)/?$ /$1/ [R=301,L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^guia/aparecer/?$ /negocios/ [R=301,L]
@@ -26,9 +26,12 @@ RewriteRule ^(loja|vitrix|admin|painel|catalogo-digital|demo[a-z-]*)(/.*)?$ http
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^$ /guia/index.php [L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
-RewriteRule ^(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia)/?$ /guia/$1/ [L]
+RewriteRule ^(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia|conecta)/?$ /guia/$1/ [L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^l/([a-z0-9-]{2,90})/?$ /guia/bio.php?id=$1 [L,QSA]
+# 05/12: Conecta Santa Rita: página de cada categoria (/conecta/empregos, /conecta/eventos...) usa a mesma página do Conecta
+RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
+RewriteRule ^conecta/(empleos|empregos|oportunidades|comunidad|comunidade|clasificados|classificados|eventos|conexiones|conexoes)/?$ /guia/conecta/index.html [L,QSA]
 # 04/12: páginas por busca comum para o Google (/santa-rita/pizzerias, /santa-rita/farmacias...)
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^santa-rita/?$ /guia/busca.php [L,QSA]
