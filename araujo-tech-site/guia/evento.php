@@ -75,7 +75,11 @@ if ($ev) {
   $calU = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' . rawurlencode($ev['t']) . '&dates=' . ($ev['h'] !== '' ? $gt($ev['nx'], $ev['h']) . '/' . ($ev['hf'] !== '' ? $gt($endD, $ev['hf']) : $gt($endD, $ev['h'], 2)) : str_replace('-', '', $ev['nx']) . '/' . (new DateTime($endD . ' +1 day'))->format('Ymd'))
     . '&location=' . rawurlencode($mapQ !== '' ? $mapQ . ', Santa Rita' : 'Santa Rita') . '&details=' . rawurlencode(mb_substr($ev['desc'], 0, 300) . "\n\n" . $self);
   $waU = $ev['wa'] !== '' ? 'https://wa.me/' . $wa($ev['wa']) . '?text=' . rawurlencode('Hola, vi el evento "' . $ev['t'] . '" en Conecta Santa Rita y quiero más información.') : '';
-  $shareTxt = $ev['t'] . ' · ' . $w1 . ($hh !== '' ? ' · ' . $hh : '') . ($ev['local'] !== '' ? ' · ' . $ev['local'] : '') . "\n" . $self;
+  // 05/12 (Eventos, etapa 3): "Difundí este evento". Na prévia o link compartilhado é o da prévia, para dar para testar.
+  $shU = $REV ? 'https://guiadesantarita.com/revision/evento.php?id=' . rawurlencode($ev['sl']) : $self;
+  $shareTxt = '📅 *' . $ev['t'] . "*\n🗓 " . $w1 . ($hh !== '' ? ' · ' . $hh : '') . ($w2 !== '' ? "\n🔁 " . $w2 : '') . ($ev['local'] !== '' || $ev['end'] !== '' ? "\n📍 " . trim($ev['local'] . ($ev['local'] !== '' && $ev['end'] !== '' ? ', ' : '') . $ev['end']) : '')
+    . ($ent !== '' ? "\n🎟 " . ($ev['ef'] === 'gra' ? 'Entrada gratuita' : 'Entrada: ' . ($ev['val'] ?: 'paga')) : '') . ($ev['org'] !== '' ? "\n👥 Organiza: " . $ev['org'] : '') . "\n\nMás información: " . $shU;
+  $fbU = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($shU);
   $tm = function ($h) { return preg_match('/^\d{2}:\d{2}$/', (string)$h) ? 'T' . $h . ':00-03:00' : ''; };
   $ld = json_encode(array_filter(['@context' => 'https://schema.org', '@type' => 'Event', 'name' => $ev['t'], 'description' => $ev['desc'] ?: null, 'url' => $self, 'startDate' => $ev['nx'] . $tm($ev['h']),
     'endDate' => $ev['df'] !== '' ? $ev['df'] . $tm($ev['hf']) : ($ev['hf'] !== '' ? $ev['nx'] . $tm($ev['hf']) : null), 'eventStatus' => 'https://schema.org/EventScheduled', 'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
@@ -131,6 +135,9 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 .end{text-align:center;padding:32px 20px}.end h1{font-size:28px}.end p{margin-top:8px;color:var(--muted)}
 .ft{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}.ft img{height:26px;width:auto;vertical-align:middle;margin-right:6px}
 .free{color:var(--ok);font-weight:700}
+.dif{margin-top:16px;background:linear-gradient(135deg,var(--deep),var(--p));color:#fff;border-radius:24px;padding:20px}.dif h2{margin:0;color:#fff}.dif p{margin-top:4px;font-size:15px;opacity:.92}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}@media(min-width:620px){.dg{grid-template-columns:repeat(4,1fr)}}.dg .btn{width:100%}.dif .btn.pri{background:var(--y);border-color:var(--y);color:var(--night)}.btn.fb{background:#1877F2;border-color:#1877F2;color:#fff}
+.dif .tip{font-size:13.5px;margin-top:12px}
 .rev{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:var(--y);color:var(--night);font:700 13px/1.2 system-ui,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none}
 </style>
 </head>
@@ -155,16 +162,32 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 <?php if ($ev['desc'] !== ''): ?><p class="ds"><?= $e($ev['desc']) ?></p><?php endif; ?>
 <div class="act">
 <?php if ($waU): ?><a class="btn wa" href="<?= $e($waU) ?>" target="_blank" rel="noopener">Más información por WhatsApp</a><?php endif; ?>
-<a class="btn" id="shb" href="<?= $e('https://wa.me/?text=' . rawurlencode($shareTxt)) ?>" target="_blank" rel="noopener" data-t="<?= $e($ev['t']) ?>" data-u="<?= $e($self) ?>">Compartir</a>
 <?php if ($ev['url'] !== ''): ?><a class="btn" href="<?= $e($ev['url']) ?>" target="_blank" rel="noopener nofollow">Inscripción / más información</a><?php endif; ?>
 </div>
 </div></article>
+<section class="dif" id="dif" aria-labelledby="difh" data-id="<?= $e($ev['src'] === 'c' ? strtolower($ev['id']) : '') ?>">
+<h2 id="difh">Difundí este evento</h2>
+<p>Compartilo con tus contactos y grupos. El enlace muestra el cartel, la fecha y el lugar.</p>
+<div class="dg">
+<button class="btn pri" type="button" id="shb" data-t="<?= $e($ev['t']) ?>" data-x="<?= $e($shareTxt) ?>" data-u="<?= $e($shU) ?>" hidden>Compartir</button>
+<a class="btn wa" id="shw" href="<?= $e('https://wa.me/?text=' . rawurlencode($shareTxt)) ?>" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn fb" id="shf" href="<?= $e($fbU) ?>" target="_blank" rel="noopener">Facebook</a>
+<button class="btn" type="button" id="shc" data-u="<?= $e($shU) ?>">Copiar enlace</button>
+</div>
+<p class="tip" id="shm" role="status" aria-live="polite">Para Instagram: copiá el enlace y pegalo con el sticker de enlace en tus historias.</p>
+</section>
 <?php if ($more): ?><h2>Otros eventos en Santa Rita</h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
 <?php endif; ?>
 <div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26">Publicado en Conecta Santa Rita, parte de la <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>">Guía de Santa Rita</a>.</span><a class="btn pri" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div>
 </main>
 <?php if ($REV): ?><div class="rev">Versión de revisión · todavía no publicada</div><?php endif; ?>
 <script>
-(function(){var b=document.getElementById('shb');if(!b||!navigator.share)return;b.addEventListener('click',function(ev){ev.preventDefault();navigator.share({title:b.dataset.t,url:b.dataset.u}).catch(function(){})})})();
+(function(){var d=document.getElementById('dif');if(!d)return;var id=d.dataset.id,m=document.getElementById('shm'),b=document.getElementById('shb'),c=document.getElementById('shc');
+var hit=function(){try{if(!id||navigator.webdriver||<?= $REV ? 'true' : 'false' ?>)return;var u='https://araujotechsistemas.com/sitio/guia_hit.php?t=x&id='+encodeURIComponent('s-'+id);if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}};
+['shw','shf'].forEach(function(k){document.getElementById(k).addEventListener('click',hit)});
+if(navigator.share){b.hidden=false;b.addEventListener('click',function(){hit();navigator.share({title:b.dataset.t,text:b.dataset.x.replace(/\n\nMás información: \S+$/,''),url:b.dataset.u}).catch(function(){})})}
+c.addEventListener('click',function(){var u=c.dataset.u,ok=function(){c.textContent='¡Enlace copiado!';m.textContent='Listo: pegalo donde quieras (WhatsApp, Instagram, Facebook).';hit();setTimeout(function(){c.textContent='Copiar enlace'},2500)};
+ var fb=function(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();if(r)ok();else m.textContent=u};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,fb);else fb()})})();
 </script>
 </body></html>
