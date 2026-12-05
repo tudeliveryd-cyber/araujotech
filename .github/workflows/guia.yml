@@ -92,6 +92,7 @@ jobs:
           s=s.replace('</body>',bar+'</body>',1)
           s=s.replace('href="/guia/farmacia/"','href="/revision/farmacia/"')
           s=s.replace('href="/guia/conecta/"','href="/revision/conecta/"')
+          s=s.replace('href="/guia/paraguai-da-gente/"','href="/revision/paraguai-da-gente/"') # 05/12: link do rodapé
           open(sys.argv[2],'w',encoding='utf8').write(s)
           # página da Farmacia online (aviso "muy pronto") também na revisão
           import os

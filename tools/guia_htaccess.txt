@@ -38,6 +38,9 @@ RewriteRule ^conecta/eventos/([a-z0-9-]{3,90})/?$ /guia/evento.php?id=$1 [L,QSA]
 # 05/12 (Eventos, etapa 5): Agenda de Santa Rita (/conecta/agenda)
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^conecta/agenda/?$ /guia/agenda.php [L,QSA]
+# 05/12: endereço com "y" (como escrito no pedido) leva para a página do parceiro
+RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
+RewriteRule ^(guia/)?paraguay-da-gente/?$ /paraguai-da-gente/ [R=301,L]
 # 04/12: páginas por busca comum para o Google (/santa-rita/pizzerias, /santa-rita/farmacias...)
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^santa-rita/?$ /guia/busca.php [L,QSA]
