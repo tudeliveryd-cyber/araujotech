@@ -329,7 +329,7 @@ const { sec, check } = L;
       let gotDl = false; ip.on('download', () => { gotDl = true; });
       await ip.click('#cdl'); await ip.waitForTimeout(600);
       const iv = await ip.evaluate(() => ({ v: !document.getElementById('csv').hidden, s: document.getElementById('csi').src.slice(0, 22), t: document.getElementById('csv').innerText }));
-      check(iv.v && iv.s === 'data:image/png;base64,' && /Guardar en Fotos/.test(iv.t) && !gotDl && ie.length === 0, 'iPhone: Descargar mostra o cartaz para salvar com o dedo (Guardar en Fotos)', JSON.stringify(iv) + ie.join(' | '));
+      check(iv.v && iv.s === 'data:image/png;base64,' && /Guardar en Fotos|Salvar imagem/.test(iv.t) && !gotDl && ie.length === 0, 'iPhone: Descargar mostra o cartaz para salvar com o dedo (Guardar en Fotos)', JSON.stringify(iv) + ie.join(' | '));
       await ip.click('#csx'); await ip.waitForTimeout(200); await ip.click('#cdx'); await ip.waitForTimeout(200); await ip.click('#gco'); await ip.waitForTimeout(1500);
       const io = await ip.evaluate(() => ({ v: !document.getElementById('csv').hidden, s: document.getElementById('csi').src, ok: document.getElementById('csi').naturalWidth > 0 }));
       check(io.v && /conecta\.php\?.*&cv=1$/.test(io.s) && io.ok, 'iPhone: Descargar el cartel original também mostra a imagem para salvar', JSON.stringify(io));

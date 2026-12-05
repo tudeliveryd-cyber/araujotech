@@ -266,7 +266,7 @@ form.f{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:
 <script>
 (function(){
 var WA='595982086171',h=document.documentElement;
-var L='es';try{if(localStorage.getItem('at_lang')==='pt')L='pt'}catch(e){}
+var L='es';try{if((function(){var v;try{v=localStorage.getItem('at_lang')}catch(e){}return v==='es'||v==='pt'?v:(/^pt/i.test(navigator.language||'')?'pt':'es')})()==='pt')L='pt'}catch(e){}
 var MSG={es:{ord:'¡Hola Tu Delivery! Quiero hacer un pedido.',tar:'¡Hola Tu Delivery! ¿Cuánto cuesta el envío a mi barrio?',neg:'¡Hola Tu Delivery! Tengo un negocio y quiero trabajar con ustedes.',ttl:'Tu Delivery · Delivery en Santa Rita, de confianza | Guía de Santa Rita'},
  pt:{ord:'Olá Tu Delivery! Quero fazer um pedido.',tar:'Olá Tu Delivery! Quanto custa a entrega para o meu bairro?',neg:'Olá Tu Delivery! Tenho um negócio e quero trabalhar com vocês.',ttl:'Tu Delivery · Delivery em Santa Rita, de confiança | Guia de Santa Rita'}};
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}

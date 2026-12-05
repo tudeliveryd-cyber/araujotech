@@ -87,8 +87,15 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 </main>
 <footer id="gft"></footer><script src="/guia/rodape.js" defer></script>
 <script>/* quem escolheu português vê os textos fixos da página em português */
-(function(){try{if(localStorage.getItem('at_lang')!=='pt')return}catch(e){return}document.documentElement.lang='pt';
+(function(){try{if((function(){var v;try{v=localStorage.getItem('at_lang')}catch(e){}return v==='es'||v==='pt'?v:(/^pt/i.test(navigator.language||'')?'pt':'es')})()!=='pt')return}catch(e){return}document.documentElement.lang='pt';
 var U={'Volver a la Guía':'Voltar ao Guia','Ver todo en la Guía de Santa Rita':'Ver tudo no Guia de Santa Rita','Otros rubros en Santa Rita':'Outros ramos em Santa Rita','Elegí un rubro':'Escolha um ramo','Escribinos por WhatsApp':'Fale com a gente no WhatsApp','planes de la Guía':'planos do Guia'};
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){var k=n.nodeValue.trim();if(U[k])n.nodeValue=n.nodeValue.replace(k,U[k])});
 var h=document.querySelector('h1'),s=document.querySelector('.sub');if(h&&s){var t=h.textContent;h.textContent=s.textContent;s.textContent=t}})();</script>
+<script>/* 05/12: botão ES/PT (a página abre no idioma do celular ou no escolhido antes) */
+(function(){var L;try{L=localStorage.getItem('at_lang')}catch(e){}if(L!=='es'&&L!=='pt')L=/^pt/i.test(navigator.language||'')?'pt':'es';
+var d=document.createElement('div');d.className='lgfx';d.setAttribute('role','group');d.setAttribute('aria-label','Idioma');
+d.innerHTML='<button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button>';
+var st=document.createElement('style');st.textContent='.lgfx{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9998;display:inline-flex;border-radius:999px;overflow:hidden;background:#fff;box-shadow:0 6px 18px -6px rgba(34,7,63,.45);border:1px solid #E7DDF3}.lgfx button{font:700 13px/1 system-ui,sans-serif;border:0;background:none;color:#5F566B;padding:9px 12px;cursor:pointer}.lgfx button[aria-pressed=true]{background:#4A0A80;color:#fff}@media print{.lgfx{display:none}}';
+document.head.appendChild(st);[].forEach.call(d.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===L?'true':'false');b.addEventListener('click',function(){var l=b.getAttribute('data-l');if(l===L)return;try{localStorage.setItem('at_lang',l)}catch(e){}location.reload()})});
+document.body.appendChild(d)})();</script>
 </body></html>

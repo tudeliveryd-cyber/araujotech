@@ -28,11 +28,11 @@ if ($ev) {
   $endD = $ev['df'] !== '' ? $ev['df'] : $ev['nx'];
   $calU = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' . rawurlencode($ev['t']) . '&dates=' . ($ev['h'] !== '' ? $gt($ev['nx'], $ev['h']) . '/' . ($ev['hf'] !== '' ? $gt($endD, $ev['hf']) : $gt($endD, $ev['h'], 2)) : str_replace('-', '', $ev['nx']) . '/' . (new DateTime($endD . ' +1 day'))->format('Ymd'))
     . '&location=' . rawurlencode($mapQ !== '' ? $mapQ . ', Santa Rita' : 'Santa Rita') . '&details=' . rawurlencode(mb_substr($ev['desc'], 0, 300) . "\n\n" . $self);
-  $waU = $ev['wa'] !== '' ? 'https://wa.me/' . $wa($ev['wa']) . '?text=' . rawurlencode('Hola, vi el evento "' . $ev['t'] . '" en Conecta Santa Rita y quiero más información.') : '';
+  $waU = $ev['wa'] !== '' ? 'https://wa.me/' . $wa($ev['wa']) . '?text=' . rawurlencode($tx('Hola, vi el evento "', 'Olá, vi o evento "') . $ev['t'] . $tx('" en Conecta Santa Rita y quiero más información.', '" no Conecta Santa Rita e quero mais informações.')) : '';
   // 05/12 (Eventos, etapa 3): "Difundí este evento". Na prévia o link compartilhado é o da prévia, para dar para testar.
   $shU = $REV ? 'https://guiadesantarita.com/revision/evento.php?id=' . rawurlencode($ev['sl']) : $self;
   $shareTxt = '📅 *' . $ev['t'] . "*\n🗓 " . $w1 . ($hh !== '' ? ' · ' . $hh : '') . ($w2 !== '' ? "\n🔁 " . $w2 : '') . ($ev['local'] !== '' || $ev['end'] !== '' ? "\n📍 " . trim($ev['local'] . ($ev['local'] !== '' && $ev['end'] !== '' ? ', ' : '') . $ev['end']) : '')
-    . ($ent !== '' ? "\n🎟 " . ($ev['ef'] === 'gra' ? 'Entrada gratuita' : 'Entrada: ' . ($ev['val'] ?: 'paga')) : '') . ($ev['org'] !== '' ? "\n👥 Organiza: " . $ev['org'] : '') . "\n\nMás información: " . $shU;
+    . ($ent !== '' ? "\n🎟 " . ($ev['ef'] === 'gra' ? 'Entrada gratuita' : 'Entrada: ' . ($ev['val'] ?: 'paga')) : '') . ($ev['org'] !== '' ? "\n👥 " . $tx('Organiza', 'Organização') . ': ' . $ev['org'] : '') . "\n\n" . $tx('Más información', 'Mais informações') . ': ' . $shU;
   $fbU = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($shU);
   // 05/12 (Eventos, etapa 4): dados do gerador de cartaz (canvas no navegador, sem IA). As fotos vêm com &cv=1 para pedir a versão com CORS.
   $dd = new DateTime($ev['nx'] . ' 12:00:00');
@@ -46,21 +46,21 @@ if ($ev) {
     'location' => ['@type' => 'Place', 'name' => $ev['local'] ?: 'Santa Rita', 'address' => array_filter(['@type' => 'PostalAddress', 'streetAddress' => $ev['end'] ?: null, 'addressLocality' => 'Santa Rita', 'addressRegion' => 'Alto Paraná', 'addressCountry' => 'PY'])]], function ($v) { return $v !== null; }), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 } else {
   http_response_code(410);
-  $title = 'Este evento ya terminó — Conecta Santa Rita'; $desc = 'Mirá los próximos eventos de Santa Rita en Conecta Santa Rita. Publicar un evento es gratis.'; $self = 'https://guiadesantarita.com/conecta/eventos'; $ld = '';
+  $title = $tx('Este evento ya terminó', 'Este evento já terminou') . ' — Conecta Santa Rita'; $desc = $tx('Mirá los próximos eventos de Santa Rita en Conecta Santa Rita. Publicar un evento es gratis.', 'Veja os próximos eventos de Santa Rita no Conecta Santa Rita. Publicar um evento é grátis.'); $self = 'https://guiadesantarita.com/conecta/eventos'; $ld = '';
 }
 $card = function ($x) use ($e, $evU, $ds, $EK, $hrs) {
   return '<a class="mc" href="' . $e($evU($x['sl'])) . '">' . ($x['ph'] ? '<img src="' . $e('https://araujotechsistemas.com' . $x['ph'][0]) . '" alt="" loading="lazy">' : '<span class="mi">' . $e(mb_strtoupper(mb_substr($ds($x['nx']), 4))) . '</span>')
     . '<span class="mb"><small>' . $e($ds($x['nx']) . ($x['h'] !== '' ? ' · ' . $x['h'] : '')) . '</small><b>' . $e($x['t']) . '</b><small>' . $e(trim(($EK[$x['k']] ?? 'Evento') . ($x['local'] !== '' ? ' · ' . $x['local'] : ''))) . '</small></span></a>';
 };
 ?><!doctype html>
-<html lang="es"><head>
+<html lang="<?= $LG === 'pt' ? 'pt-BR' : 'es' ?>"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= $e($title) ?></title>
 <meta name="description" content="<?= $e($desc) ?>">
 <?php if ($REV || !$ev): ?><meta name="robots" content="noindex"><?php else: ?><link rel="canonical" href="<?= $e($self) ?>"><?php endif; ?>
-<meta property="og:type" content="website"><meta property="og:site_name" content="Conecta Santa Rita"><meta property="og:locale" content="es_PY">
-<meta property="og:title" content="<?= $e($ev ? $ev['t'] . ' · ' . $ds($ev['nx']) : 'Eventos en Santa Rita') ?>"><meta property="og:description" content="<?= $e($desc) ?>">
-<meta property="og:image" content="<?= $e($img) ?>"><?php if ($iw): ?><meta property="og:image:width" content="<?= (int)$iw ?>"><meta property="og:image:height" content="<?= (int)$ih ?>"><?php endif; ?><meta property="og:image:alt" content="<?= $e($ev ? 'Cartel de ' . $ev['t'] : 'Conecta Santa Rita') ?>">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Conecta Santa Rita"><meta property="og:locale" content="<?= $LG === 'pt' ? 'pt_BR' : 'es_PY' ?>">
+<meta property="og:title" content="<?= $e($ev ? $ev['t'] . ' · ' . $ds($ev['nx']) : $tx('Eventos en Santa Rita', 'Eventos em Santa Rita')) ?>"><meta property="og:description" content="<?= $e($desc) ?>">
+<meta property="og:image" content="<?= $e($img) ?>"><?php if ($iw): ?><meta property="og:image:width" content="<?= (int)$iw ?>"><meta property="og:image:height" content="<?= (int)$ih ?>"><?php endif; ?><meta property="og:image:alt" content="<?= $e($ev ? $tx('Cartel de ', 'Cartaz de ') . $ev['t'] : 'Conecta Santa Rita') ?>">
 <meta property="og:url" content="<?= $e($self) ?>"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#3B0A6B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,65 +105,67 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 .cb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cb .btn{width:100%}.cb .btn[hidden]{display:none}
 .tip2{font-size:13px;color:var(--muted);margin-top:10px;word-break:break-word}
 .rev{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:var(--y);color:var(--night);font:700 13px/1.2 system-ui,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none}
+<?= $lgCss ?>
 </style>
+<?= $lgJs() ?>
 </head>
 <body>
-<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($cxHome) ?>">← Ver todos los eventos</a><span class="sp"></span><a href="<?= $e($REV ? '/revision/conecta/' : ($GH ? $host . '/conecta/' : $host . '/conecta/')) ?>" aria-label="Conecta Santa Rita"><img class="lg" src="/img/guia/conecta-logo.webp" alt="Conecta Santa Rita" height="34"></a></div></header>
+<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($cxHome) ?>">← <?= $e($tx('Ver todos los eventos', 'Ver todos os eventos')) ?></a><span class="sp"></span><?= $lgSw() ?><a href="<?= $e($REV ? '/revision/conecta/' : ($GH ? $host . '/conecta/' : $host . '/conecta/')) ?>" aria-label="Conecta Santa Rita"><img class="lg" src="/img/guia/conecta-logo.webp" alt="Conecta Santa Rita" height="34"></a></div></header>
 <main>
 <?php if (!$ev): ?>
-<div class="box end"><h1>Este evento ya terminó</h1><p>Pasó la fecha o quien lo publicó lo retiró. Mirá lo que viene en Santa Rita.</p><div class="act" style="justify-content:center"><a class="btn pri" href="<?= $e($cxHome) ?>">Ver la agenda de eventos</a><a class="btn" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div></div>
-<?php if ($more): ?><h2>Próximos eventos</h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
+<div class="box end"><h1><?= $e($tx('Este evento ya terminó', 'Este evento já terminou')) ?></h1><p><?= $e($tx('Pasó la fecha o quien lo publicó lo retiró. Mirá lo que viene en Santa Rita.', 'A data passou ou quem publicou retirou. Veja o que vem por aí em Santa Rita.')) ?></p><div class="act" style="justify-content:center"><a class="btn pri" href="<?= $e($cxHome) ?>"><?= $e($tx('Ver la agenda de eventos', 'Ver a agenda de eventos')) ?></a><a class="btn" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div></div>
+<?php if ($more): ?><h2><?= $e($tx('Próximos eventos', 'Próximos eventos')) ?></h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
 <?php else: ?>
 <article class="box">
-<?php if ($ev['ph']): ?><div class="cv"><img src="<?= $e('https://araujotechsistemas.com' . $ev['ph'][0]) ?>" alt="Cartel de <?= $e($ev['t']) ?>"></div><?php endif; ?>
+<?php if ($ev['ph']): ?><div class="cv"><img src="<?= $e('https://araujotechsistemas.com' . $ev['ph'][0]) ?>" alt="<?= $e($tx('Cartel de ', 'Cartaz de ')) ?><?= $e($ev['t']) ?>"></div><?php endif; ?>
 <div class="in">
-<div class="chips"><span class="chip"><?= $e($EK[$ev['k']] ?? 'Evento') ?></span><?php if ($ev['ef'] === 'gra'): ?><span class="chip free">Entrada gratuita</span><?php endif; ?><?php if ($ev['top']): ?><span class="chip top">★ Destacado</span><?php endif; ?></div>
+<div class="chips"><span class="chip"><?= $e($EK[$ev['k']] ?? 'Evento') ?></span><?php if ($ev['ef'] === 'gra'): ?><span class="chip free">Entrada gratuita</span><?php endif; ?><?php if ($ev['top']): ?><span class="chip top">★ <?= $e($tx('Destacado', 'Destaque')) ?></span><?php endif; ?></div>
 <h1><?= $e($ev['t']) ?></h1>
-<?php if ($ev['org'] !== ''): ?><div class="org"><?php if ($ev['lg'] !== ''): ?><img src="<?= $e('https://araujotechsistemas.com' . $ev['lg']) ?>" alt="Logo de <?= $e($ev['org']) ?>" width="46" height="46"><?php endif; ?><span><small>Organiza</small><b><?= $e($ev['org']) ?></b></span></div><?php endif; ?>
+<?php if ($ev['org'] !== ''): ?><div class="org"><?php if ($ev['lg'] !== ''): ?><img src="<?= $e('https://araujotechsistemas.com' . $ev['lg']) ?>" alt="Logo de <?= $e($ev['org']) ?>" width="46" height="46"><?php endif; ?><span><small><?= $e($tx('Organiza', 'Organização')) ?></small><b><?= $e($ev['org']) ?></b></span></div><?php endif; ?>
 <div class="when">
-<div class="wb"><small>Cuándo</small><b><?= $e($w1) ?></b><?php if ($hh !== ''): ?><p><?= $e($hh) ?></p><?php endif; ?><?php if ($w2 !== ''): ?><p><?= $e($w2) ?></p><?php endif; ?><a href="<?= $e($calU) ?>" target="_blank" rel="noopener">Agregar a mi calendario</a></div>
-<?php if ($ev['local'] !== '' || $ev['end'] !== ''): ?><div class="wb"><small>Dónde</small><b><?= $e($ev['local'] ?: $ev['end']) ?></b><?php if ($ev['end'] !== '' && $ev['local'] !== ''): ?><p><?= $e($ev['end']) ?></p><?php endif; ?><?php if ($ev['z'] !== ''): ?><p>Barrio <?= $e($ev['z']) ?></p><?php endif; ?><?php if ($mapU): ?><a href="<?= $e($mapU) ?>" target="_blank" rel="noopener">Cómo llegar</a><?php endif; ?></div><?php endif; ?>
+<div class="wb"><small><?= $e($tx('Cuándo', 'Quando')) ?></small><b><?= $e($w1) ?></b><?php if ($hh !== ''): ?><p><?= $e($hh) ?></p><?php endif; ?><?php if ($w2 !== ''): ?><p><?= $e($w2) ?></p><?php endif; ?><a href="<?= $e($calU) ?>" target="_blank" rel="noopener"><?= $e($tx('Agregar a mi calendario', 'Adicionar ao meu calendário')) ?></a></div>
+<?php if ($ev['local'] !== '' || $ev['end'] !== ''): ?><div class="wb"><small><?= $e($tx('Dónde', 'Onde')) ?></small><b><?= $e($ev['local'] ?: $ev['end']) ?></b><?php if ($ev['end'] !== '' && $ev['local'] !== ''): ?><p><?= $e($ev['end']) ?></p><?php endif; ?><?php if ($ev['z'] !== ''): ?><p><?= preg_match('/^(barrio|bairro)\b/iu', $ev['z']) ? '' : $e($tx('Barrio', 'Bairro')) . ' ' ?><?= $e($ev['z']) ?></p><?php endif; ?><?php if ($mapU): ?><a href="<?= $e($mapU) ?>" target="_blank" rel="noopener"><?= $e($tx('Cómo llegar', 'Como chegar')) ?></a><?php endif; ?></div><?php endif; ?>
 <?php if ($ent !== ''): ?><div class="wb"><small>Entrada</small><b<?= $ev['ef'] === 'gra' ? ' class="free"' : '' ?>><?= $e($ev['ef'] === 'gra' ? 'Gratuita' : ($ev['val'] ?: 'Paga')) ?></b></div><?php endif; ?>
 </div>
 <?php if ($ev['desc'] !== ''): ?><p class="ds"><?= $e($ev['desc']) ?></p><?php endif; ?>
 <div class="act">
-<?php if ($waU): ?><a class="btn wa" href="<?= $e($waU) ?>" target="_blank" rel="noopener">Más información por WhatsApp</a><?php endif; ?>
-<?php if ($ev['url'] !== ''): ?><a class="btn" href="<?= $e($ev['url']) ?>" target="_blank" rel="noopener nofollow">Inscripción / más información</a><?php endif; ?>
+<?php if ($waU): ?><a class="btn wa" href="<?= $e($waU) ?>" target="_blank" rel="noopener"><?= $e($tx('Más información por WhatsApp', 'Mais informações pelo WhatsApp')) ?></a><?php endif; ?>
+<?php if ($ev['url'] !== ''): ?><a class="btn" href="<?= $e($ev['url']) ?>" target="_blank" rel="noopener nofollow"><?= $e($tx('Inscripción / más información', 'Inscrição / mais informações')) ?></a><?php endif; ?>
 </div>
 </div></article>
 <section class="dif" id="dif" aria-labelledby="difh" data-id="<?= $e($ev['src'] === 'c' ? strtolower($ev['id']) : '') ?>">
-<h2 id="difh">Difundí este evento</h2>
-<p>Compartilo con tus contactos y grupos. El enlace muestra el cartel, la fecha y el lugar.</p>
+<h2 id="difh"><?= $e($tx('Difundí este evento', 'Divulgue este evento')) ?></h2>
+<p><?= $e($tx('Compartilo con tus contactos y grupos. El enlace muestra el cartel, la fecha y el lugar.', 'Compartilhe com seus contatos e grupos. O link mostra o cartaz, a data e o local.')) ?></p>
 <div class="dg">
-<button class="btn pri" type="button" id="shb" data-t="<?= $e($ev['t']) ?>" data-x="<?= $e($shareTxt) ?>" data-u="<?= $e($shU) ?>" hidden>Compartir</button>
+<button class="btn pri" type="button" id="shb" data-t="<?= $e($ev['t']) ?>" data-x="<?= $e($shareTxt) ?>" data-u="<?= $e($shU) ?>" hidden><?= $e($tx('Compartir', 'Compartilhar')) ?></button>
 <a class="btn wa" id="shw" href="<?= $e('https://wa.me/?text=' . rawurlencode($shareTxt)) ?>" target="_blank" rel="noopener">WhatsApp</a>
 <a class="btn fb" id="shf" href="<?= $e($fbU) ?>" target="_blank" rel="noopener">Facebook</a>
-<button class="btn" type="button" id="shc" data-u="<?= $e($shU) ?>">Copiar enlace</button>
+<button class="btn" type="button" id="shc" data-u="<?= $e($shU) ?>"><?= $e($tx('Copiar enlace', 'Copiar link')) ?></button>
 </div>
-<p class="tip" id="shm" role="status" aria-live="polite">Para Instagram: copiá el enlace y pegalo con el sticker de enlace en tus historias.</p>
-<button class="btn gc" type="button" id="gcb">🎨 Generar cartel para divulgar</button>
-<?php if ($ev['ph']): ?><a class="btn gc2" id="gco" href="<?= $e('https://araujotechsistemas.com' . $ev['ph'][0]) ?>" target="_blank" rel="noopener" download="cartel-<?= $e(cx_slug($ev['t'])) ?>.jpg">⬇ Descargar el cartel original</a><?php endif; ?>
+<p class="tip" id="shm" role="status" aria-live="polite"><?= $e($tx('Para Instagram: copiá el enlace y pegalo con el sticker de enlace en tus historias.', 'Para o Instagram: copie o link e cole com o adesivo de link nos seus stories.')) ?></p>
+<button class="btn gc" type="button" id="gcb">🎨 <?= $e($tx('Generar cartel para divulgar', 'Gerar cartaz para divulgar')) ?></button>
+<?php if ($ev['ph']): ?><a class="btn gc2" id="gco" href="<?= $e('https://araujotechsistemas.com' . $ev['ph'][0]) ?>" target="_blank" rel="noopener" download="cartel-<?= $e(cx_slug($ev['t'])) ?>.jpg">⬇ <?= $e($tx('Descargar el cartel original', 'Baixar o cartaz original')) ?></a><?php endif; ?>
 </section>
 <dialog class="cdlg" id="cdlg" aria-labelledby="cdh">
-<div class="ch"><h2 id="cdh">Cartel para divulgar</h2><button class="btn" type="button" id="cdx" aria-label="Cerrar">✕</button></div>
-<div class="cf" role="tablist" aria-label="Formato"><button type="button" role="tab" data-f="s" aria-selected="true">Historias<small>1080 × 1920</small></button><button type="button" role="tab" data-f="p" aria-selected="false">Feed<small>1080 × 1350</small></button><button type="button" role="tab" data-f="q" aria-selected="false">WhatsApp<small>1080 × 1080</small></button></div>
-<div class="cp"><canvas id="cvs" width="1080" height="1920" aria-label="Vista previa del cartel"></canvas></div>
-<div class="cb"><a class="btn pri" id="cdl" href="#" download>Descargar</a><button class="btn wa" type="button" id="csh" hidden>Compartir imagen</button></div>
-<div class="csv" id="csv" hidden><p><b>Mantené el dedo sobre la imagen</b> y tocá «Guardar en Fotos». / <i>Segure o dedo na imagem e toque em «Salvar imagem».</i></p><img id="csi" alt="Cartel para guardar"><button class="btn pri" type="button" id="csx">Listo</button></div>
-<p class="tip2" id="cmsg" role="status" aria-live="polite">Hecho con los datos del evento. En Instagram, agregá el sticker de enlace con: <b><?= $e(preg_replace('#^https://#', '', $shU)) ?></b></p>
+<div class="ch"><h2 id="cdh"><?= $e($tx('Cartel para divulgar', 'Cartaz para divulgar')) ?></h2><button class="btn" type="button" id="cdx" aria-label="<?= $e($tx('Cerrar', 'Fechar')) ?>">✕</button></div>
+<div class="cf" role="tablist" aria-label="Formato"><button type="button" role="tab" data-f="s" aria-selected="true"><?= $e($tx('Historias', 'Stories')) ?><small>1080 × 1920</small></button><button type="button" role="tab" data-f="p" aria-selected="false">Feed<small>1080 × 1350</small></button><button type="button" role="tab" data-f="q" aria-selected="false">WhatsApp<small>1080 × 1080</small></button></div>
+<div class="cp"><canvas id="cvs" width="1080" height="1920" aria-label="<?= $e($tx('Vista previa del cartel', 'Prévia do cartaz')) ?>"></canvas></div>
+<div class="cb"><a class="btn pri" id="cdl" href="#" download><?= $e($tx('Descargar', 'Baixar')) ?></a><button class="btn wa" type="button" id="csh" hidden><?= $e($tx('Compartir imagen', 'Compartilhar imagem')) ?></button></div>
+<div class="csv" id="csv" hidden><p><?= $tx('<b>Mantené el dedo sobre la imagen</b> y tocá «Guardar en Fotos».', '<b>Segure o dedo na imagem</b> e toque em «Salvar imagem».') ?></p><img id="csi" alt="<?= $e($tx('Cartel para guardar', 'Cartaz para salvar')) ?>"><button class="btn pri" type="button" id="csx"><?= $e($tx('Listo', 'Pronto')) ?></button></div>
+<p class="tip2" id="cmsg" role="status" aria-live="polite"><?= $e($tx('Hecho con los datos del evento. En Instagram, agregá el sticker de enlace con:', 'Feito com os dados do evento. No Instagram, adicione o adesivo de link com:')) ?> <b><?= $e(preg_replace('#^https://#', '', $shU)) ?></b></p>
 </dialog>
 <script type="application/json" id="cdat"><?= json_encode($cart, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<?php if ($more): ?><h2>Otros eventos en Santa Rita</h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
+<?php if ($more): ?><h2><?= $e($tx('Otros eventos en Santa Rita', 'Outros eventos em Santa Rita')) ?></h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
 <?php endif; ?>
-<div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26">Publicado en Conecta Santa Rita, parte de la <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>">Guía de Santa Rita</a>.</span><a class="btn pri" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div>
+<div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26"><?= $e($tx('Publicado en Conecta Santa Rita, parte de la', 'Publicado no Conecta Santa Rita, parte do')) ?> <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>"><?= $e($tx('Guía de Santa Rita', 'Guia de Santa Rita')) ?></a>.</span><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div>
 </main>
 <?php if ($REV): ?><div class="rev">Versión de revisión · todavía no publicada</div><?php endif; ?>
 <script>
 (function(){var d=document.getElementById('dif');if(!d)return;var id=d.dataset.id,m=document.getElementById('shm'),b=document.getElementById('shb'),c=document.getElementById('shc');
 var hit=function(){try{if(!id||navigator.webdriver||<?= $REV ? 'true' : 'false' ?>)return;var u='https://araujotechsistemas.com/sitio/guia_hit.php?t=x&id='+encodeURIComponent('s-'+id);if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:'POST',keepalive:true,mode:'no-cors'})}catch(e){}};
 ['shw','shf'].forEach(function(k){document.getElementById(k).addEventListener('click',hit)});
-if(navigator.share){b.hidden=false;b.addEventListener('click',function(){hit();navigator.share({title:b.dataset.t,text:b.dataset.x.replace(/\n\nMás información: \S+$/,''),url:b.dataset.u}).catch(function(){})})}
-c.addEventListener('click',function(){var u=c.dataset.u,ok=function(){c.textContent='¡Enlace copiado!';m.textContent='Listo: pegalo donde quieras (WhatsApp, Instagram, Facebook).';hit();setTimeout(function(){c.textContent='Copiar enlace'},2500)};
+if(navigator.share){b.hidden=false;b.addEventListener('click',function(){hit();navigator.share({title:b.dataset.t,text:b.dataset.x.replace(/\n\n(Más información|Mais informações): \S+$/,''),url:b.dataset.u}).catch(function(){})})}
+c.addEventListener('click',function(){var u=c.dataset.u,ok=function(){c.textContent='<?= $tx('¡Enlace copiado!', 'Link copiado!') ?>';m.textContent='<?= $tx('Listo: pegalo donde quieras (WhatsApp, Instagram, Facebook).', 'Pronto: cole onde quiser (WhatsApp, Instagram, Facebook).') ?>';hit();setTimeout(function(){c.textContent='<?= $tx('Copiar enlace', 'Copiar link') ?>'},2500)};
  var fb=function(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();if(r)ok();else m.textContent=u};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,fb);else fb()})})();
 (function(){var D=document.getElementById('cdat'),g=document.getElementById('gcb'),dl=document.getElementById('cdlg');if(!D||!g||!dl)return;var d=JSON.parse(D.textContent),cv=document.getElementById('cvs'),c=cv.getContext('2d'),F='s',I={},busy=0;
@@ -182,7 +184,7 @@ function plan(W,H,ratio,ts,is,side){var pad=72,bandH=F==='q'?156:Math.round(H*0.
 function draw(){var W=SZ[F][0],H=SZ[F][1];cv.width=W;cv.height=H;var gr=c.createLinearGradient(0,0,W,H);gr.addColorStop(0,NI);gr.addColorStop(.55,DP);gr.addColorStop(1,P);c.fillStyle=gr;c.fillRect(0,0,W,H);
  c.globalAlpha=.08;c.fillStyle='#fff';c.beginPath();c.arc(W*.92,H*.06,W*.32,0,7);c.fill();c.beginPath();c.arc(W*.04,H*.6,W*.22,0,7);c.fill();c.globalAlpha=1;
  var R={s:.5,p:.44,q:.38}[F],L=null,T0=F==='q'?72:88,fit=function(tmin,rmin){for(var ts=T0;ts>=tmin&&!L;ts-=4){for(var r=R;r>=rmin-1e-9&&!L;r-=.04){var t=plan(W,H,r,ts,Math.max(28,Math.round(ts*.48)));if(t.h<=t.avail)L=t}}};if(F==='q'&&I.ph){for(var ts2=64;ts2>=36&&!L;ts2-=4){var t2=plan(W,H,0,ts2,Math.max(26,Math.round(ts2*.5)),true);if(t2.h<=t2.avail)L=t2}if(!L)L=plan(W,H,0,36,26,true)}else{fit(F==='q'?60:68,F==='q'?.3:.34);if(!L)fit(44,.2)}if(!L)L=plan(W,H,.2,44,28);
- var x=L.pad,y=64;c.textBaseline='alphabetic';c.fillStyle=Y;c.font='900 40px '+HD;c.fillText('AGENDA DE SANTA RITA',x,y+38);c.fillStyle='rgba(255,255,255,.85)';c.font='500 28px '+TX;c.fillText('Una área de Conecta Santa Rita',x,y+76);
+ var x=L.pad,y=64;c.textBaseline='alphabetic';c.fillStyle=Y;c.font='900 40px '+HD;c.fillText('AGENDA DE SANTA RITA',x,y+38);c.fillStyle='rgba(255,255,255,.85)';c.font='500 28px '+TX;c.fillText('<?= $tx('Una área de Conecta Santa Rita', 'Uma área do Conecta Santa Rita') ?>',x,y+76);
  y=L.top+(L.ph?0:Math.max(0,Math.round((L.avail-L.h)/2)));if(L.side){var sh2=L.avail+20;rr(x,L.top,L.imgW,sh2,30);c.save();c.clip();c.fillStyle='#F3ECFB';c.fillRect(x,L.top,L.imgW,sh2);if('filter' in c){c.filter='blur(24px) brightness(.75)';cover(I.ph,x-40,L.top-40,L.imgW+80,sh2+80);c.filter='none'}else{cover(I.ph,x,L.top,L.imgW,sh2);c.fillStyle='rgba(34,7,63,.55)';c.fillRect(x,L.top,L.imgW,sh2)}contain(I.ph,x,L.top,L.imgW,sh2);c.restore();x+=L.imgW+36}if(L.ph){rr(x,y,L.mw,L.ph,36);c.save();c.clip();c.fillStyle='#F3ECFB';c.fillRect(x,y,L.mw,L.ph);if('filter' in c){c.filter='blur(28px) brightness(.75)';cover(I.ph,x-40,y-40,L.mw+80,L.ph+80);c.filter='none'}else{cover(I.ph,x,y,L.mw,L.ph);c.fillStyle='rgba(34,7,63,.55)';c.fillRect(x,y,L.mw,L.ph)}contain(I.ph,x,y,L.mw,L.ph);c.restore();y+=L.ph+44}
  if(L.tile){var tw=L.tile,k=tw/200;rr(x,y,tw,tw,28*k);c.fillStyle=Y;c.fill();c.fillStyle=NI;c.textAlign='center';c.font='900 '+Math.round(40*k)+'px '+HD;c.fillText(d.dw,x+tw/2,y+58*k);c.font='900 '+Math.round(92*k)+'px '+HD;c.fillText(d.dn,x+tw/2,y+150*k);c.font='900 '+Math.round(36*k)+'px '+HD;c.fillText(d.dm,x+tw/2,y+188*k);c.textAlign='left';y+=L.tile+36}
  c.font='800 30px '+TX;var kw=c.measureText(d.k.toUpperCase()).width+44;rr(x,y,kw,60,30);c.fillStyle=Y;c.fill();c.fillStyle=NI;c.fillText(d.k.toUpperCase(),x+22,y+41);
@@ -190,10 +192,10 @@ function draw(){var W=SZ[F][0],H=SZ[F][1];cv.width=W;cv.height=H;var gr=c.create
  y+=60+24;c.fillStyle='#fff';c.font='900 '+L.ts+'px '+HD;L.tl.forEach(function(l){y+=L.ts;c.fillText(l,x,y);y+=L.ts*.06});y+=24;
  L.it.forEach(function(it){c.font=L.is+'px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.fillText(it[0],x,y+L.is);c.font='700 '+L.is+'px '+TX;it[1].forEach(function(l){y+=L.is*1.25;c.fillText(l,x+L.is*1.6,y-L.is*.25+L.is*.0)});y+=L.is*.45});
  if(d.org){var lh=Math.max(96,L.is*2.3);y+=10;var tx=x;if(I.lg){rr(x,y,lh,lh,22);c.fillStyle='#fff';c.fill();c.save();rr(x+8,y+8,lh-16,lh-16,16);c.clip();contain(I.lg,x+8,y+8,lh-16,lh-16);c.restore();tx=x+lh+22}
-  c.fillStyle='rgba(255,255,255,.75)';c.font='600 '+Math.round(L.is*.72)+'px '+TX;c.fillText('Organiza',tx,y+lh*.42);c.fillStyle='#fff';c.font='800 '+L.is+'px '+TX;c.fillText(wrap(d.org,'800 '+L.is+'px '+TX,x+L.mw-tx,1)[0],tx,y+lh*.42+L.is*1.15)}
+  c.fillStyle='rgba(255,255,255,.75)';c.font='600 '+Math.round(L.is*.72)+'px '+TX;c.fillText('<?= $tx('Organiza', 'Organização') ?>',tx,y+lh*.42);c.fillStyle='#fff';c.font='800 '+L.is+'px '+TX;c.fillText(wrap(d.org,'800 '+L.is+'px '+TX,x+L.mw-tx,1)[0],tx,y+lh*.42+L.is*1.15)}
  var by=H-L.bandH;c.fillStyle=Y;c.fillRect(0,by,W,L.bandH);var mh=L.bandH-36,mwid=0;if(I.mk){mwid=mh*I.mk.naturalWidth/I.mk.naturalHeight;c.drawImage(I.mk,L.pad-10,by+18,mwid,mh)}
- var ux=L.pad+mwid+18,uw=W-ux-L.pad;c.fillStyle=NI;c.font='900 '+34+'px '+HD;var two=c.measureText(d.u).width>uw*1.0&&(c.font='900 26px '+HD,c.measureText(d.u).width>uw);c.font='700 28px '+TX;c.fillText('Más información en',ux,by+L.bandH/2-(two?32:14));var us=34;c.font='900 '+us+'px '+HD;while(c.measureText(d.u).width>uw&&us>26){us--;c.font='900 '+us+'px '+HD}if(c.measureText(d.u).width<=uw)c.fillText(d.u,ux,by+L.bandH/2+us+2);else{var cut=d.u.lastIndexOf('/')+1,u1=d.u.slice(0,cut),u2=d.u.slice(cut);us=30;c.font='900 '+us+'px '+HD;while((c.measureText(u1).width>uw||c.measureText(u2).width>uw)&&us>16){us--;c.font='900 '+us+'px '+HD}c.fillText(u1,ux,by+L.bandH/2+us-16);c.fillText(u2,ux,by+L.bandH/2+us*2-10)}
- var link=document.getElementById('cdl');try{link.href=cv.toDataURL('image/png');link.download='cartel-'+d.f+'-'+{s:'historias',p:'feed',q:'whatsapp'}[F]+'.png';link.removeAttribute('aria-disabled')}catch(e){link.removeAttribute('href');link.setAttribute('aria-disabled','true');document.getElementById('cmsg').textContent='No se pudo preparar la imagen en este navegador.'}}
+ var ux=L.pad+mwid+18,uw=W-ux-L.pad;c.fillStyle=NI;c.font='900 '+34+'px '+HD;var two=c.measureText(d.u).width>uw*1.0&&(c.font='900 26px '+HD,c.measureText(d.u).width>uw);c.font='700 28px '+TX;c.fillText('<?= $tx('Más información en', 'Mais informações em') ?>',ux,by+L.bandH/2-(two?32:14));var us=34;c.font='900 '+us+'px '+HD;while(c.measureText(d.u).width>uw&&us>26){us--;c.font='900 '+us+'px '+HD}if(c.measureText(d.u).width<=uw)c.fillText(d.u,ux,by+L.bandH/2+us+2);else{var cut=d.u.lastIndexOf('/')+1,u1=d.u.slice(0,cut),u2=d.u.slice(cut);us=30;c.font='900 '+us+'px '+HD;while((c.measureText(u1).width>uw||c.measureText(u2).width>uw)&&us>16){us--;c.font='900 '+us+'px '+HD}c.fillText(u1,ux,by+L.bandH/2+us-16);c.fillText(u2,ux,by+L.bandH/2+us*2-10)}
+ var link=document.getElementById('cdl');try{link.href=cv.toDataURL('image/png');link.download='cartel-'+d.f+'-'+{s:'historias',p:'feed',q:'whatsapp'}[F]+'.png';link.removeAttribute('aria-disabled')}catch(e){link.removeAttribute('href');link.setAttribute('aria-disabled','true');document.getElementById('cmsg').textContent='<?= $tx('No se pudo preparar la imagen en este navegador.', 'Não foi possível preparar a imagem neste navegador.') ?>'}}
 function load(){if(busy)return Promise.resolve();busy=1;var fo=document.fonts&&document.fonts.load?Promise.all(['900 60px "Red Hat Display"','700 30px "Red Hat Text"','800 30px "Red Hat Text"','500 28px "Red Hat Text"'].map(function(f){return document.fonts.load(f).catch(function(){})})):Promise.resolve();
  return Promise.all([ld(d.ph),ld(d.lg),ld('/img/guia/conecta-marca.webp'),fo]).then(function(r){I={ph:r[0],lg:r[1],mk:r[2]}})}
 g.addEventListener('click',function(){load().then(draw);if(dl.showModal)dl.showModal();else dl.setAttribute('open','')});
