@@ -97,7 +97,7 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 .dif{margin-top:16px;background:linear-gradient(135deg,var(--deep),var(--p));color:#fff;border-radius:24px;padding:20px}.dif h2{margin:0;color:#fff}.dif p{margin-top:4px;font-size:15px;opacity:.92}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}@media(min-width:620px){.dg{grid-template-columns:repeat(4,1fr)}}.dg .btn{width:100%}.dif .btn.pri{background:var(--y);border-color:var(--y);color:var(--night)}.btn.fb{background:#1877F2;border-color:#1877F2;color:#fff}
 .dif .tip{font-size:13.5px;margin-top:12px}
-.btn.gc{width:100%;margin-top:12px;background:var(--y);border-color:var(--y);color:var(--night);font-size:16px}
+.btn.gc2{width:100%;margin-top:10px;background:transparent;border-color:rgba(255,255,255,.5);color:#fff}.btn.gc{width:100%;margin-top:12px;background:var(--y);border-color:var(--y);color:var(--night);font-size:16px}
 .cdlg{border:0;border-radius:24px;padding:16px;width:min(560px,96vw);max-height:96vh;color:var(--ink)}.cdlg::backdrop{background:rgba(34,7,63,.7)}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:10px}.ch h2{margin:0;font-size:20px}.ch .btn{padding:8px 12px}
 .cf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.cf button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;color:var(--deep)}.cf button small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}.cf button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}.cf button[aria-selected=true] small{color:#fff}
@@ -142,6 +142,7 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 </div>
 <p class="tip" id="shm" role="status" aria-live="polite">Para Instagram: copiá el enlace y pegalo con el sticker de enlace en tus historias.</p>
 <button class="btn gc" type="button" id="gcb">🎨 Generar cartel para divulgar</button>
+<?php if ($ev['ph']): ?><a class="btn gc2" id="gco" href="<?= $e('https://araujotechsistemas.com' . $ev['ph'][0]) ?>" target="_blank" rel="noopener" download="cartel-<?= $e(cx_slug($ev['t'])) ?>.jpg">⬇ Descargar el cartel original</a><?php endif; ?>
 </section>
 <dialog class="cdlg" id="cdlg" aria-labelledby="cdh">
 <div class="ch"><h2 id="cdh">Cartel para divulgar</h2><button class="btn" type="button" id="cdx" aria-label="Cerrar">✕</button></div>
@@ -199,6 +200,7 @@ document.getElementById('cdx').addEventListener('click',function(){dl.close?dl.c
 dl.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){F=b.dataset.f;dl.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});draw()})});
 var sh=document.getElementById('csh');if(navigator.canShare&&window.File){try{if(navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))sh.hidden=false}catch(e){}}
 sh.addEventListener('click',function(){cv.toBlob(function(b){if(!b)return;var f=new File([b],'cartel-'+d.f+'.png',{type:'image/png'});navigator.share({files:[f],title:d.t}).catch(function(){})},'image/png')});
+var go=document.getElementById('gco');if(go)go.addEventListener('click',function(ev){if(!window.fetch||!window.URL)return;ev.preventDefault();fetch(go.href+'&cv=1').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=go.getAttribute('download');document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}).catch(function(){window.open(go.href,'_blank','noopener')})});
 if(location.hash==='#cartel')setTimeout(function(){g.click()},300);
 window.__cartel={draw:function(f){F=f||F;return load().then(draw)},data:d};})();
 </script>

@@ -251,6 +251,27 @@ const { sec, check } = L;
   const sit = L.unfields((await L.fsReq(P, 'GET', 'platform/sitio', 'owner')).json) || {};
   check(!(sit.gev || []).some(v => v.t === 'Feria del Libro'), 'evento novo não vai para a agenda antiga');
   check(ad.errs.length === 0, 'Central sem erros (eventos)', ad.errs.join(' | '));
+  // Eventos, etapa 6: Central edita o evento, muda a validade e vê a prévia antes de aprovar
+  const getP = async id => Object.assign({ _id: id }, L.unfields((await L.fsReq(P, 'GET', 'cpub/' + id, 'owner')).json) || {});
+  const b6 = await getP(ev1._id);
+  if (await ad.locator('.sheet [data-act="close"]').count()) { await ad.click('.sheet [data-act="close"]'); await ad.w(400); }
+  await ad.click('[data-act="cxr"]'); await ad.w(3000); await ad.click('[data-act="cxf"][data-k="eve"]'); await ad.w(800);
+  check(await ad.locator('[data-act="cxfs"]').count() >= 7, 'Central: filtro de eventos por situação (revisão, publicados, não aprovados, pausados, ocultados, vencidos, denunciados)');
+  await ad.click('[data-act="cxfs"][data-k="ok"]'); await ad.w(500);
+  check(await ad.locator('[data-act="cxevedit"][data-k="' + ev1._id + '"]').count() === 1 && await ad.locator('a[href="https://guiadesantarita.com/publicacion/' + ev1._id + '#cartel"]').count() === 1, 'evento publicado: botões Editar, Prévia, Página e Cartaz');
+  await ad.click('[data-act="cxevedit"][data-k="' + ev1._id + '"]'); await ad.w(2000);
+  check(await ad.$eval('#cxe_t', e => e.value) === 'Congreso de Familias 2026' && await ad.$eval('#cxe_qd', e => e.value) === 'var' && await ad.$eval('#cxe_df', e => e.value) === day(5) && await ad.$eval('#cxe_val', e => e.value) === '20.000 Gs' && await ad.locator('.sheet img').count() === 2 && await ad.$eval('#cxe_until', e => e.value) === day(5), 'editar traz tudo de volta: datas, entrada, cartaz, logotipo e validade');
+  await ad.fill('#cxe_d', 'Tres días de charlas y alabanza para toda la familia. Traé tu silla.'); await ad.fill('#cxe_until', day(20)); await ad.click('[data-act="cxevsave"]'); await ad.w(2500);
+  const a6 = await getP(ev1._id);
+  check(/Traé tu silla\.$/.test(a6.d) && a6.x.local === 'Polideportivo Municipal' && a6.until === day(20) && a6.x.lg === '1' && a6.nf === 2 && a6.u === b6.u && a6.st === b6.st && a6.at === b6.at && a6.nm === b6.nm && a6.x.org === 'Iglesia Vida Nueva' && a6.x.df === day(5) && a6.x.val === '20.000 Gs' && Object.keys(a6.x).length <= 12, 'Central salva na mesma publicação: muda descrição e validade, mantém dono, situação, fotos, perfil e datas', JSON.stringify(a6));
+  const cf6 = L.unfields((await L.fsReq(P, 'GET', 'cfoto/' + ev1._id, 'owner')).json) || {};
+  check((cf6.f || []).length === 2, 'fotos do evento continuam lá (não regravadas sem mudança)');
+  await L.fsReq(P, 'PATCH', 'cpub/' + ev2._id + '?updateMask.fieldPaths=st', 'owner', L.fields({ st: 'pend' }));
+  await ad.click('[data-act="cxr"]'); await ad.w(3000); await ad.click('[data-act="cxevpv"][data-k="' + ev2._id + '"]'); await ad.w(1500);
+  const pv = await ad.txt('.sheet');
+  check(/Encuentro de jóvenes/.test(pv) && /Iglesia Vida Nueva/.test(pv) && /Salón parroquial/.test(pv) && /cada semana/.test(pv) && /Gratuita/.test(pv) && await ad.locator('.sheet [data-act="cxok"][data-pv]').count() === 1, 'prévia antes de aprovar: nome, organizador, quando, onde, entrada e botão "Aprobar y publicar"', pv.slice(0, 400));
+  await ad.click('.sheet [data-act="cxok"][data-pv]'); await ad.w(2000);
+  check((await getP(ev2._id)).st === 'ok' && await ad.locator('.sheet[data-k="cxpv"]').count() === 0 && ad.errs.length === 0, 'aprovar pela prévia publica e fecha a prévia, sem erros', ad.errs.join(' | '));
 
   sec('K. Eventos, etapa 2: página de cada evento (/conecta/eventos/<nome>-<código>)');
   await L.fsReq(P, 'PATCH', 'platform/sitio?updateMask.fieldPaths=gev', 'owner', L.fields({ gev: [{ id: 'x1', t: 'Fiesta Patronal', k: 'rel', d: day(8), h: '20:00', l: 'Plaza de la Iglesia', u: '' }, { id: 'x2', t: 'Congreso de Familias 2026', k: 'rel', d: day(3), h: '08:00', l: 'Otro', u: '' }] }));
@@ -282,6 +303,10 @@ const { sec, check } = L;
     await c.click('.cf [data-f="q"]'); await c.w(600); const cq = await cst();
     check(cp1.w === 1080 && cp1.h === 1350 && /feed\.png$/.test(cp1.dl) && cq.w === 1080 && cq.h === 1080 && /whatsapp\.png$/.test(cq.dl) && cq.png, 'cartaz: formatos Feed 1080 × 1350 e WhatsApp 1080 × 1080', JSON.stringify([cp1, cq]));
     check(/sticker de enlace/.test(await c.txt('#cdlg')) && c.errs.length === 0, 'cartaz sem erros e com a dica do link para o Instagram', c.errs.join(' | '));
+    await c.click('#cdx'); await c.w(300);
+    const [dlo] = await Promise.all([c.waitForEvent('download', { timeout: 8000 }).catch(() => null), c.click('#gco')]);
+    check(dlo && dlo.suggestedFilename() === 'cartel-congreso-de-familias-2026.jpg', 'quem já tem a arte pronta baixa o cartaz original', dlo && dlo.suggestedFilename());
+    await c.click('#gcb'); await c.w(1500);
     if (process.env.CX_SHOT) for (const f of ['s', 'p', 'q']) { await c.click('.cf [data-f="' + f + '"]'); await c.w(500); fs.writeFileSync(process.env.CX_SHOT + '/cartel-' + f + '.png', Buffer.from((await c.$eval('#cdl', a => a.href)).split(',')[1], 'base64')); }
     const g2 = await get('/guia/evento.php?id=' + k2.sl); await c.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k2.sl); await c.w(1500); await c.click('#gcb'); await c.w(2500);
     const c2 = await cst();
