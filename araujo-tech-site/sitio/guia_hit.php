@@ -22,7 +22,7 @@ if ($ua === '' || preg_match('/bot|crawl|spider|headless|lighthouse|preview|face
 $t = (string)($_REQUEST['t'] ?? ''); $id = (string)($_REQUEST['id'] ?? ''); if ($t !== 'q' && $t !== 'z') $id = strtolower($id);
 if ($t === 'q' || $t === 'z') { $id = trim(preg_replace('/-+/', '-', preg_replace('/[^a-z0-9ñ]+/u', '-', mb_strtolower($id))), '-'); if (!preg_match('/^[a-zñ][a-z0-9ñ-]{2,23}$/u', $id) || preg_match('/\d{4,}/', $id)) { http_response_code(204); exit; } } // buscas (q = com resultado, z = sem resultado na Guía): só palavras curtas, sem números longos
 elseif ($t === 'x') { if (!preg_match('/^(v|cat-[a-z]{3}|[ows]-[a-z0-9]{6,40}_\d{1,2})$/', $id)) { http_response_code(204); exit; } } // 05/12: Conecta Santa Rita (v = visita, cat-emp = categoria aberta, o/w/s-<publicação> = aberta, WhatsApp, compartilhada)
-elseif ($t === 'p') { if (!in_array($id, ['llegar', 'conoce', 'fav', 'td', 'bio', 'farmacia', 'pdg', 'pdg-im', 'pdg-as', 'pdg-wa', 'pdg-wim', 'pdg-was', 'pdg-cap'], true)) { http_response_code(204); exit; } } // páginas e ações: só nomes conhecidos
+elseif ($t === 'p') { if (!in_array($id, ['llegar', 'conoce', 'fav', 'td', 'bio', 'farmacia', 'pdg', 'pdg-im', 'pdg-as', 'pdg-wa', 'pdg-wim', 'pdg-was', 'pdg-cap', 'pdg-ig', 'pdg-igim', 'pdg-igas'], true)) { http_response_code(204); exit; } } // páginas e ações: só nomes conhecidos
 elseif (!in_array($t, ['v', 'c', 's', 'k'], true) || ($t !== 'v' && !preg_match('/^[a-z0-9][a-z0-9-]{1,70}$/', $id))) { http_response_code(204); exit; }
 // freio por aparelho: no máximo 40 contagens por minuto vindas do mesmo endereço (evita inflar os números com um script)
 $rl = sys_get_temp_dir() . '/at_ghl_' . md5(($_SERVER['REMOTE_ADDR'] ?? '') . '|' . date('YmdHi'));
