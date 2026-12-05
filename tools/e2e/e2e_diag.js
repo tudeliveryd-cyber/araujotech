@@ -50,7 +50,10 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 
   sec('A. Onde fica: menu, botões e ficha; achar o cliente pelo link');
   await a.evaluate(() => document.querySelector('.cg-nav button[data-k="home"]').click()); await a.w(1200);
-  check(await a.evaluate(() => [...document.querySelectorAll('.cg-sc [data-act="dgopen"]')].filter(b => b.offsetParent !== null).length >= 2), 'Visão geral: botão "Diagnóstico" visível no cartão da Guía e nos atalhos');
+  check(await a.evaluate(() => [...document.querySelectorAll('.cg-sc [data-act="dgopen"]')].filter(b => b.offsetParent !== null).length >= 1), 'Visão geral: botão "Diagnóstico" visível nos atalhos');
+  await a.evaluate(() => document.querySelector('.cg-nav button[data-k="gu"]').click()); await a.w(800);
+  check(await a.evaluate(() => !!document.querySelector('.cg-gu [data-act="dgopen"]')), 'aba da Guía: botão "Diagnóstico" no cartão da Guía');
+  await a.evaluate(() => document.querySelector('.cg-nav button[data-k="home"]').click()); await a.w(800);
   check(await a.evaluate(() => { const b = document.querySelector('.cg-nav button[data-k="dg"]'); return !!b && b.offsetParent !== null && /Diagnóstico/.test(b.textContent); }), 'o menu da Central tem a entrada "Diagnóstico"');
   await a.evaluate(id => cgFicha(id), OK); await a.w(500);
   check(await a.evaluate(id => !!document.querySelector(`.sheet [data-act="dgpick"][data-id="${id}"]`), OK), 'a ficha do cliente tem o botão "Diagnóstico"');
