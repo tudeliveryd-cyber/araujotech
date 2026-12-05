@@ -282,6 +282,7 @@ const { sec, check } = L;
   check(((await L.fsReq(P, 'GET', 'cpub?pageSize=60', 'owner')).json.documents || []).length === nPub && ad.errs.length === 0, 'link só preenche: nada é publicado sem tocar Publicar, sem erros', ad.errs.join(' | '));
   await ad.click('[data-act="cxevsave"]'); await ad.w(800);
   check(/./.test(await ad.txt('#cxe_m')) && ((await L.fsReq(P, 'GET', 'cpub?pageSize=60', 'owner')).json.documents || []).length === nPub, 'sem horário e WhatsApp o Publicar pede para completar');
+  check(await ad.$eval('#cxe_hora', e => e.style.borderColor) !== '' && await ad.$eval('#cxe_wa', e => e.style.borderColor) !== '' && await ad.$eval('#cxe_t', e => e.style.borderColor) === '', 'Publicar marca em vermelho só os campos que faltam (horário e WhatsApp)');
   const bad = Buffer.from(JSON.stringify({ t: 'X<img src=x onerror=alert(1)>', ph: 'https://evil.example/a.jpg', lg: '//evil.example/b.png', s: 'zz' })).toString('base64url');
   await ad.goto('about:blank'); await ad.goto('https://araujotechsistemas.com/admin/#cxev=' + bad); await ad.w(4000);
   check(await ad.locator('.sheet[data-k="cxev"] img').count() === 0 && await ad.$eval('#cxe_s', e => e.value) === 'otr' && await ad.locator('img[src="x"]').count() === 0, 'link preenchido ignora imagens de fora e tipo inválido');
