@@ -272,6 +272,20 @@ const { sec, check } = L;
   check(/Encuentro de jóvenes/.test(pv) && /Iglesia Vida Nueva/.test(pv) && /Salón parroquial/.test(pv) && /cada semana/.test(pv) && /Gratuita/.test(pv) && await ad.locator('.sheet [data-act="cxok"][data-pv]').count() === 1, 'prévia antes de aprovar: nome, organizador, quando, onde, entrada e botão "Aprobar y publicar"', pv.slice(0, 400));
   await ad.click('.sheet [data-act="cxok"][data-pv]'); await ad.w(2000);
   check((await getP(ev2._id)).st === 'ok' && await ad.locator('.sheet[data-k="cxpv"]').count() === 0 && ad.errs.length === 0, 'aprovar pela prévia publica e fecha a prévia, sem erros', ad.errs.join(' | '));
+  // Link que abre "Crear evento en Conecta" já preenchido (cartaz e logo vêm do próprio site)
+  const cxl = cp.execFileSync('python3', [path.join(__dirname, '..', 'cxev_link.py'), path.join(__dirname, '..', 'cxev', 'congresso-missoes-2026.json')]).toString().trim();
+  const nPub = ((await L.fsReq(P, 'GET', 'cpub?pageSize=60', 'owner')).json.documents || []).length;
+  await ad.goto('about:blank'); await ad.goto(cxl); await ad.w(5000);
+  const pre = await ad.evaluate(() => { const v = id => (document.getElementById(id) || {}).value; return { t: v('cxe_t'), s: v('cxe_s'), org: v('cxe_org'), qd: v('cxe_qd'), data: v('cxe_data'), df: v('cxe_df'), hora: v('cxe_hora'), local: v('cxe_local'), d: v('cxe_d'), imgs: Array.from(document.querySelectorAll('.sheet[data-k="cxev"] img')).map(i => i.src.slice(0, 23) + ':' + i.naturalWidth), h: location.hash }; });
+  check(pre.t === '9º Congresso de Missões – Ceifeiros Internacionais' && pre.s === 'cong' && pre.org === 'Ceifeiros Internacionais' && pre.qd === 'var' && pre.data === '2026-12-10' && pre.df === '2026-12-13' && pre.hora === '' && pre.local === 'Asamblea de Deus Missões' && /Priscila Teles/.test(pre.d), 'link preenchido abre o formulário de evento com os dados', JSON.stringify(pre));
+  check(pre.imgs.length === 2 && pre.imgs.every(x => /^data:image\/jpeg;base64,:[1-9]/.test(x)) && pre.h === '', 'link preenchido traz cartaz e logo, e limpa o endereço', JSON.stringify(pre.imgs) + ' ' + pre.h);
+  check(((await L.fsReq(P, 'GET', 'cpub?pageSize=60', 'owner')).json.documents || []).length === nPub && ad.errs.length === 0, 'link só preenche: nada é publicado sem tocar Publicar, sem erros', ad.errs.join(' | '));
+  await ad.click('[data-act="cxevsave"]'); await ad.w(800);
+  check(/./.test(await ad.txt('#cxe_m')) && ((await L.fsReq(P, 'GET', 'cpub?pageSize=60', 'owner')).json.documents || []).length === nPub, 'sem horário e WhatsApp o Publicar pede para completar');
+  const bad = Buffer.from(JSON.stringify({ t: 'X<img src=x onerror=alert(1)>', ph: 'https://evil.example/a.jpg', lg: '//evil.example/b.png', s: 'zz' })).toString('base64url');
+  await ad.goto('about:blank'); await ad.goto('https://araujotechsistemas.com/admin/#cxev=' + bad); await ad.w(4000);
+  check(await ad.locator('.sheet[data-k="cxev"] img').count() === 0 && await ad.$eval('#cxe_s', e => e.value) === 'otr' && await ad.locator('img[src="x"]').count() === 0, 'link preenchido ignora imagens de fora e tipo inválido');
+  await ad.click('.sheet [data-act="close"]'); await ad.w(400);
 
   sec('K. Eventos, etapa 2: página de cada evento (/conecta/eventos/<nome>-<código>)');
   await L.fsReq(P, 'PATCH', 'platform/sitio?updateMask.fieldPaths=gev', 'owner', L.fields({ gev: [{ id: 'x1', t: 'Fiesta Patronal', k: 'rel', d: day(8), h: '20:00', l: 'Plaza de la Iglesia', u: '' }, { id: 'x2', t: 'Congreso de Familias 2026', k: 'rel', d: day(3), h: '08:00', l: 'Otro', u: '' }] }));
