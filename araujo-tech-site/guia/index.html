@@ -959,6 +959,8 @@ body.home #atl .tiles .tile[class*="c-"] .ti{background:#F3ECFB;color:#7A12C8}bo
 .sec-all button:focus-visible,.sec-all a:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 .sec-all.dsk{display:none}@media(min-width:900px){.sec-all.dsk{display:flex}}
 .qca .sec-all{justify-content:center}
+/* 05/12: "¿Qué comer ahora?" mais compacto no celular (menos espaço antes do título, entre título, horários, contagem e cartões); computador igual */
+@media (max-width:899px){body.home #atl .qca{margin-top:12px}body.home #atl .qca>h2{margin-bottom:10px}body.home .qca .qtu{margin-top:0;margin-bottom:8px}body.home .qca .qn{margin:0 0 4px}body.home .qca .qrow{padding-top:2px}}
 .locf{margin:4px 0 12px}
 
 /* rev4: hierarquia — as seções principais do início (Portada, Destacados, Gastronomia, Servicios, Salud, Comercio, Ofertas, Eventos) com título maior e mais respiro */
