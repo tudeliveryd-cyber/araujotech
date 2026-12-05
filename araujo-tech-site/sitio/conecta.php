@@ -12,7 +12,7 @@ if (isset($_GET['f'])) {
   $id = (string)$_GET['f']; $k = (string)($_GET['k'] ?? '0'); $v = (string)($_GET['v'] ?? '');
   if (!preg_match('/^[A-Za-z0-9]{6,40}_\d{1,2}$/', $id) || !preg_match('/^[0-2]$/', $k) || !preg_match('/^[a-f0-9]{10}$/', $v)) { http_response_code(404); exit; }
   $want = '/sitio/conecta.php?f=' . $id . '&k=' . $k . '&v=' . $v; $okp = false;
-  foreach (cx_pubs() as $x) if ($x['id'] === $id && in_array($want, $x['ph'], true)) { $okp = true; break; } // só foto de publicação no ar
+  foreach (cx_pubs() as $x) if ($x['id'] === $id && (in_array($want, $x['ph'], true) || ($x['lg'] ?? '') === $want)) { $okp = true; break; } // só foto de publicação no ar
   if (!$okp) { http_response_code(404); exit; }
   $img(sys_get_temp_dir() . '/at_cxf_' . $id . '_' . $k . '_' . $v . '.jpg');
 }

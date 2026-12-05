@@ -87,7 +87,7 @@ const app=initializeApp(FB_CFG),auth=getAuth(app),db=getFirestore(app);
 const GUIA_WA='595982086171',CXU='https://guiadesantarita.com/conecta/';
 const Q=new URLSearchParams(location.search);
 const CATS=['emp','opo','com','cla','eve','con'];
-const SUB={emp:['vaga','procuro'],opo:['curso','bolsa','volunt','negocio'],com:['aviso','perd','enc','doacao','campanha','adocao'],cla:['venda','compra','aluguel','imovel','veiculo','servico'],eve:['rel','dep','cul','neg','inf','otr'],con:['carona','grupo','network','parceiro']};
+const SUB={emp:['vaga','procuro'],opo:['curso','bolsa','volunt','negocio'],com:['aviso','perd','enc','doacao','campanha','adocao'],cla:['venda','compra','aluguel','imovel','veiculo','servico'],eve:['rel','cult','cong','ben','camp','soc','dep','cul','neg','inf','com','empr','pal','otr'],con:['carona','grupo','network','parceiro']};
 const MAXD={emp:60,opo:60,com:60,cla:60,eve:180,con:60},DEFD={emp:30,opo:30,com:30,cla:30,eve:30,con:30};
 const MAXPUB=30,MAXDAY=5; // limite por pessoa (as regras também limitam a 30) e por dia (contra spam)
 /* campos próprios de cada tipo: [chave, rótulo, tipo do campo, opções] */
@@ -100,10 +100,14 @@ const XF={
  negocio:[['val','f_valn']],
  aviso:[],perd:[['quando','f_dperd','date']],enc:[['quando','f_denc','date']],doacao:[],campanha:[['inst','f_inst'],['url','f_url','url']],adocao:[['animal','f_animal']],
  venda:[['est','f_est','sel','EST']],compra:[],aluguel:[],imovel:[['op','f_op','sel','OPI']],veiculo:[['ano','f_ano'],['est','f_est','sel','EST']],servico:[],
- rel:'EV',dep:'EV',cul:'EV',neg:'EV',inf:'EV',otr:'EV',
+ rel:'EV',cult:'EV',cong:'EV',ben:'EV',camp:'EV',soc:'EV',dep:'EV',cul:'EV',neg:'EV',inf:'EV',com:'EV',empr:'EV',pal:'EV',otr:'EV',
  carona:[['dest','f_dest'],['dia','f_dia','date'],['vagas','f_vagas','num']],
  grupo:[['int','f_int'],['freq','f_freq']],network:[['int','f_area2']],parceiro:[['int','f_int'],['freq','f_freq']]};
-const XEV=[['data','f_data','date'],['hora','f_hora','time'],['local','f_local'],['ent','f_ent'],['url','f_url','url']];
+/* 05/12 (Eventos, etapa 1): o evento tem formulário próprio (evView). Guardado em x (as regras aceitam até 12 campos):
+   org organizador · data início · hora início · df último dia (vários dias) · hf hora de término · rec repetição 'w:<até>' (toda semana) ou 'm:<até>' (todo mês)
+   local · end endereço · ef entrada 'gra'|'pag' · val valor · url link · lg '1' = a última foto de cfoto é o logotipo do organizador.
+   qd e rf só existem no formulário (viram df ou rec). Uma publicação só, mesmo repetindo: a página mostra a próxima data. */
+const XEV=[['org'],['qd'],['data','','date'],['df','','date'],['rf','','date'],['hora','','time'],['hf','','time'],['local'],['end'],['ef'],['val'],['url','','url']];
 const xf=s=>XF[s]==='EV'?XEV:(XF[s]||[]);
 const PRC={cla:1,opo:0}; // campo preço só em Classificados
 let L=(()=>{try{const v=localStorage.getItem('gsr_cta_l')||localStorage.getItem('at_lang');if(v==='es'||v==='pt')return v}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'es'})();
@@ -125,8 +129,8 @@ const TX={es:{
  e_t:'El título necesita al menos 3 letras.',e_d:'La descripción necesita al menos 10 letras.',e_wa:'Escribí un WhatsApp válido.',e_blk:'No pudimos publicar con este número. Si creés que es un error, escribinos por WhatsApp.',e_until:'Elegí una fecha entre hoy y {n} días.',e_url:'El enlace tiene que empezar con https://',e_max:'Llegaste al máximo de {n} publicaciones. Borrá alguna vieja para publicar otra.',e_day:'Por hoy ya enviaste {n} publicaciones. Probá de nuevo mañana.',e_save:'No se pudo guardar. Revisá la conexión y probá de nuevo.',e_big:'Las fotos quedaron muy pesadas. Probá con otras.',
  nota:'Motivo',
  C:{emp:'Empleos',opo:'Oportunidades',com:'Comunidad',cla:'Clasificados',eve:'Eventos',con:'Conexiones'},
- S:{vaga:'Vacante de empleo',procuro:'Busco trabajo',curso:'Curso o capacitación',bolsa:'Beca o concurso',volunt:'Voluntariado',negocio:'Negocio o local a la venta, socio',aviso:'Aviso a la comunidad',perd:'Se perdió',enc:'Se encontró',doacao:'Donación',campanha:'Campaña solidaria',adocao:'Animal en adopción',venda:'Vendo',compra:'Compro',aluguel:'Alquilo',imovel:'Inmueble',veiculo:'Vehículo',servico:'Servicio',rel:'Religioso',dep:'Deportivo',cul:'Cultural',neg:'Feria o comercial',inf:'Infantil',otr:'Otro evento',carona:'Viaje compartido',grupo:'Grupo o club',network:'Contacto profesional',parceiro:'Busco compañero (deporte, estudio, proyecto)'},
- f_area:'Área',f_tipo:'Tipo de trabajo',f_sal:'Salario (opcional)',f_nv:'Cantidad de vacantes',f_prof:'Profesión u oficio',f_exp:'Experiencia (opcional)',f_disp:'Disponibilidad (opcional)',f_inst:'Institución u organizador',f_lim:'Fecha límite (opcional)',f_val:'Valor (o "gratis")',f_url:'Enlace de inscripción o más información (opcional)',f_quando:'Cuándo (opcional)',f_valn:'Valor (opcional)',f_dperd:'Fecha en que se perdió',f_denc:'Fecha en que se encontró',f_animal:'Animal (perro, gato…)',f_est:'Estado',f_op:'Operación',f_ano:'Año (opcional)',f_data:'Fecha del evento',f_hora:'Hora (opcional)',f_local:'Lugar',f_ent:'Entrada (gratis o valor)',f_dest:'Destino (ej.: CDE, Asunción, Foz)',f_dia:'Día del viaje',f_vagas:'Lugares libres',f_int:'Interés (deporte, estudio, tema…)',f_freq:'Frecuencia (opcional)',f_area2:'Área profesional',
+ S:{vaga:'Vacante de empleo',procuro:'Busco trabajo',curso:'Curso o capacitación',bolsa:'Beca o concurso',volunt:'Voluntariado',negocio:'Negocio o local a la venta, socio',aviso:'Aviso a la comunidad',perd:'Se perdió',enc:'Se encontró',doacao:'Donación',campanha:'Campaña solidaria',adocao:'Animal en adopción',venda:'Vendo',compra:'Compro',aluguel:'Alquilo',imovel:'Inmueble',veiculo:'Vehículo',servico:'Servicio',rel:'Religioso',cult:'Culto especial',cong:'Congreso o conferencia',ben:'Benéfico',camp:'Campaña solidaria',soc:'Acción social',dep:'Deportivo',cul:'Cultural',neg:'Feria o exposición',inf:'Infantil',com:'Fiesta o actividad comunitaria',empr:'Empresarial',pal:'Curso, charla o encuentro',otr:'Otro evento',carona:'Viaje compartido',grupo:'Grupo o club',network:'Contacto profesional',parceiro:'Busco compañero (deporte, estudio, proyecto)'},
+ f_area:'Área',f_tipo:'Tipo de trabajo',f_sal:'Salario (opcional)',f_nv:'Cantidad de vacantes',f_prof:'Profesión u oficio',f_exp:'Experiencia (opcional)',f_disp:'Disponibilidad (opcional)',f_inst:'Institución u organizador',f_lim:'Fecha límite (opcional)',f_val:'Valor (o "gratis")',f_url:'Enlace de inscripción o más información (opcional)',f_quando:'Cuándo (opcional)',f_valn:'Valor (opcional)',f_dperd:'Fecha en que se perdió',f_denc:'Fecha en que se encontró',f_animal:'Animal (perro, gato…)',f_est:'Estado',f_op:'Operación',f_ano:'Año (opcional)',f_data:'Fecha del evento',ev_org:'Organizador (iglesia, empresa, institución o tu nombre)',ev_qd:'¿Cuándo es?',QD:{one:'Un solo día',var:'Varios días seguidos',w:'Se repite cada semana',m:'Se repite cada mes'},ev_d:'Fecha',ev_d1:'Primer día',ev_df:'Último día',ev_rf:'Se repite hasta',ev_h:'Hora de inicio',ev_hf:'Hora de término (opcional)',ev_l:'Lugar (nombre del local)',ev_end:'Dirección (opcional)',ev_ef:'Entrada',EF:{gra:'Gratuita',pag:'Paga'},ev_val:'Valor de la entrada',ev_url:'Enlace de inscripción o más información (opcional)',ev_lg:'Logo del organizador (opcional)',ev_lg_h:'El logo oficial de la iglesia, empresa o institución. Se muestra tal cual, sin cambios.',ev_ph:'Foto o cartel del evento',ev_free:'Publicar un evento es gratis, para todos.',ev_until:'Sale solo después del último día del evento.',ev_rep:'Es una sola publicación: la página muestra siempre la próxima fecha.',e_ev_o:'Escribí el nombre del organizador.',e_ev_d:'Elegí la fecha del evento (desde hoy, hasta 6 meses).',e_ev_h:'Escribí la hora de inicio.',e_ev_l:'Escribí el lugar del evento.',e_ev_df:'El último día tiene que ser después del primero (hasta 60 días).',e_ev_rf:'Elegí hasta cuándo se repite (después de la primera fecha, hasta 6 meses).',e_ev_v:'Escribí el valor de la entrada.',f_hora:'Hora (opcional)',f_local:'Lugar',f_ent:'Entrada (gratis o valor)',f_dest:'Destino (ej.: CDE, Asunción, Foz)',f_dia:'Día del viaje',f_vagas:'Lugares libres',f_int:'Interés (deporte, estudio, tema…)',f_freq:'Frecuencia (opcional)',f_area2:'Área profesional',
  A:{ven:'Ventas y atención',coc:'Cocina y gastronomía',rep:'Reparto y delivery',adm:'Administración',ofi:'Oficios y construcción',lim:'Limpieza',sal:'Salud',edu:'Educación',tec:'Tecnología',agr:'Agro',otr:'Otra'},K:{full:'Tiempo completo',part:'Medio tiempo',temp:'Temporal',first:'Primer empleo'},EST:{novo:'Nuevo',usado:'Usado'},OPI:{venta:'Venta',alq:'Alquiler'},
  auth_e:{'auth/invalid-email':'El correo no es válido.','auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'Correo o contraseña incorrectos.','auth/email-already-in-use':'Ya existe una cuenta con ese correo. Entrá con tu contraseña.','auth/weak-password':'La contraseña necesita al menos 6 caracteres.','auth/too-many-requests':'Demasiados intentos. Esperá unos minutos.','auth/network-request-failed':'Sin conexión. Probá de nuevo.'},auth_x:'No se pudo entrar. Probá de nuevo.'},
 pt:{
@@ -147,8 +151,8 @@ pt:{
  e_t:'O título precisa de pelo menos 3 letras.',e_d:'A descrição precisa de pelo menos 10 letras.',e_wa:'Escreva um WhatsApp válido.',e_blk:'Não conseguimos publicar com este número. Se acha que é um erro, fale com a gente pelo WhatsApp.',e_until:'Escolha uma data entre hoje e {n} dias.',e_url:'O link tem que começar com https://',e_max:'Você chegou ao máximo de {n} publicações. Apague alguma antiga para publicar outra.',e_day:'Hoje você já enviou {n} publicações. Tente de novo amanhã.',e_save:'Não foi possível salvar. Confira a conexão e tente de novo.',e_big:'As fotos ficaram pesadas demais. Tente outras.',
  nota:'Motivo',
  C:{emp:'Empregos',opo:'Oportunidades',com:'Comunidade',cla:'Classificados',eve:'Eventos',con:'Conexões'},
- S:{vaga:'Vaga de emprego',procuro:'Procuro trabalho',curso:'Curso ou capacitação',bolsa:'Bolsa ou concurso',volunt:'Voluntariado',negocio:'Negócio ou ponto à venda, sócio',aviso:'Aviso à comunidade',perd:'Perdeu-se',enc:'Foi encontrado',doacao:'Doação',campanha:'Campanha solidária',adocao:'Animal para adoção',venda:'Vendo',compra:'Compro',aluguel:'Alugo',imovel:'Imóvel',veiculo:'Veículo',servico:'Serviço',rel:'Religioso',dep:'Esportivo',cul:'Cultural',neg:'Feira ou comercial',inf:'Infantil',otr:'Outro evento',carona:'Carona e viagem',grupo:'Grupo ou clube',network:'Networking profissional',parceiro:'Procuro parceiro (esporte, estudo, projeto)'},
- f_area:'Área',f_tipo:'Tipo de trabalho',f_sal:'Salário (opcional)',f_nv:'Quantidade de vagas',f_prof:'Profissão ou ofício',f_exp:'Experiência (opcional)',f_disp:'Disponibilidade (opcional)',f_inst:'Instituição ou organizador',f_lim:'Data limite (opcional)',f_val:'Valor (ou "grátis")',f_url:'Link de inscrição ou mais informações (opcional)',f_quando:'Quando (opcional)',f_valn:'Valor (opcional)',f_dperd:'Data em que se perdeu',f_denc:'Data em que foi encontrado',f_animal:'Animal (cachorro, gato…)',f_est:'Estado',f_op:'Operação',f_ano:'Ano (opcional)',f_data:'Data do evento',f_hora:'Hora (opcional)',f_local:'Local',f_ent:'Entrada (grátis ou valor)',f_dest:'Destino (ex.: CDE, Asunción, Foz)',f_dia:'Dia da viagem',f_vagas:'Lugares livres',f_int:'Interesse (esporte, estudo, tema…)',f_freq:'Frequência (opcional)',f_area2:'Área profissional',
+ S:{vaga:'Vaga de emprego',procuro:'Procuro trabalho',curso:'Curso ou capacitação',bolsa:'Bolsa ou concurso',volunt:'Voluntariado',negocio:'Negócio ou ponto à venda, sócio',aviso:'Aviso à comunidade',perd:'Perdeu-se',enc:'Foi encontrado',doacao:'Doação',campanha:'Campanha solidária',adocao:'Animal para adoção',venda:'Vendo',compra:'Compro',aluguel:'Alugo',imovel:'Imóvel',veiculo:'Veículo',servico:'Serviço',rel:'Religioso',cult:'Culto especial',cong:'Congresso ou conferência',ben:'Beneficente',camp:'Campanha solidária',soc:'Ação social',dep:'Esportivo',cul:'Cultural',neg:'Feira ou exposição',inf:'Infantil',com:'Festa ou atividade comunitária',empr:'Empresarial',pal:'Curso, palestra ou encontro',otr:'Outro evento',carona:'Carona e viagem',grupo:'Grupo ou clube',network:'Networking profissional',parceiro:'Procuro parceiro (esporte, estudo, projeto)'},
+ f_area:'Área',f_tipo:'Tipo de trabalho',f_sal:'Salário (opcional)',f_nv:'Quantidade de vagas',f_prof:'Profissão ou ofício',f_exp:'Experiência (opcional)',f_disp:'Disponibilidade (opcional)',f_inst:'Instituição ou organizador',f_lim:'Data limite (opcional)',f_val:'Valor (ou "grátis")',f_url:'Link de inscrição ou mais informações (opcional)',f_quando:'Quando (opcional)',f_valn:'Valor (opcional)',f_dperd:'Data em que se perdeu',f_denc:'Data em que foi encontrado',f_animal:'Animal (cachorro, gato…)',f_est:'Estado',f_op:'Operação',f_ano:'Ano (opcional)',f_data:'Data do evento',ev_org:'Organizador (igreja, empresa, instituição ou seu nome)',ev_qd:'Quando é?',QD:{one:'Um dia só',var:'Vários dias seguidos',w:'Repete toda semana',m:'Repete todo mês'},ev_d:'Data',ev_d1:'Primeiro dia',ev_df:'Último dia',ev_rf:'Repete até',ev_h:'Hora de início',ev_hf:'Hora de término (opcional)',ev_l:'Local (nome do lugar)',ev_end:'Endereço (opcional)',ev_ef:'Entrada',EF:{gra:'Gratuita',pag:'Paga'},ev_val:'Valor da entrada',ev_url:'Link de inscrição ou mais informações (opcional)',ev_lg:'Logotipo do organizador (opcional)',ev_lg_h:'O logotipo oficial da igreja, empresa ou instituição. Aparece do jeito que foi enviado.',ev_ph:'Foto ou cartaz do evento',ev_free:'Publicar evento é grátis, para todos.',ev_until:'Sai sozinho depois do último dia do evento.',ev_rep:'É uma publicação só: a página mostra sempre a próxima data.',e_ev_o:'Escreva o nome do organizador.',e_ev_d:'Escolha a data do evento (a partir de hoje, até 6 meses).',e_ev_h:'Escreva a hora de início.',e_ev_l:'Escreva o local do evento.',e_ev_df:'O último dia precisa ser depois do primeiro (até 60 dias).',e_ev_rf:'Escolha até quando repete (depois da primeira data, até 6 meses).',e_ev_v:'Escreva o valor da entrada.',f_hora:'Hora (opcional)',f_local:'Local',f_ent:'Entrada (grátis ou valor)',f_dest:'Destino (ex.: CDE, Asunción, Foz)',f_dia:'Dia da viagem',f_vagas:'Lugares livres',f_int:'Interesse (esporte, estudo, tema…)',f_freq:'Frequência (opcional)',f_area2:'Área profissional',
  A:{ven:'Vendas e atendimento',coc:'Cozinha e gastronomia',rep:'Entregas e delivery',adm:'Administração',ofi:'Ofícios e construção',lim:'Limpeza',sal:'Saúde',edu:'Educação',tec:'Tecnologia',agr:'Agro',otr:'Outra'},K:{full:'Tempo integral',part:'Meio período',temp:'Temporário',first:'Primeiro emprego'},EST:{novo:'Novo',usado:'Usado'},OPI:{venta:'Venda',alq:'Aluguel'},
  auth_e:{'auth/invalid-email':'O e-mail não é válido.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/email-already-in-use':'Já existe uma conta com esse e-mail. Entre com sua senha.','auth/weak-password':'A senha precisa de pelo menos 6 caracteres.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/network-request-failed':'Sem conexão. Tente de novo.'},auth_x:'Não foi possível entrar. Tente de novo.'}};
 const t=()=>TX[L];
@@ -157,7 +161,7 @@ const ic=(k,s=18)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="
 const msg=(k,x)=>`<div class="msg ${k}" role="${k==='e'?'alert':'status'}">${ic(k==='e'?'alert':k==='o'?'ok':'info')}<span>${x}</span></div>`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Asuncion'});
-const addDays=n=>{const d=new Date(today()+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const addDays=(n,b)=>{const d=new Date((b||today())+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const daysTo=s=>Math.round((new Date(s+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
 const fmtD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):'';
 const waN=s=>{let d=String(s||'').replace(/\D/g,'');if(/^0\d{8,10}$/.test(d))d='595'+d.slice(1);return d};
@@ -190,18 +194,41 @@ function formView(){const T=t(),f=FE,mx=MAXD[f.c];
   if(ty==='sel'){const o=T[op];inp=sel(id,v||Object.keys(o)[0],Object.entries(o))}
   else inp=`<input class="inp" id="${id}" ${ty==='date'?'type="date"':ty==='time'?'type="time"':ty==='num'?'type="number" min="1" max="999"':ty==='url'?'type="url" placeholder="https://"':'maxlength="120"'} value="${esc(v)}">`;
   return `<div class="fld"><label for="${id}">${T[lab]}</label>${inp}</div>`}).join('');
+ const EV=f.c==='eve';
  return `<div class="box"><h2>${ic('plus',22)}${T.f_h}</h2><form id="fcx" novalidate>
  <div class="g2"><div class="fld"><label for="fc">${T.f_cat}</label>${sel('fc',f.c,CATS.map(c=>[c,T.C[c]]))}</div><div class="fld"><label for="fs">${T.f_sub}</label>${sel('fs',f.s,SUB[f.c].map(s=>[s,T.S[s]]))}</div></div>
  <div class="fld"><label for="ft">${T.f_t}</label><input class="inp" id="ft" maxlength="90" value="${esc(f.t)}" required></div>
  <div class="fld"><label for="fd">${T.f_d}</label><textarea class="inp" id="fd" maxlength="1500" required>${esc(f.d)}</textarea><p class="hint">${T.f_d_h}</p></div>
- ${xs?`<div class="g2 cxx">${xs}</div>`:''}
+ ${EV?evView(f,T):xs?`<div class="g2 cxx">${xs}</div>`:''}
  <div class="g2">${f.c==='cla'?`<div class="fld"><label for="fp">${T.f_pr}</label><input class="inp" id="fp" maxlength="40" value="${esc(f.pr)}"></div>`:''}<div class="fld"><label for="fz">${T.f_z}</label><input class="inp" id="fz" maxlength="60" value="${esc(f.z)}"></div></div>
  <div class="fld"><label for="fw">${T.f_wa}</label><input class="inp" id="fw" inputmode="tel" maxlength="20" value="${esc(f.wa)}" required><p class="hint">${T.f_wa_h}</p></div>
  <div class="fld"><label class="chk"><input type="checkbox" id="ftv"${f.tv?' checked':''}> ${T.f_tv}</label><p class="hint">${T.f_tv_h}</p></div>
- <div class="fld"><label for="fu">${T.f_until}</label><input class="inp" id="fu" type="date" min="${today()}" max="${addDays(mx)}" value="${esc(f.until)}"><p class="hint">${T.f_until_h.replace('{n}',mx)}</p></div>
- <div class="fld"><span class="l">${T.f_ph}</span><div class="row">${f.f.map((u,i)=>`<span class="cxph"><img src="${esc(u)}" alt="" width="96" height="72"><button class="btn sm" type="button" data-a="phrm" data-i="${i}">${T.f_rm}</button></span>`).join('')}${f.f.length<3?`<label class="btn sm">${ic('cam',15)}${T.f_ph_add}<input type="file" accept="image/*" id="fph" hidden></label>`:''}</div></div>
+ ${EV?`<p class="hint">${T.ev_until}</p>`:`<div class="fld"><label for="fu">${T.f_until}</label><input class="inp" id="fu" type="date" min="${today()}" max="${addDays(mx)}" value="${esc(f.until)}"><p class="hint">${T.f_until_h.replace('{n}',mx)}</p></div>`}
+ <div class="fld"><span class="l">${EV?T.ev_ph:T.f_ph}</span><div class="row">${f.f.map((u,i)=>`<span class="cxph"><img src="${esc(u)}" alt="" width="96" height="72"><button class="btn sm" type="button" data-a="phrm" data-i="${i}">${T.f_rm}</button></span>`).join('')}${f.f.length<(EV&&f.lg?2:3)?`<label class="btn sm">${ic('cam',15)}${T.f_ph_add}<input type="file" accept="image/*" id="fph" hidden></label>`:''}</div></div>
+ ${EV?`<div class="fld"><span class="l">${T.ev_lg}</span><div class="row">${f.lg?`<span class="cxph"><img src="${esc(f.lg)}" alt="" width="72" height="72" style="object-fit:contain;background:#fff"><button class="btn sm" type="button" data-a="lgrm">${T.f_rm}</button></span>`:(f.f.length<3?`<label class="btn sm">${ic('cam',15)}${T.f_ph_add}<input type="file" accept="image/*" id="flg" hidden></label>`:'')}</div><p class="hint">${T.ev_lg_h}</p></div>`:''}
  <div id="am">${NOTE}</div>
  <div class="row" style="margin-top:16px"><button class="btn pri" type="submit">${T.send}</button><button class="btn" type="button" data-a="cancel">${T.cancel2}</button></div></form></div>`}
+function evView(f,T){const x=f.x,qd=x.qd||'one',ef=x.ef||'gra',I=(k,lab,ty,mx,req)=>`<div class="fld"><label for="x_${k}">${lab}</label><input class="inp" id="x_${k}" ${ty==='date'?`type="date" min="${today()}" max="${addDays(180)}"`:ty==='time'?'type="time"':ty==='url'?'type="url" placeholder="https://"':`maxlength="${mx||120}"`}${req?' required':''} value="${esc(x[k]||'')}"></div>`;
+ return `<p class="hint" style="margin:0 0 10px;color:#15803D;font-weight:700">${T.ev_free}</p>${I('org',T.ev_org,'',80,1)}
+ <div class="fld"><label for="x_qd">${T.ev_qd}</label>${sel('x_qd',qd,Object.entries(T.QD))}${qd==='w'||qd==='m'?`<p class="hint">${T.ev_rep}</p>`:''}</div>
+ <div class="g2">${I('data',qd==='var'?T.ev_d1:T.ev_d,'date',0,1)}${qd==='var'?I('df',T.ev_df,'date'):qd==='w'||qd==='m'?I('rf',T.ev_rf,'date'):''}</div>
+ <div class="g2">${I('hora',T.ev_h,'time',0,1)}${I('hf',T.ev_hf,'time')}</div>
+ <div class="g2">${I('local',T.ev_l,'',80,1)}${I('end',T.ev_end,'',120)}</div>
+ <div class="g2"><div class="fld"><label for="x_ef">${T.ev_ef}</label>${sel('x_ef',ef,Object.entries(T.EF))}</div>${ef==='pag'?I('val',T.ev_val,'',40,1):''}</div>
+ ${I('url',T.ev_url,'url')}`}
+// evento: confere o formulário e devolve {x, last} (x = o que vai para o cpub) ou {e: mensagem}
+function evBuild(f,T){const x=f.x,g=k=>String(x[k]||'').trim(),D=/^\d{4}-\d{2}-\d{2}$/,H=/^\d{2}:\d{2}$/,qd=['one','var','w','m'].includes(x.qd)?x.qd:'one',o={};
+ if(g('org').length<2)return {e:T.e_ev_o};o.org=g('org').slice(0,80);
+ const d=g('data');if(!D.test(d)||d>addDays(180))return {e:T.e_ev_d};o.data=d;let last=d;
+ if(qd==='var'){const df=g('df');if(!D.test(df)||df<=d||df>addDays(60,d))return {e:T.e_ev_df};o.df=df;last=df}
+ if(qd==='w'||qd==='m'){const rf=g('rf');if(!D.test(rf)||rf<=d||rf>addDays(180))return {e:T.e_ev_rf};o.rec=qd+':'+rf;last=rf}
+ if(last<today())return {e:T.e_ev_d};
+ if(!H.test(g('hora')))return {e:T.e_ev_h};o.hora=g('hora');if(H.test(g('hf')))o.hf=g('hf');
+ if(g('local').length<2)return {e:T.e_ev_l};o.local=g('local').slice(0,80);if(g('end'))o.end=g('end').slice(0,120);
+ o.ef=x.ef==='pag'?'pag':'gra';if(o.ef==='pag'){if(!g('val'))return {e:T.e_ev_v};o.val=g('val').slice(0,40)}
+ if(g('url')){if(!/^https:\/\/\S+$/i.test(g('url')))return {e:T.e_url};o.url=g('url').slice(0,160)}
+ if(f.lg)o.lg='1';
+ return {x:o,last}}
 function render(){chrome();
  if(U===undefined){app$.innerHTML='<p class="ld">…</p>';return}
  if(!U){app$.innerHTML=authView();return}
@@ -209,7 +236,7 @@ function render(){chrome();
  app$.innerHTML=myView()}
 function readForm(){if(!FE)return;const g=id=>{const e=document.getElementById(id);return e?e.value:undefined};
  const c=g('fc');if(c&&c!==FE.c){FE.c=c;FE.s=SUB[c][0];FE.x={};return}
- const s=g('fs');if(s&&s!==FE.s){FE.s=s;FE.x={}}
+ const s=g('fs');if(s&&s!==FE.s){FE.s=s;if(FE.c!=='eve')FE.x={}} // evento: trocar o tipo não apaga data, local etc.
  ['t','d','z','wa','until'].forEach(k=>{const v=g({t:'ft',d:'fd',z:'fz',wa:'fw',until:'fu'}[k]);if(v!==undefined)FE[k]=v});
  const p=g('fp');if(p!==undefined)FE.pr=p;const tv=document.getElementById('ftv');if(tv)FE.tv=tv.checked;
  xf(FE.s).forEach(([k])=>{const v=g('x_'+k);if(v!==undefined)FE.x[k]=v})}
@@ -224,9 +251,12 @@ async function loadMine(){loadCfg().then(()=>{if(MY)render()});try{BLK=(await ge
 function newPost(c){const T=t();if(!(PF&&PF.n)){NOTE=msg('e',T.pf_need);render();document.getElementById('pn')&&document.getElementById('pn').focus();return}
  if((MY||[]).length>=MAXPUB){NOTE=msg('e',T.e_max.replace('{n}',MAXPUB));render();return}
  const td=today();if((MY||[]).filter(p=>String(p.at||'').slice(0,10)===td).length>=MAXDAY){NOTE=msg('e',T.e_day.replace('{n}',MAXDAY));render();return}
- c=CATS.includes(c)?c:'cla';FE={_id:'',c,s:SUB[c][0],t:'',d:'',z:PF.z||'',pr:'',wa:'',tv:false,until:addDays(DEFD[c]),x:{},f:[],nf:0};SENT='';NOTE='';render();window.scrollTo({top:document.getElementById('fcx').offsetTop-80,behavior:'smooth'})}
+ c=CATS.includes(c)?c:'cla';FE={_id:'',c,s:SUB[c][0],t:'',d:'',z:PF.z||'',pr:'',wa:'',tv:false,until:addDays(DEFD[c]),x:{},f:[],nf:0,lg:''};SENT='';NOTE='';render();window.scrollTo({top:document.getElementById('fcx').offsetTop-80,behavior:'smooth'})}
 async function editPost(id){const p=(MY||[]).find(x=>x._id===id);if(!p)return;let f=[];if(p.nf){try{const s=await getDoc(doc(db,'cfoto',id));if(s.exists())f=(s.data().f||[]).slice(0,3)}catch(e){}}
- FE={_id:id,c:p.c,s:p.s,t:p.t,d:p.d,z:p.z||'',pr:p.pr||'',wa:p.wa,tv:!!p.tv,until:p.until<today()?addDays(DEFD[p.c]):p.until,x:Object.assign({},p.x||{}),f,nf:p.nf||0,at:p.at};SENT='';NOTE='';render()}
+ const x=Object.assign({},p.x||{});let lg='';
+ if(p.c==='eve'){if(x.lg==='1'&&f.length)lg=f.pop();delete x.lg;const r=/^([wm]):(\d{4}-\d{2}-\d{2})$/.exec(x.rec||'');x.qd=r?r[1]:x.df?'var':'one';if(r)x.rf=r[2];
+  if(x.ent&&!x.ef){x.ef=/gr[aá]t|libre|free/i.test(x.ent)?'gra':'pag';if(x.ef==='pag')x.val=x.ent}delete x.ent} // eventos antigos: "entrada" em texto livre vira gratuita/paga
+ FE={_id:id,c:p.c,s:p.s,t:p.t,d:p.d,z:p.z||'',pr:p.pr||'',wa:p.wa,tv:!!p.tv,until:p.until<today()?addDays(DEFD[p.c]):p.until,x,f,lg,nf:p.nf||0,at:p.at};SENT='';NOTE='';render()}
 function freeSlot(){const used=new Set((MY||[]).map(p=>+String(p._id).split('_')[1]));for(let i=0;i<MAXPUB;i++)if(!used.has(i))return i;return -1}
 const waKey=n=>{n=String(n||'').replace(/\D/g,'');if(n[0]==='0')n='595'+n.slice(1);else if(n&&!n.startsWith('595')&&n.length<=10)n='595'+n;return n};
 async function waBlocked(n){try{const r=await fetch('https://firestore.googleapis.com/v1/projects/araujotech-catalogos/databases/(default)/documents/platform/sitio?mask.fieldPaths=cxbwa&key='+FB_CFG.apiKey+'&v='+Date.now());const j=r.ok?await r.json():{};const l=(((j.fields||{}).cxbwa||{}).arrayValue||{}).values||[];const k=waKey(n);return l.some(v=>waKey(v.stringValue)===k)}catch(e){return false}} // 05/12: número bloqueado pela Central (platform/sitio.cxbwa) não envia nem publica
@@ -234,16 +264,18 @@ async function savePost(){readForm();const T=t(),f=FE,mx=MAXD[f.c];
  const err=k=>{NOTE=msg('e',k);document.getElementById('am').innerHTML=NOTE};
  f.t=f.t.trim();f.d=f.d.trim();const wa=waN(f.wa);
  if(f.t.length<3)return err(T.e_t);if(f.d.length<10)return err(T.e_d);if(wa.length<8||wa.length>15)return err(T.e_wa);
- if(!/^\d{4}-\d{2}-\d{2}$/.test(f.until)||f.until<today()||f.until>addDays(mx))return err(T.e_until.replace('{n}',mx));
- const x={};for(const [k,,ty] of xf(f.s)){const v=String(f.x[k]||'').trim().slice(0,160);if(!v)continue;if(ty==='url'&&!/^https:\/\/\S+$/i.test(v))return err(T.e_url);x[k]=v}
+ let x={},ph=f.f;
+ if(f.c==='eve'){const r=evBuild(f,T);if(r.e)return err(r.e);x=r.x;f.until=r.last>addDays(mx)?addDays(mx):r.last;ph=f.lg?f.f.slice(0,2).concat([f.lg]):f.f} // o logotipo vai por último em cfoto (x.lg='1')
+ else{if(!/^\d{4}-\d{2}-\d{2}$/.test(f.until)||f.until<today()||f.until>addDays(mx))return err(T.e_until.replace('{n}',mx));
+ for(const [k,,ty] of xf(f.s)){const v=String(f.x[k]||'').trim().slice(0,160);if(!v)continue;if(ty==='url'&&!/^https:\/\/\S+$/i.test(v))return err(T.e_url);x[k]=v}}
  const id=f._id||(U.uid+'_'+freeSlot());if(/_-1$/.test(id))return err(T.e_max.replace('{n}',MAXPUB));
  const now=new Date().toISOString();
- const d={u:U.uid,c:f.c,s:f.s,t:f.t.slice(0,90),d:f.d.slice(0,1500),wa,tv:!!f.tv,z:f.z.trim().slice(0,60),pr:f.c==='cla'?f.pr.trim().slice(0,40):'',x,nf:f.f.length,until:f.until,at:f.at||now,up:now,st:'pend',nm:(PF&&PF.n||'').slice(0,60)};
+ const d={u:U.uid,c:f.c,s:f.s,t:f.t.slice(0,90),d:f.d.slice(0,1500),wa,tv:!!f.tv,z:f.z.trim().slice(0,60),pr:f.c==='cla'?f.pr.trim().slice(0,40):'',x,nf:ph.length,until:f.until,at:f.at||now,up:now,st:'pend',nm:(PF&&PF.n||'').slice(0,60)};
  const old=(MY||[]).find(p=>p._id===id);if(old){if(old.top)d.top=old.top;if(old.nota)d.nota=old.nota}
- if(f.f.reduce((a,u)=>a+u.length,0)>440000)return err(T.e_big);
+ if(ph.reduce((a,u)=>a+u.length,0)>440000)return err(T.e_big);
  const b=document.querySelector('#fcx button[type=submit]');b.disabled=true;b.textContent=T.saving;
  if(await waBlocked(wa)){b.disabled=false;b.textContent=T.send;return err(T.e_blk)}
- try{if(f.f.length)await setDoc(doc(db,'cfoto',id),{f:f.f,at:now});else if(old&&old.nf)await deleteDoc(doc(db,'cfoto',id)).catch(()=>{});
+ try{if(ph.length)await setDoc(doc(db,'cfoto',id),{f:ph,at:now});else if(old&&old.nf)await deleteDoc(doc(db,'cfoto',id)).catch(()=>{});
   await setDoc(doc(db,'cpub',id),d);
   SENT=d.t;FE=null;NOTE='';const i=(MY||[]).findIndex(p=>p._id===id);const nd=Object.assign({_id:id},d);if(i>=0)MY[i]=nd;else MY.push(nd);render();window.scrollTo({top:0,behavior:'smooth'})}
  catch(e){console.error(e);b.disabled=false;b.textContent=T.send;err(T.e_save)}}
@@ -259,7 +291,8 @@ async function fit(file,lim){for(const [m,q] of [[1280,.8],[1100,.72],[900,.68],
 /* ===== eventos ===== */
 document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{readForm();L=b.dataset.l;try{localStorage.setItem('gsr_cta_l',L)}catch(e){}render()}));
 app$.addEventListener('change',async e=>{const el=e.target;
- if(el.id==='fc'||el.id==='fs'){readForm();render();return}
+ if(el.id==='fc'||el.id==='fs'||el.id==='x_qd'||el.id==='x_ef'){readForm();render();return}
+ if(el.id==='flg'&&el.files[0]&&FE){readForm();const u=await fit(el.files[0],148000);if(u){FE.lg=u;render()}else{NOTE=msg('e',t().e_big);render()}return}
  if(el.id==='fph'&&el.files[0]&&FE){readForm();const u=await fit(el.files[0],148000);if(u){FE.f.push(u);render()}else{NOTE=msg('e',t().e_big);render()}return}
  if(el.id==='pph'&&el.files[0]){const u=await fit(el.files[0],78000);if(u){PF=Object.assign({n:document.getElementById('pn').value},PF||{},{ph:u});render()}return}});
 app$.addEventListener('click',async e=>{const b=e.target.closest('[data-v],[data-a]');if(!b)return;
@@ -274,6 +307,7 @@ app$.addEventListener('click',async e=>{const b=e.target.closest('[data-v],[data
  if(a==='renew'){renew(id);return}
  if(a==='pause'){pause(id);return}
  if(a==='del'){del(id);return}
+ if(a==='lgrm'&&FE){readForm();FE.lg='';render();return}
  if(a==='phrm'&&FE){readForm();FE.f.splice(+b.dataset.i,1);render();return}
  if(a==='pfrm'){PF=Object.assign({},PF||{},{ph:''});render();return}
  if(a==='favclr'){try{await deleteDoc(doc(db,'cfav',U.uid));FAVL=[]}catch(e){}render();return}});

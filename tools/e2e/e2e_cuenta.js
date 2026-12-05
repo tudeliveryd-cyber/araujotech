@@ -241,9 +241,17 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
   check(/Recibimos tu publicación/.test(await e.txt()), 'aviso com foto enviado');
   await e.click('[data-a="pbmore"]'); await e.w(300); await e.click('[data-pt="ev"]'); await e.w(300);
-  await e.fill('#pb_co', 'Iglesia Central'); await e.fill('#pb_t', 'Culto de jóvenes'); await e.fill('#pb_fe', tomorrow(4)); await e.fill('#pb_h', '19:30'); await e.fill('#pb_lu', 'Templo central'); await e.fill('#pb_wa', '0981555777');
-  await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
-  check(/Recibimos tu publicación/.test(await e.txt()), 'evento enviado sem conta');
+  check(/gratis, para todos/.test(await e.txt()) && await e.locator('#pb_pr').count() === 0, 'evento sem conta: avisa que é grátis; valor só aparece se a entrada for paga');
+  await e.selectOption('#pb_qd', 'w'); await e.w(300); await e.selectOption('#pb_op', 'pag'); await e.w(300);
+  await e.fill('#pb_co', 'Iglesia Central'); await e.fill('#pb_t', 'Culto de jóvenes'); await e.selectOption('#pb_k', 'cult'); await e.fill('#pb_fe', tomorrow(4)); await e.fill('#pb_fe2', tomorrow(60)); await e.fill('#pb_h', '19:30'); await e.fill('#pb_c', '21:00');
+  await e.fill('#pb_lu', 'Templo central'); await e.fill('#pb_a', 'Av. Principal 123'); await e.fill('#pb_z', 'Centro'); await e.fill('#pb_pr', '10.000 Gs'); await e.fill('#pb_d', 'Culto especial para jóvenes con música en vivo.'); await e.fill('#pb_map', 'https://iglesia.example/culto'); await e.fill('#pb_wa', '0981555777');
+  await e.locator('input[data-pimg]').setInputFiles(pimg); await e.w(1200);
+  await e.fill('#pb_fe2', tomorrow(2)); await e.click('#fpb button[type=submit]'); await e.w(400);
+  check(/fechas|datas/.test(await e.txt('#am')), 'evento repetido com data final antes da primeira é recusado');
+  await e.fill('#pb_fe2', tomorrow(60)); await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
+  check(/Recibimos tu publicación/.test(await e.txt()), 'evento enviado sem conta (repete toda semana, entrada paga, cartaz)');
+  { const sv = ((await L.fsReq(P, 'GET', 'gsub?pageSize=50', 'owner')).json.documents || []).map(x => L.unfields(x)).find(x => x.tp === 'ev');
+    check(sv && sv.sal === 'w' && sv.until === tomorrow(60) && sv.c === '21:00' && sv.a === 'Av. Principal 123' && sv.z === 'Centro' && sv.op === 'pag' && sv.pr === '10.000 Gs' && sv.map === 'https://iglesia.example/culto' && /^data:image\/jpeg;base64,/.test(sv.ph || '') && sv.k === 'cult', 'envio sem conta guarda repetição, término, endereço, bairro, entrada, link e cartaz (só campos que as regras já aceitam)', JSON.stringify(sv && Object.assign({}, sv, { ph: !!sv.ph }))); }
   await e.click('[data-a="pbmore"]'); await e.w(300); await e.click('[data-pt="lug"]'); await e.w(300);
   await e.selectOption('#pb_c', 'ani'); await e.fill('#pb_co', 'Lucía'); await e.fill('#pb_t', 'Refugio Patitas'); await e.fill('#pb_a', 'Calle 5, barrio Norte'); await e.fill('#pb_lu', 'Sáb 8 a 12'); await e.fill('#pb_wa', '0981555888');
   await e.fill('#pb_map', 'maps.google.com/x'); await e.click('#fpb button[type=submit]'); await e.w(400);
@@ -271,7 +279,13 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   for (const t of ['Perro perdido', 'Culto de jóvenes', 'Refugio Patitas']) { await e.locator('[data-sid]', { hasText: t }).locator('[data-sok]').click(); await e.w(2500); }
   const sitio = L.unfields((await L.fsReq(P, 'GET', 'platform/sitio', 'owner')).json) || {};
   check((sitio.gjobs || []).some(j => j.t === 'Cajera' && j.co === 'Supermercado Teste' && j.k === 'part' && j.on) && (sitio.gclas || []).some(c => c.t === 'Llaves encontradas' && c.k === 'per' && c.op === 'enc' && c.on), 'aprovar publica a vaga e o aviso na Guía (platform/sitio)');
-  check((sitio2 => (sitio2.gclas || []).some(c => c.t === 'Perro perdido' && /^data:image\/jpeg;base64,/.test(c.ph)) && (sitio2.gev || []).some(v => v.t === 'Culto de jóvenes' && v.h === '19:30' && v.l === 'Templo central' && v.d === tomorrow(4)) && (sitio2.gutil || []).some(u => u.n === 'Refugio Patitas' && u.c === 'ani' && u.o === 1 && u.h === 'Sáb 8 a 12') && (sitio2.gutil || []).length > 5)(L.unfields((await L.fsReq(P, 'GET', 'platform/sitio', 'owner')).json) || {}), 'aprovar publica o aviso com foto, o evento na agenda e o lugar (junto com a lista de lugares públicos)');
+  check((sitio2 => (sitio2.gclas || []).some(c => c.t === 'Perro perdido' && /^data:image\/jpeg;base64,/.test(c.ph)) && !(sitio2.gev || []).some(v => v.t === 'Culto de jóvenes') && (sitio2.gutil || []).some(u => u.n === 'Refugio Patitas' && u.c === 'ani' && u.o === 1 && u.h === 'Sáb 8 a 12') && (sitio2.gutil || []).length > 5)(L.unfields((await L.fsReq(P, 'GET', 'platform/sitio', 'owner')).json) || {}), 'aprovar publica o aviso com foto, o evento na agenda e o lugar (junto com a lista de lugares públicos)');
+  { const cps = ((await L.fsReq(P, 'GET', 'cpub?pageSize=50', 'owner')).json.documents || []).map(x => Object.assign({ _id: x.name.split('/').pop() }, L.unfields(x)));
+    const ev = cps.find(x => x.t === 'Culto de jóvenes'), xx = (ev && ev.x) || {};
+    check(ev && /^gsr[A-Za-z0-9]+_0$/.test(ev._id) && ev.c === 'eve' && ev.s === 'cult' && ev.st === 'ok' && ev.wa === '595981555777' && ev.nm === 'Iglesia Central' && /música en vivo/.test(ev.d) && ev.until === tomorrow(60) && /^gsub:/.test(ev.src || ''), 'evento aprovado vira publicação do Conecta (cpub) com descrição, WhatsApp, organizador e validade', JSON.stringify(ev));
+    check(xx.org === 'Iglesia Central' && xx.data === tomorrow(4) && xx.hora === '19:30' && xx.hf === '21:00' && xx.rec === 'w:' + tomorrow(60) && xx.local === 'Templo central' && xx.end === 'Av. Principal 123' && xx.ef === 'pag' && xx.val === '10.000 Gs' && xx.url === 'https://iglesia.example/culto' && !xx.df && Object.keys(xx).length <= 12, 'evento aprovado guarda datas, repetição, horários, local, endereço, entrada e link (até 12 campos)', JSON.stringify(xx));
+    const fo = ev && L.unfields((await L.fsReq(P, 'GET', 'cfoto/' + ev._id, 'owner')).json);
+    check(ev && ev.nf === 1 && fo && fo.f && fo.f.length === 1 && /^data:image\/jpeg;base64,/.test(fo.f[0]), 'cartaz do envio sem conta vai para as fotos da publicação'); }
   check(((await L.fsReq(P, 'GET', 'gsub?pageSize=50', 'owner')).json.documents || []).length === 0, 'aprovados e recusado saem da fila');
   const out3 = JSON.parse(cp.execFileSync('php', ['-r', "require 'prods_lib.php'; require 'guia_lib.php'; $p = guia_pub(); echo json_encode(['clas' => $p['clas'], 'jobs' => guia_jobs(false)]);"], { cwd: path.join(L.DIRS.site, 'sitio'), env: Object.assign({}, process.env, { TMPDIR: fs.mkdtempSync(path.join(os.tmpdir(), 'gacc3-')), GUIA_FS_BASE: 'http://127.0.0.1:8080' }), timeout: 40000 }).toString());
   check(out3.jobs.some(j => j.t === 'Cajera' && j.co.n === 'Supermercado Teste') && out3.clas.some(c => c.t === 'Llaves encontradas' && c.k === 'per'), 'servidor mostra a vaga e o aviso aprovados');
@@ -282,13 +296,15 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   const phpq = code => cp.execFileSync('php', ['-r', code], { cwd: path.join(L.DIRS.site, 'sitio'), env: envp, timeout: 40000 }).toString();
   const pub = JSON.parse(phpq("require 'prods_lib.php'; require 'guia_lib.php'; echo json_encode(guia_pub() + ['nov' => guia_nov(), 'jobs' => guia_jobs(false)]);"));
   check(pub.nov.length >= 2 && pub.nov.some(x => x.k === 'job' && x.t === 'Cajera') && pub.nov.some(x => x.k === 'cla' && x.t === 'Perro perdido' && /gimg\.php\?c=/.test(x.ph)), 'Lo nuevo: as últimas vagas e avisos aprovados (com foto)');
-  const job = pub.jobs.find(j => j.t === 'Cajera'), av = pub.clas.find(c => c.t === 'Perro perdido'), ev = pub.ev.find(v => v.t === 'Culto de jóvenes');
+  const job = pub.jobs.find(j => j.t === 'Cajera'), av = pub.clas.find(c => c.t === 'Perro perdido');
   const page = (k, id) => cp.execFileSync('php', ['-r', "$_SERVER['HTTP_HOST'] = 'guiadesantarita.com'; $_GET = ['k' => '" + k + "', 'id' => '" + id + "']; chdir('../guia'); include 'p.php';"], { cwd: path.join(L.DIRS.site, 'sitio'), env: envp, timeout: 40000 }).toString();
   const pj = page('vacante', job.id.replace(/:/g, '.'));
   check(/<title>Vacante: Cajera — Supermercado Teste/.test(pj) && /og:url" content="https:\/\/guiadesantarita\.com\/vacante\//.test(pj) && /"@type":"JobPosting"/.test(pj) && /Postularme por WhatsApp/.test(pj), 'página da vaga: título, prévia, Google (JobPosting) e botão de postular');
   const pa = page('aviso', av.id);
   check(/Se perdió: Perro perdido/.test(pa) && /og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/gimg\.php\?c=/.test(pa), 'página do aviso com a foto na prévia do WhatsApp');
-  check(/Culto de jóvenes/.test(page('evento', ev.id)) && /"@type":"Event"/.test(page('evento', ev.id)), 'página do evento (Google: Event)');
+  { const evid = (((await L.fsReq(P, 'GET', 'cpub?pageSize=50', 'owner')).json.documents || []).map(x => Object.assign({ _id: x.name.split('/').pop() }, L.unfields(x))).find(x => x.t === 'Culto de jóvenes') || {})._id || 'x';
+    const pe = page('publicacion', evid);
+    check(/Culto de jóvenes/.test(pe) && /"@type":"Event"/.test(pe) && /Organiza: Iglesia Central/.test(pe) && /Todos los [a-zé]+ hasta el/.test(pe) && /19:30–21:00/.test(pe) && /Entrada: 10\.000 Gs/.test(pe) && /Av\. Principal 123/.test(pe) && /"isAccessibleForFree":false/.test(pe) && /og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/conecta\.php\?f=/.test(pe), 'página do evento aprovado: organizador, repetição, horário, entrada, endereço, cartaz na prévia e Google (Event)', [/Culto de jóvenes/, /"@type":"Event"/, /Organiza: Iglesia Central/, /Todos los [a-zé]+ hasta el/, /19:30–21:00/, /Entrada: 10\.000 Gs/, /Av\. Principal 123/, /"isAccessibleForFree":false/, /og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/conecta\.php\?f=/].filter(r => !r.test(pe)).join(' ') + ' ' + evid + ' ' + pe.slice(0, 300)); }
   check(/ya no está disponible/.test(page('aviso', 'naoexiste1')), 'publicação vencida ou apagada: página avisa e manda para a Guía');
   const lug = JSON.parse(phpq("require 'prods_lib.php'; require 'guia_lib.php'; echo json_encode(guia_lugares());")).find(l => l.n === 'Refugio Patitas');
   const pl = lug && page('lugar', lug.slug);

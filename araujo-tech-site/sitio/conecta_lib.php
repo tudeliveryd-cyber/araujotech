@@ -8,9 +8,22 @@ const CX_SUB = [
   'opo' => ['curso', 'bolsa', 'volunt', 'negocio'],
   'com' => ['aviso', 'perd', 'enc', 'doacao', 'campanha', 'adocao'],
   'cla' => ['venda', 'compra', 'aluguel', 'imovel', 'veiculo', 'servico'],
-  'eve' => ['rel', 'dep', 'cul', 'neg', 'inf', 'otr'],
+  'eve' => ['rel', 'cult', 'cong', 'ben', 'camp', 'soc', 'dep', 'cul', 'neg', 'inf', 'com', 'empr', 'pal', 'otr'], // 05/12 (Eventos, etapa 1): tipos novos
   'con' => ['carona', 'grupo', 'network', 'parceiro'],
 ];
+// 05/12 (Eventos, etapa 1): próxima data de um evento (um dia, vários dias seguidos ou repetido toda semana/todo mês até uma data).
+// Uma publicação só: a página e as listas mostram a próxima data; depois da última, a publicação vence sozinha.
+function cx_ev_next($ex, $day) {
+  $d = (string)($ex['data'] ?? ''); if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) return '';
+  $df = (string)($ex['df'] ?? '');
+  if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $df) && $df > $d) return $d >= $day ? $d : ($df >= $day ? $day : $df);
+  if (preg_match('/^([wm]):(\d{4}-\d{2}-\d{2})$/', (string)($ex['rec'] ?? ''), $m) && $d < $day) {
+    $t = new DateTime($d . ' 12:00:00'); $n = 0;
+    while ($t->format('Y-m-d') < $day && $n++ < 400) $t->modify($m[1] === 'w' ? '+1 week' : '+1 month');
+    $x = $t->format('Y-m-d'); return $x <= $m[2] ? $x : $m[2];
+  }
+  return $d;
+}
 function cx_today() { return (new DateTime('now', new DateTimeZone('America/Asuncion')))->format('Y-m-d'); }
 function cx_photos($pid, $nf) { // baixa as fotos uma vez (só de publicação aprovada) e devolve os endereços com versão
   if ($nf < 1 || !function_exists('at_get')) return [];
@@ -53,10 +66,10 @@ function cx_den_add($id) { // guarda só um código do aparelho (sem endereço) 
     if (count($d) < 3000 || isset($d[$id])) { $d[$id] = (array)($d[$id] ?? []); if (count($d[$id]) < 50) $d[$id][$k] = gmdate('Y-m-d\TH:i:s\Z'); }
     ftruncate($h, 0); rewind($h); fwrite($h, json_encode($d)); fflush($h); flock($h, LOCK_UN);
   }
-  fclose($h); @unlink(sys_get_temp_dir() . '/at_cxpub1.json'); return true;
+  fclose($h); @unlink(sys_get_temp_dir() . '/at_cxpub2.json'); return true;
 }
 function cx_pubs() {
-  $cache = sys_get_temp_dir() . '/at_cxpub1.json';
+  $cache = sys_get_temp_dir() . '/at_cxpub2.json';
   if (is_file($cache) && time() - filemtime($cache) < 120) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; }
   $rows = guia_fsq('cpub', 500);
   if ($rows === null) { if (is_file($cache)) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) { @touch($cache); return $d; } } return []; }
@@ -75,6 +88,12 @@ function cx_pubs() {
       'top' => (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['top'] ?? '')) && $x['top'] >= $day) ? 1 : 0,
       'at' => substr((string)($x['at'] ?? ''), 0, 10), 'u' => explode('_', $id)[0], 'nm' => mb_substr(trim((string)($x['nm'] ?? '')), 0, 60),
       'ph' => cx_photos($id, (int)($x['nf'] ?? 0))];
+    if ($c === 'eve') { // logotipo do organizador = última foto (x.lg = '1'), fora da galeria; próxima data em nx
+      $nf = (int)($x['nf'] ?? 0); $lg = '';
+      if (($ex['lg'] ?? '') === '1' && $o['ph'] && strpos((string)end($o['ph']), '&k=' . ($nf - 1) . '&') !== false) $lg = array_pop($o['ph']);
+      unset($ex['lg']); $o['x'] = (object)$ex; $o['lg'] = $lg; $o['nx'] = cx_ev_next($ex, $day);
+    }
+    if (strpos($id, 'gsr') === 0) $o['np'] = 1; // criada pela Central (envio sem conta ou evento novo): não há perfil de pessoa
     $out[] = $o;
   }
   usort($out, function ($a, $b) { return ($b['top'] <=> $a['top']) ?: strcmp($b['at'], $a['at']); }); // destaque primeiro, depois a mais nova

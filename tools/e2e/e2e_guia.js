@@ -155,13 +155,11 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
   await a.act('gusave'); await a.w(2000); d = await doc();
   check((d.gturno || [])[0] && !(d.gev || []).length, 'salvar a Guía grava a farmácia e não mexe na agenda');
   await a.act('close'); await a.evaluate(() => acts.cxed()); await a.w(2000);
-  await a.act('guadd', '[data-k="ev"]'); await a.w(300);
-  await a.fill('[data-gu="ev.0.t"]', 'Feria Teste'); await a.fill('[data-gu="ev.0.d"]', '2026-12-05'); await a.fill('[data-gu="ev.0.l"]', 'Plaza'); await a.fill('[data-gu="ev.0.u"]', 'ftp://x');
-  await a.act('gusave'); await a.w(1500);
-  check(!((await doc()).gev || []).length, 'link inválido no evento não deixa salvar');
-  await a.fill('[data-gu="ev.0.u"]', ''); await a.act('gusave'); await a.w(2500); d = await doc(); info(JSON.stringify({ t: d.gturno, e: d.gev }));
+  /* 05/12 (Eventos, etapa 1): a agenda antiga ficou só leitura; eventos novos são criados no Conecta (testado em e2e_conecta) */
+  check(await a.locator('.sheet [data-act="guadd"][data-k="ev"]').count() === 0 && await a.locator('.sheet [data-act="cxevnew"]').count() === 1, 'agenda antiga só leitura, com "Crear evento en Conecta"');
+  await a.act('gusave'); await a.w(2500); d = await doc(); info(JSON.stringify({ t: d.gturno, e: d.gev }));
   check((d.gturno || [])[0] && d.gturno[0].n === 'Farmacia Teste' && d.gturno[0].to === '2026-12-31', 'farmácia de turno salva com período');
-  check((d.gev || [])[0] && d.gev[0].t === 'Feria Teste' && d.gev[0].d === '2026-12-05', 'evento salvo com data e lugar');
+  check(!(d.gev || []).length, 'salvar a aba Conecta não mexe na agenda antiga');
   check((d.gbus || []).length === 3 && (d.gpro || []).length === 1, 'ônibus e profissionais continuam');
   check(await a.locator('.sheet .card h3', { hasText: /Números de la Guía|Números da Guia/ }).count() === 1, 'o painel mostra o cartão de números da Guía');
   sec('J. Notícias do parceiro');
@@ -172,7 +170,7 @@ const { info, sec, check } = L; const fs = require('fs'), path = require('path')
   await a.fill('[data-gu="news.feed"]', 'https://diario.test/feed'); await a.fill('[data-gu="news.site"]', 'https://diario.test'); await a.act('gusave'); await a.w(2500);
   d = await doc(); info(JSON.stringify(d.gnews));
   check(d.gnews && d.gnews.n === 'Diario Teste' && d.gnews.feed === 'https://diario.test/feed' && d.gnews.on === true, 'notícias salvas com nome, feed e ligado');
-  check((d.gev || []).length === 1 && (d.gbus || []).length === 3, 'eventos e ônibus continuam');
+  check(!(d.gev || []).length && (d.gbus || []).length === 3, 'agenda e ônibus continuam como estavam');
   const rep = await a.evaluate(() => { PL.shops.push({ id: 'rep-t', name: 'Loja Rel', contact: '0981 222 333' }); const h = gnRep('rep-t', { c: { 'rep-t': 7 }, s: { 'c-rep-t': 3 } }); PL.shops.pop(); return decodeURIComponent(h); });
   check(/wa\.me\/595981222333/.test(rep) && /7 veces/.test(rep) && /3 veces en el slider/.test(rep), 'resumo do mês por WhatsApp com os números do cliente');
   sec('K. Negócios sem catálogo (ficha simples)');
