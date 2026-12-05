@@ -235,6 +235,7 @@ const { sec, check } = L;
   check(df.startsWith('https://www.facebook.com/sharer/sharer.php?u=https://guiadesantarita.com/publicacion/' + ev1._id) && /Instagram/.test(await c.txt('#dif-' + ev1._id)), 'Facebook e dica do Instagram', df);
   await c.click('[data-a="difcp"][data-id="' + ev1._id + '"]'); await c.w(500);
   check(/copiado/.test(await c.txt('#dif-' + ev1._id)), 'copiar link avisa que copiou');
+  check(await c.$eval('#dif-' + ev1._id + ' a[href$="#cartel"]', e => e.href) === 'https://guiadesantarita.com/publicacion/' + ev1._id + '#cartel', 'Mi cuenta: "Generar cartel" abre o gerador na página do evento');
   check(await c.locator('[data-a="dif"][data-id="' + ev2._id + '"]').count() === 1 && c.errs.length === 0, 'cada evento aprovado tem o seu "Difundir", sem erros', c.errs.join(' | '));
   // Central: agenda antiga só leitura e evento novo direto no Conecta
   if (await ad.locator('.sheet [data-act="close"]').count()) { await ad.click('.sheet [data-act="close"]'); await ad.w(500); }
@@ -271,6 +272,22 @@ const { sec, check } = L;
     await c.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k1.sl); await c.w(1500); c.errs.length = 0;
     await c.click('#shc'); await c.w(500);
     check(/copiado/i.test(await c.txt('#dif')) && c.errs.length === 0, 'botão copiar link funciona na página', (await c.txt('#dif')) + ' ' + c.errs.join(' | '));
+    // Eventos, etapa 4: gerador de cartaz (canvas, sem IA) — as fotos vêm do conecta.php de verdade (php -S), para conferir o CORS
+    await c.route(/araujotechsistemas\.com\/sitio\/conecta\.php\?/, async r => { const u = new URL(r.request().url()); const rs = await fetch('http://127.0.0.1:8199/sitio/conecta.php' + u.search); const h = {}; rs.headers.forEach((v, k) => { h[k] = v; }); return r.fulfill({ status: rs.status, headers: h, body: Buffer.from(await rs.arrayBuffer()) }); });
+    await c.goto('about:blank'); await c.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k1.sl + '#cartel'); await c.w(3000); c.errs.length = 0;
+    const cst = async () => c.evaluate(() => { const v = document.getElementById('cvs'), a = document.getElementById('cdl'); let px = ''; try { const d = v.getContext('2d').getImageData(540, 320, 1, 1).data; px = d.join(','); } catch (e) { px = 'tainted'; } return { open: document.getElementById('cdlg').open, w: v.width, h: v.height, png: /^data:image\/png;base64,/.test(a.href), dl: a.download, px, ph: !!(window.__cartel && window.__cartel.data.ph), lg: !!window.__cartel.data.lg }; });
+    let cs = await cst();
+    check(cs.open && cs.w === 1080 && cs.h === 1920 && cs.png && cs.dl === 'cartel-congreso-de-familias-2026-historias.png' && cs.ph && cs.lg && cs.px !== 'tainted', 'cartaz: abre direto pelo link #cartel, formato Historias 1080 × 1920, pronto para baixar (fotos com CORS)', JSON.stringify(cs));
+    await c.click('.cf [data-f="p"]'); await c.w(600); const cp1 = await cst();
+    await c.click('.cf [data-f="q"]'); await c.w(600); const cq = await cst();
+    check(cp1.w === 1080 && cp1.h === 1350 && /feed\.png$/.test(cp1.dl) && cq.w === 1080 && cq.h === 1080 && /whatsapp\.png$/.test(cq.dl) && cq.png, 'cartaz: formatos Feed 1080 × 1350 e WhatsApp 1080 × 1080', JSON.stringify([cp1, cq]));
+    check(/sticker de enlace/.test(await c.txt('#cdlg')) && c.errs.length === 0, 'cartaz sem erros e com a dica do link para o Instagram', c.errs.join(' | '));
+    if (process.env.CX_SHOT) for (const f of ['s', 'p', 'q']) { await c.click('.cf [data-f="' + f + '"]'); await c.w(500); fs.writeFileSync(process.env.CX_SHOT + '/cartel-' + f + '.png', Buffer.from((await c.$eval('#cdl', a => a.href)).split(',')[1], 'base64')); }
+    const g2 = await get('/guia/evento.php?id=' + k2.sl); await c.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k2.sl); await c.w(1500); await c.click('#gcb'); await c.w(2500);
+    const c2 = await cst();
+    check(g2.st === 200 && c2.open && c2.png && !c2.ph, 'evento sem cartaz também gera o cartaz (com o bloco da data)', JSON.stringify(c2));
+    if (process.env.CX_SHOT) fs.writeFileSync(process.env.CX_SHOT + '/cartel-sem-foto.png', Buffer.from((await c.$eval('#cdl', a => a.href)).split(',')[1], 'base64'));
+    await c.unroute(/araujotechsistemas\.com\/sitio\/conecta\.php\?/);
     check(/Otros eventos en Santa Rita/.test(p1.tx) && /Encuentro de jóvenes/.test(p1.tx) && /Feria del Libro/.test(p1.tx) && /Fiesta Patronal/.test(p1.tx) && (p1.tx.match(/Congreso de Familias 2026<\/b>/g) || []).length === 0, 'outros eventos (Conecta e agenda antiga), sem repetir o mesmo evento que veio das duas origens');
     check(/"@type":"Event"/.test(p1.tx) && /"endDate":"[0-9-]+T18:00:00-03:00"/.test(p1.tx) && /"isAccessibleForFree":false/.test(p1.tx) && /Publicado en Conecta Santa Rita/.test(p1.tx) && /Publicá tu evento gratis/.test(p1.tx) && /rel="canonical"/.test(p1.tx), 'Google (Event com fim e entrada), rodapé discreto do Conecta e "publicá tu evento gratis"');
     const p2 = await get('/guia/evento.php?id=' + k2.sl);

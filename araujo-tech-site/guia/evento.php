@@ -80,6 +80,11 @@ if ($ev) {
   $shareTxt = '📅 *' . $ev['t'] . "*\n🗓 " . $w1 . ($hh !== '' ? ' · ' . $hh : '') . ($w2 !== '' ? "\n🔁 " . $w2 : '') . ($ev['local'] !== '' || $ev['end'] !== '' ? "\n📍 " . trim($ev['local'] . ($ev['local'] !== '' && $ev['end'] !== '' ? ', ' : '') . $ev['end']) : '')
     . ($ent !== '' ? "\n🎟 " . ($ev['ef'] === 'gra' ? 'Entrada gratuita' : 'Entrada: ' . ($ev['val'] ?: 'paga')) : '') . ($ev['org'] !== '' ? "\n👥 Organiza: " . $ev['org'] : '') . "\n\nMás información: " . $shU;
   $fbU = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($shU);
+  // 05/12 (Eventos, etapa 4): dados do gerador de cartaz (canvas no navegador, sem IA). As fotos vêm com &cv=1 para pedir a versão com CORS.
+  $dd = new DateTime($ev['nx'] . ' 12:00:00');
+  $cart = ['t' => $ev['t'], 'k' => $EK[$ev['k']] ?? 'Evento', 'w1' => $w1, 'w2' => $w2, 'hh' => $hh, 'lo' => trim($ev['local'] . ($ev['local'] !== '' && $ev['end'] !== '' ? ', ' : '') . $ev['end']), 'z' => $ev['z'],
+    'en' => $ent, 'free' => $ev['ef'] === 'gra', 'org' => $ev['org'], 'ph' => $ev['ph'] ? 'https://araujotechsistemas.com' . $ev['ph'][0] . '&cv=1' : '', 'lg' => $ev['lg'] !== '' ? 'https://araujotechsistemas.com' . $ev['lg'] . '&cv=1' : '',
+    'u' => preg_replace('#^https://#', '', $shU), 'dw' => mb_strtoupper(mb_substr($DN[(int)$dd->format('w')], 0, 3)), 'dn' => $dd->format('j'), 'dm' => mb_strtoupper($MS[(int)$dd->format('n')]), 'f' => cx_slug($ev['t'])];
   $tm = function ($h) { return preg_match('/^\d{2}:\d{2}$/', (string)$h) ? 'T' . $h . ':00-03:00' : ''; };
   $ld = json_encode(array_filter(['@context' => 'https://schema.org', '@type' => 'Event', 'name' => $ev['t'], 'description' => $ev['desc'] ?: null, 'url' => $self, 'startDate' => $ev['nx'] . $tm($ev['h']),
     'endDate' => $ev['df'] !== '' ? $ev['df'] . $tm($ev['hf']) : ($ev['hf'] !== '' ? $ev['nx'] . $tm($ev['hf']) : null), 'eventStatus' => 'https://schema.org/EventScheduled', 'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
@@ -138,6 +143,13 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 .dif{margin-top:16px;background:linear-gradient(135deg,var(--deep),var(--p));color:#fff;border-radius:24px;padding:20px}.dif h2{margin:0;color:#fff}.dif p{margin-top:4px;font-size:15px;opacity:.92}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}@media(min-width:620px){.dg{grid-template-columns:repeat(4,1fr)}}.dg .btn{width:100%}.dif .btn.pri{background:var(--y);border-color:var(--y);color:var(--night)}.btn.fb{background:#1877F2;border-color:#1877F2;color:#fff}
 .dif .tip{font-size:13.5px;margin-top:12px}
+.btn.gc{width:100%;margin-top:12px;background:var(--y);border-color:var(--y);color:var(--night);font-size:16px}
+.cdlg{border:0;border-radius:24px;padding:16px;width:min(560px,96vw);max-height:96vh;color:var(--ink)}.cdlg::backdrop{background:rgba(34,7,63,.7)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px}.ch h2{margin:0;font-size:20px}.ch .btn{padding:8px 12px}
+.cf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.cf button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;color:var(--deep)}.cf button small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}.cf button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}.cf button[aria-selected=true] small{color:#fff}
+.cp{margin-top:12px;background:var(--lilac);border-radius:16px;padding:10px;display:flex;justify-content:center}.cp canvas{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;border-radius:10px;box-shadow:0 10px 30px -12px rgba(34,7,63,.5)}
+.cb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cb .btn{width:100%}.cb .btn[hidden]{display:none}
+.tip2{font-size:13px;color:var(--muted);margin-top:10px;word-break:break-word}
 .rev{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:var(--y);color:var(--night);font:700 13px/1.2 system-ui,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none}
 </style>
 </head>
@@ -175,7 +187,16 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 <button class="btn" type="button" id="shc" data-u="<?= $e($shU) ?>">Copiar enlace</button>
 </div>
 <p class="tip" id="shm" role="status" aria-live="polite">Para Instagram: copiá el enlace y pegalo con el sticker de enlace en tus historias.</p>
+<button class="btn gc" type="button" id="gcb">🎨 Generar cartel para divulgar</button>
 </section>
+<dialog class="cdlg" id="cdlg" aria-labelledby="cdh">
+<div class="ch"><h2 id="cdh">Cartel para divulgar</h2><button class="btn" type="button" id="cdx" aria-label="Cerrar">✕</button></div>
+<div class="cf" role="tablist" aria-label="Formato"><button type="button" role="tab" data-f="s" aria-selected="true">Historias<small>1080 × 1920</small></button><button type="button" role="tab" data-f="p" aria-selected="false">Feed<small>1080 × 1350</small></button><button type="button" role="tab" data-f="q" aria-selected="false">WhatsApp<small>1080 × 1080</small></button></div>
+<div class="cp"><canvas id="cvs" width="1080" height="1920" aria-label="Vista previa del cartel"></canvas></div>
+<div class="cb"><a class="btn pri" id="cdl" href="#" download>Descargar</a><button class="btn wa" type="button" id="csh" hidden>Compartir imagen</button></div>
+<p class="tip2" id="cmsg" role="status" aria-live="polite">Hecho con los datos del evento. En Instagram, agregá el sticker de enlace con: <b><?= $e(preg_replace('#^https://#', '', $shU)) ?></b></p>
+</dialog>
+<script type="application/json" id="cdat"><?= json_encode($cart, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php if ($more): ?><h2>Otros eventos en Santa Rita</h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
 <?php endif; ?>
 <div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26">Publicado en Conecta Santa Rita, parte de la <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>">Guía de Santa Rita</a>.</span><a class="btn pri" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div>
@@ -189,5 +210,42 @@ if(navigator.share){b.hidden=false;b.addEventListener('click',function(){hit();n
 c.addEventListener('click',function(){var u=c.dataset.u,ok=function(){c.textContent='¡Enlace copiado!';m.textContent='Listo: pegalo donde quieras (WhatsApp, Instagram, Facebook).';hit();setTimeout(function(){c.textContent='Copiar enlace'},2500)};
  var fb=function(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();if(r)ok();else m.textContent=u};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,fb);else fb()})})();
+(function(){var D=document.getElementById('cdat'),g=document.getElementById('gcb'),dl=document.getElementById('cdlg');if(!D||!g||!dl)return;var d=JSON.parse(D.textContent),cv=document.getElementById('cvs'),c=cv.getContext('2d'),F='s',I={},busy=0;
+var SZ={s:[1080,1920],p:[1080,1350],q:[1080,1080]},P='#6A11C9',DP='#3B0A6B',NI='#22073F',Y='#FFC21A',HD='"Red Hat Display",system-ui,sans-serif',TX='"Red Hat Text",system-ui,sans-serif';
+var ld=function(u){return new Promise(function(ok){if(!u)return ok(null);var im=new Image();im.crossOrigin='anonymous';im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=u})};
+var rr=function(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+var wrap=function(t,font,mw,ml){c.font=font;var ws=String(t).split(/[ \t\n]+/),L=[],cur='';ws.forEach(function(w){var tr=cur?cur+' '+w:w;if(c.measureText(tr).width<=mw||!cur)cur=tr;else{L.push(cur);cur=w}});if(cur)L.push(cur);
+ L=L.map(function(l){while(c.measureText(l).width>mw&&l.length>1)l=l.slice(0,-1);return l});if(L.length>ml){L=L.slice(0,ml);var l=L[ml-1];while(c.measureText(l+'…').width>mw&&l.length>1)l=l.slice(0,-1);L[ml-1]=l.replace(/\s+$/,'')+'…'}return L};
+var contain=function(im,x,y,w,h){var k=Math.min(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)};
+var cover=function(im,x,y,w,h){var k=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;c.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)};
+function info(){var nb=function(v){return String(v).replace(/ /g,'\u00a0')};var a=[['🗓',d.w1+(d.hh?' · '+nb(d.hh):'')]];if(d.w2)a.push(['🔁',d.w2]);if(d.lo)a.push(['📍',d.lo+(d.z?' · '+d.z:'')]);if(d.en)a.push(['🎟',d.en]);return a}
+function plan(W,H,ratio,ts,is,side){var pad=72,bandH=F==='q'?156:Math.round(H*0.085)+40,top=190,mw=W-pad*2,h=0,imgW=side?Math.round(mw*.42):0;if(side)mw-=imgW+36;var ph=I.ph&&ratio>0&&!side?Math.round((H-top-bandH)*ratio):0,tile=I.ph?0:(F==='q'?200:260);
+ var tl=wrap(d.t,'900 '+ts+'px '+HD,mw,3),it=info().map(function(x){return [x[0],wrap(x[1],'700 '+is+'px '+TX,mw-is*1.6,side?3:2)]});
+ h+=(ph?ph+44:0)+(tile?tile+36:0)+60+24+tl.length*ts*1.06+24;it.forEach(function(x){h+=x[1].length*is*1.25+is*0.45});if(d.org)h+=Math.max(96,is*2.3)+10;
+ return {pad:pad,top:top,bandH:bandH,mw:mw,ph:ph,tile:tile,tl:tl,it:it,ts:ts,is:is,h:h,avail:H-top-bandH-40,side:side,imgW:imgW}}
+function draw(){var W=SZ[F][0],H=SZ[F][1];cv.width=W;cv.height=H;var gr=c.createLinearGradient(0,0,W,H);gr.addColorStop(0,NI);gr.addColorStop(.55,DP);gr.addColorStop(1,P);c.fillStyle=gr;c.fillRect(0,0,W,H);
+ c.globalAlpha=.08;c.fillStyle='#fff';c.beginPath();c.arc(W*.92,H*.06,W*.32,0,7);c.fill();c.beginPath();c.arc(W*.04,H*.6,W*.22,0,7);c.fill();c.globalAlpha=1;
+ var R={s:.5,p:.44,q:.38}[F],L=null,T0=F==='q'?72:88,fit=function(tmin,rmin){for(var ts=T0;ts>=tmin&&!L;ts-=4){for(var r=R;r>=rmin-1e-9&&!L;r-=.04){var t=plan(W,H,r,ts,Math.max(28,Math.round(ts*.48)));if(t.h<=t.avail)L=t}}};if(F==='q'&&I.ph){for(var ts2=64;ts2>=36&&!L;ts2-=4){var t2=plan(W,H,0,ts2,Math.max(26,Math.round(ts2*.5)),true);if(t2.h<=t2.avail)L=t2}if(!L)L=plan(W,H,0,36,26,true)}else{fit(F==='q'?60:68,F==='q'?.3:.34);if(!L)fit(44,.2)}if(!L)L=plan(W,H,.2,44,28);
+ var x=L.pad,y=64;c.textBaseline='alphabetic';c.fillStyle=Y;c.font='900 40px '+HD;c.fillText('AGENDA DE SANTA RITA',x,y+38);c.fillStyle='rgba(255,255,255,.85)';c.font='500 28px '+TX;c.fillText('Una área de Conecta Santa Rita',x,y+76);
+ y=L.top+(L.ph?0:Math.max(0,Math.round((L.avail-L.h)/2)));if(L.side){var sh2=L.avail+20;rr(x,L.top,L.imgW,sh2,30);c.save();c.clip();c.fillStyle='#F3ECFB';c.fillRect(x,L.top,L.imgW,sh2);if('filter' in c){c.filter='blur(24px) brightness(.75)';cover(I.ph,x-40,L.top-40,L.imgW+80,sh2+80);c.filter='none'}else{cover(I.ph,x,L.top,L.imgW,sh2);c.fillStyle='rgba(34,7,63,.55)';c.fillRect(x,L.top,L.imgW,sh2)}contain(I.ph,x,L.top,L.imgW,sh2);c.restore();x+=L.imgW+36}if(L.ph){rr(x,y,L.mw,L.ph,36);c.save();c.clip();c.fillStyle='#F3ECFB';c.fillRect(x,y,L.mw,L.ph);if('filter' in c){c.filter='blur(28px) brightness(.75)';cover(I.ph,x-40,y-40,L.mw+80,L.ph+80);c.filter='none'}else{cover(I.ph,x,y,L.mw,L.ph);c.fillStyle='rgba(34,7,63,.55)';c.fillRect(x,y,L.mw,L.ph)}contain(I.ph,x,y,L.mw,L.ph);c.restore();y+=L.ph+44}
+ if(L.tile){var tw=L.tile,k=tw/200;rr(x,y,tw,tw,28*k);c.fillStyle=Y;c.fill();c.fillStyle=NI;c.textAlign='center';c.font='900 '+Math.round(40*k)+'px '+HD;c.fillText(d.dw,x+tw/2,y+58*k);c.font='900 '+Math.round(92*k)+'px '+HD;c.fillText(d.dn,x+tw/2,y+150*k);c.font='900 '+Math.round(36*k)+'px '+HD;c.fillText(d.dm,x+tw/2,y+188*k);c.textAlign='left';y+=L.tile+36}
+ c.font='800 30px '+TX;var kw=c.measureText(d.k.toUpperCase()).width+44;rr(x,y,kw,60,30);c.fillStyle=Y;c.fill();c.fillStyle=NI;c.fillText(d.k.toUpperCase(),x+22,y+41);
+ if(d.free){var fx=x+kw+12;c.font='800 30px '+TX;var fw=c.measureText('ENTRADA GRATUITA').width+44;if(fx+fw<=x+L.mw){rr(fx,y,fw,60,30);c.fillStyle='#16A34A';c.fill();c.fillStyle='#fff';c.fillText('ENTRADA GRATUITA',fx+22,y+41)}}
+ y+=60+24;c.fillStyle='#fff';c.font='900 '+L.ts+'px '+HD;L.tl.forEach(function(l){y+=L.ts;c.fillText(l,x,y);y+=L.ts*.06});y+=24;
+ L.it.forEach(function(it){c.font=L.is+'px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.fillText(it[0],x,y+L.is);c.font='700 '+L.is+'px '+TX;it[1].forEach(function(l){y+=L.is*1.25;c.fillText(l,x+L.is*1.6,y-L.is*.25+L.is*.0)});y+=L.is*.45});
+ if(d.org){var lh=Math.max(96,L.is*2.3);y+=10;var tx=x;if(I.lg){rr(x,y,lh,lh,22);c.fillStyle='#fff';c.fill();c.save();rr(x+8,y+8,lh-16,lh-16,16);c.clip();contain(I.lg,x+8,y+8,lh-16,lh-16);c.restore();tx=x+lh+22}
+  c.fillStyle='rgba(255,255,255,.75)';c.font='600 '+Math.round(L.is*.72)+'px '+TX;c.fillText('Organiza',tx,y+lh*.42);c.fillStyle='#fff';c.font='800 '+L.is+'px '+TX;c.fillText(wrap(d.org,'800 '+L.is+'px '+TX,x+L.mw-tx,1)[0],tx,y+lh*.42+L.is*1.15)}
+ var by=H-L.bandH;c.fillStyle=Y;c.fillRect(0,by,W,L.bandH);var mh=L.bandH-36,mwid=0;if(I.mk){mwid=mh*I.mk.naturalWidth/I.mk.naturalHeight;c.drawImage(I.mk,L.pad-10,by+18,mwid,mh)}
+ var ux=L.pad+mwid+18,uw=W-ux-L.pad;c.fillStyle=NI;c.font='900 '+34+'px '+HD;var two=c.measureText(d.u).width>uw*1.0&&(c.font='900 26px '+HD,c.measureText(d.u).width>uw);c.font='700 28px '+TX;c.fillText('Más información en',ux,by+L.bandH/2-(two?32:14));var us=34;c.font='900 '+us+'px '+HD;while(c.measureText(d.u).width>uw&&us>26){us--;c.font='900 '+us+'px '+HD}if(c.measureText(d.u).width<=uw)c.fillText(d.u,ux,by+L.bandH/2+us+2);else{var cut=d.u.lastIndexOf('/')+1,u1=d.u.slice(0,cut),u2=d.u.slice(cut);us=30;c.font='900 '+us+'px '+HD;while((c.measureText(u1).width>uw||c.measureText(u2).width>uw)&&us>16){us--;c.font='900 '+us+'px '+HD}c.fillText(u1,ux,by+L.bandH/2+us-16);c.fillText(u2,ux,by+L.bandH/2+us*2-10)}
+ var link=document.getElementById('cdl');try{link.href=cv.toDataURL('image/png');link.download='cartel-'+d.f+'-'+{s:'historias',p:'feed',q:'whatsapp'}[F]+'.png';link.removeAttribute('aria-disabled')}catch(e){link.removeAttribute('href');link.setAttribute('aria-disabled','true');document.getElementById('cmsg').textContent='No se pudo preparar la imagen en este navegador.'}}
+function load(){if(busy)return Promise.resolve();busy=1;var fo=document.fonts&&document.fonts.load?Promise.all(['900 60px "Red Hat Display"','700 30px "Red Hat Text"','800 30px "Red Hat Text"','500 28px "Red Hat Text"'].map(function(f){return document.fonts.load(f).catch(function(){})})):Promise.resolve();
+ return Promise.all([ld(d.ph),ld(d.lg),ld('/img/guia/conecta-marca.webp'),fo]).then(function(r){I={ph:r[0],lg:r[1],mk:r[2]}})}
+g.addEventListener('click',function(){load().then(draw);if(dl.showModal)dl.showModal();else dl.setAttribute('open','')});
+document.getElementById('cdx').addEventListener('click',function(){dl.close?dl.close():dl.removeAttribute('open')});
+dl.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){F=b.dataset.f;dl.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});draw()})});
+var sh=document.getElementById('csh');if(navigator.canShare&&window.File){try{if(navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))sh.hidden=false}catch(e){}}
+sh.addEventListener('click',function(){cv.toBlob(function(b){if(!b)return;var f=new File([b],'cartel-'+d.f+'.png',{type:'image/png'});navigator.share({files:[f],title:d.t}).catch(function(){})},'image/png')});
+if(location.hash==='#cartel')setTimeout(function(){g.click()},300);
+window.__cartel={draw:function(f){F=f||F;return load().then(draw)},data:d};})();
 </script>
 </body></html>
