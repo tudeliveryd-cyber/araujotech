@@ -12,7 +12,7 @@ echo "<url><loc>https://guiadesantarita.com/anunciar/</loc><lastmod>$d</lastmod>
 echo "<url><loc>https://guiadesantarita.com/negocios/</loc><lastmod>$d</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n";
 echo "<url><loc>https://guiadesantarita.com/llegar/</loc><lastmod>$d</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n";
 echo "<url><loc>https://guiadesantarita.com/conoce/</loc><lastmod>$d</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n";
-echo "<url><loc>https://guiadesantarita.com/paraguay-da-gente/</loc><lastmod>$d</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"; // 05/12: parceiro Paraguay da Gente
+echo "<url><loc>https://guiadesantarita.com/paraguai-da-gente/</loc><lastmod>$d</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"; // 05/12: parceiro Paraguai da Gente
 echo "<url><loc>https://guiadesantarita.com/tu-delivery/</loc><lastmod>$d</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n";
 echo "<url><loc>https://guiadesantarita.com/terminos/</loc><lastmod>$d</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>\n";
 foreach (guia_clients() as $c) echo '<url><loc>https://guiadesantarita.com/' . htmlspecialchars($c['id'], ENT_XML1) . "</loc><lastmod>$d</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n";
