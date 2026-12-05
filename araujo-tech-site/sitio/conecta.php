@@ -6,7 +6,7 @@
 require __DIR__ . '/prods_lib.php'; require __DIR__ . '/guia_lib.php'; require __DIR__ . '/conecta_lib.php';
 $img = function ($glob) {
   $g = glob($glob); if (!$g) { http_response_code(404); exit; }
-  header('X-Content-Type-Options: nosniff'); header('Content-Type: image/jpeg'); header('Cache-Control: public, max-age=2592000'); header('Content-Length: ' . filesize($g[0])); readfile($g[0]); exit;
+  header('X-Content-Type-Options: nosniff'); header('Access-Control-Allow-Origin: *'); header('Content-Type: image/jpeg'); header('Cache-Control: public, max-age=2592000'); header('Content-Length: ' . filesize($g[0])); readfile($g[0]); exit;
 };
 if (isset($_GET['f'])) {
   $id = (string)$_GET['f']; $k = (string)($_GET['k'] ?? '0'); $v = (string)($_GET['v'] ?? '');
