@@ -171,8 +171,8 @@ const { sec, check } = L;
   const pg0 = php2("$_GET=['k'=>'publicacion','id'=>'" + a.uid + "_0']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';");
   check(/og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/conecta\.php\?f=/.test(pg0), 'prévia no WhatsApp com a foto da publicação');
   check(/ya no está disponible/.test(php2("$_GET=['k'=>'publicacion','id'=>'nao_existe_9']; include 'p.php';")), 'publicação que saiu do ar mostra aviso');
-  { const pv = php2("$_GET=['k'=>'vacante','id'=>'nao_existe']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';"), pe = php2("$_GET=['k'=>'evento','id'=>'nao_existe']; include 'p.php';");
-    check(/class="bk" href="https:\/\/guiadesantarita\.com\/conecta\/empleos">Volver a Conecta/.test(pv) && /href="https:\/\/araujotechsistemas\.com\/guia\/conecta\/\?c=eventos">Volver a Conecta/.test(pe), 'páginas antigas de vaga e evento voltam para a categoria certa do Conecta'); }
+  { const pv = php2("$_GET=['k'=>'vacante','id'=>'nao_existe']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';");
+    check(/class="bk" href="https:\/\/guiadesantarita\.com\/conecta\/empleos">Volver a Conecta/.test(pv), 'página antiga de vaga volta para a categoria certa do Conecta (eventos: página nova, seção K)'); }
   check(php2("include 'sitemap.php';").includes('/publicacion/' + pj), 'mapa do site para o Google inclui as publicações do Conecta');
   await L.fsReq(P, 'PATCH', 'cpub/' + pj + '?updateMask.fieldPaths=until', 'owner', L.fields({ until: new Date(Date.now() + 2 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }) }));
   await ad.evaluate(() => { window.__wo = []; window.open = u => { window.__wo.push(u); return null; }; });
@@ -226,8 +226,6 @@ const { sec, check } = L;
   const s1 = out5.find(x => x.id === ev1._id), s2 = out5.find(x => x.id === ev2._id);
   check(s1 && s1.ph.length === 1 && /conecta\.php\?f=.*&k=1&/.test(s1.lg) && !('lg' in s1.x) && s1.nx === day(3), 'servidor separa o logotipo do cartaz e calcula a próxima data', JSON.stringify(s1 && { ph: s1.ph, lg: s1.lg, nx: s1.nx }));
   check(s2 && s2.nx === day(1) && !s2.np, 'repetido: próxima data certa; publicação com conta tem perfil');
-  const pg5 = php2("$_GET=['k'=>'publicacion','id'=>'" + ev1._id + "']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';");
-  check(/Organiza: Iglesia Vida Nueva/.test(pg5) && /alt="Logo de Iglesia Vida Nueva"/.test(pg5) && / al /.test(pg5) && /08:00–18:00/.test(pg5) && /Entrada: 20\.000 Gs/.test(pg5) && /"endDate":"[0-9-]+T18:00:00-03:00"/.test(pg5), 'página do evento: organizador com logotipo, período, horário, entrada e fim para o Google');
   // Central: agenda antiga só leitura e evento novo direto no Conecta
   if (await ad.locator('.sheet [data-act="close"]').count()) { await ad.click('.sheet [data-act="close"]'); await ad.w(500); }
   await ad.click('[data-act="cxed"]'); await ad.w(2500);
@@ -242,6 +240,44 @@ const { sec, check } = L;
   const sit = L.unfields((await L.fsReq(P, 'GET', 'platform/sitio', 'owner')).json) || {};
   check(!(sit.gev || []).some(v => v.t === 'Feria del Libro'), 'evento novo não vai para a agenda antiga');
   check(ad.errs.length === 0, 'Central sem erros (eventos)', ad.errs.join(' | '));
+
+  sec('K. Eventos, etapa 2: página de cada evento (/conecta/eventos/<nome>-<código>)');
+  await L.fsReq(P, 'PATCH', 'platform/sitio?updateMask.fieldPaths=gev', 'owner', L.fields({ gev: [{ id: 'x1', t: 'Fiesta Patronal', k: 'rel', d: day(8), h: '20:00', l: 'Plaza de la Iglesia', u: '' }, { id: 'x2', t: 'Congreso de Familias 2026', k: 'rel', d: day(3), h: '08:00', l: 'Otro', u: '' }] }));
+  const tmpk = fs.mkdtempSync(path.join(os.tmpdir(), 'cxk-')); fs.writeFileSync(path.join(tmpk, 'den.json'), '{}');
+  const envk = Object.assign({}, process.env, { TMPDIR: tmpk, GUIA_FS_BASE: 'http://127.0.0.1:8080', CX_DEN_FILE: path.join(tmpk, 'den.json') });
+  const srv = cp.spawn('php', ['-S', '127.0.0.1:8199', '-t', L.DIRS.site], { env: envk, stdio: 'ignore' }); await new Promise(r => setTimeout(r, 1200));
+  const get = async u => { const r = await fetch('http://127.0.0.1:8199' + u, { redirect: 'manual' }); return { st: r.status, loc: r.headers.get('location') || '', tx: await r.text() }; };
+  try {
+    const lst = JSON.parse(cp.execFileSync('php', ['-r', "require 'prods_lib.php'; require 'guia_lib.php'; require 'conecta_lib.php'; echo json_encode(cx_pubs());"], { cwd: path.join(L.DIRS.site, 'sitio'), env: envk, timeout: 40000 }).toString());
+    const k1 = lst.find(x => x.id === ev1._id), k2 = lst.find(x => x.id === ev2._id);
+    check(k1 && /^congreso-de-familias-2026-[a-f0-9]{8}$/.test(k1.sl) && k2 && /^encuentro-de-jovenes-[a-f0-9]{8}$/.test(k2.sl), 'cada evento tem endereço legível: nome + código curto', k1 && k1.sl);
+    const p1 = await get('/guia/evento.php?id=' + k1.sl);
+    check(p1.st === 200 && /<title>Congreso de Familias 2026 · [a-zé]{3} \d+ [a-z]{3} — Conecta Santa Rita<\/title>/.test(p1.tx), 'página do evento abre, com o nome e a data no título', p1.st + ' ' + (p1.tx.match(/<title>[^<]*/) || [''])[0]);
+    check(/og:site_name" content="Conecta Santa Rita"/.test(p1.tx) && /og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/conecta\.php\?f=[^"]*&amp;k=0&amp;/.test(p1.tx) && /og:image:width" content="2"/.test(p1.tx) && /og:url" content="https:\/\/guiadesantarita\.com\/conecta\/eventos\/congreso-de-familias-2026-/.test(p1.tx) && /og:description" content="[^"]*al [^"]*08:00 a 18:00 h · Polideportivo Municipal · Entrada: 20\.000 Gs/.test(p1.tx), 'prévia do WhatsApp: cartaz (com tamanho), nome, data, horário, local e entrada; marca Conecta Santa Rita');
+    check(/Organiza<\/small><b>Iglesia Vida Nueva/.test(p1.tx) && /alt="Logo de Iglesia Vida Nueva"/.test(p1.tx) && /alt="Cartel de Congreso de Familias 2026"/.test(p1.tx) && /Agregar a mi calendario/.test(p1.tx) && /calendar\.google\.com\/calendar\/render\?action=TEMPLATE/.test(p1.tx) && /Cómo llegar/.test(p1.tx) && /Calle 14 de Mayo 500/.test(p1.tx) && /Más información por WhatsApp/.test(p1.tx) && /wa\.me\/595981444555/.test(p1.tx) && /id="shb"/.test(p1.tx) && /Inscripción \/ más información/.test(p1.tx), 'página: cartaz, organizador com logotipo, agenda do celular, como chegar, WhatsApp, compartilhar e link');
+    check(/Otros eventos en Santa Rita/.test(p1.tx) && /Encuentro de jóvenes/.test(p1.tx) && /Feria del Libro/.test(p1.tx) && /Fiesta Patronal/.test(p1.tx) && (p1.tx.match(/Congreso de Familias 2026<\/b>/g) || []).length === 0, 'outros eventos (Conecta e agenda antiga), sem repetir o mesmo evento que veio das duas origens');
+    check(/"@type":"Event"/.test(p1.tx) && /"endDate":"[0-9-]+T18:00:00-03:00"/.test(p1.tx) && /"isAccessibleForFree":false/.test(p1.tx) && /Publicado en Conecta Santa Rita/.test(p1.tx) && /Publicá tu evento gratis/.test(p1.tx) && /rel="canonical"/.test(p1.tx), 'Google (Event com fim e entrada), rodapé discreto do Conecta e "publicá tu evento gratis"');
+    const p2 = await get('/guia/evento.php?id=' + k2.sl);
+    check(p2.st === 200 && /Todos los [a-zé]+, hasta el/.test(p2.tx) && /Entrada gratuita/.test(p2.tx) && /wa\.me\/595981444556/.test(p2.tx), 'evento repetido: mostra "todos os ..." até a data final e entrada gratuita');
+    const rs = await get('/guia/evento.php?id=nome-antigo-' + k1.sl.split('-').pop());
+    check(rs.st === 301 && rs.loc.endsWith('/evento.php?id=' + k1.sl), 'nome corrigido / link com outro nome: vai para o endereço certo', rs.st + ' ' + rs.loc);
+    const gid = (JSON.parse(cp.execFileSync('php', ['-r', "require 'prods_lib.php'; require 'guia_lib.php'; echo json_encode(guia_pub()['ev']);"], { cwd: path.join(L.DIRS.site, 'sitio'), env: envk, timeout: 40000 }).toString()).find(v => v.t === 'Fiesta Patronal') || {}).id || 'x';
+    const gl = await get('/guia/evento.php?id=fiesta-patronal-g' + gid);
+    check(gl.st === 200 && /Fiesta Patronal/.test(gl.tx) && /Plaza de la Iglesia/.test(gl.tx), 'evento da agenda antiga também tem página nova', gl.st);
+    const en = await get('/guia/evento.php?id=algo-g0123456789');
+    check(en.st === 410 && /Este evento ya terminó/.test(en.tx) && /Próximos eventos/.test(en.tx) && /Ver la agenda de eventos/.test(en.tx) && /noindex/.test(en.tx), 'evento que já passou: avisa e mostra os próximos eventos (em vez de página vazia)');
+    const op = await get('/guia/p.php?k=publicacion&id=' + ev1._id);
+    check(op.st === 301 && /\/guia\/evento\.php\?id=congreso-de-familias-2026-/.test(op.loc), 'link antigo /publicacion/<id> do evento leva para a página nova', op.st + ' ' + op.loc);
+    const oe = await get('/guia/p.php?k=evento&id=' + gid);
+    check(oe.st === 301 && oe.loc.endsWith('evento.php?id=evento-g' + gid) && (await get('/guia/evento.php?id=evento-g' + gid)).st === 301, 'link antigo /evento/<id> leva para a página nova', oe.st + ' ' + oe.loc);
+    const oj = await get('/guia/p.php?k=publicacion&id=' + a.uid + '_1');
+    check(oj.st === 200 && /JobPosting/.test(oj.tx), 'outras publicações (vaga) continuam na página de sempre');
+    const rv = cp.execFileSync('php', ['-r', "$_SERVER['SCRIPT_NAME']='/revision/evento.php'; $_SERVER['HTTP_HOST']='guiadesantarita.com'; $_GET=['id'=>'" + k1.sl + "']; include 'evento.php';"], { cwd: path.join(L.DIRS.site, 'guia'), env: envk, timeout: 40000 }).toString();
+    check(/noindex/.test(rv) && /href="\/revision\/evento\.php\?id=encuentro-de-jovenes-/.test(rv) && /href="\/revision\/conecta\/\?c=eventos"/.test(rv) && /Versión de revisión/.test(rv), 'prévia: não indexa e os links ficam na prévia');
+    check(cp.execFileSync('php', ['-r', "$_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'sitemap.php';"], { cwd: path.join(L.DIRS.site, 'guia'), env: envk, timeout: 40000 }).toString().includes('https://guiadesantarita.com/conecta/eventos/' + k1.sl), 'mapa do site para o Google usa o endereço novo do evento');
+    const ht = fs.readFileSync(path.join(L.DIRS.site, '..', 'tools', 'guia_htaccess.txt'), 'utf8');
+    check(/RewriteRule \^conecta\/eventos\/\(\[a-z0-9-\]\{3,90\}\)\/\?\$ \/guia\/evento\.php\?id=\$1/.test(ht), 'regra de endereço /conecta/eventos/<nome> no servidor da Guía');
+  } finally { srv.kill(); }
 
   L.done();
 })().catch(e => { console.error(e); process.exit(1); });

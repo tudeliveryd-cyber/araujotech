@@ -24,6 +24,13 @@ function cx_ev_next($ex, $day) {
   }
   return $d;
 }
+// 05/12 (Eventos, etapa 2): endereço da página do evento /conecta/eventos/<nome>-<código>. O código vem do id (não muda se o nome for corrigido).
+function cx_slug($t) {
+  $t = class_exists('Normalizer') ? Normalizer::normalize((string)$t, Normalizer::FORM_D) : (string)$t;
+  $t = mb_strtolower(preg_replace('/\p{Mn}+/u', '', $t));
+  return substr(trim(preg_replace('/[^a-z0-9]+/', '-', $t), '-'), 0, 60) ?: 'evento';
+}
+function cx_ev_code($id) { return substr(md5((string)$id), 0, 8); }
 function cx_today() { return (new DateTime('now', new DateTimeZone('America/Asuncion')))->format('Y-m-d'); }
 function cx_photos($pid, $nf) { // baixa as fotos uma vez (só de publicação aprovada) e devolve os endereços com versão
   if ($nf < 1 || !function_exists('at_get')) return [];
@@ -91,7 +98,7 @@ function cx_pubs() {
     if ($c === 'eve') { // logotipo do organizador = última foto (x.lg = '1'), fora da galeria; próxima data em nx
       $nf = (int)($x['nf'] ?? 0); $lg = '';
       if (($ex['lg'] ?? '') === '1' && $o['ph'] && strpos((string)end($o['ph']), '&k=' . ($nf - 1) . '&') !== false) $lg = array_pop($o['ph']);
-      unset($ex['lg']); $o['x'] = (object)$ex; $o['lg'] = $lg; $o['nx'] = cx_ev_next($ex, $day);
+      unset($ex['lg']); $o['x'] = (object)$ex; $o['lg'] = $lg; $o['nx'] = cx_ev_next($ex, $day); $o['sl'] = cx_slug($o['t']) . '-' . cx_ev_code($id);
     }
     if (strpos($id, 'gsr') === 0) $o['np'] = 1; // criada pela Central (envio sem conta ou evento novo): não há perfil de pessoa
     $out[] = $o;

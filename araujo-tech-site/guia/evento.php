@@ -1,0 +1,170 @@
+<?php
+@ini_set('display_errors', '0'); error_reporting(0);
+// 05/12 (Eventos, etapa 2): página de cada evento do Conecta Santa Rita — /conecta/eventos/<nome>-<código>.
+// Junta os eventos do Conecta (cpub, categoria eve) e os da agenda antiga (gev e contas de instituição), sem duplicar.
+// Montada no servidor para o WhatsApp e o Google lerem título, data, local e cartaz (Open Graph + Event).
+// Na prévia (/revision/evento.php?id=...) os links ficam na prévia e a página não é indexada.
+header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: public, max-age=300');
+require __DIR__ . '/../sitio/prods_lib.php';
+require __DIR__ . '/../sitio/guia_lib.php';
+$cxl = is_file(__DIR__ . '/conecta_lib.php') ? __DIR__ . '/conecta_lib.php' : __DIR__ . '/../sitio/conecta_lib.php';
+require_once $cxl;
+$e = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
+$REV = strpos((string)($_SERVER['SCRIPT_NAME'] ?? ''), '/revision/') === 0;
+$GH = preg_match('/(^|\.)guiadesantarita\.com$/i', (string)($_SERVER['HTTP_HOST'] ?? ''));
+$host = $GH ? 'https://guiadesantarita.com' : 'https://araujotechsistemas.com/guia';
+$evU = function ($sl) use ($REV, $GH, $host) { return $REV ? '/revision/evento.php?id=' . rawurlencode($sl) : ($GH ? $host . '/conecta/eventos/' . $sl : $host . '/evento.php?id=' . rawurlencode($sl)); };
+$cxHome = $REV ? '/revision/conecta/?c=eventos' : ($GH ? $host . '/conecta/eventos' : $host . '/conecta/?c=eventos');
+$pubU = 'https://araujotechsistemas.com/cuenta/conecta/?c=eve';
+$day = (new DateTime('now', new DateTimeZone('America/Asuncion')))->format('Y-m-d');
+$EK = ['rel' => 'Religioso', 'cult' => 'Culto especial', 'cong' => 'Congreso o conferencia', 'ben' => 'Benéfico', 'camp' => 'Campaña solidaria', 'soc' => 'Acción social', 'dep' => 'Deportivo', 'cul' => 'Cultural', 'neg' => 'Feria o exposición', 'inf' => 'Infantil', 'com' => 'Comunitario', 'empr' => 'Empresarial', 'pal' => 'Curso, charla o encuentro', 'otr' => 'Evento'];
+$DN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']; $DL = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+$MN = ['', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+$MS = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+$D = '/^\d{4}-\d{2}-\d{2}$/';
+$dl = function ($d) use ($DN, $MN, $D) { if (!preg_match($D, (string)$d)) return ''; $t = new DateTime($d . ' 12:00:00'); return ucfirst($DN[(int)$t->format('w')]) . ' ' . (int)$t->format('j') . ' de ' . $MN[(int)$t->format('n')]; };
+$ds = function ($d) use ($DN, $MS, $D) { if (!preg_match($D, (string)$d)) return ''; $t = new DateTime($d . ' 12:00:00'); return mb_substr($DN[(int)$t->format('w')], 0, 3) . ' ' . (int)$t->format('j') . ' ' . $MS[(int)$t->format('n')]; };
+$wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' && $n[0] === '0') $n = '595' . substr($n, 1); elseif ($n !== '' && strpos($n, '595') !== 0 && strlen($n) <= 10) $n = '595' . $n; return $n; };
+
+// todos os eventos no ar, num formato só
+$all = []; $seen = [];
+foreach (cx_pubs() as $x) {
+  if ($x['c'] !== 'eve') continue; $ex = (array)$x['x']; if (!preg_match($D, (string)($ex['data'] ?? ''))) continue;
+  $sl = $x['sl'] ?? (cx_slug($x['t']) . '-' . cx_ev_code($x['id']));
+  $all[] = ['code' => cx_ev_code($x['id']), 'sl' => $sl, 'id' => $x['id'], 'src' => 'c', 't' => $x['t'], 'k' => $x['s'] ?: 'otr', 'd0' => $ex['data'], 'df' => $ex['df'] ?? '', 'rec' => $ex['rec'] ?? '', 'nx' => $x['nx'] ?? $ex['data'],
+    'h' => $ex['hora'] ?? '', 'hf' => $ex['hf'] ?? '', 'local' => $ex['local'] ?? '', 'end' => $ex['end'] ?? '', 'z' => $x['z'], 'ef' => $ex['ef'] ?? '', 'val' => $ex['val'] ?? ($ex['ent'] ?? ''), 'url' => $ex['url'] ?? '',
+    'org' => $ex['org'] ?? ($x['nm'] ?? ''), 'lg' => $x['lg'] ?? '', 'ph' => (array)$x['ph'], 'desc' => $x['d'], 'wa' => $x['wa'], 'top' => $x['top'], 'until' => $x['until']];
+  $seen[mb_strtolower(trim($x['t'])) . '|' . $ex['data']] = 1;
+}
+foreach ((array)(guia_pub()['ev'] ?? []) as $x) { // agenda antiga (só leitura): aparece até passar a data
+  if (!preg_match($D, (string)($x['d'] ?? '')) || isset($seen[mb_strtolower(trim($x['t'])) . '|' . $x['d']])) continue;
+  $seen[mb_strtolower(trim($x['t'])) . '|' . $x['d']] = 1;
+  $all[] = ['code' => 'g' . $x['id'], 'sl' => cx_slug($x['t']) . '-g' . $x['id'], 'id' => $x['id'], 'src' => 'g', 't' => $x['t'], 'k' => $x['k'] ?: 'otr', 'd0' => $x['d'], 'df' => '', 'rec' => '', 'nx' => $x['d'],
+    'h' => $x['h'] ?? '', 'hf' => '', 'local' => $x['l'] ?? '', 'end' => '', 'z' => '', 'ef' => '', 'val' => '', 'url' => $x['u'] ?? '', 'org' => '', 'lg' => '', 'ph' => [], 'desc' => '', 'wa' => '', 'top' => 0, 'until' => $x['d']];
+}
+usort($all, function ($a, $b) { return strcmp($a['nx'] . $a['h'], $b['nx'] . $b['h']); });
+
+$rid = strtolower((string)($_GET['id'] ?? '')); $code = preg_match('/(?:^|-)(g?[a-f0-9]{8,10})$/', $rid, $m) ? $m[1] : '';
+$ev = null; foreach ($all as $x) if ($code !== '' && $x['code'] === $code) { $ev = $x; break; }
+if ($ev && $rid !== $ev['sl'] && !$REV) { header('Location: ' . $evU($ev['sl']), true, 301); exit; } // nome corrigido ou link curto: vai para o endereço certo
+
+$whenTxt = function ($x) use ($dl, $DL, $D) { // quando: vários dias, repetido (com a próxima data) ou um dia
+  if ($x['df'] !== '' && $x['df'] > $x['d0']) return [$dl($x['d0']) . ' al ' . $dl($x['df']), ''];
+  if (preg_match('/^([wm]):(\d{4}-\d{2}-\d{2})$/', $x['rec'], $r)) { $t = new DateTime($x['d0'] . ' 12:00:00');
+    return [$dl($x['nx']), ($r[1] === 'w' ? 'Todos los ' . $DL[(int)$t->format('w')] : 'Todos los meses, el día ' . (int)$t->format('j')) . ', hasta el ' . mb_strtolower($dl($r[2]))]; }
+  return [$dl($x['d0']), ''];
+};
+$hrs = function ($x) { return $x['h'] !== '' ? $x['h'] . ($x['hf'] !== '' ? ' a ' . $x['hf'] : '') . ' h' : ''; };
+$entTxt = function ($x) { return $x['ef'] === 'gra' ? 'Entrada gratuita' : ($x['ef'] === 'pag' ? 'Entrada: ' . ($x['val'] ?: 'paga') : ($x['val'] !== '' ? 'Entrada: ' . $x['val'] : '')); };
+$up = array_values(array_filter($all, function ($x) use ($day, $ev) { return $x['nx'] >= $day && (!$ev || $x['code'] !== $ev['code']); }));
+if ($ev) { usort($up, function ($a, $b) use ($ev) { return [($b['k'] === $ev['k']) ? 1 : 0, $b['top']] <=> [($a['k'] === $ev['k']) ? 1 : 0, $a['top']] ?: strcmp($a['nx'], $b['nx']); }); }
+$more = array_slice($up, 0, $ev ? 4 : 6);
+
+$img = 'https://guiadesantarita.com/img/guia/conecta-og.jpg'; $iw = 1200; $ih = 630;
+if ($ev) {
+  [$w1, $w2] = $whenTxt($ev); $hh = $hrs($ev); $ent = $entTxt($ev);
+  $title = $ev['t'] . ' · ' . $ds($ev['nx']) . ' — Conecta Santa Rita';
+  $desc = mb_substr(trim($w1 . ($w2 !== '' ? ' (' . $w2 . ')' : '') . ($hh !== '' ? ' · ' . $hh : '') . ($ev['local'] !== '' ? ' · ' . $ev['local'] : '') . ($ent !== '' ? ' · ' . $ent : '') . '. ' . preg_replace('/\s+/u', ' ', $ev['desc'])), 0, 190);
+  if ($ev['ph']) { $img = 'https://araujotechsistemas.com' . $ev['ph'][0];
+    if (preg_match('/f=([A-Za-z0-9_]+)&k=(\d)&v=([a-f0-9]{10})/', $ev['ph'][0], $pm) && ($gs = @getimagesize(sys_get_temp_dir() . '/at_cxf_' . $pm[1] . '_' . $pm[2] . '_' . $pm[3] . '.jpg'))) { $iw = $gs[0]; $ih = $gs[1]; } else { $iw = 0; $ih = 0; } }
+  $self = 'https://guiadesantarita.com/conecta/eventos/' . $ev['sl'];
+  $mapQ = trim($ev['local'] . ($ev['end'] !== '' ? ', ' . $ev['end'] : '')); $mapU = $mapQ !== '' ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($mapQ . ', Santa Rita, Alto Paraná, Paraguay') : '';
+  $gt = function ($d, $h, $add = 0) { $t = new DateTime($d . ' ' . ($h !== '' ? $h : '00:00') . ':00', new DateTimeZone('America/Asuncion')); if ($add) $t->modify('+' . $add . ' hours'); $t->setTimezone(new DateTimeZone('UTC')); return $t->format('Ymd\THis\Z'); };
+  $endD = $ev['df'] !== '' ? $ev['df'] : $ev['nx'];
+  $calU = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' . rawurlencode($ev['t']) . '&dates=' . ($ev['h'] !== '' ? $gt($ev['nx'], $ev['h']) . '/' . ($ev['hf'] !== '' ? $gt($endD, $ev['hf']) : $gt($endD, $ev['h'], 2)) : str_replace('-', '', $ev['nx']) . '/' . (new DateTime($endD . ' +1 day'))->format('Ymd'))
+    . '&location=' . rawurlencode($mapQ !== '' ? $mapQ . ', Santa Rita' : 'Santa Rita') . '&details=' . rawurlencode(mb_substr($ev['desc'], 0, 300) . "\n\n" . $self);
+  $waU = $ev['wa'] !== '' ? 'https://wa.me/' . $wa($ev['wa']) . '?text=' . rawurlencode('Hola, vi el evento "' . $ev['t'] . '" en Conecta Santa Rita y quiero más información.') : '';
+  $shareTxt = $ev['t'] . ' · ' . $w1 . ($hh !== '' ? ' · ' . $hh : '') . ($ev['local'] !== '' ? ' · ' . $ev['local'] : '') . "\n" . $self;
+  $tm = function ($h) { return preg_match('/^\d{2}:\d{2}$/', (string)$h) ? 'T' . $h . ':00-03:00' : ''; };
+  $ld = json_encode(array_filter(['@context' => 'https://schema.org', '@type' => 'Event', 'name' => $ev['t'], 'description' => $ev['desc'] ?: null, 'url' => $self, 'startDate' => $ev['nx'] . $tm($ev['h']),
+    'endDate' => $ev['df'] !== '' ? $ev['df'] . $tm($ev['hf']) : ($ev['hf'] !== '' ? $ev['nx'] . $tm($ev['hf']) : null), 'eventStatus' => 'https://schema.org/EventScheduled', 'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+    'image' => $ev['ph'] ? [$img] : null, 'isAccessibleForFree' => $ev['ef'] === 'gra' ? true : ($ev['ef'] === 'pag' ? false : null), 'organizer' => $ev['org'] !== '' ? ['@type' => 'Organization', 'name' => $ev['org']] : null,
+    'location' => ['@type' => 'Place', 'name' => $ev['local'] ?: 'Santa Rita', 'address' => array_filter(['@type' => 'PostalAddress', 'streetAddress' => $ev['end'] ?: null, 'addressLocality' => 'Santa Rita', 'addressRegion' => 'Alto Paraná', 'addressCountry' => 'PY'])]], function ($v) { return $v !== null; }), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+} else {
+  http_response_code(410);
+  $title = 'Este evento ya terminó — Conecta Santa Rita'; $desc = 'Mirá los próximos eventos de Santa Rita en Conecta Santa Rita. Publicar un evento es gratis.'; $self = 'https://guiadesantarita.com/conecta/eventos'; $ld = '';
+}
+$card = function ($x) use ($e, $evU, $ds, $EK, $hrs) {
+  return '<a class="mc" href="' . $e($evU($x['sl'])) . '">' . ($x['ph'] ? '<img src="' . $e('https://araujotechsistemas.com' . $x['ph'][0]) . '" alt="" loading="lazy">' : '<span class="mi">' . $e(mb_strtoupper(mb_substr($ds($x['nx']), 4))) . '</span>')
+    . '<span class="mb"><small>' . $e($ds($x['nx']) . ($x['h'] !== '' ? ' · ' . $x['h'] : '')) . '</small><b>' . $e($x['t']) . '</b><small>' . $e(trim(($EK[$x['k']] ?? 'Evento') . ($x['local'] !== '' ? ' · ' . $x['local'] : ''))) . '</small></span></a>';
+};
+?><!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title><?= $e($title) ?></title>
+<meta name="description" content="<?= $e($desc) ?>">
+<?php if ($REV || !$ev): ?><meta name="robots" content="noindex"><?php else: ?><link rel="canonical" href="<?= $e($self) ?>"><?php endif; ?>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Conecta Santa Rita"><meta property="og:locale" content="es_PY">
+<meta property="og:title" content="<?= $e($ev ? $ev['t'] . ' · ' . $ds($ev['nx']) : 'Eventos en Santa Rita') ?>"><meta property="og:description" content="<?= $e($desc) ?>">
+<meta property="og:image" content="<?= $e($img) ?>"><?php if ($iw): ?><meta property="og:image:width" content="<?= (int)$iw ?>"><meta property="og:image:height" content="<?= (int)$ih ?>"><?php endif; ?><meta property="og:image:alt" content="<?= $e($ev ? 'Cartel de ' . $ev['t'] : 'Conecta Santa Rita') ?>">
+<meta property="og:url" content="<?= $e($self) ?>"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#3B0A6B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<?php if ($ld): ?><script type="application/ld+json"><?= $ld ?></script><?php endif; ?>
+<style>
+:root{--p:#6A11C9;--deep:#3B0A6B;--night:#22073F;--y:#FFC21A;--lilac:#F3ECFB;--ink:#1A1222;--muted:#5F566B;--line:#E7DDF3;--ok:#15803D;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}body{font-family:var(--text);color:var(--ink);background:#FBF8FE;line-height:1.55}
+a{color:inherit}
+.hdr{background:var(--night);color:#fff}.nav{max-width:820px;margin:0 auto;padding:0 16px;height:62px;display:flex;align-items:center;gap:12px}.nav .lg{height:34px;width:auto;display:block}.nav .sp{flex:1}
+.bk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px}
+main{max-width:820px;margin:0 auto;padding:18px 16px 40px}
+.box{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(34,7,63,.5)}
+.cv{background:var(--lilac);display:flex;justify-content:center}.cv img{display:block;max-width:100%;max-height:620px;width:auto;height:auto}
+.in{padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;background:var(--lilac);color:var(--deep)}.chip.free{background:#E6F6EC;color:var(--ok)}.chip.top{background:#FFF4D1;color:#7A5200}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(26px,5.4vw,38px);line-height:1.08;letter-spacing:-.4px;margin-top:10px}
+.org{display:flex;align-items:center;gap:10px;margin-top:12px}.org img{width:46px;height:46px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}.org small{display:block;font-size:12px;color:var(--muted)}.org b{font-size:16px}
+.when{margin-top:16px;display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:640px){.when{grid-template-columns:1fr 1fr}}
+.wb{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:#FDFBFF}.wb small{display:block;font-size:12.5px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.4px}.wb b{display:block;font-family:var(--display);font-size:20px;line-height:1.2;margin-top:2px}.wb p{font-size:14.5px;color:var(--muted);margin-top:2px}
+.wb a{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--p)}
+.ds{margin-top:18px;font-size:16.5px;white-space:pre-line}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;border-radius:14px;padding:12px 16px;border:1px solid var(--line);background:#fff;color:var(--deep);cursor:pointer}
+.btn.wa{background:var(--ok);border-color:var(--ok);color:#fff}.btn.pri{background:var(--p);border-color:var(--p);color:#fff}
+.btn:focus-visible,.bk:focus-visible,.mc:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
+.ml{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:620px){.ml{grid-template-columns:1fr 1fr}}
+.mc{display:flex;gap:12px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}.mc img,.mc .mi{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--lilac)}.mc .mi{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;color:var(--p);font-size:14px}
+.mb{min-width:0}.mb b{display:block;font-size:15.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb small{display:block;font-size:12.5px;color:var(--muted)}
+.end{text-align:center;padding:32px 20px}.end h1{font-size:28px}.end p{margin-top:8px;color:var(--muted)}
+.ft{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}.ft img{height:26px;width:auto;vertical-align:middle;margin-right:6px}
+.free{color:var(--ok);font-weight:700}
+.rev{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:var(--y);color:var(--night);font:700 13px/1.2 system-ui,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($cxHome) ?>">← Ver todos los eventos</a><span class="sp"></span><a href="<?= $e($REV ? '/revision/conecta/' : ($GH ? $host . '/conecta/' : $host . '/conecta/')) ?>" aria-label="Conecta Santa Rita"><img class="lg" src="/img/guia/conecta-logo.webp" alt="Conecta Santa Rita" height="34"></a></div></header>
+<main>
+<?php if (!$ev): ?>
+<div class="box end"><h1>Este evento ya terminó</h1><p>Pasó la fecha o quien lo publicó lo retiró. Mirá lo que viene en Santa Rita.</p><div class="act" style="justify-content:center"><a class="btn pri" href="<?= $e($cxHome) ?>">Ver la agenda de eventos</a><a class="btn" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div></div>
+<?php if ($more): ?><h2>Próximos eventos</h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
+<?php else: ?>
+<article class="box">
+<?php if ($ev['ph']): ?><div class="cv"><img src="<?= $e('https://araujotechsistemas.com' . $ev['ph'][0]) ?>" alt="Cartel de <?= $e($ev['t']) ?>"></div><?php endif; ?>
+<div class="in">
+<div class="chips"><span class="chip"><?= $e($EK[$ev['k']] ?? 'Evento') ?></span><?php if ($ev['ef'] === 'gra'): ?><span class="chip free">Entrada gratuita</span><?php endif; ?><?php if ($ev['top']): ?><span class="chip top">★ Destacado</span><?php endif; ?></div>
+<h1><?= $e($ev['t']) ?></h1>
+<?php if ($ev['org'] !== ''): ?><div class="org"><?php if ($ev['lg'] !== ''): ?><img src="<?= $e('https://araujotechsistemas.com' . $ev['lg']) ?>" alt="Logo de <?= $e($ev['org']) ?>" width="46" height="46"><?php endif; ?><span><small>Organiza</small><b><?= $e($ev['org']) ?></b></span></div><?php endif; ?>
+<div class="when">
+<div class="wb"><small>Cuándo</small><b><?= $e($w1) ?></b><?php if ($hh !== ''): ?><p><?= $e($hh) ?></p><?php endif; ?><?php if ($w2 !== ''): ?><p><?= $e($w2) ?></p><?php endif; ?><a href="<?= $e($calU) ?>" target="_blank" rel="noopener">Agregar a mi calendario</a></div>
+<?php if ($ev['local'] !== '' || $ev['end'] !== ''): ?><div class="wb"><small>Dónde</small><b><?= $e($ev['local'] ?: $ev['end']) ?></b><?php if ($ev['end'] !== '' && $ev['local'] !== ''): ?><p><?= $e($ev['end']) ?></p><?php endif; ?><?php if ($ev['z'] !== ''): ?><p>Barrio <?= $e($ev['z']) ?></p><?php endif; ?><?php if ($mapU): ?><a href="<?= $e($mapU) ?>" target="_blank" rel="noopener">Cómo llegar</a><?php endif; ?></div><?php endif; ?>
+<?php if ($ent !== ''): ?><div class="wb"><small>Entrada</small><b<?= $ev['ef'] === 'gra' ? ' class="free"' : '' ?>><?= $e($ev['ef'] === 'gra' ? 'Gratuita' : ($ev['val'] ?: 'Paga')) ?></b></div><?php endif; ?>
+</div>
+<?php if ($ev['desc'] !== ''): ?><p class="ds"><?= $e($ev['desc']) ?></p><?php endif; ?>
+<div class="act">
+<?php if ($waU): ?><a class="btn wa" href="<?= $e($waU) ?>" target="_blank" rel="noopener">Más información por WhatsApp</a><?php endif; ?>
+<a class="btn" id="shb" href="<?= $e('https://wa.me/?text=' . rawurlencode($shareTxt)) ?>" target="_blank" rel="noopener" data-t="<?= $e($ev['t']) ?>" data-u="<?= $e($self) ?>">Compartir</a>
+<?php if ($ev['url'] !== ''): ?><a class="btn" href="<?= $e($ev['url']) ?>" target="_blank" rel="noopener nofollow">Inscripción / más información</a><?php endif; ?>
+</div>
+</div></article>
+<?php if ($more): ?><h2>Otros eventos en Santa Rita</h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
+<?php endif; ?>
+<div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26">Publicado en Conecta Santa Rita, parte de la <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>">Guía de Santa Rita</a>.</span><a class="btn pri" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div>
+</main>
+<?php if ($REV): ?><div class="rev">Versión de revisión · todavía no publicada</div><?php endif; ?>
+<script>
+(function(){var b=document.getElementById('shb');if(!b||!navigator.share)return;b.addEventListener('click',function(ev){ev.preventDefault();navigator.share({title:b.dataset.t,url:b.dataset.u}).catch(function(){})})})();
+</script>
+</body></html>

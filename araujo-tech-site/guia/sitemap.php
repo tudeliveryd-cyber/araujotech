@@ -24,6 +24,6 @@ try { // 05/12: Conecta Santa Rita (página, categorias e cada publicação no a
   echo "<url><loc>https://guiadesantarita.com/conecta/</loc><lastmod>$d</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n";
   foreach (['empregos', 'oportunidades', 'comunidade', 'classificados', 'eventos', 'conexoes', 'empleos', 'comunidad', 'clasificados', 'conexiones'] as $cs) echo "<url><loc>https://guiadesantarita.com/conecta/$cs</loc><lastmod>$d</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>\n";
   require_once __DIR__ . '/../sitio/conecta_lib.php';
-  foreach (cx_pubs() as $cx) echo '<url><loc>https://guiadesantarita.com/publicacion/' . htmlspecialchars($cx['id'], ENT_XML1) . '</loc>' . ($cx['at'] ? '<lastmod>' . htmlspecialchars($cx['at'], ENT_XML1) . '</lastmod>' : '') . "<changefreq>weekly</changefreq><priority>0.5</priority></url>\n";
+  foreach (cx_pubs() as $cx) echo '<url><loc>https://guiadesantarita.com/' . htmlspecialchars(isset($cx['sl']) ? 'conecta/eventos/' . $cx['sl'] : 'publicacion/' . $cx['id'], ENT_XML1) . '</loc>' . ($cx['at'] ? '<lastmod>' . htmlspecialchars($cx['at'], ENT_XML1) . '</lastmod>' : '') . "<changefreq>weekly</changefreq><priority>0.5</priority></url>\n";
 } catch (Throwable $t) {}
 echo '</urlset>';
