@@ -198,7 +198,7 @@ const saveFav=()=>{try{localStorage.setItem('at_cfav',JSON.stringify(FAV.slice(-
 // junta o que a Guía já tem (vagas, avisos e eventos aprovados) no formato do Conecta
 const API='https://firestore.googleapis.com/v1/projects/araujotech-catalogos/databases/(default)/documents/';const AK='AIzaSyBCz2X9BOgO4UZKaXppxlGbiN59qBvUR_U';
 const hit=id=>{try{if(navigator.webdriver||REV)return;const u=(GUIA?'https://araujotechsistemas.com':'')+'/sitio/guia_hit.php?t=x&id='+encodeURIComponent(String(id).toLowerCase());if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:'POST',keepalive:true})}catch(e){}};
-const pU=id=>BASE+'?p='+encodeURIComponent(id),uU=id=>BASE+'?u='+encodeURIComponent(id);
+const pU=id=>BASE+'?p='+encodeURIComponent(id),sU=id=>GUIA&&!REV?'https://guiadesantarita.com/publicacion/'+encodeURIComponent(id):location.origin+pU(id),uU=id=>BASE+'?u='+encodeURIComponent(id);
 function build(g,jobs,cx){
  const o=[];
  (cx||[]).forEach(x=>{const ex=x.x||{};o.push({c:x.c,sub:x.c==='emp'&&x.s==='vaga'&&ex.area?ex.area:x.s,id:'c:'+x.id,cid:x.id,cx:x,u:pU(x.id),t:x.t,d:x.d,wa:x.wa,top:x.top,ph:(x.ph||[])[0]||'',pr:x.pr,meta:[x.z,x.c==='emp'&&ex.tipo?'K:'+ex.tipo:'',ex.sal?'S:'+ex.sal:'',ex.data?'D:'+ex.data:'',ex.dest||'',ex.inst||''],ev:x.c==='eve'&&ex.data?{d:ex.data,h:ex.hora||''}:null,_o:o.length})});
@@ -224,7 +224,7 @@ function card(it){
  </div></article>`;
 }
 function waLink(it){const x=t();return it.wa?`https://wa.me/${(it.wa.length<=10&&it.wa[0]==='0'?'595'+it.wa.slice(1):it.wa)}?text=${encodeURIComponent(x.wa_msg+it.t)}`:''}
-function shareLink(it){return 'https://wa.me/?text='+encodeURIComponent(it.t+' · Conecta Santa Rita\n'+location.origin+pU(it.cid))}
+function shareLink(it){return 'https://wa.me/?text='+encodeURIComponent(it.t+' · Conecta Santa Rita\n'+sU(it.cid))}
 function detailHTML(){const x=t(),it=ITEMS.find(i=>i.cid===PID);const crumb=`<div class="crumb"><button type="button" data-home>${x.back}</button><span>›</span>${it?`<button type="button" data-cat="${it.c}">${esc(x.C[it.c][0])}</button>`:''}</div>`;
  if(!it)return `<section class="sec">${crumb}<div class="empty">${x.nf}</div></section>`;
  const p=it.cx,ex=p.x||{},fv=FAV.includes(it.id),sn=subName(it.c,p.s);
