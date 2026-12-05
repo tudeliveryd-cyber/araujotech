@@ -321,6 +321,20 @@ const { sec, check } = L;
     await c.click('#cdx'); await c.w(300);
     const [dlo] = await Promise.all([c.waitForEvent('download', { timeout: 8000 }).catch(() => null), c.click('#gco')]);
     check(dlo && dlo.suggestedFilename() === 'cartel-congreso-de-familias-2026.jpg', 'quem já tem a arte pronta baixa o cartaz original', dlo && dlo.suggestedFilename());
+    { // iPhone: "Descargar" não baixa no Safari/apps; mostra a imagem para salvar com o dedo
+      const ip = await c.context().newPage(); const ie = []; ip.on('pageerror', x => ie.push(String(x)));
+      await ip.addInitScript(() => { Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148' }); });
+      await ip.route(/araujotechsistemas\.com\/sitio\/conecta\.php\?/, async r => { const u = new URL(r.request().url()); const rs = await fetch('http://127.0.0.1:8199/sitio/conecta.php' + u.search); const h = {}; rs.headers.forEach((v, k) => { h[k] = v; }); return r.fulfill({ status: rs.status, headers: h, body: Buffer.from(await rs.arrayBuffer()) }); });
+      await ip.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k1.sl + '#cartel'); await ip.waitForTimeout(3000);
+      let gotDl = false; ip.on('download', () => { gotDl = true; });
+      await ip.click('#cdl'); await ip.waitForTimeout(600);
+      const iv = await ip.evaluate(() => ({ v: !document.getElementById('csv').hidden, s: document.getElementById('csi').src.slice(0, 22), t: document.getElementById('csv').innerText }));
+      check(iv.v && iv.s === 'data:image/png;base64,' && /Guardar en Fotos/.test(iv.t) && !gotDl && ie.length === 0, 'iPhone: Descargar mostra o cartaz para salvar com o dedo (Guardar en Fotos)', JSON.stringify(iv) + ie.join(' | '));
+      await ip.click('#csx'); await ip.waitForTimeout(200); await ip.click('#cdx'); await ip.waitForTimeout(200); await ip.click('#gco'); await ip.waitForTimeout(1500);
+      const io = await ip.evaluate(() => ({ v: !document.getElementById('csv').hidden, s: document.getElementById('csi').src, ok: document.getElementById('csi').naturalWidth > 0 }));
+      check(io.v && /conecta\.php\?.*&cv=1$/.test(io.s) && io.ok, 'iPhone: Descargar el cartel original também mostra a imagem para salvar', JSON.stringify(io));
+      await ip.close();
+    }
     await c.click('#gcb'); await c.w(1500);
     if (process.env.CX_SHOT) for (const f of ['s', 'p', 'q']) { await c.click('.cf [data-f="' + f + '"]'); await c.w(500); fs.writeFileSync(process.env.CX_SHOT + '/cartel-' + f + '.png', Buffer.from((await c.$eval('#cdl', a => a.href)).split(',')[1], 'base64')); }
     const g2 = await get('/guia/evento.php?id=' + k2.sl); await c.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k2.sl); await c.w(1500); await c.click('#gcb'); await c.w(2500);
