@@ -171,6 +171,8 @@ const { sec, check } = L;
   const pg0 = php2("$_GET=['k'=>'publicacion','id'=>'" + a.uid + "_0']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';");
   check(/og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/conecta\.php\?f=/.test(pg0), 'prévia no WhatsApp com a foto da publicação');
   check(/ya no está disponible/.test(php2("$_GET=['k'=>'publicacion','id'=>'nao_existe_9']; include 'p.php';")), 'publicação que saiu do ar mostra aviso');
+  { const pv = php2("$_GET=['k'=>'vacante','id'=>'nao_existe']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';"), pe = php2("$_GET=['k'=>'evento','id'=>'nao_existe']; include 'p.php';");
+    check(/class="bk" href="https:\/\/guiadesantarita\.com\/conecta\/empleos">Volver a Conecta/.test(pv) && /href="https:\/\/araujotechsistemas\.com\/guia\/conecta\/\?c=eventos">Volver a Conecta/.test(pe), 'páginas antigas de vaga e evento voltam para a categoria certa do Conecta'); }
   check(php2("include 'sitemap.php';").includes('/publicacion/' + pj), 'mapa do site para o Google inclui as publicações do Conecta');
   await L.fsReq(P, 'PATCH', 'cpub/' + pj + '?updateMask.fieldPaths=until', 'owner', L.fields({ until: new Date(Date.now() + 2 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }) }));
   await ad.evaluate(() => { window.__wo = []; window.open = u => { window.__wo.push(u); return null; }; });
