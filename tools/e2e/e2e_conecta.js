@@ -311,6 +311,37 @@ const { sec, check } = L;
     check(cp.execFileSync('php', ['-r', "$_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'sitemap.php';"], { cwd: path.join(L.DIRS.site, 'guia'), env: envk, timeout: 40000 }).toString().includes('https://guiadesantarita.com/conecta/eventos/' + k1.sl), 'mapa do site para o Google usa o endereço novo do evento');
     const ht = fs.readFileSync(path.join(L.DIRS.site, '..', 'tools', 'guia_htaccess.txt'), 'utf8');
     check(/RewriteRule \^conecta\/eventos\/\(\[a-z0-9-\]\{3,90\}\)\/\?\$ \/guia\/evento\.php\?id=\$1/.test(ht), 'regra de endereço /conecta/eventos/<nome> no servidor da Guía');
+    sec('L. Eventos, etapa 5: Agenda de Santa Rita (/conecta/agenda)');
+    const ag = await get('/guia/agenda.php');
+    check(ag.st === 200 && /<h1>AGENDA DE SANTA RITA<\/h1>/.test(ag.tx) && /Todo lo que pasa en nuestra ciudad\./.test(ag.tx) && /Un área de Conecta Santa Rita\./.test(ag.tx) && /Publicación gratuita/.test(ag.tx) && /Publicá tu evento gratis/.test(ag.tx), 'Agenda abre com o título, as frases da referência e o selo "Publicación gratuita"', ag.st);
+    check(/class="car"/.test(ag.tx) && /alt="Cartel de Congreso de Familias 2026"/.test(ag.tx) && !/alt="Cartel de Encuentro de jóvenes"/.test(ag.tx), 'carrossel só com eventos que têm cartaz');
+    const agL = ag.tx.slice(ag.tx.indexOf('class="gh"')), evN = t => (agL.match(new RegExp('<b>' + t + '</b>', 'g')) || []).length;
+    check(evN('Congreso de Familias 2026') === 1 && evN('Encuentro de jóvenes') === 1 && evN('Feria del Libro') === 1 && evN('Fiesta Patronal') === 1, 'cada evento aparece uma vez só (repetido e de vários dias também), com a agenda antiga junto');
+    const ord = ['Encuentro de jóvenes', 'Congreso de Familias 2026', 'Feria del Libro', 'Fiesta Patronal'].map(t => ag.tx.indexOf('<b>' + t + '</b>', ag.tx.indexOf('class="gh"')));
+    check(ord.every((v, i) => v > 0 && (i === 0 || v > ord[i - 1])), 'lista em ordem de data', JSON.stringify(ord));
+    check(/class="gh">(Hoy|Esta semana|Este fin de semana|[A-Z][a-z]+( \d{4})?)<\/h3>/.test(ag.tx) && /Cada semana/.test(ag.tx) && /Hasta el \d+ [a-z]{3}/.test(ag.tx) && /<i class="fr">Gratis<\/i>/.test(ag.tx), 'grupos por data, "cada semana", "hasta el ..." e selo Gratis');
+    check(/"@type":"ItemList"/.test(ag.tx) && /rel="canonical" href="https:\/\/guiadesantarita\.com\/conecta\/agenda"/.test(ag.tx) && /og:site_name" content="Conecta Santa Rita"/.test(ag.tx), 'Agenda pronta para o Google e para a prévia do WhatsApp');
+    for (const k of ['Religiosos', 'Benéficos y solidarios', 'Culturales', 'Deportivos', 'Comunitarios e infantiles', 'Empresariales, ferias y cursos']) check(ag.tx.includes('>' + k + '</a>'), 'categoria da agenda: ' + k);
+    const ar = await get('/guia/agenda.php?k=rel'), ac = await get('/guia/agenda.php?k=cul'), agf = await get('/guia/agenda.php?g=1'), am = await get('/guia/agenda.php?q=semana');
+    check(/<b>Congreso de Familias 2026<\/b>/.test(ar.tx) && /<b>Fiesta Patronal<\/b>/.test(ar.tx) && !/<b>Feria del Libro<\/b>/.test(ar.tx) && /noindex,follow/.test(ar.tx), 'filtro Religiosos junta religioso, culto e congresso');
+    check(/<b>Feria del Libro<\/b>/.test(ac.tx) && !/<b>Congreso de Familias 2026<\/b>/.test(ac.tx), 'filtro Culturales');
+    check(/<b>Encuentro de jóvenes<\/b>/.test(agf.tx) && /<b>Feria del Libro<\/b>/.test(agf.tx) && !/<b>Congreso de Familias 2026<\/b>/.test(agf.tx), 'filtro "Solo gratuitos"');
+    check(am.st === 200 && !/<b>Fiesta Patronal<\/b>/.test(am.tx) === (day(8) > (() => { const n = new Date(Date.now() - 3 * 36e5); const dw = n.getUTCDay() || 7; n.setUTCDate(n.getUTCDate() + 7 - dw); return n.toISOString().slice(0, 10); })()), 'filtro "Esta semana"');
+    const az = await get('/guia/agenda.php?z=' + encodeURIComponent('Nada'));
+    check(/No hay eventos con estos filtros/.test(az.tx) && /Ver todos los eventos/.test(az.tx), 'sem resultado: avisa e oferece ver todos');
+    const arv = cp.execFileSync('php', ['-r', "$_SERVER['SCRIPT_NAME']='/revision/agenda.php'; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'agenda.php';"], { cwd: path.join(L.DIRS.site, 'guia'), env: envk, timeout: 40000 }).toString();
+    check(/noindex/.test(arv) && /href="\/revision\/evento\.php\?id=congreso-de-familias-2026-/.test(arv) && /href="\/revision\/agenda\.php\?k=rel#cat"/.test(arv) && /Versión de revisión/.test(arv), 'Agenda na prévia: não indexa e os links ficam na prévia');
+    check(cp.execFileSync('php', ['-r', "$_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'sitemap.php';"], { cwd: path.join(L.DIRS.site, 'guia'), env: envk, timeout: 40000 }).toString().includes('https://guiadesantarita.com/conecta/agenda</loc>') && /RewriteRule \^conecta\/agenda\/\?\$ \/guia\/agenda\.php/.test(fs.readFileSync(path.join(L.DIRS.site, '..', 'tools', 'guia_htaccess.txt'), 'utf8')), 'Agenda no mapa do site e endereço /conecta/agenda no servidor');
+    check((await get('/guia/evento.php?id=' + k1.sl)).st === 200, 'página do evento continua funcionando com a base comum (ev_lib.php)');
+    // Conecta: faixa "Próximos eventos" na página principal e atalho para a Agenda na categoria Eventos
+    await c.goto('http://127.0.0.1:8199/guia/conecta/'); await c.w(3500); c.errs.length = 0;
+    const band = await c.evaluate(() => { const b = document.querySelector('.agb'); return b ? { n: b.querySelectorAll('.agc').length, t: b.innerText, a: b.querySelector('.aga').getAttribute('href'), first: (b.querySelector('.agt b') || {}).textContent, dup: [...b.querySelectorAll('.agt b')].map(x => x.textContent).filter(t => t === 'Congreso de Familias 2026').length } : null; });
+    check(band && band.n >= 4 && /Próximos eventos/.test(band.t) && band.a.endsWith('/guia/agenda.php') && band.first === 'Encuentro de jóvenes' && band.dup === 1, 'Conecta: faixa "Próximos eventos" (mais próximos primeiro, sem repetir o evento da agenda antiga) com link para a Agenda', JSON.stringify(band));
+    await c.goto('http://127.0.0.1:8199/guia/conecta/?c=eventos'); await c.w(3000);
+    if (process.env.CX_SHOT) { await c.route(/araujotechsistemas\.com\/sitio\/conecta\.php\?/, async r => { const u = new URL(r.request().url()); const rs = await fetch('http://127.0.0.1:8199/sitio/conecta.php' + u.search); return r.fulfill({ status: rs.status, contentType: 'image/jpeg', body: Buffer.from(await rs.arrayBuffer()) }); });
+      await c.screenshot({ path: process.env.CX_SHOT + '/conecta-eventos.png' }); await c.goto('http://127.0.0.1:8199/guia/agenda.php'); await c.w(1500); await c.screenshot({ path: process.env.CX_SHOT + '/agenda.png', fullPage: true });
+      await c.goto('http://127.0.0.1:8199/guia/conecta/'); await c.w(3000); await c.evaluate(() => document.querySelector('.agb').scrollIntoView()); await c.screenshot({ path: process.env.CX_SHOT + '/conecta-faixa.png' }); await c.unroute(/araujotechsistemas\.com\/sitio\/conecta\.php\?/); await c.goto('http://127.0.0.1:8199/guia/conecta/?c=eventos'); await c.w(2500); }
+    check(await c.locator('a.agl').count() === 1 && /Agenda de Santa Rita/.test(await c.txt('a.agl')) && c.errs.length === 0, 'categoria Eventos: atalho para a Agenda, sem erros', c.errs.join(' | '));
   } finally { srv.kill(); }
 
   L.done();
