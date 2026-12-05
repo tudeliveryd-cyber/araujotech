@@ -10,8 +10,8 @@ require __DIR__ . '/ev_lib.php';
 $self = 'https://guiadesantarita.com/conecta/agenda';
 $agU = $REV ? '/revision/agenda.php' : ($GH ? $host . '/conecta/agenda' : $host . '/agenda.php');
 // grupos de tipo (os 14 tipos do evento cabem em 6 categorias da agenda, como na referência)
-$GR = ['rel' => ['Religiosos', ['rel', 'cult', 'cong']], 'ben' => ['Benéficos y solidarios', ['ben', 'camp', 'soc']], 'cul' => ['Culturales', ['cul']], 'dep' => ['Deportivos', ['dep']],
-  'com' => ['Comunitarios e infantiles', ['com', 'inf']], 'emp' => ['Empresariales, ferias y cursos', ['empr', 'neg', 'pal']]];
+$GR = ['rel' => [$tx('Religiosos', 'Religiosos'), ['rel', 'cult', 'cong']], 'ben' => [$tx('Benéficos y solidarios', 'Beneficentes e solidários'), ['ben', 'camp', 'soc']], 'cul' => [$tx('Culturales', 'Culturais'), ['cul']], 'dep' => [$tx('Deportivos', 'Esportivos'), ['dep']],
+  'com' => [$tx('Comunitarios e infantiles', 'Comunitários e infantis'), ['com', 'inf']], 'emp' => [$tx('Empresariales, ferias y cursos', 'Empresariais, feiras e cursos'), ['empr', 'neg', 'pal']]];
 $fk = (string)($_GET['k'] ?? ''); if (!isset($GR[$fk])) $fk = '';
 $fq = (string)($_GET['q'] ?? ''); if (!in_array($fq, ['hoy', 'finde', 'semana', 'mes'], true)) $fq = '';
 $fz = trim(mb_substr((string)($_GET['z'] ?? ''), 0, 60));
@@ -39,40 +39,40 @@ $car = array_values(array_filter($list, function ($x) { return (bool)$x['ph']; }
 usort($car, function ($a, $b) { return [$b['top'] ? 1 : 0] <=> [$a['top'] ? 1 : 0] ?: strcmp($a['nx'] . $a['h'], $b['nx'] . $b['h']); });
 $car = array_slice($car, 0, 12);
 // grupos da lista
-$MU = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+$MU = array_map(function ($m) { return mb_strtoupper(mb_substr($m, 0, 1)) . mb_substr($m, 1); }, $MN);
 $groups = [];
 foreach ($list as $x) {
-  if ($x['nx'] === $day) $g = 'Hoy';
-  elseif ($x['nx'] >= $fri && $x['nx'] <= $sun) $g = 'Este fin de semana';
-  elseif ($x['nx'] <= $weekEnd) $g = 'Esta semana';
+  if ($x['nx'] === $day) $g = $tx('Hoy', 'Hoje');
+  elseif ($x['nx'] >= $fri && $x['nx'] <= $sun) $g = $tx('Este fin de semana', 'Este fim de semana');
+  elseif ($x['nx'] <= $weekEnd) $g = $tx('Esta semana', 'Esta semana');
   else { $t = new DateTime($x['nx'] . ' 12:00:00'); $g = $MU[(int)$t->format('n')] . ($t->format('Y') !== $now->format('Y') ? ' ' . $t->format('Y') : ''); }
   $groups[$g][] = $x;
 }
-$qs = function ($ch) use ($fk, $fq, $fz, $ff) { $p = array_filter(array_merge(['k' => $fk, 'q' => $fq, 'z' => $fz, 'g' => $ff ? '1' : ''], $ch), function ($v) { return $v !== '' && $v !== null; }); return $p ? '?' . http_build_query($p) : ''; };
+$qs = function ($ch) use ($fk, $fq, $fz, $ff, $LG) { $p = array_filter(array_merge(['k' => $fk, 'q' => $fq, 'z' => $fz, 'g' => $ff ? '1' : '', 'l' => $LG === 'pt' ? 'pt' : ''], $ch), function ($v) { return $v !== '' && $v !== null; }); return $p ? '?' . http_build_query($p) : ''; };
 $aU = function ($ch) use ($agU, $qs) { return $agU . $qs($ch); };
 $filt = $fk !== '' || $fq !== '' || $fz !== '' || $ff;
 $title = ($fk !== '' ? 'Eventos ' . mb_strtolower($GR[$fk][0]) . ' — ' : '') . 'Agenda de Santa Rita · Conecta Santa Rita';
-$desc = 'Todo lo que pasa en Santa Rita: ' . count($up) . ' eventos próximos (religiosos, culturales, deportivos, solidarios y más). Publicar tu evento es gratis.';
-$card = function ($x) use ($e, $evU, $EK, $hrs, $MS, $DN) {
+$desc = $tx('Todo lo que pasa en Santa Rita: ' . count($up) . ' eventos próximos (religiosos, culturales, deportivos, solidarios y más). Publicar tu evento es gratis.', 'Tudo o que acontece em Santa Rita: ' . count($up) . ' próximos eventos (religiosos, culturais, esportivos, solidários e mais). Publicar seu evento é grátis.');
+$card = function ($x) use ($e, $evU, $EK, $hrs, $MS, $DN, $tx) {
   $t = new DateTime($x['nx'] . ' 12:00:00'); $hh = $hrs($x);
   $wn = mb_strtoupper(mb_substr($DN[(int)$t->format('w')], 0, 3)); $mo = mb_strtoupper($MS[(int)$t->format('n')]);
   $sub = trim(($EK[$x['k']] ?? 'Evento') . ($x['local'] !== '' ? ' · ' . $x['local'] : '') . ($x['z'] !== '' ? ' · ' . $x['z'] : ''));
-  $rep = preg_match('/^([wm]):/', $x['rec'], $r) ? ($r[1] === 'w' ? 'Cada semana' : 'Cada mes') : ($x['df'] !== '' && $x['df'] > $x['d0'] ? 'Hasta el ' . (int)substr($x['df'], 8, 2) . ' ' . $MS[(int)substr($x['df'], 5, 2)] : '');
+  $rep = preg_match('/^([wm]):/', $x['rec'], $r) ? ($r[1] === 'w' ? $tx('Cada semana', 'Toda semana') : $tx('Cada mes', 'Todo mês')) : ($x['df'] !== '' && $x['df'] > $x['d0'] ? $tx('Hasta el ', 'Até ') . (int)substr($x['df'], 8, 2) . ' ' . $MS[(int)substr($x['df'], 5, 2)] : '');
   return '<a class="ev" href="' . $e($evU($x['sl'])) . '"><span class="dt"><small>' . $e($wn) . '</small><b>' . (int)$t->format('j') . '</b><small>' . $e($mo) . '</small></span>'
     . ($x['ph'] ? '<img src="' . $e('https://araujotechsistemas.com' . $x['ph'][0]) . '" alt="" loading="lazy" width="72" height="72">' : '')
     . '<span class="eb"><b>' . $e($x['t']) . '</b><small>' . $e(trim($hh . ($hh !== '' && $rep !== '' ? ' · ' : '') . $rep)) . '</small><small>' . $e($sub) . '</small>'
-    . '<span class="tg">' . ($x['ef'] === 'gra' ? '<i class="fr">Gratis</i>' : '') . ($x['top'] ? '<i class="tp">★ Destacado</i>' : '') . '</span></span></a>';
+    . '<span class="tg">' . ($x['ef'] === 'gra' ? '<i class="fr">' . $tx('Gratis', 'Grátis') . '</i>' : '') . ($x['top'] ? '<i class="tp">★ ' . $tx('Destacado', 'Destaque') . '</i>' : '') . '</span></span></a>';
 };
 $ld = json_encode(['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Agenda de Santa Rita', 'itemListElement' => array_map(function ($x, $i) use ($evU) {
   return ['@type' => 'ListItem', 'position' => $i + 1, 'url' => 'https://guiadesantarita.com/conecta/eventos/' . $x['sl'], 'name' => $x['t']]; }, array_slice($up, 0, 30), array_keys(array_slice($up, 0, 30)))], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?><!doctype html>
-<html lang="es"><head>
+<html lang="<?= $LG === 'pt' ? 'pt-BR' : 'es' ?>"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= $e($title) ?></title>
 <meta name="description" content="<?= $e($desc) ?>">
 <?php if ($REV || $filt): ?><meta name="robots" content="<?= $REV ? 'noindex' : 'noindex,follow' ?>"><?php endif; ?><link rel="canonical" href="<?= $e($self) ?>">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Conecta Santa Rita"><meta property="og:locale" content="es_PY">
-<meta property="og:title" content="Agenda de Santa Rita — todo lo que pasa en nuestra ciudad"><meta property="og:description" content="<?= $e($desc) ?>">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Conecta Santa Rita"><meta property="og:locale" content="<?= $LG === 'pt' ? 'pt_BR' : 'es_PY' ?>">
+<meta property="og:title" content="Agenda de Santa Rita — <?= $e($tx('todo lo que pasa en nuestra ciudad', 'tudo o que acontece na nossa cidade')) ?>"><meta property="og:description" content="<?= $e($desc) ?>">
 <meta property="og:image" content="https://guiadesantarita.com/img/guia/conecta-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= $e($self) ?>"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#3B0A6B">
@@ -112,35 +112,37 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:26px 0 10px}
 .ft{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}.ft img{height:26px;width:auto;vertical-align:middle;margin-right:6px}
 a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .rev{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:var(--y);color:var(--night);font:700 13px/1.2 system-ui,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none}
+<?= $lgCss ?>
 </style>
+<?= $lgJs() ?>
 </head>
 <body>
-<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>">← Conecta Santa Rita</a><span class="sp"></span><a href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>" aria-label="Conecta Santa Rita"><img class="lg" src="/img/guia/conecta-logo.webp" alt="Conecta Santa Rita" height="34"></a></div></header>
+<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>">← Conecta Santa Rita</a><span class="sp"></span><?= $lgSw() ?><a href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>" aria-label="Conecta Santa Rita"><img class="lg" src="/img/guia/conecta-logo.webp" alt="Conecta Santa Rita" height="34"></a></div></header>
 <main>
 <section class="hero">
 <h1>AGENDA DE SANTA RITA</h1>
-<p class="s1">Todo lo que pasa en nuestra ciudad.</p>
-<p class="s2">Un área de Conecta Santa Rita.</p>
-<?php if ($car): ?><div class="car" aria-label="Eventos con cartel"><?php foreach ($car as $x): ?><a href="<?= $e($evU($x['sl'])) ?>"><img src="<?= $e('https://araujotechsistemas.com' . $x['ph'][0]) ?>" alt="Cartel de <?= $e($x['t']) ?>" loading="lazy"><span><small><?= $e($ds($x['nx']) . ($x['h'] !== '' ? ' · ' . $x['h'] : '')) ?></small><b><?= $e($x['t']) ?></b></span></a><?php endforeach; ?></div><?php endif; ?>
-<div class="hrow"><span class="free">Publicación gratuita</span><a class="btn pri" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div>
+<p class="s1"><?= $e($tx('Todo lo que pasa en nuestra ciudad.', 'Tudo o que acontece na nossa cidade.')) ?></p>
+<p class="s2"><?= $e($tx('Un área de Conecta Santa Rita.', 'Uma área do Conecta Santa Rita.')) ?></p>
+<?php if ($car): ?><div class="car" aria-label="<?= $e($tx('Eventos con cartel', 'Eventos com cartaz')) ?>"><?php foreach ($car as $x): ?><a href="<?= $e($evU($x['sl'])) ?>"><img src="<?= $e('https://araujotechsistemas.com' . $x['ph'][0]) ?>" alt="<?= $e($tx('Cartel de ', 'Cartaz de ')) ?><?= $e($x['t']) ?>" loading="lazy"><span><small><?= $e($ds($x['nx']) . ($x['h'] !== '' ? ' · ' . $x['h'] : '')) ?></small><b><?= $e($x['t']) ?></b></span></a><?php endforeach; ?></div><?php endif; ?>
+<div class="hrow"><span class="free"><?= $e($tx('Publicación gratuita', 'Publicação gratuita')) ?></span><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div>
 </section>
 
-<h2 id="cat">Categorías de la agenda</h2>
-<nav class="cats" aria-label="Categorías"><a href="<?= $e($aU(['k' => ''])) ?>#cat" aria-current="<?= $fk === '' ? 'true' : 'false' ?>">Todos</a><?php foreach ($GR as $k => $g): ?><a href="<?= $e($aU(['k' => $k])) ?>#cat" aria-current="<?= $fk === $k ? 'true' : 'false' ?>"><?= $e($g[0]) ?></a><?php endforeach; ?></nav>
+<h2 id="cat"><?= $e($tx('Categorías de la agenda', 'Categorias da agenda')) ?></h2>
+<nav class="cats" aria-label="<?= $e($tx('Categorías', 'Categorias')) ?>"><a href="<?= $e($aU(['k' => ''])) ?>#cat" aria-current="<?= $fk === '' ? 'true' : 'false' ?>"><?= $e($tx('Todos', 'Todos')) ?></a><?php foreach ($GR as $k => $g): ?><a href="<?= $e($aU(['k' => $k])) ?>#cat" aria-current="<?= $fk === $k ? 'true' : 'false' ?>"><?= $e($g[0]) ?></a><?php endforeach; ?></nav>
 <div class="flt">
-<?php foreach (['' => 'Próximos', 'hoy' => 'Hoy', 'finde' => 'Este fin de semana', 'semana' => 'Esta semana', 'mes' => 'Este mes'] as $k => $l): ?><a href="<?= $e($aU(['q' => $k])) ?>#cat" aria-current="<?= $fq === $k ? 'true' : 'false' ?>"><?= $e($l) ?></a><?php endforeach; ?>
-<form method="get" action="<?= $e($agU) ?>#cat"><?php if ($fk !== ''): ?><input type="hidden" name="k" value="<?= $e($fk) ?>"><?php endif; ?><?php if ($fq !== ''): ?><input type="hidden" name="q" value="<?= $e($fq) ?>"><?php endif; ?>
-<?php if ($zs): ?><select name="z" aria-label="Barrio" onchange="this.form.submit()"><option value="">Todos los barrios</option><?php foreach ($zs as $z): ?><option<?= mb_strtolower($z) === mb_strtolower($fz) ? ' selected' : '' ?>><?= $e($z) ?></option><?php endforeach; ?></select><?php endif; ?>
-<label><input type="checkbox" name="g" value="1"<?= $ff ? ' checked' : '' ?> onchange="this.form.submit()"> Solo gratuitos</label><noscript><button class="btn" type="submit">Filtrar</button></noscript></form>
+<?php foreach (['' => $tx('Próximos', 'Próximos'), 'hoy' => $tx('Hoy', 'Hoje'), 'finde' => $tx('Este fin de semana', 'Este fim de semana'), 'semana' => 'Esta semana', 'mes' => $tx('Este mes', 'Este mês')] as $k => $l): ?><a href="<?= $e($aU(['q' => $k])) ?>#cat" aria-current="<?= $fq === $k ? 'true' : 'false' ?>"><?= $e($l) ?></a><?php endforeach; ?>
+<form method="get" action="<?= $e($agU) ?>#cat"><?php if ($LG === 'pt'): ?><input type="hidden" name="l" value="pt"><?php endif; ?><?php if ($fk !== ''): ?><input type="hidden" name="k" value="<?= $e($fk) ?>"><?php endif; ?><?php if ($fq !== ''): ?><input type="hidden" name="q" value="<?= $e($fq) ?>"><?php endif; ?>
+<?php if ($zs): ?><select name="z" aria-label="<?= $e($tx('Barrio', 'Bairro')) ?>" onchange="this.form.submit()"><option value=""><?= $e($tx('Todos los barrios', 'Todos os bairros')) ?></option><?php foreach ($zs as $z): ?><option<?= mb_strtolower($z) === mb_strtolower($fz) ? ' selected' : '' ?>><?= $e($z) ?></option><?php endforeach; ?></select><?php endif; ?>
+<label><input type="checkbox" name="g" value="1"<?= $ff ? ' checked' : '' ?> onchange="this.form.submit()"> <?= $e($tx('Solo gratuitos', 'Só gratuitos')) ?></label><noscript><button class="btn" type="submit">Filtrar</button></noscript></form>
 </div>
 
 <?php if (!$list): ?>
-<div class="empty" style="margin-top:18px"><p><?= $filt ? 'No hay eventos con estos filtros.' : 'Todavía no hay eventos próximos.' ?></p><p style="margin-top:10px"><?php if ($filt): ?><a class="btn" href="<?= $e($agU) ?>">Ver todos los eventos</a> <?php endif; ?><a class="btn pri" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></p></div>
+<div class="empty" style="margin-top:18px"><p><?= $e($filt ? $tx('No hay eventos con estos filtros.', 'Não há eventos com esses filtros.') : $tx('Todavía no hay eventos próximos.', 'Ainda não há próximos eventos.')) ?></p><p style="margin-top:10px"><?php if ($filt): ?><a class="btn" href="<?= $e($aU(['k' => '', 'q' => '', 'z' => '', 'g' => ''])) ?>"><?= $e($tx('Ver todos los eventos', 'Ver todos os eventos')) ?></a> <?php endif; ?><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></p></div>
 <?php else: foreach ($groups as $g => $xs): ?>
 <h3 class="gh"><?= $e($g) ?></h3><div class="ls"><?php foreach ($xs as $x) echo $card($x); ?></div>
 <?php endforeach; endif; ?>
 
-<div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26">Agenda de Conecta Santa Rita, parte de la <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>">Guía de Santa Rita</a>.</span><a class="btn pri" href="<?= $e($pubU) ?>">Publicá tu evento gratis</a></div>
+<div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26"><?= $e($tx('Agenda de Conecta Santa Rita, parte de la', 'Agenda do Conecta Santa Rita, parte do')) ?> <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>"><?= $e($tx('Guía de Santa Rita', 'Guia de Santa Rita')) ?></a>.</span><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div>
 </main>
 <?php if ($REV): ?><div class="rev">Versión de revisión · todavía no publicada</div><?php endif; ?>
 </body></html>
