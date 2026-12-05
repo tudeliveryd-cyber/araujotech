@@ -1,4 +1,5 @@
 // Guía de Santa Rita: contas próprias (igrejas, ONGs, escolas, clubes, negócios sem Vitrix) e opiniões do público.
+const V23 = /v2[3-9]|v[3-9]\d/.test(process.env.RULES || ''); // regras v23+: formulário sem conta aceita o logotipo (lg)
 // Regras v18 (gfichas com avisos grátis, gresenas, gsub = publicar sem conta: vaga, aviso com foto, evento, lugar), a página /cuenta/ (cadastro, confirmação de e-mail, ficha, opinião, moderação),
 // o servidor (guia_lib.php lê só o aprovado) e a Guía (nota e "Opinar" nos cards).
 const L = require('./lib'); const P = 'araujotech-catalogos';
@@ -245,13 +246,14 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   await e.selectOption('#pb_qd', 'w'); await e.w(300); await e.selectOption('#pb_op', 'pag'); await e.w(300);
   await e.fill('#pb_co', 'Iglesia Central'); await e.fill('#pb_t', 'Culto de jóvenes'); await e.selectOption('#pb_k', 'cult'); await e.fill('#pb_fe', tomorrow(4)); await e.fill('#pb_fe2', tomorrow(60)); await e.fill('#pb_h', '19:30'); await e.fill('#pb_c', '21:00');
   await e.fill('#pb_lu', 'Templo central'); await e.fill('#pb_a', 'Av. Principal 123'); await e.fill('#pb_z', 'Centro'); await e.fill('#pb_pr', '10.000 Gs'); await e.fill('#pb_d', 'Culto especial para jóvenes con música en vivo.'); await e.fill('#pb_map', 'https://iglesia.example/culto'); await e.fill('#pb_wa', '0981555777');
-  await e.locator('input[data-pimg]').setInputFiles(pimg); await e.w(1200);
+  await e.locator('input[data-pimg="1"]').setInputFiles(pimg); await e.w(1200); await e.locator('input[data-pimg="lg"]').setInputFiles(pimg); await e.w(1200);
+  check(await e.locator('[data-a="pblgrm"]').count() === 1 && /tu arte lista/.test(await e.txt('#fpb')), 'evento sem conta: campo de logotipo do organizador e aviso de que pode subir a arte pronta');
   await e.fill('#pb_fe2', tomorrow(2)); await e.click('#fpb button[type=submit]'); await e.w(400);
   check(/fechas|datas/.test(await e.txt('#am')), 'evento repetido com data final antes da primeira é recusado');
   await e.fill('#pb_fe2', tomorrow(60)); await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
   check(/Recibimos tu publicación/.test(await e.txt()), 'evento enviado sem conta (repete toda semana, entrada paga, cartaz)');
   { const sv = ((await L.fsReq(P, 'GET', 'gsub?pageSize=50', 'owner')).json.documents || []).map(x => L.unfields(x)).find(x => x.tp === 'ev');
-    check(sv && sv.sal === 'w' && sv.until === tomorrow(60) && sv.c === '21:00' && sv.a === 'Av. Principal 123' && sv.z === 'Centro' && sv.op === 'pag' && sv.pr === '10.000 Gs' && sv.map === 'https://iglesia.example/culto' && /^data:image\/jpeg;base64,/.test(sv.ph || '') && sv.k === 'cult', 'envio sem conta guarda repetição, término, endereço, bairro, entrada, link e cartaz (só campos que as regras já aceitam)', JSON.stringify(sv && Object.assign({}, sv, { ph: !!sv.ph }))); }
+    check(sv && sv.sal === 'w' && sv.until === tomorrow(60) && sv.c === '21:00' && sv.a === 'Av. Principal 123' && sv.z === 'Centro' && sv.op === 'pag' && sv.pr === '10.000 Gs' && sv.map === 'https://iglesia.example/culto' && /^data:image\/jpeg;base64,/.test(sv.ph || '') && sv.k === 'cult' && (V23 ? /^data:image\/jpeg;base64,/.test(sv.lg || '') : !('lg' in sv)), 'envio sem conta guarda repetição, término, endereço, bairro, entrada, link e cartaz (só campos que as regras já aceitam)', JSON.stringify(sv && Object.assign({}, sv, { ph: !!sv.ph }))); }
   await e.click('[data-a="pbmore"]'); await e.w(300); await e.click('[data-pt="lug"]'); await e.w(300);
   await e.selectOption('#pb_c', 'ani'); await e.fill('#pb_co', 'Lucía'); await e.fill('#pb_t', 'Refugio Patitas'); await e.fill('#pb_a', 'Calle 5, barrio Norte'); await e.fill('#pb_lu', 'Sáb 8 a 12'); await e.fill('#pb_wa', '0981555888');
   await e.fill('#pb_map', 'maps.google.com/x'); await e.click('#fpb button[type=submit]'); await e.w(400);
@@ -285,7 +287,7 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
     check(ev && /^gsr[A-Za-z0-9]+_0$/.test(ev._id) && ev.c === 'eve' && ev.s === 'cult' && ev.st === 'ok' && ev.wa === '595981555777' && ev.nm === 'Iglesia Central' && /música en vivo/.test(ev.d) && ev.until === tomorrow(60) && /^gsub:/.test(ev.src || ''), 'evento aprovado vira publicação do Conecta (cpub) com descrição, WhatsApp, organizador e validade', JSON.stringify(ev));
     check(xx.org === 'Iglesia Central' && xx.data === tomorrow(4) && xx.hora === '19:30' && xx.hf === '21:00' && xx.rec === 'w:' + tomorrow(60) && xx.local === 'Templo central' && xx.end === 'Av. Principal 123' && xx.ef === 'pag' && xx.val === '10.000 Gs' && xx.url === 'https://iglesia.example/culto' && !xx.df && Object.keys(xx).length <= 12, 'evento aprovado guarda datas, repetição, horários, local, endereço, entrada e link (até 12 campos)', JSON.stringify(xx));
     const fo = ev && L.unfields((await L.fsReq(P, 'GET', 'cfoto/' + ev._id, 'owner')).json);
-    check(ev && ev.nf === 1 && fo && fo.f && fo.f.length === 1 && /^data:image\/jpeg;base64,/.test(fo.f[0]), 'cartaz do envio sem conta vai para as fotos da publicação'); }
+    check(ev && ev.nf === (V23 ? 2 : 1) && fo && fo.f && fo.f.length === (V23 ? 2 : 1) && /^data:image\/jpeg;base64,/.test(fo.f[0]) && (V23 ? xx.lg === '1' : !xx.lg), 'cartaz do envio sem conta vai para as fotos da publicação' + (V23 ? ' (com o logotipo por último, regras v23)' : ' (sem as regras v23 o logotipo fica de fora e o envio não falha)')); }
   check(((await L.fsReq(P, 'GET', 'gsub?pageSize=50', 'owner')).json.documents || []).length === 0, 'aprovados e recusado saem da fila');
   const out3 = JSON.parse(cp.execFileSync('php', ['-r', "require 'prods_lib.php'; require 'guia_lib.php'; $p = guia_pub(); echo json_encode(['clas' => $p['clas'], 'jobs' => guia_jobs(false)]);"], { cwd: path.join(L.DIRS.site, 'sitio'), env: Object.assign({}, process.env, { TMPDIR: fs.mkdtempSync(path.join(os.tmpdir(), 'gacc3-')), GUIA_FS_BASE: 'http://127.0.0.1:8080' }), timeout: 40000 }).toString());
   check(out3.jobs.some(j => j.t === 'Cajera' && j.co.n === 'Supermercado Teste') && out3.clas.some(c => c.t === 'Llaves encontradas' && c.k === 'per'), 'servidor mostra a vaga e o aviso aprovados');

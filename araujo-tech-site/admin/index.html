@@ -5981,7 +5981,7 @@ const CXEV_L={es:{rel:'Religioso',cult:'Culto especial',cong:'Congreso o confere
 const cxEvWa=n=>{n=String(n||'').replace(/\D/g,'');if(n[0]==='0')n='595'+n.slice(1);else if(n&&!n.startsWith('595')&&n.length<=10)n='595'+n;return n.slice(0,15)};
 function cxEvFromSub(x,sid){const D=/^\d{4}-\d{2}-\d{2}$/,H=/^\d{2}:\d{2}$/,u=String(x.until||''),rep=['w','m'].includes(x.sal);
  return {pid:'gsr'+String(sid).replace(/[^A-Za-z0-9]/g,'').slice(0,24)+'_0',t:x.t,s:x.k,org:x.co,d:x.d,wa:x.wa,z:x.z,data:x.fe,hora:H.test(x.h||'')?x.h:'',hf:H.test(x.c||'')?x.c:'',
-  df:!rep&&D.test(u)&&u>x.fe?u:'',rec:rep&&D.test(u)&&u>x.fe?x.sal+':'+u:'',local:x.lu,end:x.a,ef:x.op==='pag'?'pag':'gra',val:x.pr,url:/^https:\/\/\S+$/i.test(x.map||'')?x.map:'',ph:x.ph||'',lg:'',at:x.at,src:'gsub:'+sid}}
+  df:!rep&&D.test(u)&&u>x.fe?u:'',rec:rep&&D.test(u)&&u>x.fe?x.sal+':'+u:'',local:x.lu,end:x.a,ef:x.op==='pag'?'pag':'gra',val:x.pr,url:/^https:\/\/\S+$/i.test(x.map||'')?x.map:'',ph:x.ph||'',lg:x.lg||'',at:x.at,src:'gsub:'+sid}}
 function cxEvDoc(o){const D=/^\d{4}-\d{2}-\d{2}$/,c=(v,n)=>String(v||'').trim().slice(0,n),now=new Date().toISOString(),x={};
  const put=(k,v)=>{if(v)x[k]=v};put('org',c(o.org,80));put('data',o.data);put('hora',o.hora);put('hf',o.hf);put('df',o.df);put('rec',o.rec);put('local',c(o.local,80));put('end',c(o.end,120));
  x.ef=o.ef==='pag'?'pag':'gra';if(x.ef==='pag')put('val',c(o.val,40));put('url',c(o.url,160));const f=[o.ph,...(o.px||[]),o.lg].filter(Boolean);if(o.lg)x.lg='1'; // px: fotos do meio (publicação com conta pode ter 2 cartazes)
