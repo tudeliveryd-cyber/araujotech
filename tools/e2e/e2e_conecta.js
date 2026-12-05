@@ -160,6 +160,30 @@ const { sec, check } = L;
   const fh = await c.locator('a[href*="guiadesantarita.com/conecta/?fav="]').getAttribute('href');
   await c.goto(fh.replace('https://guiadesantarita.com/conecta/', 'https://araujotechsistemas.com/guia/conecta/')); await c.w(2000);
   check((await c.evaluate(() => JSON.parse(localStorage.getItem('at_cfav') || '[]'))).includes(pj), 'abrir "Ver mis guardados" traz os guardados para outro celular');
+
+  sec('I. Etapa 5: página no Google, aviso de vencimento, flyer');
+  const php2 = code => cp.execFileSync('php', ['-r', code], { cwd: path.join(L.DIRS.site, 'guia'), env: Object.assign({}, process.env, { TMPDIR: tmp, GUIA_FS_BASE: 'http://127.0.0.1:8080', CX_DEN_FILE: path.join(tmp, 'den.json') }), timeout: 40000 }).toString();
+  fs.rmSync(path.join(tmp, 'at_cxpub1.json'), { force: true });
+  const pg = php2("$_GET=['k'=>'publicacion','id'=>'" + pj + "']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';");
+  check(/<title>[^<]*Empleo en Santa Rita/.test(pg) && /rel="canonical" href="https:\/\/guiadesantarita\.com\/publicacion\//.test(pg), 'cada publicação tem página própria com título e endereço para o Google');
+  check(/"@type":"JobPosting"/.test(pg) && /Contactar por WhatsApp/.test(pg) && /Volver a Conecta/.test(pg), 'vaga sai como oferta de emprego para o Google, com botão de WhatsApp');
+  check(!/WhatsApp: \+/.test(pg), 'número escrito não aparece quando a pessoa não autorizou');
+  const pg0 = php2("$_GET=['k'=>'publicacion','id'=>'" + a.uid + "_0']; $_SERVER['HTTP_HOST']='guiadesantarita.com'; include 'p.php';");
+  check(/og:image" content="https:\/\/araujotechsistemas\.com\/sitio\/conecta\.php\?f=/.test(pg0), 'prévia no WhatsApp com a foto da publicação');
+  check(/ya no está disponible/.test(php2("$_GET=['k'=>'publicacion','id'=>'nao_existe_9']; include 'p.php';")), 'publicação que saiu do ar mostra aviso');
+  check(php2("include 'sitemap.php';").includes('/publicacion/' + pj), 'mapa do site para o Google inclui as publicações do Conecta');
+  await L.fsReq(P, 'PATCH', 'cpub/' + pj + '?updateMask.fieldPaths=until', 'owner', L.fields({ until: new Date(Date.now() + 2 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Asuncion' }) }));
+  await ad.evaluate(() => { window.__wo = []; window.open = u => { window.__wo.push(u); return null; }; });
+  await ad.click('[data-act="cxr"]'); await ad.w(3000);
+  check(/Vencen pronto \(1\)/.test(await ad.txt()), 'Central lista o que vence nos próximos 3 dias');
+  await ad.click('[data-act="cxav"][data-k="' + pj + '"]'); await ad.w(800);
+  const wo = decodeURIComponent((await ad.evaluate(() => window.__wo[0])) || '');
+  check(/^https:\/\/wa\.me\/595\d+\?text=Olá Ana!/.test(wo) && /Renovar/.test(wo), 'Avisar abre o WhatsApp da pessoa com a mensagem de renovação', wo.slice(0, 160));
+  check(/✓ Avisado/.test(await ad.txt()), 'fica marcado como avisado');
+  await ad.click('[data-act="cxfly"]'); await ad.w(3000);
+  const fy = await ad.evaluate(async () => { const sh = document.querySelector('.sheet[data-k="cxfly"]'); const im = sh && sh.querySelector('img'); if (im) try { await im.decode(); } catch (e) {} return { ok: !!(im && im.naturalWidth === 1080 && im.naturalHeight === 1920), dl: (sh && sh.querySelector('a[download]') || {}).download || '' }; });
+  check(fy.ok && /^conecta-santa-rita-\d{4}-\d{2}-\d{2}\.png$/.test(fy.dl), 'flyer do Conecta 1080×1920 com botão de baixar');
+  if (process.env.CX_SHOT) { const src = await ad.evaluate(() => document.querySelector('.sheet[data-k="cxfly"] img').src); const b64 = await ad.evaluate(async u => { const r = await fetch(u); const b = await r.blob(); return await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.readAsDataURL(b); }); }, src); fs.writeFileSync(process.env.CX_SHOT + '/flyer-conecta.png', Buffer.from(b64, 'base64')); fs.writeFileSync(process.env.CX_SHOT + '/pub.html', pg0); }
   check(ad.errs.length === 0, 'Central sem erros', ad.errs.join(' | '));
 
   L.done();
