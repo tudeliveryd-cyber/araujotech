@@ -207,8 +207,7 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   check(c0 && c0.k === 'per' && c0.op === 'enc' && c0.id === 'f' + b.uid + 'x0', 'aprovado: o aviso sai em Clasificados como "Perdidos y encontrados"');
   check(out2.jobs.some(j => j.t === 'Ayudante de cocina' && j.co.n === 'Juan Pérez'), 'a vaga sai em Empleos');
   check(!out2.dir.some(x => x.n === 'Juan Pérez'), 'conta só de avisos não vira ficha no diretório');
-  await g.evaluate(o => { G.clas = o; go('cla'); }, out2.clas); await g.w(400);
-  check(/Perdidos y encontrados/.test(await g.txt()) && /Se encontró/.test(await g.txt()) && await g.locator('a.jbp[href*="cuenta/?publicar=cla"]').count() >= 1, 'Guía: aviso com o tipo certo e botão "Publicar gratis"');
+  check(out2.clas.some(x => x.k === 'per' && x.op === 'enc'), 'aviso chega com o tipo certo (perdidos e encontrados, que o Conecta mostra em Comunidad)'); /* 05/12: a tela de avisos saiu da Guía e foi para o Conecta */
 
   sec('J. Publicar sem conta (regras v17): qualquer pessoa envia, só o admin vê e aprova');
   const S = o => L.fields(Object.assign({ tp: 'cla', k: 'per', op: 'enc', t: 'Documento encontrado', d: 'Encontré una cédula cerca del banco.', wa: '595981444555', until: tomorrow(7), at: '2026-11-16T13:00:00Z', st: 'pend', l: 'es' }, o));
@@ -224,7 +223,7 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   await e.click('#fpb button[type=submit]'); await e.w(400);
   check(/empresa/.test(await e.txt('#am')), 'vaga sem empresa: pede o nome');
   await e.fill('#pb_co', 'Supermercado Teste'); await e.selectOption('#pb_k', 'part');
-  await e.click('#fpb button[type=submit]'); await e.w(2500);
+  await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
   check(/Recibimos tu publicación/.test(await e.txt()), 'enviado: avisa que vai ser revisado');
   await e.click('[data-a="pbmore"]'); await e.w(300); await e.click('[data-pt="cla"]'); await e.w(300);
   check(await e.locator('#pb_k').inputValue() === 'per' && await e.locator('#pb_op').inputValue() === 'perd', 'aviso começa em Perdidos y encontrados');
@@ -232,26 +231,35 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   await e.click('#fpb button[type=submit]'); await e.w(400);
   check(/tu nombre/.test(await e.txt('#am')), 'aviso sem nome de quem publica é recusado');
   await e.fill('#pb_co', 'María López'); await e.fill('#pb_d', 'Llavero azul en la plaza central.'); await e.fill('#pb_wa', '0981777888');
-  await e.click('#fpb button[type=submit]'); await e.w(2500);
+  await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
   // aviso com foto, evento e lugar
   await e.click('[data-a="pbmore"]'); await e.w(300); await e.click('[data-pt="cla"]'); await e.w(300);
   await e.fill('#pb_co', 'Ana Ruiz'); await e.fill('#pb_t', 'Perro perdido'); await e.fill('#pb_d', 'Perro marrón, collar rojo, barrio Centro.'); await e.fill('#pb_wa', '0981555666');
   const pimg = path.join(os.tmpdir(), 'e2e_pet.png'); fs.writeFileSync(pimg, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAAEElEQVR4nGP4z8DAwMDAAAAN+AH/2s0B3wAAAABJRU5ErkJggg==', 'base64'));
   await e.locator('input[data-pimg]').setInputFiles(pimg); await e.w(1200);
   check(await e.locator('.thumb img').count() === 1, 'aviso: foto carregada e reduzida no celular');
-  await e.click('#fpb button[type=submit]'); await e.w(2500);
+  await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
   check(/Recibimos tu publicación/.test(await e.txt()), 'aviso com foto enviado');
   await e.click('[data-a="pbmore"]'); await e.w(300); await e.click('[data-pt="ev"]'); await e.w(300);
   await e.fill('#pb_co', 'Iglesia Central'); await e.fill('#pb_t', 'Culto de jóvenes'); await e.fill('#pb_fe', tomorrow(4)); await e.fill('#pb_h', '19:30'); await e.fill('#pb_lu', 'Templo central'); await e.fill('#pb_wa', '0981555777');
-  await e.click('#fpb button[type=submit]'); await e.w(2500);
+  await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
   check(/Recibimos tu publicación/.test(await e.txt()), 'evento enviado sem conta');
   await e.click('[data-a="pbmore"]'); await e.w(300); await e.click('[data-pt="lug"]'); await e.w(300);
   await e.selectOption('#pb_c', 'ani'); await e.fill('#pb_co', 'Lucía'); await e.fill('#pb_t', 'Refugio Patitas'); await e.fill('#pb_a', 'Calle 5, barrio Norte'); await e.fill('#pb_lu', 'Sáb 8 a 12'); await e.fill('#pb_wa', '0981555888');
   await e.fill('#pb_map', 'maps.google.com/x'); await e.click('#fpb button[type=submit]'); await e.w(400);
   check(/https/.test(await e.txt('#am')), 'lugar: link do mapa sem https é recusado');
-  await e.fill('#pb_map', 'https://maps.app.goo.gl/abc'); await e.click('#fpb button[type=submit]'); await e.w(2500);
+  await e.fill('#pb_map', 'https://maps.app.goo.gl/abc'); await e.w(4100); await e.click('#fpb button[type=submit]'); await e.w(2500);
   check(/Recibimos tu publicación/.test(await e.txt()), 'lugar enviado sem conta');
   check(e.errs.length === 0, 'formulário sem erros de JavaScript', e.errs.join(' | '));
+  { /* 05/12 antispam: número bloqueado pela Central, campo-armadilha e limite por celular — nada disso cria pedido */
+    const n0 = ((await L.fsReq(P, 'GET', 'gsub?pageSize=50', 'owner')).json.documents || []).length;
+    await L.fsReq(P, 'PATCH', 'platform/sitio?updateMask.fieldPaths=cxbwa', 'owner', L.fields({ cxbwa: ['595981999000'] }));
+    const job = async (wa, pre, hp) => { await e.goto('https://araujotechsistemas.com/cuenta/?publicar=job'); await e.w(2000); if (pre) await e.evaluate(pre); await e.fill('#pb_co', 'Empresa Spam'); await e.fill('#pb_t', 'Vendedor'); await e.fill('#pb_d', 'Vacante de prueba para el antispam.'); await e.fill('#pb_wa', wa); await e.w(4100); if (hp) await e.evaluate(() => { document.getElementById('pb_hp').value = 'http://spam'; }); await e.click('#fpb button[type=submit]'); await e.w(2500); return e.txt(); };
+    check(/No pudimos recibir/.test(await job('0981 999 000', () => localStorage.removeItem('gsub_rl'))), 'número bloqueado na Central não consegue enviar pelo formulário');
+    check(/Recibimos tu publicación/.test(await job('0981 123 123', () => localStorage.removeItem('gsub_rl'), true)), 'robô que preenche o campo-armadilha vê "recibimos", mas nada é gravado');
+    check(/varias publicaciones seguidas/.test(await job('0981 123 124', () => localStorage.setItem('gsub_rl', JSON.stringify([1, 2, 3, 4, 5].map(i => Date.now() - i * 60000))))), 'mais de 5 envios na hora pelo mesmo celular: pede para esperar');
+    check(((await L.fsReq(P, 'GET', 'gsub?pageSize=50', 'owner')).json.documents || []).length === n0, 'nenhum desses envios chegou na fila');
+    await e.evaluate(() => localStorage.removeItem('gsub_rl')); }
   const subs = ((await L.fsReq(P, 'GET', 'gsub?pageSize=50', 'owner')).json.documents || []).map(x => L.unfields(x));
   check(subs.some(x => x.tp === 'job' && x.co === 'Supermercado Teste' && x.k === 'part' && x.wa === '0981777888') && subs.some(x => x.tp === 'cla' && x.t === 'Llaves encontradas' && x.op === 'enc'), 'os dois pedidos chegaram em revisão');
   await e.goto('https://araujotechsistemas.com/cuenta/'); await e.w(2000);
@@ -287,9 +295,9 @@ const tomorrow = (n => { const d = new Date(Date.now() + n * 864e5); return d.to
   check(lug && lug.slug === 'refugio-patitas-ani' && /Refugio Patitas — Santa Rita/.test(pl) && /Cómo llegar/.test(pl) && /"@type":"Place"/.test(pl), 'página própria do lugar público (/lugar/refugio-patitas-ani)');
   const H = await L.open({ w: 390 }); const h = H.p;
   await h.goto('https://araujotechsistemas.com/guia/'); await h.w(2500);
-  const hv = await h.evaluate(o => { G.nov = o.nov; G.clas = o.clas; G.ev = o.ev; JOBS = o.jobs; CAT = 'home'; document.getElementById('q').value = ''; render(); const n = [...document.querySelectorAll('.nov .nv-c')].map(a => a.getAttribute('href')); document.getElementById('q').value = 'perro'; CAT = 'all'; render(); const r = [...document.querySelectorAll('.nov-q .nv-c b')].map(b => b.textContent); return { n, r }; }, pub);
-  check(hv.n.length >= 2 && hv.n.some(u => /\/guia\/vacante\/g\./.test(u)), 'tela inicial mostra "Lo nuevo en la Guía" com links próprios');
-  check(hv.r.includes('Perro perdido'), 'buscar "perro" encontra o aviso');
+  const hv = await h.evaluate(o => { G.nov = o.nov; G.clas = o.clas; G.ev = o.ev; JOBS = o.jobs; CAT = 'home'; document.getElementById('q').value = ''; render(); const n = document.querySelectorAll('.nov:not(.nov-q)').length; document.getElementById('q').value = 'perro'; CAT = 'all'; render(); const x = document.querySelector('.nvq-cx'); return { n, r: x ? x.getAttribute('href') + ' | ' + x.textContent : '' }; }, pub);
+  check(hv.n === 0, 'a capa da Guía não repete mais a lista de vagas e avisos novos (estão no Conecta)');
+  check(/conecta\/\?q=perro/.test(hv.r) && /1 resultado en Conecta/.test(hv.r), 'buscar "perro" na Guía mostra o resultado e leva ao Conecta (' + hv.r + ')');
   const ed = await h.evaluate(() => { G.util = [{ c: 'escpub', n: 'Colegio Nacional Santa Rita', o: 1 }, { c: 'escpri', n: 'Colegio Privado Alfa', o: 1 }, { c: 'unipub', n: 'Universidad Nacional (filial)', o: 1 }, { c: 'gua', n: 'Jardín Pequeños Pasos', o: 1 }, { c: 'salud', n: 'Hospital', o: 1 }];
     G.atl = [{ k: 'q', es: 'Corredores de seguros', pt: '', ic: 'seg', q: 'seguro corredor' }, { k: 'p', es: 'Universidades públicas', ic: 'uni', q: 'unipub' }, { k: 'all', es: '', pt: '', ic: 'all', q: '' }];
     CAT = 'home'; document.getElementById('q').value = ''; SPV = ''; render(); const at = [...document.querySelectorAll('#atl .atl [data-a]')].map(b => b.textContent.trim());
