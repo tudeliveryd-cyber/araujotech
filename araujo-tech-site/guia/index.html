@@ -1117,6 +1117,8 @@ body.home .cat-top .atl button:nth-child(n+6):not(:last-child){display:none!impo
  body.home .cat-top{margin:10px 0 4px}
  body.home .hero{padding-bottom:14px!important}
 }
+/* 06/12: o menu de baixo tem ~78px: o fim da página não fica escondido atrás dele */
+@media (max-width:899px){body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
 /* 06/12: logos do Paraguai da Gente com o mesmo peso: cada quadro com o fundo do próprio logo (sem faixas brancas no de assessoria) */
 body .pdg-a .pdg-lo+.pdg-lo{background:#0F192F;border-color:#0F192F}
 /* 06/12: aliados estratégicos do rodapé no celular: título em cima e os 3 logos em colunas iguais, centralizados */
