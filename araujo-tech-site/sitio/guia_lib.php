@@ -320,7 +320,7 @@ function guia_pub() {
   foreach ($acc['fichas'] as $x) foreach ($x['cla'] ?? [] as $c) { $clas[] = $c; if (count($clas) >= 60) break 2; } // avisos das contas grátis
   $so = (array)($d['gsoc'] ?? []); $soc = []; // redes da Guía (rodapé), configuradas no painel
   $w = preg_replace('/\D/', '', (string)($so['wa'] ?? '')); if (strlen($w) >= 8) $soc['wa'] = $w;
-  foreach (['fb', 'ig', 'yt', 'tt'] as $k) { $u = trim((string)($so[$k] ?? '')); if (preg_match('#^https://[^\s"\'<>]+$#i', $u)) $soc[$k] = $u; }
+  foreach (['fb', 'ig', 'yt', 'tt'] as $k) { $u = trim((string)($so[$k] ?? '')); if ($k === 'ig' && stripos($u, 'guia.desantarita') !== false) $u = 'https://www.instagram.com/guiasantarita/'; /* 06/12: Instagram oficial novo @guiasantarita */ if (preg_match('#^https://[^\s"\'<>]+$#i', $u)) $soc[$k] = $u; }
   if (($so['slo'] ?? '') === 'list') $soc['slo'] = 'list'; // slider: na ordem do painel (senão alterna ao acaso)
   if (in_array((int)($so['slt'] ?? 0), [4, 6, 8, 10], true)) $soc['slt'] = (int)$so['slt']; // segundos entre um banner e outro
   $tv = array_values(array_filter((array)($so['tdv'] ?? []), function ($x) { return is_string($x) && preg_match('/^[a-z0-9][a-z0-9-]{1,60}$/', $x); })); if ($tv) $soc['tdv'] = array_slice($tv, 0, 60); // clientes Vitrix que também são aliados Tu Delivery

@@ -11,7 +11,7 @@ $id = (string)($_GET['id'] ?? '');
 $GU = in_array($id, ['guia', 'guiadesantarita'], true); // 03/12 (Jean): o link da própria Guía, para mostrar como exemplo quando apresenta o serviço
 if ($GU) { $so = (array)(guia_doc()['gsoc'] ?? []); $id = 'guia';
   $x = ['n' => 'Guía de Santa Rita', 'd' => 'Todo Santa Rita en un solo lugar: negocios, delivery, lugares, eventos y novedades de la ciudad.', 'lg' => '/img/guia/guia-logo-blanco-hd.png',
-    'wa' => preg_replace('/\D/', '', (string)($so['wa'] ?? '')) ?: '0982086171', 'ig' => trim((string)($so['ig'] ?? '')) ?: 'https://www.instagram.com/guia.desantarita/', 'web' => 'https://guiadesantarita.com/', 'mo' => 'dom',
+    'wa' => preg_replace('/\D/', '', (string)($so['wa'] ?? '')) ?: '0982086171', 'ig' => (($u = trim((string)($so['ig'] ?? ''))) && stripos($u, 'guia.desantarita') === false) ? $u : 'https://www.instagram.com/guiasantarita/', 'web' => 'https://guiadesantarita.com/', 'mo' => 'dom',
     'sv' => [['t' => 'Negocios y profesionales de Santa Rita'], ['t' => 'Delivery con Tu Delivery'], ['t' => 'Lugares, eventos y novedades'], ['t' => 'Link personalizado para tu negocio']]];
 } else
 $x = preg_match('/^[a-z0-9-]{2,90}$/', $id) ? guia_item('negocio', $id) : null;
