@@ -42,7 +42,7 @@ $EK = ['rel' => 'Religioso', 'dep' => 'Deportivo', 'cul' => 'Cultural', 'com' =>
 $MES = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 $fd = function ($d) use ($MES) { return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', (string)$d, $m) ? (int)$m[3] . ' ' . $MES[(int)$m[2]] . ' ' . $m[1] : ''; };
 $wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' && $n[0] === '0') $n = '595' . substr($n, 1); elseif ($n !== '' && strpos($n, '595') !== 0 && strlen($n) <= 10) $n = '595' . $n; return $n; };
-$img = 'https://araujotechsistemas.com/img/guia/og-guia.jpg?v=3';
+$img = 'https://araujotechsistemas.com/img/guia/og-guia-capa.jpg';
 if (!$x) {
   http_response_code(410);
   $title = 'Esta publicación ya no está disponible'; $desc = 'Venció o fue retirada. Mirá lo que hay hoy en la Guía de Santa Rita.'; $tags = []; $body = ''; $btns = ''; $ld = '';
@@ -159,7 +159,7 @@ if (!$x) {
       'jobLocation' => ['@type' => 'Place', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Santa Rita', 'addressRegion' => 'Alto Paraná', 'addressCountry' => 'PY']]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     elseif ($x['c'] === 'eve' && isset($ex['data'])) { $sd = (string)($x['nx'] ?? $ex['data']); $tm = function ($h) { return preg_match('/^\d{2}:\d{2}$/', (string)$h) ? 'T' . $h . ':00-03:00' : ''; };
       $ld = json_encode(array_filter(['@context' => 'https://schema.org', '@type' => 'Event', 'name' => $x['t'], 'description' => $x['d'], 'startDate' => $sd . $tm($ex['hora'] ?? ''), 'endDate' => isset($ex['df']) ? $ex['df'] . $tm($ex['hf'] ?? '') : (isset($ex['hf']) ? $sd . $tm($ex['hf']) : null), 'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode', 'eventStatus' => 'https://schema.org/EventScheduled',
-      'image' => $img !== 'https://araujotechsistemas.com/img/guia/og-guia.jpg?v=3' ? [$img] : null, 'isAccessibleForFree' => ($ex['ef'] ?? '') === 'gra' ? true : (($ex['ef'] ?? '') === 'pag' ? false : null), 'organizer' => isset($ex['org']) ? ['@type' => 'Organization', 'name' => $ex['org']] : null,
+      'image' => $img !== 'https://araujotechsistemas.com/img/guia/og-guia-capa.jpg' ? [$img] : null, 'isAccessibleForFree' => ($ex['ef'] ?? '') === 'gra' ? true : (($ex['ef'] ?? '') === 'pag' ? false : null), 'organizer' => isset($ex['org']) ? ['@type' => 'Organization', 'name' => $ex['org']] : null,
       'location' => ['@type' => 'Place', 'name' => $ex['local'] ?? ($x['z'] ?: 'Santa Rita'), 'address' => array_filter(['@type' => 'PostalAddress', 'streetAddress' => $ex['end'] ?? null, 'addressLocality' => 'Santa Rita', 'addressRegion' => 'Alto Paraná', 'addressCountry' => 'PY'])]], function ($v) { return $v !== null; }), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); } // false (entrada paga) fica
   } else {
     $title = $x['t'];
