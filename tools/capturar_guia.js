@@ -2,7 +2,7 @@
 // Só lê a página pública. Roda no workflow "Capturar telas" (toda segunda e quando alguém roda à mão).
 const { chromium } = require('playwright'); const path = require('path');
 const OUT = path.join(__dirname, '..', 'araujo-tech-site', 'img', 'sistemas');
-(async () => { const b = await chromium.launch(); const U = 'https://guiadesantarita.com/';
+(async () => { const b = await chromium.launch(); const U = process.env.GUIA_URL || 'https://guiadesantarita.com/';
   const prep = async p => { await p.goto(U, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(5000);
     await p.evaluate(async () => { document.querySelectorAll('img[loading]').forEach(i => (i.loading = 'eager')); await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 8000); }))); window.scrollTo(0, 0); });
     await p.addStyleTag({ content: '#gsr-rev,.toast{display:none!important}' }); await p.waitForTimeout(1500); };
