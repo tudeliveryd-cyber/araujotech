@@ -69,7 +69,7 @@ $ini = mb_strtoupper(mb_substr(preg_replace('/^(dr|dra|lic|ing)\.?\s+/i', '', $n
 <title><?= $GU ? 'Guía de Santa Rita · Link oficial' : $e($n) . ' · Guía de Santa Rita' ?></title>
 <meta name="description" content="<?= $e($desc) ?>">
 <link rel="canonical" href="<?= $e($ficha) ?>">
-<meta property="og:type" content="profile"><meta property="og:title" content="<?= $e($n) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($self) ?>"><meta property="og:image" content="<?= $e(!$GU && $lgU ? $lgU : 'https://araujotechsistemas.com/img/guia/og-guia.jpg?v=3') ?>">
+<meta property="og:type" content="profile"><meta property="og:title" content="<?= $e($n) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($self) ?>"><meta property="og:image" content="<?= $e(!$GU && $lgU ? $lgU : 'https://araujotechsistemas.com/img/guia/og-guia-capa.jpg') ?>">
 <link rel="icon" href="<?= $e(!$GU && $lgU ? $lgU : '/img/guia/favicon.png?v=4') ?>"><meta name="theme-color" content="<?= $C[0] ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
