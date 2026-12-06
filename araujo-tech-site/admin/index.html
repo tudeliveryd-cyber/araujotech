@@ -4787,6 +4787,7 @@ function guNorm(c){c=c||{};const ads=(Array.isArray(c.gads)?c.gads:[]).filter(x=
 function guState(x){const d=guDay();if(!x.img)return ['off',gt('ad_noimg')];if(!x.on)return ['off',gt('ad_on')+': no'];if(x.to&&x.to<d)return ['off',gt('ad_exp')];if(x.from&&x.from>d)return ['wait',gt('ad_wait')];return ['ok',gt('ad_live')]}
 /* atalho araujotechsistemas.com/admin/guia (ou /admin/#guia): depois de entrar, abre direto o painel da Guía */
 /* 05/12: link que abre "Crear evento en Conecta" já preenchido (#cxev=<JSON em base64url>; cartaz/logo = caminhos de imagem deste mesmo site). Só preenche: a pessoa confere e toca Publicar. */
+try{const m=location.hash.match(/^#gucm=([A-Za-z0-9_-]{4,8000})$/);if(m){sessionStorage.setItem('gucm_pre',m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 try{const m=location.hash.match(/^#cxev=([A-Za-z0-9_-]{4,6000})$/);if(m){sessionStorage.setItem('cxev_pre',m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 function cxPreParse(raw){try{let b=raw.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));if(!o||typeof o!=='object'||Array.isArray(o))return null;
  const e={s:'rel',qd:'one',ef:'gra',data:cxToday()},F={t:90,s:8,org:80,d:1500,qd:4,data:10,df:10,rf:10,hora:5,hf:5,local:80,end:120,z:60,wa:20,ef:4,val:40,url:160};
@@ -4797,7 +4798,13 @@ async function cxPreDeep(){let raw='';try{raw=sessionStorage.getItem('cxev_pre')
  ui.view='platform';ui.cgv='cx';ui.cxF='eve';closeSheet();render();
  const img=async u=>{if(!u)return '';try{const x=await fetch(u);if(!x.ok)return '';return await cxEvImg(await x.blob())}catch(er){return ''}};
  const [ph,lg]=await Promise.all([img(r.ph),img(r.lg)]);if(ph)r.e.ph=ph;if(lg)r.e.lg=lg;ui.cxEv=r.e;cxEvSheet()}
-function guDeep(){cxPreDeep().catch(e=>console.warn(e));try{if(location.hash!=='#guia')return;history.replaceState(null,'',location.pathname+location.search);ui.view='platform';render();setTimeout(()=>{try{acts.gusite()}catch(e){console.warn(e)}},200)}catch(e){}}
+/* 06/12: link que marca turnos e "Também serve" em várias fichas de uma vez (#gucm=<JSON base64url [{n,tu,cm}]>, gerado por tools/gucm_link.py). Só marca no editor: a pessoa confere e toca Salvar. */
+async function guCmDeep(){let raw='';try{raw=sessionStorage.getItem('gucm_pre')||'';sessionStorage.removeItem('gucm_pre')}catch(e){}if(!raw)return;let L0=null;try{L0=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((raw.length+3)%4)),c=>c.charCodeAt(0))))}catch(e){return}if(!Array.isArray(L0))return;
+ ui.view='platform';render();acts.gusite();for(let i=0;i<100&&!ui.gu;i++)await new Promise(r=>setTimeout(r,300));const g=ui.gu;if(!g)return;
+ const nm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();const ok=[],no=[];
+ L0.slice(0,80).forEach(it=>{const k=nm(it&&it.n);if(!k)return;const xs=(g.dir||[]).filter(x=>nm(x.n)===k);if(!xs.length){no.push(it.n);return}xs.forEach(x=>{const tu=new Set(x.tu||[]),cm=new Set(x.cm||[]);(it.tu||[]).forEach(v=>{if(GD_TU[v])tu.add(v)});(it.cm||[]).forEach(v=>{if(GD_CM[v])cm.add(v)});x.tu=Object.keys(GD_TU).filter(v=>tu.has(v));x.cm=Object.keys(GD_CM).filter(v=>cm.has(v))});ok.push(xs[0].n)});
+ if(document.querySelector('.sheet[data-k="gu"]'))guSheet();const P=lang==='pt';toast((P?'Marcado em ':'Marcado en ')+ok.length+(P?' negócio(s). Confira e toque em Salvar.':' negocio(s). Revisá y tocá Guardar.')+(no.length?(P?' Não encontrei: ':' No encontré: ')+no.join(', '):''),!!no.length)}
+function guDeep(){cxPreDeep().catch(e=>console.warn(e));guCmDeep().catch(e=>console.warn(e));try{if(location.hash!=='#guia')return;history.replaceState(null,'',location.pathname+location.search);ui.view='platform';render();setTimeout(()=>{try{acts.gusite()}catch(e){console.warn(e)}},200)}catch(e){}}
 
 /* 26/11: modalidade do negócio — permite empreendedor sem local físico (não exige endereço; a Guía não mostra mapa/endereço) */
 const GMO={es:{'':'Establecimiento físico',dom:'Servicio a domicilio',ped:'Venta por pedido',cit:'Atención con cita previa',del:'Solo delivery'},pt:{'':'Estabelecimento físico',dom:'Serviço a domicílio',ped:'Venda por encomenda',cit:'Atendimento com hora marcada',del:'Só delivery'}};
