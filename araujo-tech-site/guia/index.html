@@ -1197,6 +1197,20 @@ body .pdg-a .pdg-lo+.pdg-lo{background:#0F192F;border-color:#0F192F}
  footer .ft-dev{padding:10px 0 4px;font-size:13px}
  footer .ft-wave{height:22px}
 }
+
+/* 06/12: computador — seções da capa ocupam a largura toda e a última fileira fica centralizada (nada encostado no canto) */
+@media (min-width:900px){
+#comer .och-g{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#comer .qrow{display:flex!important;flex-wrap:wrap;justify-content:center!important;gap:14px}
+#comer .qrow>.qc{flex:0 0 calc((100% - 56px)/5)!important;max-width:calc((100% - 56px)/5);min-width:0}
+#abiertos .opk{justify-content:center;flex-wrap:wrap}
+#abiertos .opk-b{font-size:15px;padding:10px 18px}
+#abiertos .fr,#destacados .fr,#recomendados .fr,#catalogos .fr,#aliados .fr{display:flex!important;flex-wrap:wrap;justify-content:center}
+#abiertos .fr>*,#destacados .fr>*,#recomendados .fr>*,#catalogos .fr>*,#aliados .fr>*{flex:0 0 calc((100% - 54px)/4)!important;max-width:calc((100% - 54px)/4)!important;min-width:0}
+#hoy .infr{display:flex!important;flex-wrap:wrap;justify-content:center}
+#hoy .infr>.ic-c{flex:0 1 calc((100% - 32px)/3)!important;min-width:0}
+#hoy .ic-src{text-align:center}
+}
 </style></head>
 <body>
 <script>/* início: já nasce com o formato do início (faixa do slider reservada), para a página não pular quando os dados chegam */if(!/^#(empleos|clasificados|alquileres|feriados|farmac|quedarse|hacer)/.test(location.hash)&&!/[?&]q=/.test(location.search))document.body.className='home'</script>
