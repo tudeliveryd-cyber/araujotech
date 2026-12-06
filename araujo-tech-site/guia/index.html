@@ -1168,6 +1168,35 @@ body .pdg-a .pdg-lo+.pdg-lo{background:#0F192F;border-color:#0F192F}
 #more .mg svg{display:none}
 #more #acc-own{margin-top:8px}
 :root[data-theme=dark] #more .mg a,:root[data-theme=dark] #more .mg button{background:#1C1229}
+/* 06/12: rodapé compacto no celular (~40% mais baixo), mesmos links, logos e cores */
+@media (max-width:640px){
+ footer{padding-top:20px}
+ footer::before{height:200px}
+ footer .ft-logo{height:46px}
+ footer .ft-top p{margin-top:6px;font-size:13px;line-height:1.4;max-width:330px}
+ footer .ft-soc{margin-top:10px;gap:10px}
+ footer .ft-soc a{width:38px;height:38px}footer .ft-soc svg{width:19px;height:19px}
+ footer .ft-cols{gap:14px 14px;margin-top:16px;padding-top:14px;align-items:start}
+ footer .ft-cols>div{gap:0}
+ footer .ft-cols>div:nth-child(1){grid-row:span 2}
+ footer .ft-cols>div:nth-child(3){grid-column:2}
+ footer .ft-cols b{font-size:15px;margin-bottom:5px;padding-left:8px}
+ footer .ft-cols a,footer .ft-cols a{min-height:32px;padding-top:4px;padding-bottom:4px;font-size:14px;gap:8px;line-height:1.2}
+ footer .ft-cols a svg{width:17px;height:17px}
+ footer .ft-al{margin-top:14px;padding:9px 8px 10px;border-radius:14px;gap:4px 0}
+ footer .ft-al .ft-alh{font-size:13px;margin-bottom:4px}
+ footer .ft-al .ft-alh svg{width:20px;height:20px}
+ footer .ft-al>img{height:20px!important}
+ footer .ft-al>img+img{height:32px!important}
+ footer .ft-al>a{font-size:12px!important}
+ footer .ft-al>a i{height:22px!important}
+ footer .ft-bt{margin-top:12px;padding:10px 0;gap:4px;font-size:13px}
+ footer .ft-bt br{display:none}
+ footer .ft-bt svg{width:17px;height:17px}
+ footer .ft-cols a,footer .ft-bt a{padding-top:4px;padding-bottom:4px}
+ footer .ft-dev{padding:10px 0 4px;font-size:13px}
+ footer .ft-wave{height:22px}
+}
 </style></head>
 <body>
 <script>/* início: já nasce com o formato do início (faixa do slider reservada), para a página não pular quando os dados chegam */if(!/^#(empleos|clasificados|alquileres|feriados|farmac|quedarse|hacer)/.test(location.hash)&&!/[?&]q=/.test(location.search))document.body.className='home'</script>
@@ -1207,7 +1236,7 @@ body .pdg-a .pdg-lo+.pdg-lo{background:#0F192F;border-color:#0F192F}
   <div><b data-t="ft_biz">Para negocios</b><a href="/guia/negocios/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span data-t="nv_ad">Anunciá tu negocio</span></a><a href="/guia/negocios/#opciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg><span data-t="ft_plans">Planes y beneficios</span></a><a href="/guia/tu-delivery/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11M8 13l3-3a2.1 2.1 0 0 1 3 0l5 5M3 11l4-4 3 1M21 11l-4-4-4 1"/></svg><span data-t="ft_td">Aliado Tu Delivery</span></a><a href="/guia/sobre/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-t="ft_about">Sobre la Guía</span></a><a href="https://wa.me/595982086171" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-t="ft_contact">Contacto</span></a></div>
  </div>
  <div class="ft-al"><span class="ft-alh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11M8 13l3-3a2.1 2.1 0 0 1 3 0l5 5M3 11l4-4 3 1M21 11l-4-4-4 1"/></svg><span data-t="ft_al">Aliados estratégicos</span></span><img src="/img/vitrix/vitrix-blanco-nombre-s.webp" alt="Vitrix" width="150" height="40"><img src="/img/tu-delivery-blanco.webp" alt="Tu Delivery" width="60" height="60"><a href="/guia/paraguai-da-gente/" style="display:inline-flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid rgba(255,255,255,.25);font-weight:900;font-size:14px;color:#fff;text-decoration:none;line-height:1.05"><i style="width:6px;height:26px;border-radius:2px;background:linear-gradient(180deg,#D52B1E 0 33.3%,#fff 33.3% 66.6%,#0038A8 66.6%);flex:none"></i><span>Paraguai<br>da Gente</span></a></div>
- <div class="ft-bt"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Santa Rita,<br>Alto Paraná, Paraguay</span></span><a href="/guia/terminos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="ft_terms">Términos y privacidad</span></a></div>
+ <div class="ft-bt"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Santa Rita, <br>Alto Paraná, Paraguay</span></span><a href="/guia/terminos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="ft_terms">Términos y privacidad</span></a></div>
  <p class="ft-dev"><img src="/img/simbolo-blanco.svg" alt="" width="20" height="20"><span data-t="ft_dev">Desarrollado por</span> <a href="https://araujotechsistemas.com/">Araújo Tech Sistemas</a></p>
 </div><svg class="ft-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C120 44 260 0 400 14 V40 H0z" fill="#6A1FC2"/><path d="M250 30 C310 20 360 10 400 8" fill="none" stroke="#FFC21A" stroke-width="5"/></svg></footer>
 <nav class="bnav" id="bnav" aria-label="Navegación"><button type="button" data-b="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg><span data-t="home">Inicio</span></button><button type="button" data-b="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-t="bn_cat">Categorías</span></button><button type="button" data-b="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span data-t="f_map">Mapa</span></button><button type="button" data-b="cx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M14.6 14.6c2.6-.4 5 1 5.6 4.4"/></svg><span data-t="nv_cx">Conecta</span></button><button type="button" data-b="more"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span data-t="bn_more">Más</span></button></nav>
