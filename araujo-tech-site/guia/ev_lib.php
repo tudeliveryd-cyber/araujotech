@@ -29,7 +29,7 @@ if ($LG === 'pt') {
 $D = '/^\d{4}-\d{2}-\d{2}$/';
 $dl = function ($d) use ($DN, $MN, $D) { if (!preg_match($D, (string)$d)) return ''; $t = new DateTime($d . ' 12:00:00'); return ucfirst($DN[(int)$t->format('w')]) . ' ' . (int)$t->format('j') . ' de ' . $MN[(int)$t->format('n')]; };
 $ds = function ($d) use ($DN, $MS, $D) { if (!preg_match($D, (string)$d)) return ''; $t = new DateTime($d . ' 12:00:00'); return mb_substr($DN[(int)$t->format('w')], 0, 3) . ' ' . (int)$t->format('j') . ' ' . $MS[(int)$t->format('n')]; };
-$wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' && $n[0] === '0') $n = '595' . substr($n, 1); elseif ($n !== '' && strpos($n, '595') !== 0 && strlen($n) <= 10) $n = '595' . $n; return $n; };
+$wa = function ($n) { /* 07/12: aceita também números de fora (+55 Brasil etc.), igual a guia_wa() em sitio/guia_lib.php */ $r = trim((string)$n); $n = preg_replace('/\D/', '', $r); if ($n === '') return ''; if (strpos($n, '00') === 0) return substr($n, 2); if ($r[0] === '+') return $n; if ($n[0] === '0') return '595' . substr($n, 1); if (strpos($n, '595') === 0 || (strpos($n, '55') === 0 && strlen($n) >= 12)) return $n; if (strlen($n) === 11 && $n[2] === '9') return '55' . $n; return strlen($n) <= 10 ? '595' . $n : $n; };
 
 // todos os eventos no ar, num formato só
 $all = []; $seen = [];

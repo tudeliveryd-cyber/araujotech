@@ -56,7 +56,7 @@ $mapUrl = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($map
 $dirUrl = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($mapQ); // rota até o local (o Maps usa a localização de quem abre)
 $pm = !empty($c['dest']) || !empty($c['vip']); // Premium e VIP: vitrine, vídeos e destaque visual
 $vids = $pm ? guia_vids('v:' . $id) : [];
-$wa = preg_replace('/\D/', '', (string)($st['whatsapp'] ?? '')); if ($wa && $wa[0] === '0') $wa = '595' . substr($wa, 1); elseif ($wa && strpos($wa, '595') !== 0 && strlen($wa) <= 10) $wa = '595' . $wa;
+$wa = preg_replace('/\D/', '', (string)($st['whatsapp'] ?? '')); if (strpos($wa, '00') === 0) $wa = substr($wa, 2); elseif ($wa && $wa[0] === '0') $wa = '595' . substr($wa, 1); elseif (strlen($wa) === 11 && $wa[2] === '9') $wa = '55' . $wa; elseif ($wa && strpos($wa, '595') !== 0 && strlen($wa) <= 10) $wa = '595' . $wa; // 07/12: Brasil sem o 55
 $waUrl = $wa ? 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola ' . $name . ', te encontré en la Guía de Santa Rita') : '';
 $url = 'https://guiadesantarita.com/' . $id;
 $tdv = in_array($id, (array)((guia_pub()['soc'] ?? [])->tdv ?? []), true); // selo Verificado: só quem trabalha com a Tu Delivery

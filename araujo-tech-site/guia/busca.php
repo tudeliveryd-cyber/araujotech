@@ -14,7 +14,7 @@ $s = strtolower((string)($_GET['s'] ?? ''));
 $T = []; try { $T = guia_seo_topics(); } catch (Throwable $t) {}
 $x = ($s !== '' && isset($T[$s])) ? $T[$s] : null;
 if ($s !== '' && !$x) { header('Location: ' . $G . 'santa-rita/', true, 302); exit; }
-$wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' && $n[0] === '0') $n = '595' . substr($n, 1); elseif ($n !== '' && strpos($n, '595') !== 0 && strlen($n) <= 10) $n = '595' . $n; return $n; };
+$wa = function ($n) { /* 07/12: aceita também números de fora (+55 Brasil etc.), igual a guia_wa() em sitio/guia_lib.php */ $r = trim((string)$n); $n = preg_replace('/\D/', '', $r); if ($n === '') return ''; if (strpos($n, '00') === 0) return substr($n, 2); if ($r[0] === '+') return $n; if ($n[0] === '0') return '595' . substr($n, 1); if (strpos($n, '595') === 0 || (strpos($n, '55') === 0 && strlen($n) >= 12)) return $n; if (strlen($n) === 11 && $n[2] === '9') return '55' . $n; return strlen($n) <= 10 ? '595' . $n : $n; };
 if ($x) {
   $n = count($x['l']);
   $title = $x['es'] . ' en Santa Rita, Paraguay';

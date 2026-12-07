@@ -210,6 +210,24 @@ function guia_cat($raw) {
   }
   return $out;
 }
+// 07/12: números de WhatsApp — paraguaios (0981…, 981…, 595…) e de outros países (+55 Brasil etc.)
+function guia_wa($n) {
+  $raw = trim((string)$n); $d = preg_replace('/\D/', '', $raw); if ($d === '') return '';
+  if (strpos($d, '00') === 0) return substr($d, 2); // 0055… / 00595…: discagem internacional
+  if ($raw[0] === '+') return $d; // já vem com o código do país
+  if ($d[0] === '0') return '595' . substr($d, 1);
+  if (strpos($d, '595') === 0 || strpos($d, '55') === 0 && strlen($d) >= 12) return $d;
+  if (strlen($d) === 11 && $d[2] === '9') return '55' . $d; // celular do Brasil sem o 55: (65) 99906-1108
+  return strlen($d) <= 10 ? '595' . $d : $d;
+}
+// telefone que é celular (dá para abrir o WhatsApp): PY 09xx, Brasil +55 DDD 9xxxx-xxxx, ou outro país com +
+function guia_wa_tel($t) {
+  $raw = trim((string)$t); $d = guia_wa($raw); if ($d === '') return '';
+  if (preg_match('/^5959\d{8}$/', $d) || preg_match('/^55\d{2}9\d{8}$/', $d)) return $d;
+  if (($raw[0] === '+' || strpos(preg_replace('/\D/', '', $raw), '00') === 0) && strpos($d, '595') !== 0 && strpos($d, '55') !== 0 && strlen($d) >= 10 && strlen($d) <= 15) return $d;
+  return '';
+}
+
 function guia_pub() {
   $d = guia_doc();
   $cat = guia_cat($d['gcat'] ?? []); $negk = array_merge(['food', 'shop', 'health', 'home', 'car', 'serv'], array_column($cat['neg'], 'k'));
@@ -293,7 +311,7 @@ function guia_pub() {
     $id = preg_replace('/[^a-z0-9]/i', '', (string)($x['id'] ?? '')); if ($id === '') continue;
     $m = (string)($x['map'] ?? ''); if (!preg_match('#^https://[^\s"\'<>]+$#i', $m)) $m = '';
     $g = (string)($x['g'] ?? 'serv'); if (!in_array($g, $negk, true)) $g = 'serv';
-    $dir[] = ['id' => $id, 'n' => mb_substr(trim((string)$x['n']), 0, 80), 'g' => $g, 'sub' => preg_match('/^[a-z][a-z0-9]{0,15}$/', (string)($x['sub'] ?? '')) ? (string)$x['sub'] : '', 'd' => mb_substr(trim((string)($x['d'] ?? '')), 0, 60), 'tel' => preg_replace('/[^\d+ ()-]/', '', (string)($x['tel'] ?? '')), 'wa' => preg_replace('/[^\d+]/', '', (string)($x['wa'] ?? '')), 'a' => mb_substr(trim((string)($x['a'] ?? '')), 0, 140), 'map' => $m, 'hrs' => mb_substr(trim((string)($x['hrs'] ?? '')), 0, 80), 'ig' => preg_replace('/[^\w.]/', '', (string)($x['ig'] ?? '')), 'td' => !empty($x['td']), 'rc' => !empty($x['rc']) && !empty($x['pr']), // 25/11: pacote Recomendado/Portada (só com plano pago)
+    $dir[] = ['id' => $id, 'n' => mb_substr(trim((string)$x['n']), 0, 80), 'g' => $g, 'sub' => preg_match('/^[a-z][a-z0-9]{0,15}$/', (string)($x['sub'] ?? '')) ? (string)$x['sub'] : '', 'd' => mb_substr(trim((string)($x['d'] ?? '')), 0, 60), 'tel' => preg_replace('/[^\d+ ()-]/', '', (string)($x['tel'] ?? '')), 'wa' => preg_replace('/[^\d+]/', '', (string)($x['wa'] ?? '')) ?: guia_wa_tel($x['tel'] ?? '') /* 07/12: sem WhatsApp cadastrado, usa o telefone se for celular (PY ou Brasil +55) */, 'a' => mb_substr(trim((string)($x['a'] ?? '')), 0, 140), 'map' => $m, 'hrs' => mb_substr(trim((string)($x['hrs'] ?? '')), 0, 80), 'ig' => preg_replace('/[^\w.]/', '', (string)($x['ig'] ?? '')), 'td' => !empty($x['td']), 'rc' => !empty($x['rc']) && !empty($x['pr']), // 25/11: pacote Recomendado/Portada (só com plano pago)
        'po' => !empty($x['po']) && !empty($x['pr']), 'dp' => !empty($x['pr']) && (!empty($x['po']) || !empty($x['dp'])), /* Destacado en primero (lista e Negocios destacados): só quem tem o plano Destacado ou Slider. 04/12: Recomendado sozinho é só o selo (antes, ficha sem o campo dp entrava como destacada, e a Central apagava o dp ao salvar) */ 'ci' => mb_substr(trim((string)($x['ci'] ?? '')), 0, 40), 'mo' => in_array($x['mo'] ?? '', ['dom', 'ped', 'cit', 'del'], true) ? $x['mo'] : '', 'ls' => substr(guia_nslug($x['ls'] ?? ''), 0, 60), 'ln' => mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($x['ls'] ?? ''))), 0, 60), /* 01/12: nome personalizado do link (vazio = nome da Guía) */ 'wl' => preg_replace('/\D/', '', (string)($x['wl'] ?? '')), 'vd' => (($x['vs'] ?? '') === 'ver' && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['vd'] ?? ''))) ? (string)$x['vd'] : '', /* 04/12: data em que o negócio confirmou os dados (selo "Datos confirmados") */ // 01/12: WhatsApp só do link /l/ do cliente // 26/11: sem local físico (a domicilio, por pedido, con cita, solo delivery) // rev3: Portada e cidade (vazio = Santa Rita)
        'dy' => guia_dy($x['dy'] ?? null), 'mt' => (($x['mt'] ?? '') === 'cat') ? 'cat' : 'menu', 'mu' => preg_match('#^https://[^\s"\'<>]+$#i', (string)($x['mu'] ?? '')) ? (string)$x['mu'] : '', 'tu' => array_values(array_intersect(['de', 'al', 'me', 'ce'], array_map('strval', (array)($x['tu'] ?? [])))), 'cm' => array_values(array_intersect(['piz', 'lan', 'hel', 'caf'], array_map('strval', (array)($x['cm'] ?? [])))), 'lg' => preg_match('#^gimg:[A-Za-z0-9_]{1,60}:([a-f0-9]{1,16})$#', (string)($x['lgh'] ?? ''), $hm) ? '/sitio/gimg.php?d=' . $id . '&k=h&v=' . $hm[1] : (preg_match('#^data:image/(jpeg|png|webp);base64,#', (string)($x['lg'] ?? '')) ? '/sitio/gimg.php?d=' . $id . '&v=' . substr(md5((string)$x['lg']), 0, 8) : ''), 'ph' => preg_match('#^data:image/(jpeg|png|webp);base64,#', (string)($x['ph'] ?? '')) ? '/sitio/gimg.php?d=' . $id . '&k=ph&v=' . substr(md5((string)$x['ph']), 0, 8) : ''];
     { $li = count($dir) - 1; if (!empty($x['pr'])) { $dir[$li]['pr'] = 1; // 25/11 (etapa 3): plano pago — capa em boa resolução e galeria de até 6 fotos (imagens guardadas à parte, em platform/sitio/gimg)

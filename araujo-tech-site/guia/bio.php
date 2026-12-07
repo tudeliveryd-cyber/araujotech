@@ -18,7 +18,7 @@ $x = preg_match('/^[a-z0-9-]{2,90}$/', $id) ? guia_item('negocio', $id) : null;
 $e = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
 $G = 'https://guiadesantarita.com/';
 if ($x && ($x['sl'] ?? '') !== '' && $x['sl'] !== $id) { header('Location: ' . $G . 'l/' . rawurlencode($x['sl']), true, 302); exit; } // 01/12: link antigo (antes do nome personalizado) leva para o novo
-$wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' && $n[0] === '0') $n = '595' . substr($n, 1); elseif ($n !== '' && strpos($n, '595') !== 0 && strlen($n) <= 10) $n = '595' . $n; return $n; };
+$wa = function ($n) { /* 07/12: aceita também números de fora (+55 Brasil etc.), igual a guia_wa() em sitio/guia_lib.php */ $r = trim((string)$n); $n = preg_replace('/\D/', '', $r); if ($n === '') return ''; if (strpos($n, '00') === 0) return substr($n, 2); if ($r[0] === '+') return $n; if ($n[0] === '0') return '595' . substr($n, 1); if (strpos($n, '595') === 0 || (strpos($n, '55') === 0 && strlen($n) >= 12)) return $n; if (strlen($n) === 11 && $n[2] === '9') return '55' . $n; return strlen($n) <= 10 ? '595' . $n : $n; };
 $safe = function ($u) { return preg_match('#^https://[^\s"\'<>]+$#i', (string)$u) ? (string)$u : ''; };
 if (!$x) {
   http_response_code(404);
@@ -27,7 +27,7 @@ if (!$x) {
 }
 $n = (string)(($x['nl'] ?? '') ?: $x['n']); /* 01/12: nome personalizado do link */ $d = trim((string)($x['dx'] ?? '') ?: (string)($x['d'] ?? '')); $self = $G . 'l/' . rawurlencode($id); $ficha = $GU ? $G : $G . 'negocio/' . rawurlencode($id);
 $lg = (string)($x['lg'] ?? ''); $lgU = $lg !== '' ? (preg_match('#^https?://#', $lg) ? $lg : 'https://guiadesantarita.com' . $lg) : '';
-$w = $wa($x['wl'] ?? '') ?: $wa($x['wa'] ?? '') ?: /* 01/12: o link do cliente pode ter outro WhatsApp */ (preg_match('/^(\+?595|0)?9\d{8}$/', preg_replace('/\D/', '', (string)($x['tel'] ?? ''))) ? $wa($x['tel']) : '');
+$w = $wa($x['wl'] ?? '') ?: $wa($x['wa'] ?? '') ?: /* 01/12: o link do cliente pode ter outro WhatsApp */ (preg_match('/^(5959\d{8}|55\d{2}9\d{8})$/', $wa($x['tel'] ?? '')) || (strpos(trim((string)($x['tel'] ?? '')), '+') === 0 && strpos($wa($x['tel']), '595') !== 0) ? $wa($x['tel']) : '') /* 07/12: celular do Brasil também */;
 $tel = preg_replace('/[^\d+]/', '', (string)($x['tel'] ?? '')); if (!empty($x['wl'])) $tel = '+' . $wa($x['wl']); // com número próprio do link, "Llamar" usa o mesmo
 $map = $safe($x['map'] ?? '') ?: 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($n . ' Santa Rita, Alto Paraná, Paraguay');
 $ig = trim((string)($x['ig'] ?? '')); $igU = $ig === '' ? '' : (preg_match('#^https://#', $ig) ? $safe($ig) : 'https://instagram.com/' . rawurlencode(ltrim($ig, '@')));

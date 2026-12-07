@@ -41,7 +41,7 @@ $JK = ['full' => 'Tiempo completo', 'part' => 'Medio tiempo', 'temp' => 'Tempora
 $EK = ['rel' => 'Religioso', 'dep' => 'Deportivo', 'cul' => 'Cultural', 'com' => 'Comunitario', 'neg' => 'Feria o comercial', 'inf' => 'Infantil', 'otr' => 'Evento', 'fer' => 'Feriado'];
 $MES = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 $fd = function ($d) use ($MES) { return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', (string)$d, $m) ? (int)$m[3] . ' ' . $MES[(int)$m[2]] . ' ' . $m[1] : ''; };
-$wa = function ($n) { $n = preg_replace('/\D/', '', (string)$n); if ($n !== '' && $n[0] === '0') $n = '595' . substr($n, 1); elseif ($n !== '' && strpos($n, '595') !== 0 && strlen($n) <= 10) $n = '595' . $n; return $n; };
+$wa = function ($n) { /* 07/12: aceita também números de fora (+55 Brasil etc.), igual a guia_wa() em sitio/guia_lib.php */ $r = trim((string)$n); $n = preg_replace('/\D/', '', $r); if ($n === '') return ''; if (strpos($n, '00') === 0) return substr($n, 2); if ($r[0] === '+') return $n; if ($n[0] === '0') return '595' . substr($n, 1); if (strpos($n, '595') === 0 || (strpos($n, '55') === 0 && strlen($n) >= 12)) return $n; if (strlen($n) === 11 && $n[2] === '9') return '55' . $n; return strlen($n) <= 10 ? '595' . $n : $n; };
 $img = 'https://araujotechsistemas.com/img/guia/og-guia-capa.jpg';
 if (!$x) {
   http_response_code(410);
@@ -86,7 +86,7 @@ if (!$x) {
     $tags = array_filter([$mo, $cty !== 'Santa Rita' ? $cty : '', !empty($x['td']) ? 'Aliado Tu Delivery' : '', $x['hrs']]);
     $body = (string)(($x['dx'] ?? '') ?: ($x['d'] ?? ''));
     $mq = preg_match('#^https://#', (string)$x['map']) ? $x['map'] : 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($x['n'] . ($x['a'] ? ' ' . $x['a'] : '') . ' ' . $cty . ', Alto Paraná, Paraguay');
-    $tel = preg_replace('/[^\d+]/', '', (string)$x['tel']); $wn = $x['wa'] ? $wa($x['wa']) : '';
+    $tel = preg_replace('/[^\d+]/', '', (string)$x['tel']); $wn = $x['wa'] ? $wa($x['wa']) : ''; if ($wn === '' && ($tw = $wa($x['tel'] ?? '')) !== '' && (preg_match('/^(5959\d{8}|55\d{2}9\d{8})$/', $tw) || (strpos(trim((string)$x['tel']), '+') === 0 && strpos($tw, '595') !== 0))) $wn = $tw; // 07/12: sem WhatsApp cadastrado, o celular do telefone (PY ou +55) vira o botão
     $wmsg = !empty($x['td']) ? 'Hola, quiero hacer un pedido. Te encontré en la Guía de Santa Rita.' : 'Hola, te encontré en la Guía de Santa Rita y quiero más información.';
     $ico = function ($p) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>'; };
     $btns = ($wn ? '<a class="btn pri" href="' . $e('https://wa.me/' . $wn . '?text=' . rawurlencode($wmsg)) . '" target="_blank" rel="noopener">' . $ico('<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>') . (!empty($x['td']) ? 'Pedir por WhatsApp' : 'WhatsApp') . '</a>' : '')
