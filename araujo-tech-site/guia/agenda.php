@@ -73,7 +73,7 @@ $ld = json_encode(['@context' => 'https://schema.org', '@type' => 'ItemList', 'n
 <?php if ($REV || $filt): ?><meta name="robots" content="<?= $REV ? 'noindex' : 'noindex,follow' ?>"><?php endif; ?><link rel="canonical" href="<?= $e($self) ?>">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Conecta Santa Rita"><meta property="og:locale" content="<?= $LG === 'pt' ? 'pt_BR' : 'es_PY' ?>">
 <meta property="og:title" content="Agenda de Santa Rita — <?= $e($tx('todo lo que pasa en nuestra ciudad', 'tudo o que acontece na nossa cidade')) ?>"><meta property="og:description" content="<?= $e($desc) ?>">
-<meta property="og:image" content="https://guiadesantarita.com/img/guia/conecta-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://guiadesantarita.com/img/guia/conecta-og-guia.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="<?= $e($self) ?>"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#3B0A6B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
