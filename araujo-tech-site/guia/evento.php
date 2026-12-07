@@ -15,7 +15,7 @@ $up = array_values(array_filter($all, function ($x) use ($day, $ev) { return $x[
 if ($ev) { usort($up, function ($a, $b) use ($ev) { return [($b['k'] === $ev['k']) ? 1 : 0, $b['top']] <=> [($a['k'] === $ev['k']) ? 1 : 0, $a['top']] ?: strcmp($a['nx'], $b['nx']); }); }
 $more = array_slice($up, 0, $ev ? 4 : 6);
 
-$img = 'https://guiadesantarita.com/img/guia/conecta-og.jpg'; $iw = 1200; $ih = 630;
+$img = 'https://guiadesantarita.com/img/guia/conecta-og-guia.jpg'; $iw = 1200; $ih = 630;
 if ($ev) {
   [$w1, $w2] = $whenTxt($ev); $hh = $hrs($ev); $ent = $entTxt($ev);
   $title = $ev['t'] . ' · ' . $ds($ev['nx']) . ' — Conecta Santa Rita';
