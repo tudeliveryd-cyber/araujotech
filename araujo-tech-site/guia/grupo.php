@@ -17,5 +17,26 @@ if (!$ok($u)) {
 }
 if (!$ok($u)) $u = $fixo;
 header('Cache-Control: no-cache');
+// 07/12: robôs de prévia (WhatsApp, Facebook, Instagram, Telegram...) recebem uma página com imagem própria e chamativa,
+// em vez da foto do grupo que o chat.whatsapp.com mostraria. Pessoas continuam indo direto para o grupo.
+$ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+if (preg_match('#WhatsApp|facebookexternalhit|Facebot|meta-externalagent|Instagram|TelegramBot|Twitterbot|Slackbot|Discordbot|LinkedInBot|SkypeUriPreview|Pinterest|vkShare|redditbot|Applebot|Googlebot|bingbot#i', $ua)) {
+  header('Content-Type: text/html; charset=utf-8');
+  $e = htmlspecialchars($u, ENT_QUOTES);
+  $img = 'https://guiadesantarita.com/img/guia/grupo-og.jpg?v=1';
+  $t = 'Guia Santa Rita | Mercado & Negócios';
+  $d = 'Grupo oficial da Guia no WhatsApp: compra e venda, negócios e avisos de Santa Rita. Toque e entre!';
+  echo '<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>' . htmlspecialchars($t) . '</title>'
+    . '<meta name="description" content="' . htmlspecialchars($d, ENT_QUOTES) . '">'
+    . '<meta property="og:type" content="website"><meta property="og:site_name" content="Guia de Santa Rita">'
+    . '<meta property="og:url" content="https://guiadesantarita.com/grupo">'
+    . '<meta property="og:title" content="' . htmlspecialchars($t, ENT_QUOTES) . '">'
+    . '<meta property="og:description" content="' . htmlspecialchars($d, ENT_QUOTES) . '">'
+    . '<meta property="og:image" content="' . $img . '"><meta property="og:image:secure_url" content="' . $img . '">'
+    . '<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200">'
+    . '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' . $img . '">'
+    . '<meta http-equiv="refresh" content="0;url=' . $e . '"></head><body><a href="' . $e . '">Entrar no grupo</a></body></html>';
+  exit;
+}
 header('Location: ' . $u, true, 302);
 echo '<!doctype html><meta charset="utf-8"><title>Grupo da Guia</title><a href="' . htmlspecialchars($u) . '">Entrar no grupo</a>';
