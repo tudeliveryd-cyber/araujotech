@@ -320,6 +320,32 @@ body.cgm{background:var(--cg-bg)}
 .cg-bell b{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#F59E0B;color:#1A1300;font-size:11px;display:grid;place-items:center;padding:0 5px}
 .cg-body{padding:22px 28px 60px;display:flex;flex-direction:column;gap:18px;max-width:1360px;width:100%}
 .cg-p{background:var(--cg-card);border:1px solid var(--cg-line);border-radius:12px;padding:18px 20px;min-width:0}
+/* 08/12: Conecta Santa Rita | Empleos y Oportunidades — estúdio de divulgação */
+.cxs-nav{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:0 0 14px;background:var(--cg-card);border:1px solid var(--cg-line);border-radius:14px;scrollbar-width:none}.cxs-nav::-webkit-scrollbar{display:none}
+.cxs-nav button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.cxs-nav button.on{background:#650280;color:#fff}.cxs-nav button:not(.on):hover{background:color-mix(in srgb,#650280 8%,transparent)}
+.cxs-hero{display:flex;gap:16px;align-items:center;margin-bottom:14px}.cxs-hero img{width:150px;height:auto;flex:0 0 auto;border-radius:12px;background:#fff;border:1px solid var(--cg-line)}.cxs-hero h3{margin:0 0 4px}.cxs-hero p{margin:0}
+.cxs-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cxs-cat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px;border:1.5px solid var(--cg-line);border-radius:12px;background:var(--cg-card);color:inherit;font:inherit;cursor:pointer;min-height:96px}
+.cxs-cat b{font-size:14.5px;line-height:1.2}.cxs-cat small{color:var(--muted);font-size:12.5px;line-height:1.25}.cxs-cat.on{border-color:#650280;background:color-mix(in srgb,#650280 7%,var(--cg-card));box-shadow:0 0 0 2px color-mix(in srgb,#650280 25%,transparent)}
+.cxs-ci{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#FCC60C;color:#220535;margin-bottom:4px}.cxs-cat.on .cxs-ci{background:#650280;color:#fff}
+.cxs-opts{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:14px}.cxs-opts>div{display:flex;flex-direction:column;gap:4px}.cxs-opts small{font-weight:700;color:var(--muted);font-size:12px}
+.cxs-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--cg-line);border-radius:10px;overflow:hidden}.cxs-seg button{border:0;background:var(--cg-card);color:inherit;font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;min-height:38px;cursor:pointer}.cxs-seg button+button{border-left:1px solid var(--cg-line)}.cxs-seg button.on{background:#650280;color:#fff}
+.cxs-ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px}.cxs-col{display:flex;flex-direction:column;gap:14px;min-width:0}.cxs-side{position:sticky;top:12px}
+.cxs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.cxs-f{display:flex;flex-direction:column;gap:4px;grid-column:1/-1;min-width:0}.cxs-f.w{grid-column:auto}.cxs-f label{font-size:13px;font-weight:700}.cxs-req{color:#B91C1C}
+.cxs-h4{margin:16px 0 8px;font-size:14px}.cxs-miss{color:#B45309;font-weight:600}
+.cxs-ph{margin-top:14px}.cxs-ph small{font-weight:700;font-size:13px}.cxs-phl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:flex-end}.cxs-pi{display:flex;flex-direction:column;gap:4px;width:110px}.cxs-pi img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--cg-line)}.cxs-pick{cursor:pointer}
+.cxs-adv{margin-top:14px;border:1px solid var(--cg-line);border-radius:12px;padding:10px 12px}.cxs-adv summary{cursor:pointer;font-weight:700}.cxs-adv .cxs-grid{margin-top:10px}
+.cxs-ck{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;grid-column:1/-1;min-height:32px}.cxs-ck input{width:18px;height:18px}
+.cxs-cvw{display:flex;justify-content:center;background:repeating-conic-gradient(#f1ecf6 0 25%,#fff 0 50%) 0 0/20px 20px;border-radius:12px;padding:12px}.cxs-cvw canvas{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 28px -10px rgba(34,5,53,.45)}
+.cxs-sq canvas{max-width:420px}.cxs-fd canvas{max-width:400px}.cxs-st canvas{max-width:300px}
+.cxs-acts{display:flex;flex-wrap:wrap;gap:8px}.cxs-acts .btn{display:inline-flex;align-items:center;gap:6px}.cxs-acts .btn[aria-disabled="true"]{opacity:.5}
+.cxs-tx{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:260px}
+.cxs-mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.cxs-mc{margin:0;display:flex;flex-direction:column;gap:6px;border:1px solid var(--cg-line);border-radius:12px;padding:8px;background:var(--cg-card)}.cxs-mc canvas{width:100%;height:auto;border-radius:8px;background:#f1ecf6}.cxs-mc figcaption{display:flex;flex-direction:column;gap:2px}.cxs-mc small{color:var(--muted)}.cxs-mc .btn{margin-top:4px;align-self:flex-start}
+.cxs-rd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.cxs-rt{border:1px solid var(--cg-line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.cxs-rt h4{margin:0}.cxs-rt pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.45 Figtree,system-ui,sans-serif;background:color-mix(in srgb,#650280 5%,transparent);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+.cxs-lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.cxs-it{display:flex;gap:10px;border:1px solid var(--cg-line);border-radius:12px;padding:10px;min-width:0}.cxs-it>img,.cxs-noth{width:84px;flex:0 0 84px;height:auto;align-self:flex-start;border-radius:8px;border:1px solid var(--cg-line)}.cxs-noth{height:105px;display:grid;place-items:center;color:var(--muted)}.cxs-itb{display:flex;flex-direction:column;gap:3px;min-width:0}.cxs-itb b{overflow-wrap:anywhere}.cxs-itb small{color:var(--muted);font-size:12px}.cxs-itb .cg-sc{margin-top:6px;gap:6px}
+@media (max-width:900px){.cxs-ed{grid-template-columns:minmax(0,1fr)}.cxs-side{position:static;order:-1}.cxs-hero img{width:96px}}
+@media (max-width:520px){.cxs-grid{grid-template-columns:minmax(0,1fr)}.cxs-f.w{grid-column:1/-1}.cxs-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cxs-cat{min-height:88px;padding:10px}.cxs-hero{align-items:flex-start}.cxs-seg button{padding:8px 10px;font-size:13px}.cxs-lib,.cxs-rd{grid-template-columns:minmax(0,1fr)}}
 .cg-p>h3,.cg-ph h3{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;margin:0 0 14px}
 .cg-ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.cg-ph h3{margin:0}
 .cg-acts,.cg-sc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -5880,10 +5906,10 @@ function cgBySys(){const sh=cgShops();const l=SYS.concat(cgG().sisx.map(x=>({id:
  return l.length?`<div class="cg-hb">${l.map(([id,n,c])=>`<button type="button" data-act="cgsys" data-k="${id}"><span>${esc(n)}</span><i style="width:${Math.max(6,Math.round(c/mx*100))}%"></i><b>${c}</b></button>`).join('')}</div>`:`<p class="cg-empty">${esc(ct('none'))}</p>`}
 function cgAudit(n,f){const l=cgG().audit.filter(x=>!f||rnorm(x.d+' '+(ct('L')[x.a]||x.a)).includes(rnorm(f))).slice(0,n);return l.length?`<ul class="cg-act">${l.map(x=>`<li><time>${esc(cgFd(x.at))} ${esc(String(x.at).slice(11,16))}</time><b>${esc(ct('L')[x.a]||x.a)}</b><span>${esc(x.d)}</span></li>`).join('')}</ul>`:`<p class="cg-empty">${esc(ct('act_none'))}</p>`}
 function cgGuLoad(){const now=Date.now();if(ui.cgGu===null||(ui.cgGu!==undefined&&now-(ui.cgGuAt||0)<300000))return;if(typeof CLOUD==='undefined'||!CLOUD.api||!CLOUD.api.idToken)return;ui.cgGu=null;ui.cgGuAt=now;
- CLOUD.api.idToken().then(tk=>fetch('https://araujotechsistemas.com/sitio/guia_stats.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:tk})})).then(r=>r.ok?r.json():null).then(j=>{ui.cgGu=j&&j.ok?j:false}).catch(()=>{ui.cgGu=false}).then(()=>{if(document.body.classList.contains('cgm')&&['home','gu','rep','cx','cfg'].includes(ui.cgv||window.__cgDefault||'home')&&!document.querySelector('.sheet'))render()})}
+ CLOUD.api.idToken().then(tk=>fetch('https://araujotechsistemas.com/sitio/guia_stats.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:tk})})).then(r=>r.ok?r.json():null).then(j=>{ui.cgGu=j&&j.ok?j:false}).catch(()=>{ui.cgGu=false}).then(()=>{if(document.body.classList.contains('cgm')&&['home','gu','rep','cx','cfg'].includes(ui.cgv||window.__cgDefault||'home')&&!document.querySelector('.sheet')&&!(typeof cxsQuiet==='function'&&cxsQuiet()))render()})}
 function cgModLoad(){const now=Date.now();if(ui.cgMod===null||(ui.cgMod!==undefined&&now-(ui.cgModAt||0)<120000))return;if(typeof CLOUD==='undefined'||!CLOUD.api||!CLOUD.api.idToken)return;ui.cgMod=null;ui.cgModAt=now;
  const q=(tk,c)=>fetch('https://firestore.googleapis.com/v1/projects/araujotech-catalogos/databases/(default)/documents:runQuery',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({structuredQuery:{from:[{collectionId:c}],where:{fieldFilter:{field:{fieldPath:'st'},op:'EQUAL',value:{stringValue:'pend'}}},select:{fields:[{fieldPath:'st'}]},limit:300}})}).then(r=>r.ok?r.json():[]).then(a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.document).length).catch(()=>0);
- CLOUD.api.idToken().then(tk=>Promise.all([q(tk,'gsub'),q(tk,'gfichas'),q(tk,'gresenas'),CLOUD.api.listSub?CLOUD.api.listSub().catch(()=>[]):[],q(tk,'cpub')])).then(([s,f,r,l,x])=>{ui.cgMod={s,f,r,x,l:(l||[]).filter(x=>(x.st||'pend')==='pend').sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')))}}).catch(()=>{ui.cgMod={s:0,f:0,r:0}}).then(()=>{if(document.body.classList.contains('cgm')&&['home','cx'].includes(ui.cgv||window.__cgDefault||'home')&&!document.querySelector('.sheet'))render()})}
+ CLOUD.api.idToken().then(tk=>Promise.all([q(tk,'gsub'),q(tk,'gfichas'),q(tk,'gresenas'),CLOUD.api.listSub?CLOUD.api.listSub().catch(()=>[]):[],q(tk,'cpub')])).then(([s,f,r,l,x])=>{ui.cgMod={s,f,r,x,l:(l||[]).filter(x=>(x.st||'pend')==='pend').sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')))}}).catch(()=>{ui.cgMod={s:0,f:0,r:0}}).then(()=>{if(document.body.classList.contains('cgm')&&['home','cx'].includes(ui.cgv||window.__cgDefault||'home')&&!document.querySelector('.sheet')&&!(typeof cxsQuiet==='function'&&cxsQuiet()))render()})}
 const CGK={job:'Vacante',cla:'Aviso',ev:'Evento',lug:'Lugar'};
 function cgMod(w){cgModLoad();const m=ui.cgMod;if(!m)return '';const cx=w==='cx';/* 05/12: os envios sem conta são aprovados na aba Conecta; a Visão geral só avisa */if(cx&&!(m.l||[]).length)return '';const tot=cx?(m.l||[]).length:m.s+m.f+m.r+(m.x||0);if(!tot)return '';
  const parts=[[m.f,ct('mod_f')],[m.r,ct('mod_r')]].filter(([n])=>n>0).map(([n,l])=>n+' '+l);
@@ -6110,7 +6136,7 @@ const cxToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Asunc
 const cxAdd=n=>{const d=new Date(cxToday()+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 function cxLoad(force){if(!force&&(ui.cx===null||(ui.cx&&Date.now()-(ui.cxAt||0)<60000)))return;if(typeof CLOUD==='undefined'||!CLOUD.api||!CLOUD.api.idToken)return;ui.cx=null;ui.cxAt=Date.now();
  Promise.all([cxList('cpub'),cxList('cden').catch(()=>[]),cxList('cblk').catch(()=>[]),cxList('cperfil').catch(()=>[]),fetch(CX_FS+'/platform/sitio?mask.fieldPaths=cxcfg&mask.fieldPaths=cxbwa&mask.fieldPaths=cxgrp&v='+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{ui.cxBw=(cxUn((j.fields||{}).cxbwa)||[]).filter(Boolean);ui.cxGrp=cxUn((j.fields||{}).cxgrp)||{on:true,u:CX_GRP0,n:'1060'};return cxUn((j.fields||{}).cxcfg)||{}}).catch(()=>({}))])
- .then(([p,d,b,f,cfg])=>{ui.cx={p,d,b,f:Object.fromEntries(f.map(x=>[x._id,x])),cfg}}).catch(e=>{console.warn(e);ui.cx=false}).then(()=>{if((ui.cgv||'')==='cx'&&!document.querySelector('.sheet'))render()})}
+ .then(([p,d,b,f,cfg])=>{ui.cx={p,d,b,f:Object.fromEntries(f.map(x=>[x._id,x])),cfg}}).catch(e=>{console.warn(e);ui.cx=false}).then(()=>{if((ui.cgv||'')==='cx'&&!document.querySelector('.sheet')&&!(typeof cxsQuiet==='function'&&cxsQuiet()))render()})}
 /* 05/12: números de WhatsApp bloqueados (platform/sitio.cxbwa) — valem para o formulário sem conta e para o Conecta */
 const cgWaKey=n=>{n=String(n||'').replace(/\D/g,'');if(n[0]==='0')n='595'+n.slice(1);else if(n&&!n.startsWith('595')&&n.length<=10)n='595'+n;return n};
 const cgWaBlk=n=>!!n&&(ui.cxBw||[]).some(v=>cgWaKey(v)===cgWaKey(n));
@@ -6159,7 +6185,8 @@ async function cxFlyer(){const c=ui.cx||{p:[]},td=cxToday();
   const sh=document.querySelector('.sheet[data-k="cxfly"] .cg-sc');if(sh&&navigator.canShare){const f=new File([b],fn,{type:'image/png'});if(navigator.canShare({files:[f]})){const bt=document.createElement('button');bt.type='button';bt.className='btn';bt.textContent=lang==='pt'?'Compartilhar':'Compartir';bt.onclick=()=>navigator.share({files:[f]}).catch(()=>{});sh.appendChild(bt)}}},'image/png')}
 function cxAvMsg(p){const pf=((ui.cx||{}).f||{})[p.u]||{},n=String(pf.n||p.nm||'').split(' ')[0],d=p.until,td=cxToday(),q=d===td?'hoje':d===cxAdd(1)?'amanhã':'em '+d.split('-').reverse().join('/');
  return 'Olá'+(n?' '+n:'')+'! Sua publicação "'+p.t+'" no Conecta Santa Rita vence '+q+'. Para continuar aparecendo, entre em araujotechsistemas.com/cuenta/conecta e toque em "Renovar". É grátis. Guía de Santa Rita'}
-function cgCx(){cxLoad();cgGuLoad();const T=k=>cxt(k),c=ui.cx;
+function cgCx(){const v=ui.cxv||'pub';return cxsNav()+(v==='pub'?cgCxPub():cxsView())}
+function cgCxPub(){cxLoad();cgGuLoad();const T=k=>cxt(k),c=ui.cx;
  const head=`<section class="cg-p"><div class="cg-ph"><h3>${ci('users',17)}${esc(T('h'))}</h3><div class="cg-sc"><button type="button" class="btn sm" data-act="cxr">${esc(T('r'))}</button><button type="button" class="btn sm" data-act="cxfly">${esc(T('fly'))}</button><a class="btn sm" href="https://guiadesantarita.com/conecta/" target="_blank" rel="noopener">${ci('ext',14)}guiadesantarita.com/conecta</a></div></div><p class="cg-meta">${esc(T('p'))}</p></section>`+cgMod('cx')+`<section class="cg-p cg-cxed"><div class="cg-ph"><h3>${ci('edit',17)}${esc(T('ed_h'))}</h3><div class="cg-sc"><button type="button" class="btn sm pri" data-act="cxed">${esc(T('ed_b'))}</button><button type="button" class="btn sm" data-act="cgflyer">${esc(ct('fl_b'))}</button></div></div><p class="cg-meta">${esc(T('ed_p'))}</p>${(ui.cxBw||[]).length?`<h4 style="margin:10px 0 4px">${esc(T('bw_h'))} (${ui.cxBw.length})</h4><div class="cg-sc">${ui.cxBw.map(n=>`<span class="cg-meta">${esc(n)}</span><button type="button" class="btn sm" data-act="cgwaun" data-k="${esc(n)}">${esc(T('bw_un'))}</button>`).join('')}</div>`:''}</section>`;
  if(c===null||c===undefined)return head+`<p class="cg-empty">${esc(T('load'))}</p>`;
  if(c===false)return head+`<p class="cg-empty">${esc(T('err'))}</p>`;
@@ -6410,6 +6437,380 @@ const CG_ACTS={
  cgsupsave(){const v=k=>((document.getElementById('cgt_'+k)||{}).value||'').trim();const subj=v('subj');if(!subj){document.getElementById('cgtErr').textContent=ct('t_bad');return}const g=cgG();const id=v('id')||cgId();const old=g.sup.find(x=>x.id===id);const o={id,at:old?old.at:new Date().toISOString(),cli:v('cli').slice(0,80),subj:subj.slice(0,120),st:['open','doing','done'].includes(v('st'))?v('st'):'open',pri:['low','mid','high'].includes(v('pri'))?v('pri'):'mid',notes:v('notes').slice(0,1000)};const i=g.sup.findIndex(x=>x.id===id);if(i>=0)g.sup[i]=o;else g.sup.push(o);if(g.sup.length>500)g.sup=g.sup.slice(-500);cgLog('sup_add',o.subj+(o.cli?' · '+o.cli:''));cgSaveG();closeSheet();ui.cgv='sup';render();toast(ct('s_saved'))},
  cgsupdel(el){const g=cgG();const x=g.sup.find(z=>z.id===el.dataset.id);if(!x||!confirm(ct('t_q')))return;g.sup=g.sup.filter(z=>z!==x);cgLog('sup_del',x.subj);cgSaveG();render()}
 };
+/* ===== 08/12: Conecta Santa Rita | Empleos y Oportunidades — estúdio de artes e textos da equipe =====
+   Fica dentro da aba "Conecta Santa Rita" (sub-abas Criar, Modelos, Textos prontos, Biblioteca).
+   As artes são desenhadas no navegador (canvas) a partir dos dados digitados — nada é inventado: campo vazio não aparece.
+   Materiais salvos: Firestore platform/cxm_<id> (só o admin lê e escreve; regra platform/{doc} já existente). */
+const CXS_LOGO='/img/conecta/empleos-logo.jpg',CXS_QR='/img/conecta/qr-empleos.png',CXS_LINK='guiadesantarita.com/empleos';
+const CXS_C={dk:'#220535',pu:'#650280',pu2:'#8A1DB8',ye:'#FCC60C',li:'#F6F0FB',ink:'#1A0F24',mu:'#5E4B70'};
+const CXS_FMT={sq:[1080,1080],fd:[1080,1350],st:[1080,1920]};
+const SL2=(pt,es)=>({pt,es});
+const CXS_T={es:{
+ tabs:{pub:'Publicaciones',new:'Crear',mdl:'Modelos',txt:'Textos listos',lib:'Biblioteca'},
+ sh:'Estudio de divulgación',shp:'Artes y textos profesionales de Conecta Santa Rita | Empleos y Oportunidades, con el logo oficial. Todo sale de los datos que cargás: lo que queda vacío no aparece.',
+ what:'¿Qué vas a crear?',mode:'Crear',M:{both:'Arte y texto',art:'Solo arte',txt:'Solo texto'},ml:'Idioma del material',fmt:'Formato',F:{sq:'Cuadrado 1:1',fd:'Feed vertical 4:5',st:'Story / Estado 9:16'},mdl:'Modelo visual',MD:{roxo:'Morado',claro:'Claro',foto:'Con foto'},
+ data:'Datos del anuncio',req:'obligatorio',art:'Ajustes de la arte',tit:'Título de la arte (vacío = automático)',sub:'Subtítulo (vacío = automático)',badge:'Sello (opcional)',badges:['URGENTE','NUEVO','ÚLTIMAS VACANTES','INSCRIPCIONES ABIERTAS'],qr:'Mostrar el QR y el enlace del grupo',ph:'Fotos',phn:'Foto',pick:'Agregar foto',rm:'Quitar',
+ pv:'Vista previa',txh:'Texto para publicar',tx_o:{emo:'Emojis',grp:'Enlace del grupo',hash:'Hashtags'},regen:'Generar de nuevo',txed:'Editaste el texto a mano. "Generar de nuevo" lo vuelve a armar con los datos.',
+ nm:'Nombre en la biblioteca',save:'Guardar',saveas:'Guardar como modelo',dl:'Descargar arte',dltx:'Descargar texto',share:'Compartir',copy:'Copiar texto',wa:'Abrir en WhatsApp',nw:'Nuevo',dup:'Duplicar',
+ miss:'Completá los campos obligatorios: {f}',saved:'Guardado en la biblioteca.',tsaved:'Modelo guardado. Está en Modelos > Tus modelos.',copied:'Texto copiado.',dupd:'Copia creada. Estás editando la copia.',err:'No se pudo guardar. Revisá la conexión y probá de nuevo.',big:'Las fotos son muy pesadas; se guardaron más livianas.',
+ q_new:'¿Empezar un material nuevo? Lo que no guardaste se pierde.',q_del:'¿Borrar "{n}" de la biblioteca?',q_tpl:'Nombre del modelo',ph_wait:'Preparando la foto…',ph_bad:'No se pudo leer la imagen.',
+ pv_miss:'Vista previa con los nombres de los campos entre corchetes. Para descargar, completá los obligatorios.',txtonly:'En "Solo texto" no hay arte. Copiá o mandá el texto.',
+ mh:'Modelos de Conecta',mp:'Un modelo por categoría en cada estilo visual. Tocá "Usar" y completá con los datos reales.',use:'Usar',mine:'Tus modelos',mine0:'Todavía no guardaste modelos. En Crear, tocá "Guardar como modelo" para reutilizar datos que se repiten (por ejemplo, una empresa que publica seguido).',
+ th:'Textos listos',tp:'Mensajes oficiales del grupo y de Conecta para copiar y publicar.',edit:'Editar y guardar',
+ lh:'Biblioteca de materiales',lp:'Todo lo que el equipo guardó. Abrí para editar, duplicá, descargá o copiá el texto.',l0:'Nada guardado todavía.',lerr:'No se pudo leer la biblioteca.',lload:'Cargando la biblioteca…',all:'Todas',q:'Buscar por nombre o texto',open:'Abrir',del:'Borrar',upd:'Actualizado',loc:'Sin conexión con la nube: la biblioteca queda guardada solo en este aparato.',tpl:'Modelo',
+ dirty:'Cambios sin guardar',okc:'Guardado',sel0:'— elegir —',ex:'ej.: '},
+pt:{
+ tabs:{pub:'Publicações',new:'Criar',mdl:'Modelos',txt:'Textos prontos',lib:'Biblioteca'},
+ sh:'Estúdio de divulgação',shp:'Artes e textos profissionais do Conecta Santa Rita | Empleos y Oportunidades, com o logo oficial. Tudo sai dos dados que você digita: o que fica vazio não aparece.',
+ what:'O que você vai criar?',mode:'Criar',M:{both:'Arte e texto',art:'Só arte',txt:'Só texto'},ml:'Idioma do material',fmt:'Formato',F:{sq:'Quadrado 1:1',fd:'Feed vertical 4:5',st:'Story / Status 9:16'},mdl:'Modelo visual',MD:{roxo:'Roxo',claro:'Claro',foto:'Com foto'},
+ data:'Dados do anúncio',req:'obrigatório',art:'Ajustes da arte',tit:'Título da arte (vazio = automático)',sub:'Subtítulo (vazio = automático)',badge:'Selo (opcional)',badges:['URGENTE','NOVO','ÚLTIMAS VAGAS','INSCRIÇÕES ABERTAS'],qr:'Mostrar o QR e o link do grupo',ph:'Fotos',phn:'Foto',pick:'Adicionar foto',rm:'Tirar',
+ pv:'Prévia',txh:'Texto para publicar',tx_o:{emo:'Emojis',grp:'Link do grupo',hash:'Hashtags'},regen:'Gerar de novo',txed:'Você editou o texto à mão. "Gerar de novo" monta outra vez com os dados.',
+ nm:'Nome na biblioteca',save:'Salvar',saveas:'Salvar como modelo',dl:'Baixar arte',dltx:'Baixar texto',share:'Compartilhar',copy:'Copiar texto',wa:'Abrir no WhatsApp',nw:'Novo',dup:'Duplicar',
+ miss:'Preencha os campos obrigatórios: {f}',saved:'Salvo na biblioteca.',tsaved:'Modelo salvo. Está em Modelos > Seus modelos.',copied:'Texto copiado.',dupd:'Cópia criada. Você está editando a cópia.',err:'Não foi possível salvar. Confira a conexão e tente de novo.',big:'As fotos eram pesadas; foram salvas mais leves.',
+ q_new:'Começar um material novo? O que não foi salvo se perde.',q_del:'Apagar "{n}" da biblioteca?',q_tpl:'Nome do modelo',ph_wait:'Preparando a foto…',ph_bad:'Não foi possível ler a imagem.',
+ pv_miss:'Prévia com os nomes dos campos entre colchetes. Para baixar, preencha os obrigatórios.',txtonly:'Em "Só texto" não há arte. Copie ou mande o texto.',
+ mh:'Modelos do Conecta',mp:'Um modelo por categoria em cada estilo visual. Toque em "Usar" e preencha com os dados reais.',use:'Usar',mine:'Seus modelos',mine0:'Você ainda não salvou modelos. Em Criar, toque em "Salvar como modelo" para reaproveitar dados que se repetem (por exemplo, uma empresa que publica sempre).',
+ th:'Textos prontos',tp:'Mensagens oficiais do grupo e do Conecta para copiar e publicar.',edit:'Editar e salvar',
+ lh:'Biblioteca de materiais',lp:'Tudo o que a equipe salvou. Abra para editar, duplique, baixe ou copie o texto.',l0:'Nada salvo ainda.',lerr:'Não foi possível ler a biblioteca.',lload:'Carregando a biblioteca…',all:'Todas',q:'Buscar por nome ou texto',open:'Abrir',del:'Apagar',upd:'Atualizado',loc:'Sem conexão com a nuvem: a biblioteca fica salva só neste aparelho.',tpl:'Modelo',
+ dirty:'Mudanças não salvas',okc:'Salvo',sel0:'— escolher —',ex:'ex.: '}};
+const cxsT=k=>CXS_T[lang==='pt'?'pt':'es'][k];
+const cxsUL=()=>lang==='pt'?'pt':'es';
+/* Categorias e campos. t: text | area | list (um por linha) | sel | date. lb = rótulo [pt, es] (aparece no formulário e, entre colchetes, na prévia). */
+const CXS_CAT=[
+ {k:'vaga',ic:'brief',n:SL2('Vagas de emprego','Empleos y vacantes'),d:SL2('Empresas contratando','Empresas que contratan'),ph:0,f:[
+  {k:'cargo',req:1,lb:SL2('Cargo','Puesto'),ex:SL2('Atendente de caixa','Cajero/a')},
+  {k:'empresa',lb:SL2('Empresa (vazio = não aparece)','Empresa (vacío = no aparece)')},
+  {k:'vagas',lb:SL2('Quantidade de vagas','Cantidad de vacantes'),ex:SL2('2','2'),w:1},
+  {k:'local',lb:SL2('Local / bairro','Lugar / barrio'),w:1},
+  {k:'jornada',lb:SL2('Horário / jornada','Horario / jornada'),ex:SL2('Seg. a sáb., 7h às 16h','Lun. a sáb., 7 a 16 h')},
+  {k:'salario',lb:SL2('Salário (opcional)','Salario (opcional)'),w:1},
+  {k:'prazo',t:'date',lb:SL2('Inscrições até (opcional)','Postulaciones hasta (opcional)'),w:1},
+  {k:'req',t:'list',lb:SL2('Requisitos (um por linha)','Requisitos (uno por línea)')},
+  {k:'ben',t:'list',lb:SL2('Benefícios (um por linha)','Beneficios (uno por línea)')},
+  {k:'como',lb:SL2('Como se candidatar','Cómo postularse'),ex:SL2('Enviar currículo pelo WhatsApp','Enviar currículum por WhatsApp')},
+  {k:'contato',req:1,lb:SL2('WhatsApp ou e-mail para contato','WhatsApp o e-mail de contacto')}]},
+ {k:'busco',ic:'user',n:SL2('Procuro emprego','Busco empleo'),d:SL2('Pessoas procurando trabalho','Personas que buscan trabajo'),ph:1,f:[
+  {k:'area',req:1,lb:SL2('Área ou vaga que procura','Área o puesto que busca'),ex:SL2('Vendedora / atendimento','Vendedora / atención')},
+  {k:'nome',req:1,lb:SL2('Nome','Nombre'),w:1},
+  {k:'idade',lb:SL2('Idade (opcional)','Edad (opcional)'),w:1},
+  {k:'local',lb:SL2('Bairro / cidade','Barrio / ciudad'),w:1},
+  {k:'disp',lb:SL2('Disponibilidade','Disponibilidad'),ex:SL2('Manhã e tarde','Mañana y tarde'),w:1},
+  {k:'exp',t:'list',lb:SL2('Experiência (uma por linha)','Experiencia (una por línea)')},
+  {k:'hab',t:'list',lb:SL2('Habilidades / cursos (um por linha)','Habilidades / cursos (uno por línea)')},
+  {k:'idiomas',lb:SL2('Idiomas','Idiomas'),ex:SL2('Português e espanhol','Español y portugués')},
+  {k:'contato',req:1,lb:SL2('WhatsApp ou e-mail para contato','WhatsApp o e-mail de contacto')}]},
+ {k:'imovel',ic:'home',n:SL2('Casas e aluguéis','Casas y alquileres'),d:SL2('Casas, apartamentos, aluguel e venda','Casas, departamentos, alquiler y venta'),ph:4,f:[
+  {k:'op',t:'sel',req:1,lb:SL2('Negócio','Operación'),o:{alu:SL2('Aluguel','Alquiler'),ven:SL2('Venda','Venta'),tem:SL2('Temporada','Temporada')},w:1},
+  {k:'tipo',t:'sel',req:1,lb:SL2('Tipo de imóvel','Tipo de inmueble'),o:{casa:SL2('Casa','Casa'),apto:SL2('Apartamento','Departamento'),kit:SL2('Kitnet / quarto','Monoambiente / habitación'),sala:SL2('Sala comercial','Local comercial'),ter:SL2('Terreno','Terreno'),cha:SL2('Chácara','Chacra'),gal:SL2('Galpão / depósito','Galpón / depósito'),out:SL2('Imóvel','Inmueble')},w:1},
+  {k:'bairro',req:1,lb:SL2('Bairro / localização','Barrio / ubicación')},
+  {k:'titulo',lb:SL2('Título (opcional)','Título (opcional)')},
+  {k:'quartos',lb:SL2('Quartos','Dormitorios'),w:1,n:SL2(['quarto','quartos'],['dormitorio','dormitorios'])},
+  {k:'banheiros',lb:SL2('Banheiros','Baños'),w:1,n:SL2(['banheiro','banheiros'],['baño','baños'])},
+  {k:'garagem',lb:SL2('Garagem (vagas)','Cochera (lugares)'),w:1,n:SL2(['vaga de garagem','vagas de garagem'],['lugar de cochera','lugares de cochera'])},
+  {k:'area',lb:SL2('Área (m²)','Superficie (m²)'),w:1,n:SL2(['m²','m²'],['m²','m²'])},
+  {k:'mob',t:'sel',lb:SL2('Mobília','Amueblado'),o:{sim:SL2('Mobiliado','Amueblado'),semi:SL2('Semimobiliado','Semiamueblado'),nao:SL2('Sem móveis','Sin muebles')},w:1},
+  {k:'valor',lb:SL2('Valor (com a moeda)','Precio (con la moneda)'),ex:SL2('Gs. 2.500.000 por mês','Gs. 2.500.000 por mes'),w:1},
+  {k:'extras',t:'list',lb:SL2('Diferenciais (um por linha)','Diferenciales (uno por línea)')},
+  {k:'cond',lb:SL2('Condições (contrato, depósito…)','Condiciones (contrato, depósito…)')},
+  {k:'contato',req:1,lb:SL2('WhatsApp ou e-mail para contato','WhatsApp o e-mail de contacto')}]},
+ {k:'servico',ic:'tool',n:SL2('Serviços profissionais','Servicios profesionales'),d:SL2('Profissionais e empresas','Profesionales y empresas'),ph:1,f:[
+  {k:'servico',req:1,lb:SL2('Serviço / profissão','Servicio / profesión'),ex:SL2('Eletricista','Electricista')},
+  {k:'nome',req:1,lb:SL2('Profissional ou empresa','Profesional o empresa')},
+  {k:'desc',t:'area',lb:SL2('Descrição curta','Descripción corta')},
+  {k:'lista',t:'list',lb:SL2('Serviços oferecidos (um por linha)','Servicios ofrecidos (uno por línea)')},
+  {k:'area',lb:SL2('Área de atendimento','Zona de atención'),w:1},
+  {k:'horario',lb:SL2('Horário','Horario'),w:1},
+  {k:'preco',lb:SL2('Preço (opcional)','Precio (opcional)'),w:1},
+  {k:'insta',lb:SL2('Instagram (opcional)','Instagram (opcional)'),w:1},
+  {k:'contato',req:1,lb:SL2('WhatsApp ou e-mail para contato','WhatsApp o e-mail de contacto')}]},
+ {k:'curso',ic:'book',n:SL2('Cursos e oportunidades','Cursos y oportunidades'),d:SL2('Cursos, capacitações, bolsas','Cursos, capacitaciones, becas'),ph:1,f:[
+  {k:'tipo',t:'sel',req:1,lb:SL2('Tipo','Tipo'),o:{cur:SL2('Curso','Curso'),cap:SL2('Capacitação','Capacitación'),bol:SL2('Bolsa de estudo','Beca'),est:SL2('Estágio','Pasantía'),con:SL2('Concurso','Concurso'),pal:SL2('Palestra','Charla'),vol:SL2('Voluntariado','Voluntariado'),opo:SL2('Oportunidade','Oportunidad')},w:1},
+  {k:'modal',t:'sel',lb:SL2('Modalidade','Modalidad'),o:{pre:SL2('Presencial','Presencial'),onl:SL2('Online','En línea'),hib:SL2('Híbrido','Híbrido')},w:1},
+  {k:'titulo',req:1,lb:SL2('Nome do curso ou oportunidade','Nombre del curso u oportunidad')},
+  {k:'inst',req:1,lb:SL2('Instituição / organizador','Institución / organizador')},
+  {k:'local',lb:SL2('Local','Lugar'),w:1},
+  {k:'inicio',t:'date',lb:SL2('Início','Inicio'),w:1},
+  {k:'duracao',lb:SL2('Duração','Duración'),w:1},
+  {k:'horario',lb:SL2('Dias e horário','Días y horario'),w:1},
+  {k:'vagas',lb:SL2('Vagas','Cupos'),w:1,n:SL2(['vaga','vagas'],['cupo','cupos'])},
+  {k:'valor',lb:SL2('Investimento','Inversión'),ex:SL2('Gratuito','Gratuito'),w:1},
+  {k:'cont',t:'list',lb:SL2('Conteúdo ou requisitos (um por linha)','Contenido o requisitos (uno por línea)')},
+  {k:'inscr',req:1,lb:SL2('Como se inscrever (link, WhatsApp ou local)','Cómo inscribirse (enlace, WhatsApp o lugar)')},
+  {k:'contato',lb:SL2('Contato para dúvidas (opcional)','Contacto para consultas (opcional)')}]},
+ {k:'comunicado',ic:'mega',n:SL2('Campanhas e comunicados','Campañas y comunicados'),d:SL2('Avisos para a comunidade','Avisos para la comunidad'),ph:1,f:[
+  {k:'tipo',t:'sel',req:1,lb:SL2('Tipo','Tipo'),o:{com:SL2('Comunicado','Comunicado'),cam:SL2('Campanha solidária','Campaña solidaria'),doa:SL2('Doação','Donación'),per:SL2('Achados e perdidos','Objetos perdidos'),ale:SL2('Alerta','Alerta'),con:SL2('Convite','Invitación'),uti:SL2('Utilidade pública','Utilidad pública')},w:1},
+  {k:'org',lb:SL2('Quem organiza','Quién organiza'),w:1},
+  {k:'titulo',req:1,lb:SL2('Título','Título')},
+  {k:'msg',t:'area',req:1,lb:SL2('Mensagem','Mensaje')},
+  {k:'quando',lb:SL2('Quando (data e hora)','Cuándo (fecha y hora)'),w:1},
+  {k:'onde',lb:SL2('Onde','Dónde'),w:1},
+  {k:'itens',t:'list',lb:SL2('Pontos importantes (um por linha)','Puntos importantes (uno por línea)')},
+  {k:'contato',lb:SL2('Contato (opcional)','Contacto (opcional)')}]}];
+const cxsCat=k=>CXS_CAT.find(c=>c.k===k)||CXS_CAT[0];
+/* Textos do material (no idioma escolhido para a arte/texto, não no idioma da Central) */
+const CXS_L={pt:{tag:{vaga:'VAGA DE EMPREGO',busco:'PROCURO EMPREGO',imovel:'IMÓVEL',servico:'SERVIÇO PROFISSIONAL',curso:'OPORTUNIDADE',comunicado:'COMUNICADO'},
+ op:{alu:'para alugar',ven:'à venda',tem:'para temporada'},req:'Requisitos',ben:'Benefícios',exp:'Experiência',hab:'Habilidades',ext:'Diferenciais',srv:'Serviços',cont:'Conteúdo e requisitos',itens:'Importante',
+ apply:'Candidate-se',contact:'Contato',info:'Informações',insc:'Inscrições',until:'Inscrições até',start:'Início',years:'anos',grp1:'Mais vagas e oportunidades no grupo',grp2:'Conecta Santa Rita | Empleos y Oportunidades',
+ hash:{vaga:'#ConectaSantaRita #VagasSantaRita #EmpregoSantaRita #SantaRitaParaguai',busco:'#ConectaSantaRita #ProcuroEmprego #SantaRitaParaguai',imovel:'#ConectaSantaRita #AluguelSantaRita #ImoveisSantaRita #SantaRitaParaguai',servico:'#ConectaSantaRita #ServicosSantaRita #SantaRitaParaguai',curso:'#ConectaSantaRita #CursosSantaRita #OportunidadesSantaRita',comunicado:'#ConectaSantaRita #SantaRitaParaguai'}},
+ es:{tag:{vaga:'OFERTA DE EMPLEO',busco:'BUSCO EMPLEO',imovel:'INMUEBLE',servico:'SERVICIO PROFESIONAL',curso:'OPORTUNIDAD',comunicado:'COMUNICADO'},
+ op:{alu:'en alquiler',ven:'en venta',tem:'por temporada'},req:'Requisitos',ben:'Beneficios',exp:'Experiencia',hab:'Habilidades',ext:'Diferenciales',srv:'Servicios',cont:'Contenido y requisitos',itens:'Importante',
+ apply:'Postulate',contact:'Contacto',info:'Informaciones',insc:'Inscripciones',until:'Postulaciones hasta',start:'Inicio',years:'años',grp1:'Más empleos y oportunidades en el grupo',grp2:'Conecta Santa Rita | Empleos y Oportunidades',
+ hash:{vaga:'#ConectaSantaRita #EmpleosSantaRita #TrabajoSantaRita #SantaRitaPY',busco:'#ConectaSantaRita #BuscoEmpleo #SantaRitaPY',imovel:'#ConectaSantaRita #AlquilerSantaRita #InmueblesSantaRita #SantaRitaPY',servico:'#ConectaSantaRita #ServiciosSantaRita #SantaRitaPY',curso:'#ConectaSantaRita #CursosSantaRita #OportunidadesSantaRita',comunicado:'#ConectaSantaRita #SantaRitaPY'}}};
+const cxsLines=v=>String(v||'').split(/\n+/).map(s=>s.replace(/^\s*[-•*✓✅]\s*/,'').trim()).filter(Boolean);
+const cxsDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('/'):String(v||'');
+const cxsOpt=(c,fk,v,l)=>{const f=c.f.find(x=>x.k===fk);return f&&f.o&&f.o[v]?f.o[v][l]:''};
+const cxsNum=(c,fk,v,l)=>{v=String(v||'').trim();if(!v)return '';const f=c.f.find(x=>x.k===fk);if(f&&f.n&&/^\d+([.,]\d+)?$/.test(v)){const u=f.n[l];return v+' '+(u[0]==='m²'?'m²':(v==='1'?u[0]:u[1]))}return v};
+function cxsNew(cat,o){return Object.assign({id:'',cat:cat||'vaga',mode:'both',ml:cxsUL(),fmt:'fd',mdl:'roxo',nm:'',f:{},o:{qr:true,tit:'',sub:'',badge:''},tx:'',txe:false,txo:{emo:true,grp:true,hash:true},ph:[],tpl:false},o||{})}
+function cxsMiss(m){if(m.mode==='txt'&&m.txe&&String(m.tx||'').trim())return [];const c=cxsCat(m.cat);return c.f.filter(f=>f.req&&!String(m.f[f.k]||'').trim()).map(f=>f.lb[cxsUL()].replace(/\s*\(.*\)$/,''))}
+/* Conteúdo genérico da arte a partir dos dados. demo=true mostra os rótulos dos campos vazios entre colchetes (só prévia/modelos). */
+function cxsContent(m,demo){const c=cxsCat(m.cat),l=m.ml==='es'?'es':'pt',L=CXS_L[l],F=m.f||{},o=m.o||{};
+ const g=k=>{const v=String(F[k]||'').trim();if(v)return v;if(demo){const f=c.f.find(x=>x.k===k);if(f&&(f.req||demo==='all'))return '['+f.lb[l].replace(/\s*\(.*\)$/,'')+']'}return ''};
+ const r={tag:L.tag[m.cat],title:'',sub:'',rows:[],lists:[],desc:'',price:'',cta:null,round:false};
+ if(m.cat==='vaga'){r.title=g('cargo');r.sub=g('empresa');r.rows=[['pin',g('local')],['clock',g('jornada')],['money',g('salario')],['users',cxsNum({f:[{k:'v',n:SL2(['vaga','vagas'],['vacante','vacantes'])}]},'v',F.vagas,l)],['cal',F.prazo?L.until+' '+cxsDate(F.prazo):'']];
+  r.lists=[[L.req,cxsLines(F.req)],[L.ben,cxsLines(F.ben)]];r.cta=[g('como')||L.apply,g('contato')]}
+ else if(m.cat==='busco'){r.title=g('area');r.sub=[g('nome'),F.idade?String(F.idade).trim()+(/^\d+$/.test(String(F.idade).trim())?' '+L.years:''):''].filter(Boolean).join(', ');r.rows=[['pin',g('local')],['clock',g('disp')],['globe',g('idiomas')]];
+  r.lists=[[L.exp,cxsLines(F.exp)],[L.hab,cxsLines(F.hab)]];r.cta=[L.contact,g('contato')];r.round=true}
+ else if(m.cat==='imovel'){const tp=cxsOpt(c,'tipo',F.tipo,l)||(demo?'['+c.f[1].lb[l]+']':''),op=L.op[F.op]||'';r.tag=(cxsOpt(c,'op',F.op,l)||L.tag.imovel).toUpperCase();
+  r.title=g('titulo')||[tp,op].filter(Boolean).join(' ');r.sub=g('bairro');
+  r.rows=[['bed',cxsNum(c,'quartos',F.quartos,l)],['bath',cxsNum(c,'banheiros',F.banheiros,l)],['car',cxsNum(c,'garagem',F.garagem,l)],['area',cxsNum(c,'area',F.area,l)],['sofa',cxsOpt(c,'mob',F.mob,l)],['doc',g('cond')]];
+  r.price=g('valor');r.lists=[[L.ext,cxsLines(F.extras)]];r.cta=[L.contact,g('contato')]}
+ else if(m.cat==='servico'){r.title=g('servico');r.sub=g('nome');r.desc=g('desc');r.rows=[['pin',g('area')],['clock',g('horario')],['money',g('preco')],['ig',g('insta')]];r.lists=[[L.srv,cxsLines(F.lista)]];r.cta=[L.contact,g('contato')]}
+ else if(m.cat==='curso'){r.tag=(cxsOpt(c,'tipo',F.tipo,l)||L.tag.curso).toUpperCase();r.title=g('titulo');r.sub=g('inst');
+  r.rows=[['monitor',cxsOpt(c,'modal',F.modal,l)],['pin',g('local')],['cal',F.inicio?L.start+': '+cxsDate(F.inicio):''],['clock',[g('duracao'),g('horario')].filter(Boolean).join(' · ')],['users',cxsNum(c,'vagas',F.vagas,l)],['money',g('valor')],['chat',F.contato?String(F.contato).trim():'']];
+  r.lists=[[L.cont,cxsLines(F.cont)]];r.cta=[L.insc,g('inscr')]}
+ else {r.tag=(cxsOpt(c,'tipo',F.tipo,l)||L.tag.comunicado).toUpperCase();r.title=g('titulo');r.desc=g('msg');r.sub=g('org');r.rows=[['cal',g('quando')],['pin',g('onde')]];r.lists=[[L.itens,cxsLines(F.itens)]];r.cta=F.contato?[L.info,String(F.contato).trim()]:null}
+ r.rows=r.rows.filter(x=>x[1]);r.lists=r.lists.filter(x=>x[1].length);if(r.cta&&!r.cta[1])r.cta=null;
+ if(String(o.tit||'').trim())r.title=String(o.tit).trim();if(String(o.sub||'').trim())r.sub=String(o.sub).trim();r.badge=String(o.badge||'').trim();
+ return r}
+/* ---------- Desenho (canvas) ---------- */
+const CXS_IC={pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',money:'M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 10v4M17.5 10v4',
+ users:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',brief:'M3 8h18v12H3zM9 8V5h6v3M3 13h18',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+ check:'M5 12.5l4.5 4.5L19 7.5',chat:'M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',
+ bed:'M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5M7 13a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 7 13z',bath:'M3 12h18v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM6 12V5.5a2 2 0 0 1 4 0',car:'M5 17v-5l2-5h10l2 5v5zM3 12h18M7.5 14.5h1M15.5 14.5h1M6 17v2M18 17v2',
+ area:'M4 4h16v16H4zM4 9h5M15 4v5M9 20v-5M20 15h-5',home:'M3 11 12 4l9 7M5 10v10h14V10',book:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6',monitor:'M3 4h18v12H3zM8 20h8M12 16v4',
+ mega:'M3 10v4h4l6 4V6l-6 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM17.5 6.5h.01',
+ sofa:'M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',tool:'M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3zM14.5 6.5 17 4l3 3-2.5 2.5'};
+const CXS_IMG=new Map();
+function cxsImg(src){if(!src)return Promise.resolve(null);if(CXS_IMG.has(src))return CXS_IMG.get(src);const p=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});CXS_IMG.set(src,p);if(CXS_IMG.size>40)CXS_IMG.delete(CXS_IMG.keys().next().value);return p}
+let CXS_FONTS=null;
+function cxsFonts(){if(!CXS_FONTS)CXS_FONTS=Promise.all(['800 80px "Bricolage Grotesque"','600 40px "Bricolage Grotesque"','700 40px Figtree','600 40px Figtree','500 40px Figtree'].map(f=>document.fonts&&document.fonts.load?document.fonts.load(f).catch(()=>null):null)).then(()=>true);return CXS_FONTS}
+async function cxsDraw(cv,m,demo){const [W,H]=CXS_FMT[m.fmt]||CXS_FMT.fd;cv.width=W;cv.height=H;const x=cv.getContext('2d');await cxsFonts();
+ const r=cxsContent(m,demo),C=CXS_C,st=m.fmt==='st',sq=m.fmt==='sq',l=m.ml==='es'?'es':'pt',L=CXS_L[l];
+ const phs=(m.ph||[]).filter(Boolean),mdl=m.mdl==='foto'&&!phs.length?'claro':(m.mdl||'roxo'),dark=mdl==='roxo';
+ const [logo,qr]=await Promise.all([cxsImg(CXS_LOGO),m.o&&m.o.qr!==false?cxsImg(CXS_QR):null]);const pim=await Promise.all(phs.map(cxsImg));
+ const FD=(w,s)=>w+' '+Math.round(s)+'px "Bricolage Grotesque", Figtree, system-ui, sans-serif',FB=(w,s)=>w+' '+Math.round(s)+'px Figtree, system-ui, sans-serif';
+ const rr=(X,Y,w,h,rad)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,rad);else x.rect(X,Y,w,h)};
+ const wrap=(t,mw,f)=>{x.font=f;const out=[];String(t||'').split('\n').forEach(par=>{let ln='';par.split(/\s+/).filter(Boolean).forEach(w=>{const tt=ln?ln+' '+w:w;if(x.measureText(tt).width>mw&&ln){out.push(ln);ln=w}else ln=tt;while(x.measureText(ln).width>mw&&ln.length>1){let k=ln.length-1;while(k>1&&x.measureText(ln.slice(0,k)+'-').width>mw)k--;out.push(ln.slice(0,k)+'-');ln=ln.slice(k)}});if(ln)out.push(ln)});return out};
+ const clip=(lines,n,f,mw)=>{if(lines.length<=n)return lines;const a=lines.slice(0,n);x.font=f;let s=a[n-1];while(s.length>1&&x.measureText(s+'…').width>mw)s=s.slice(0,-1);a[n-1]=s.replace(/[\s,.;:-]+$/,'')+'…';return a};
+ const ico=(k,X,Y,s,col,lw)=>{x.save();x.translate(X,Y);x.scale(s/24,s/24);x.strokeStyle=col;x.lineWidth=lw||2.2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(CXS_IC[k]||CXS_IC.check));x.restore()};
+ const cover=(im,X,Y,w,h,rad,round)=>{x.save();if(round){x.beginPath();x.arc(X+w/2,Y+h/2,Math.min(w,h)/2,0,Math.PI*2)}else rr(X,Y,w,h,rad);x.clip();if(im){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.drawImage(im,X+(w-iw)/2,Y+(h-ih)/2,iw,ih)}else{x.fillStyle='#E9DEF3';x.fillRect(X,Y,w,h)}x.restore()};
+ const ink=dark?'#FFFFFF':C.dk,soft=dark?'rgba(255,255,255,.86)':C.mu,acc=dark?C.ye:C.pu,P=sq?60:68;
+ // fundo
+ if(dark){const g=x.createLinearGradient(0,0,W*.35,H);g.addColorStop(0,'#3A0763');g.addColorStop(.55,C.pu);g.addColorStop(1,'#2A0548');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.10;x.fillStyle='#fff';x.beginPath();x.arc(W+60,-40,380,0,Math.PI*2);x.fill();x.beginPath();x.arc(-120,H+40,420,0,Math.PI*2);x.fill();x.restore();}
+ else{x.fillStyle=C.li;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.55;x.fillStyle='#EADCF6';x.beginPath();x.arc(W+40,H*.45,360,0,Math.PI*2);x.fill();x.restore()}
+ // topo: logo oficial sempre sobre branco (o arquivo tem fundo branco e não é alterado)
+ let y=st?150:(sq?40:52);const top=y;
+ if(mdl==='foto'){const ph=Math.round(H*(st?.36:sq?.34:.36));y=0;const ims=pim.slice(0,3);if(ims.length<=1)cover(ims[0],0,0,W,ph,0);else{const w2=Math.round(W*.62);cover(ims[0],0,0,w2-4,ph,0);const h2=ims.length>2?(ph-8)/2:ph;cover(ims[1],w2+4,0,W-w2-4,h2,0);if(ims[2])cover(ims[2],w2+4,h2+8,W-w2-4,h2,0)}
+  const lw=st?380:sq?300:330,lh=logo?lw*logo.naturalHeight/logo.naturalWidth:lw*.75,bx=P-14,by=ph-lh*.55;x.save();x.shadowColor='rgba(34,5,53,.25)';x.shadowBlur=24;x.fillStyle='#fff';rr(bx,by,lw+28,lh+20,26);x.fill();x.restore();if(logo)x.drawImage(logo,bx+14,by+10,lw,lh);y=by+lh+20+(st?40:24)}
+ else{const lw=st?560:sq?330:400,lh=logo?lw*logo.naturalHeight/logo.naturalWidth:lw*.75;
+  if(dark){x.save();x.strokeStyle=C.ye;x.lineWidth=st?12:9;x.lineCap='round';x.beginPath();x.arc(W/2,y+(lh+28)*.72,(lw+56)*.6,Math.PI*1.14,Math.PI*1.86);x.stroke();x.restore();x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=30;x.fillStyle='#fff';rr((W-lw-56)/2,y,lw+56,lh+28,34);x.fill();x.restore();if(logo)x.drawImage(logo,(W-lw)/2,y+14,lw,lh);y+=lh+28+(st?44:sq?22:30)}
+  else{x.fillStyle='#fff';x.fillRect(0,0,W,y+lh+28);x.fillStyle=C.pu;x.fillRect(0,y+lh+28,W,8);x.fillStyle=C.ye;x.fillRect(0,y+lh+36,W,6);if(logo)x.drawImage(logo,(W-lw)/2,y+14,lw,lh);y+=lh+42+(st?44:sq?22:30)}}
+ // rodapé
+ const showQ=!!(m.o&&m.o.qr!==false),fh=showQ?(st?200:sq?138:158):0,fy=H-(st?190:0)-fh-(st?0:0),bottom=(showQ?fy:H-(st?190:0))-(sq?24:30);
+ if(showQ){const fx=P,fw=W-2*P,qs=fh-(sq?28:34);x.save();x.fillStyle=dark?'rgba(255,255,255,.12)':C.dk;rr(fx,fy+(st?0:-0),fw,fh-(st?0:12),24);x.fill();x.restore();
+  const qy=fy+(fh-(st?0:12)-qs)/2;x.fillStyle='#fff';rr(fx+16,qy,qs,qs,12);x.fill();if(qr)x.drawImage(qr,fx+22,qy+6,qs-12,qs-12);
+  const tx=fx+qs+40,tw=fw-qs-60,s1=st?30:sq?23:26;let s2=st?38:sq?29:34,s3=st?42:sq?32:37;x.textAlign='left';x.font=FB('700',s2);while(x.measureText(L.grp2).width>tw&&s2>16){s2--;x.font=FB('700',s2)}x.font=FD('800',s3);while(x.measureText(CXS_LINK).width>tw&&s3>16){s3--;x.font=FD('800',s3)}const gp=st?12:8,th=s1+s2+s3+gp*2,ty=qy+(qs-th)/2;let f1=FB('600',s1);x.fillStyle='rgba(255,255,255,.85)';x.font=f1;x.textBaseline='top';x.fillText(clip(wrap(L.grp1,tw,f1),1,f1,tw)[0],tx,ty);x.fillStyle='#fff';x.font=FB('700',s2);x.fillText(L.grp2,tx,ty+s1+gp);x.fillStyle=C.ye;x.font=FD('800',s3);x.fillText(CXS_LINK,tx,ty+s1+s2+gp*2);x.textBaseline='alphabetic'}
+ // corpo: blocos com escala automática para caber
+ const mw=W-2*P,lists=r.lists.slice(),rows=r.rows.slice(),avail=bottom-y;let s=1,lay=null,maxItems=8;
+ const titleBase=st?96:sq?70:82;
+ const build=s=>{const B=[];const tf=FD('800',titleBase*s),sf=FB('700',(st?44:38)*s);
+  if(r.tag)B.push({h:(st?70:60)*s+(st?26:18)*s,k:'tag'});
+  if(r.photoTop!==false&&mdl!=='foto'&&pim.length){const ph=(st?520:sq?0:330)*s;if(ph>0)B.push({h:ph+22*s,k:'photo',ph})}
+  const tl=clip(wrap(r.title,mw,tf),3,tf,mw);if(tl.length)B.push({h:tl.length*titleBase*s*1.06+8*s,k:'title',tl,tf});
+  const sl=clip(wrap(r.sub,mw,sf),2,sf,mw);if(sl.length)B.push({h:sl.length*(st?52:46)*s+6*s,k:'sub',sl,sf});
+  if(r.price){const pf=FD('800',(st?72:sq?54:62)*s);B.push({h:(st?86:sq?66:76)*s+10*s,k:'price',pf})}
+  if(r.desc){const df=FB('500',(st?38:sq?30:33)*s),dl=clip(wrap(r.desc,mw,df),st?7:sq?3:5,df,mw);B.push({h:dl.length*(st?50:sq?40:44)*s+14*s,k:'desc',dl,df})}
+  if(rows.length){const two=!st&&rows.length>2,rh=(st?66:sq?50:56)*s,n=two?Math.ceil(rows.length/2):rows.length;B.push({h:n*rh+16*s,k:'rows',two,rh})}
+  lists.forEach(([h,it])=>{const lf=FB('500',(st?36:sq?28:31)*s),hf=FB('700',(st?36:sq?28:31)*s),iw=mw-84*s;let L=[];it.slice(0,maxItems).forEach(t=>{const w=clip(wrap(t,iw,lf),2,lf,iw);L.push(w)});const lh=(st?48:sq?37:41)*s;B.push({h:(st?52:sq?40:44)*s+L.reduce((a,w)=>a+w.length*lh,0)+12*s,k:'list',hd:h,L,lf,hf,lh})});
+  if(r.cta){const ch=(st?150:sq?108:124)*s;B.push({h:ch+14*s,k:'cta',ch})}
+  return B};
+ for(;s>=.5;s-=.04){lay=build(s);const tot=lay.reduce((a,b)=>a+b.h,0);if(tot<=avail)break;if(s<.72&&maxItems>3){maxItems--;s+=.04}}
+ let tot=lay.reduce((a,b)=>a+b.h,0);s=Math.max(s,.5);for(let k=0;k<40&&tot>avail;k++){if(lists.length&&lists[lists.length-1][1].length>1){const z=lists[lists.length-1];lists[lists.length-1]=[z[0],z[1].slice(0,-1)]}else if(lists.length)lists.pop();else if(r.desc&&r.desc.length>40)r.desc=r.desc.slice(0,Math.floor(r.desc.length*.7));else if(rows.length>2)rows.pop();else break;lay=build(s);tot=lay.reduce((a,b)=>a+b.h,0)}
+ const gap=Math.max(0,Math.min((avail-tot)/(lay.length+1),st?46:30));y+=gap*(sq?.6:1);
+ x.textAlign='center';
+ for(const b of lay){
+  if(b.k==='tag'){const f=FB('700',(st?32:sq?26:28)*s);x.font=f;const tw=x.measureText(r.tag).width+56*s,th=(st?70:60)*s;x.fillStyle=dark?C.ye:C.pu;rr((W-tw)/2,y,tw,th,th/2);x.fill();x.fillStyle=dark?C.dk:'#fff';x.textBaseline='middle';x.fillText(r.tag,W/2,y+th/2+1);x.textBaseline='alphabetic';
+   if(r.badge){const bf=FB('700',(st?26:22)*s);x.font=bf;const bw=x.measureText(r.badge).width+36*s,bh=th*.78;x.save();x.translate(W/2+tw/2-bw*.15,y-bh*.35);x.rotate(.06);x.fillStyle='#E11D48';rr(0,0,bw,bh,bh/2);x.fill();x.fillStyle='#fff';x.textBaseline='middle';x.fillText(r.badge,bw/2,bh/2+1);x.restore();x.textBaseline='alphabetic'}}
+  else if(b.k==='photo'){const ims=pim.slice(0,r.round?1:3),h=b.ph;if(r.round){cover(ims[0],(W-h)/2,y,h,h,0,true);x.strokeStyle=dark?C.ye:C.pu;x.lineWidth=8;x.beginPath();x.arc(W/2,y+h/2,h/2,0,Math.PI*2);x.stroke()}else if(ims.length===1)cover(ims[0],P,y,mw,h,28);else{const w1=Math.round(mw*.6);cover(ims[0],P,y,w1-6,h,24);const h2=ims.length>2?(h-12)/2:h;cover(ims[1],P+w1+6,y,mw-w1-6,h2,24);if(ims[2])cover(ims[2],P+w1+6,y+h2+12,mw-w1-6,h2,24)}}
+  else if(b.k==='title'){x.font=b.tf;x.fillStyle=ink;b.tl.forEach((t,i)=>x.fillText(t,W/2,y+titleBase*s*(.86+i*1.06)))}
+  else if(b.k==='sub'){x.font=b.sf;x.fillStyle=acc;b.sl.forEach((t,i)=>x.fillText(t,W/2,y+(st?40:36)*s+i*(st?52:46)*s))}
+  else if(b.k==='price'){x.font=b.pf;let fz=(st?72:sq?54:62)*s;while(x.measureText(r.price).width>mw-60&&fz>20){fz-=2;x.font=FD('800',fz)}const pw=x.measureText(r.price).width+60*s,ph=(st?86:sq?66:76)*s;x.fillStyle=dark?'#fff':C.ye;rr((W-pw)/2,y,pw,ph,ph/2);x.fill();x.fillStyle=C.dk;x.textBaseline='middle';x.fillText(r.price,W/2,y+ph/2+2);x.textBaseline='alphabetic'}
+  else if(b.k==='desc'){x.font=b.df;x.fillStyle=soft;b.dl.forEach((t,i)=>x.fillText(t,W/2,y+(st?38:sq?30:33)*s+i*(st?50:sq?40:44)*s))}
+  else if(b.k==='rows'){x.save();x.fillStyle=dark?'rgba(255,255,255,.10)':'#fff';rr(P,y,mw,b.h-12*s,22*s);x.fill();if(!dark){x.strokeStyle='#E4D6F2';x.lineWidth=2;x.stroke()}x.restore();
+   const cols=b.two?2:1,cw=(mw-24*s)/cols,f=FB('600',(st?34:sq?26:29)*s);x.textAlign='left';
+   rows.forEach(([k,t],i)=>{const cx0=P+12*s+(i%cols)*cw,cy=y+8*s+Math.floor(i/cols)*b.rh,is=b.rh*.64;x.fillStyle=dark?C.ye:C.pu;x.beginPath();x.arc(cx0+is/2+8*s,cy+b.rh/2,is/2,0,Math.PI*2);x.fill();ico(k,cx0+8*s+is*.2,cy+b.rh/2-is*.3,is*.6,dark?C.dk:'#fff',2.4);
+    x.font=f;x.fillStyle=ink;const tw=cw-is-34*s;x.fillText(clip(wrap(t,tw,f),1,f,tw)[0],cx0+is+22*s,cy+b.rh/2+((st?34:sq?26:29)*s)*.36)});x.textAlign='center'}
+  else if(b.k==='list'){x.save();x.fillStyle=dark?'rgba(255,255,255,.07)':'rgba(255,255,255,.75)';rr(P,y-6*s,mw,b.h-6*s,20*s);x.fill();x.restore();x.textAlign='left';x.font=b.hf;x.fillStyle=acc;x.fillText(b.hd.toUpperCase(),P+20*s,y+(st?36:sq?28:31)*s);let yy=y+(st?52:sq?40:44)*s;
+   b.L.forEach(w=>{ico('check',P+18*s,yy+b.lh*.12,b.lh*.62,dark?C.ye:C.pu,3);x.font=b.lf;x.fillStyle=ink;w.forEach((t,i)=>{x.fillText(t,P+64*s,yy+b.lh*.62);yy+=b.lh})});x.textAlign='center'}
+  else if(b.k==='cta'){const ch=b.ch;x.fillStyle=dark?C.ye:C.pu;rr(P,y,mw,ch,ch*.24);x.fill();const ic2=ch*.56;x.fillStyle=dark?C.dk:C.ye;x.beginPath();x.arc(P+ch*.52,y+ch/2,ic2/2,0,Math.PI*2);x.fill();ico('chat',P+ch*.52-ic2*.3,y+ch/2-ic2*.3,ic2*.6,dark?C.ye:C.dk,2.6);
+   const tx=P+ch*.98,tw=mw-ch*1.1;x.textAlign='left';const f1=FB('700',(st?30:sq?23:26)*s);x.font=f1;x.fillStyle=dark?C.pu:'rgba(255,255,255,.85)';x.fillText(clip(wrap(r.cta[0],tw,f1),1,f1,tw)[0],tx,y+ch*.40);
+   let fz=(st?50:sq?38:44)*s;x.font=FD('800',fz);while(x.measureText(r.cta[1]).width>tw&&fz>18){fz-=1;x.font=FD('800',fz)}x.fillStyle=dark?C.dk:'#fff';x.fillText(clip(wrap(r.cta[1],tw,x.font),1,x.font,tw)[0],tx,y+ch*.76);x.textAlign='center'}
+  y+=b.h+gap}
+ return cv}
+/* ---------- Texto pronto a partir dos dados ---------- */
+function cxsText(m){const c=cxsCat(m.cat),l=m.ml==='es'?'es':'pt',L=CXS_L[l],F=m.f||{},o=m.txo||{},E=o.emo!==false,r=cxsContent(m,false);
+ const e=s=>E?s+' ':'',out=[],v=k=>String(F[k]||'').trim();const add=(em,t)=>{if(t)out.push(e(em)+t)};const sec=(em,h,it)=>{if(!it.length)return;out.push('');out.push(e(em)+'*'+h+':*');it.forEach(t=>out.push('• '+t))};
+ out.push(e({vaga:'💼',busco:'🙋',imovel:'🏠',servico:'🛠️',curso:'🎓',comunicado:'📣'}[m.cat])+'*'+r.tag+(r.badge?' · '+r.badge:'')+'*');
+ if(r.title)out.push('*'+r.title+'*');
+ if(m.cat==='vaga'){add('🏢',v('empresa'));add('📍',v('local'));add('🕒',v('jornada'));add('💰',v('salario'));add('👥',cxsNum({f:[{k:'v',n:SL2(['vaga','vagas'],['vacante','vacantes'])}]},'v',F.vagas,l));sec('✅',L.req,cxsLines(F.req));sec('🎁',L.ben,cxsLines(F.ben));out.push('');add('📩','*'+(v('como')||L.apply)+':* '+v('contato'));if(F.prazo)add('🗓️',L.until+' '+cxsDate(F.prazo))}
+ else if(m.cat==='busco'){add('👤',r.sub);add('📍',v('local'));add('🕒',v('disp'));add('🌎',v('idiomas'));sec('🧾',L.exp,cxsLines(F.exp));sec('⭐',L.hab,cxsLines(F.hab));out.push('');add('📲','*'+L.contact+':* '+v('contato'))}
+ else if(m.cat==='imovel'){add('📍',v('bairro'));const sp=r.rows.map(x=>x[1]);if(sp.length)out.push(e('🔑')+sp.join(' · '));add('💵',v('valor'));sec('✨',L.ext,cxsLines(F.extras));out.push('');add('📲','*'+L.contact+':* '+v('contato'))}
+ else if(m.cat==='servico'){add('👷',v('nome'));if(v('desc')){out.push('');out.push(v('desc'))}sec('🔧',L.srv,cxsLines(F.lista));out.push('');add('📍',v('area'));add('🕒',v('horario'));add('💰',v('preco'));add('📸',v('insta'));add('📲','*'+L.contact+':* '+v('contato'))}
+ else if(m.cat==='curso'){add('🏫',v('inst'));add('💻',cxsOpt(c,'modal',F.modal,l));add('📍',v('local'));if(F.inicio)add('🗓️',L.start+': '+cxsDate(F.inicio));add('⏳',v('duracao'));add('🕒',v('horario'));add('👥',cxsNum(c,'vagas',F.vagas,l));add('💰',v('valor'));sec('📚',L.cont,cxsLines(F.cont));out.push('');add('📝','*'+L.insc+':* '+v('inscr'));if(v('contato'))add('📲','*'+L.contact+':* '+v('contato'))}
+ else {if(v('msg')){out.push('');out.push(v('msg'));out.push('')}add('🗓️',v('quando'));add('📍',v('onde'));sec('📌',L.itens,cxsLines(F.itens));if(v('org')||v('contato'))out.push('');add('🤝',v('org'));if(v('contato'))add('📲','*'+L.info+':* '+v('contato'))}
+ if(o.grp!==false){out.push('');out.push('━━━━━━━━━━');out.push(e('📲')+L.grp1+' *'+L.grp2+'*: '+CXS_LINK)}
+ if(o.hash!==false){out.push('');out.push(L.hash[m.cat]||L.hash.comunicado)}
+ return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+/* ---------- Textos prontos (oficiais, sem dados inventados) ---------- */
+const CXS_READY=[
+ {k:'convite',n:SL2('Convite para o grupo','Invitación al grupo'),pt:'💼 *Conecta Santa Rita | Empleos y Oportunidades*\n\nO grupo oficial de vagas e oportunidades de Santa Rita.\n\n✅ Vagas de emprego\n✅ Pessoas procurando trabalho\n✅ Cursos e capacitações\n✅ Avisos da comunidade\n\n📲 Entre aqui: '+CXS_LINK+'\n\nCompartilhe com quem está procurando trabalho! 🙌',es:'💼 *Conecta Santa Rita | Empleos y Oportunidades*\n\nEl grupo oficial de empleos y oportunidades de Santa Rita.\n\n✅ Ofertas de empleo\n✅ Personas que buscan trabajo\n✅ Cursos y capacitaciones\n✅ Avisos de la comunidad\n\n📲 Entrá acá: '+CXS_LINK+'\n\n¡Compartilo con quien está buscando trabajo! 🙌'},
+ {k:'regras',n:SL2('Regras do grupo','Reglas del grupo'),pt:'📌 *REGRAS DO GRUPO*\n*Conecta Santa Rita | Empleos y Oportunidades*\n\n1️⃣ Só vagas, oportunidades, cursos e serviços de Santa Rita e região.\n2️⃣ Respeito sempre: sem ofensas, política, correntes ou figurinhas.\n3️⃣ Nada de golpe: nunca pague para conseguir uma vaga. Denuncie aos administradores.\n4️⃣ Uma publicação por vez: repita a mesma vaga no máximo uma vez por dia.\n\nQuem não seguir as regras sai do grupo. Obrigado por ajudar a manter o grupo seguro! 💜',es:'📌 *REGLAS DEL GRUPO*\n*Conecta Santa Rita | Empleos y Oportunidades*\n\n1️⃣ Solo empleos, oportunidades, cursos y servicios de Santa Rita y la zona.\n2️⃣ Respeto siempre: sin ofensas, política, cadenas ni stickers.\n3️⃣ Nada de estafas: nunca pagues para conseguir un empleo. Avisá a los administradores.\n4️⃣ Una publicación por vez: repetí la misma vacante como máximo una vez por día.\n\nQuien no cumpla las reglas sale del grupo. ¡Gracias por ayudar a mantener el grupo seguro! 💜'},
+ {k:'comovaga',n:SL2('Como publicar uma vaga','Cómo publicar una vacante'),pt:'🏢 *Tem uma vaga na sua empresa?*\n\nMande no grupo assim, completo:\n\n• Cargo e empresa\n• Requisitos e horário\n• Salário (se quiser informar)\n• Como se candidatar (WhatsApp, e-mail ou endereço)\n\nA equipe do Conecta pode montar a arte da sua vaga. Publique também grátis em guiadesantarita.com/conecta\n\n📲 Grupo: '+CXS_LINK,es:'🏢 *¿Tenés una vacante en tu empresa?*\n\nMandala al grupo así, completa:\n\n• Puesto y empresa\n• Requisitos y horario\n• Salario (si querés informarlo)\n• Cómo postularse (WhatsApp, e-mail o dirección)\n\nEl equipo de Conecta puede armar la arte de tu vacante. Publicala también gratis en guiadesantarita.com/conecta\n\n📲 Grupo: '+CXS_LINK},
+ {k:'busco',n:SL2('Para quem procura emprego','Para quien busca empleo'),pt:'🙋 *Procurando emprego em Santa Rita?*\n\nEntre no grupo *Conecta Santa Rita | Empleos y Oportunidades* e receba as vagas direto no seu WhatsApp.\n\nVocê também pode divulgar que está procurando trabalho: mande sua área, experiência, disponibilidade e contato.\n\n📲 '+CXS_LINK,es:'🙋 *¿Buscás empleo en Santa Rita?*\n\nEntrá al grupo *Conecta Santa Rita | Empleos y Oportunidades* y recibí las vacantes directo en tu WhatsApp.\n\nTambién podés difundir que estás buscando trabajo: mandá tu área, experiencia, disponibilidad y contacto.\n\n📲 '+CXS_LINK},
+ {k:'golpe',n:SL2('Alerta contra golpes','Alerta contra estafas'),pt:'⚠️ *CUIDADO COM GOLPES*\n\nNenhuma vaga séria pede dinheiro para contratar.\n\n🚫 Não pague taxa, curso obrigatório ou "material" para conseguir emprego.\n🚫 Não envie fotos de documentos para desconhecidos.\n✅ Desconfie de salários muito acima do normal.\n✅ Viu algo estranho? Avise os administradores do grupo.\n\n*Conecta Santa Rita | Empleos y Oportunidades*',es:'⚠️ *CUIDADO CON LAS ESTAFAS*\n\nNinguna vacante seria pide plata para contratar.\n\n🚫 No pagues tasa, curso obligatorio ni "material" para conseguir empleo.\n🚫 No mandes fotos de documentos a desconocidos.\n✅ Desconfiá de salarios muy por encima de lo normal.\n✅ ¿Viste algo raro? Avisá a los administradores del grupo.\n\n*Conecta Santa Rita | Empleos y Oportunidades*'},
+ {k:'empresas',n:SL2('Convite para empresas','Invitación a empresas'),pt:'🤝 *Empresas de Santa Rita*\n\nPrecisando contratar? Divulgue sua vaga no *Conecta Santa Rita | Empleos y Oportunidades* e receba candidatos da cidade direto no seu WhatsApp.\n\n📲 Grupo: '+CXS_LINK+'\n🌐 Publique também em guiadesantarita.com/conecta',es:'🤝 *Empresas de Santa Rita*\n\n¿Necesitás contratar? Difundí tu vacante en *Conecta Santa Rita | Empleos y Oportunidades* y recibí postulantes de la ciudad directo en tu WhatsApp.\n\n📲 Grupo: '+CXS_LINK+'\n🌐 Publicala también en guiadesantarita.com/conecta'},
+ {k:'site',n:SL2('Publicar no site do Conecta','Publicar en la web de Conecta'),pt:'🌐 *Conecta Santa Rita*\nConecte-se com pessoas e oportunidades.\n\nVagas, cursos, avisos, classificados, eventos e conexões da cidade em um só lugar.\n\nPublique grátis: guiadesantarita.com/conecta',es:'🌐 *Conecta Santa Rita*\nConectate con personas y oportunidades.\n\nEmpleos, cursos, avisos, clasificados, eventos y conexiones de la ciudad en un solo lugar.\n\nPublicá gratis: guiadesantarita.com/conecta'}];
+/* ---------- Estado, rascunho e biblioteca ---------- */
+const CXS_DK='cxs_draft';
+function cxsM(){if(!ui.cxs){try{const d=JSON.parse(localStorage.getItem(CXS_DK)||'null');if(d&&d.cat)ui.cxs=cxsNew(d.cat,d)}catch(e){}if(!ui.cxs)ui.cxs=cxsNew('vaga')}return ui.cxs}
+function cxsDraft(){const m=ui.cxs;if(!m)return;try{localStorage.setItem(CXS_DK,JSON.stringify(m))}catch(e){try{localStorage.setItem(CXS_DK,JSON.stringify(Object.assign({},m,{ph:[]})))}catch(x){}}}
+const cxsCloud=()=>{try{return typeof CLOUD_ON!=='undefined'&&CLOUD_ON&&CLOUD.api&&CLOUD.api.idToken&&CLOUD.admin!==false}catch(e){return false}};
+const CXS_LK='cxs_lib';
+const cxsLocal=()=>{try{return JSON.parse(localStorage.getItem(CXS_LK)||'[]')}catch(e){return []}};
+const cxsFromDoc=d=>{const o=Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,cxUn(v)]));o.id=d.name.split('/').pop();return o};
+async function cxsLibLoad(force){if(!force&&(ui.cxsL===null||(ui.cxsL&&Date.now()-(ui.cxsLAt||0)<30000)))return;ui.cxsLAt=Date.now();
+ if(!cxsCloud()){ui.cxsL=cxsLocal().map(x=>Object.assign({},x,{ph:undefined}));return}
+ ui.cxsL=null;try{const sel=['k','nm','cat','mode','ml','fmt','mdl','tx','th','up','by','tpl'].map(f=>({fieldPath:f}));
+  const a=await cxReq('POST',':runQuery',{structuredQuery:{select:{fields:sel},from:[{collectionId:'platform'}],where:{fieldFilter:{field:{fieldPath:'k'},op:'EQUAL',value:{stringValue:'cxm'}}},limit:500}});
+  ui.cxsL=(Array.isArray(a)?a:[]).filter(z=>z&&z.document).map(z=>cxsFromDoc(z.document)).sort((p,q)=>String(q.up||'').localeCompare(String(p.up||'')))}catch(e){console.warn(e);ui.cxsL=false}
+ if((ui.cgv||'')==='cx'&&['lib','mdl'].includes(ui.cxv)&&!document.querySelector('.sheet'))render()}
+async function cxsGet(id){if(!cxsCloud()){const x=cxsLocal().find(z=>z.id===id);if(!x)throw new Error('404');return JSON.parse(JSON.stringify(x))}return cxsFromDoc(await cxReq('GET','/platform/'+id))}
+function cxsShrink(src,max,q){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=()=>res(null);im.src=src})}
+async function cxsThumb(m){if(m.mode==='txt')return '';const c=await cxsDraw(document.createElement('canvas'),m,false),w=270,h=Math.round(w*c.height/c.width),t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(c,0,0,w,h);return t.toDataURL('image/jpeg',.72)}
+async function cxsPut(m){const now=new Date().toISOString();let ph=(m.ph||[]).filter(Boolean),warn=false;
+ if(ph.join('').length>800000){warn=true;ph=(await Promise.all(ph.map(p=>cxsShrink(p,900,.7)))).filter(Boolean)}
+ const doc={k:'cxm',nm:String(m.nm||'').slice(0,120)||cxsName(m),cat:m.cat,mode:m.mode,ml:m.ml,fmt:m.fmt,mdl:m.mdl,f:m.f||{},o:m.o||{},tx:m.mode==='art'?'':String(m.tx||''),txe:!!m.txe,txo:m.txo||{},ph,th:await cxsThumb(Object.assign({},m,{ph})),tpl:!!m.tpl,up:now,cr:m.cr||now,by:(CLOUD&&CLOUD.user&&CLOUD.user.email)||''};
+ const id=m.id||('cxm_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+ if(!cxsCloud()){const a=cxsLocal().filter(z=>z.id!==id);a.unshift(Object.assign({id},doc));try{localStorage.setItem(CXS_LK,JSON.stringify(a.slice(0,60)))}catch(e){throw new Error('quota')}}
+ else await cxReq('PATCH','/platform/'+id,{fields:Object.fromEntries(Object.entries(doc).map(([k,v])=>[k,cxVal(v)]))});
+ const row=Object.assign({id},doc,{ph:undefined});if(Array.isArray(ui.cxsL))ui.cxsL=[row].concat(ui.cxsL.filter(z=>z.id!==id));
+ try{cgLog('cx','Conecta · '+(doc.tpl?'modelo':'material')+' salvo: '+doc.nm);savePL&&savePL()}catch(e){}
+ return {id,warn,doc}}
+async function cxsDel(id){if(!cxsCloud()){localStorage.setItem(CXS_LK,JSON.stringify(cxsLocal().filter(z=>z.id!==id)));}else await cxReq('DELETE','/platform/'+id);if(Array.isArray(ui.cxsL))ui.cxsL=ui.cxsL.filter(z=>z.id!==id)}
+function cxsName(m){const r=cxsContent(m,false);return [r.title,r.sub].filter(Boolean).join(' · ').slice(0,80)||cxsCat(m.cat).n[cxsUL()]}
+function cxsLoadInto(d,keepId){const m=cxsNew(d.cat,{id:keepId?d.id:'',cat:d.cat,mode:d.mode||'both',ml:d.ml||'pt',fmt:d.fmt||'fd',mdl:d.mdl||'roxo',nm:keepId?(d.nm||''):'',f:Object.assign({},d.f||{}),o:Object.assign({qr:true,tit:'',sub:'',badge:''},d.o||{}),tx:d.tx||'',txe:!!d.txe,txo:Object.assign({emo:true,grp:true,hash:true},d.txo||{}),ph:(d.ph||[]).slice(),tpl:keepId?!!d.tpl:false,cr:keepId?d.cr:''});m.saved=keepId;return m}
+/* ---------- Telas ---------- */
+function cxsQuiet(){return (ui.cgv||'')==='cx'&&!!ui.cxv&&ui.cxv!=='pub'}
+const cxsEsc=v=>esc(String(v==null?'':v));
+function cxsNav(){const T=cxsT('tabs'),v=ui.cxv||'pub';return `<nav class="cxs-nav" aria-label="Conecta Santa Rita">${Object.entries(T).map(([k,n])=>`<button type="button" class="${v===k?'on':''}" data-act="cxsv" data-k="${k}" aria-pressed="${v===k}">${ci({pub:'users',new:'plus',mdl:'layers',txt:'edit',lib:'dl'}[k],15)}${esc(n)}</button>`).join('')}</nav>`}
+function cxsHead(){return `<section class="cg-p cxs-hero"><img src="${CXS_LOGO}" alt="Conecta Santa Rita | Empleos y Oportunidades" width="150" height="113"><div><h3>${esc(cxsT('sh'))}</h3><p class="cg-meta">${esc(cxsT('shp'))}</p>${cxsCloud()?'':`<p class="cg-meta" style="color:#B45309;font-weight:700">${esc(cxsT('loc'))}</p>`}</div></section>`}
+function cxsSeg(act,cur,opts){return `<div class="cxs-seg" role="group">${opts.map(([k,n])=>`<button type="button" class="${cur===k?'on':''}" data-act="${act}" data-k="${k}" aria-pressed="${cur===k}">${esc(n)}</button>`).join('')}</div>`}
+function cxsField(m,f){const ul=cxsUL(),v=m.f[f.k]==null?'':m.f[f.k],id='cxsf_'+f.k,lb=`<label for="${id}">${esc(f.lb[ul])}${f.req?` <b class="cxs-req" title="${esc(cxsT('req'))}">*</b>`:''}</label>`,ph=f.ex?` placeholder="${cxsEsc(cxsT('ex')+f.ex[m.ml==='es'?'es':'pt'])}"`:'';
+ let inp;if(f.t==='sel')inp=`<select id="${id}" class="inp" data-cxs="${f.k}"><option value="">${esc(cxsT('sel0'))}</option>${Object.entries(f.o).map(([k,o])=>`<option value="${k}"${v===k?' selected':''}>${esc(o[ul])}</option>`).join('')}</select>`;
+ else if(f.t==='list'||f.t==='area')inp=`<textarea id="${id}" class="inp" rows="${f.t==='list'?3:3}" data-cxs="${f.k}"${ph} maxlength="900">${cxsEsc(v)}</textarea>`;
+ else inp=`<input id="${id}" class="inp" ${f.t==='date'?'type="date"':'type="text"'} data-cxs="${f.k}" value="${cxsEsc(v)}"${ph} maxlength="${f.k==='contato'||f.k==='inscr'?120:160}" autocomplete="off">`;
+ return `<div class="cxs-f${f.w?' w':''}">${lb}${inp}</div>`}
+function cxsNewView(){const m=cxsM(),T=cxsT,c=cxsCat(m.cat),ul=cxsUL(),miss=cxsMiss(m),art=m.mode!=='txt',txt=m.mode!=='art';
+ if(!m.tx||!m.txe)m.tx=cxsText(m);
+ const cats=`<div class="cxs-cats">${CXS_CAT.map(x=>`<button type="button" class="cxs-cat${m.cat===x.k?' on':''}" data-act="cxscat" data-k="${x.k}" aria-pressed="${m.cat===x.k}"><span class="cxs-ci">${cxsSvg(x.ic)}</span><b>${esc(x.n[ul])}</b><small>${esc(x.d[ul])}</small></button>`).join('')}</div>`;
+ const opts=`<div class="cxs-opts"><div><small>${esc(T('mode'))}</small>${cxsSeg('cxsmode',m.mode,Object.entries(T('M')))}</div><div><small>${esc(T('ml'))}</small>${cxsSeg('cxsml',m.ml,[['pt','Português'],['es','Español']])}</div>${art?`<div><small>${esc(T('fmt'))}</small>${cxsSeg('cxsfmt',m.fmt,Object.entries(T('F')))}</div><div><small>${esc(T('mdl'))}</small>${cxsSeg('cxsmdl',m.mdl,Object.entries(T('MD')))}</div>`:''}</div>`;
+ const phMax=c.ph,phs=(m.ph||[]);
+ const photos=art&&phMax?`<div class="cxs-ph"><small>${esc(phMax>1?T('ph')+' ('+phs.length+'/'+phMax+')':T('phn')+' (opcional)')}</small><div class="cxs-phl">${phs.map((p,i)=>`<div class="cxs-pi"><img src="${p}" alt=""><button type="button" class="btn sm" data-act="cxsphrm" data-k="${i}">${ci('trash',14)}${esc(T('rm'))}</button></div>`).join('')}${phs.length<phMax?`<label class="btn sm cxs-pick">${ci('plus',14)}${esc(T('pick'))}<input type="file" accept="image/*" data-cxsph="1" hidden></label>`:''}</div>${m.mdl==='foto'&&!phs.length?`<p class="cg-meta">${esc(ul==='pt'?'O modelo "Com foto" precisa de uma foto; sem foto, a arte usa o modelo Claro.':'El modelo "Con foto" necesita una foto; sin foto, la arte usa el modelo Claro.')}</p>`:''}</div>`:'';
+ const artset=art?`<details class="cxs-adv"${(m.o.tit||m.o.sub||m.o.badge)?' open':''}><summary>${esc(T('art'))}</summary><div class="cxs-grid"><div class="cxs-f"><label for="cxso_tit">${esc(T('tit'))}</label><input id="cxso_tit" class="inp" data-cxso="tit" value="${cxsEsc(m.o.tit)}" maxlength="90"></div><div class="cxs-f"><label for="cxso_sub">${esc(T('sub'))}</label><input id="cxso_sub" class="inp" data-cxso="sub" value="${cxsEsc(m.o.sub)}" maxlength="90"></div><div class="cxs-f"><label for="cxso_badge">${esc(T('badge'))}</label><input id="cxso_badge" class="inp" data-cxso="badge" value="${cxsEsc(m.o.badge)}" maxlength="26" list="cxs_bl"><datalist id="cxs_bl">${(CXS_T[m.ml==='es'?'es':'pt'].badges).map(b=>`<option value="${esc(b)}">`).join('')}</datalist></div><label class="cxs-ck"><input type="checkbox" data-cxso="qr"${m.o.qr!==false?' checked':''}> ${esc(T('qr'))}</label></div></details>`:'';
+ const acts=`<div class="cxs-acts"><button type="button" class="btn pri" data-act="cxssave">${ci('check',15)}${esc(T('save'))}</button><button type="button" class="btn" data-act="cxssavetpl">${ci('layers',15)}${esc(T('saveas'))}</button>${art?`<button type="button" class="btn" data-act="cxsdl"${miss.length?' aria-disabled="true"':''}>${ci('dl',15)}${esc(T('dl'))}</button><button type="button" class="btn" data-act="cxsshare"${miss.length?' aria-disabled="true"':''}>${ci('ext',15)}${esc(T('share'))}</button>`:`<button type="button" class="btn" data-act="cxsdltx">${ci('dl',15)}${esc(T('dltx'))}</button>`}${m.id?`<button type="button" class="btn" data-act="cxsdup">${esc(T('dup'))}</button>`:''}<button type="button" class="btn" data-act="cxsnew">${ci('plus',15)}${esc(T('nw'))}</button></div>`;
+ const txp=txt?`<section class="cg-p cxs-txp"><div class="cg-ph"><h3>${ci('edit',17)}${esc(T('txh'))}</h3><div class="cg-sc">${Object.entries(T('tx_o')).map(([k,n])=>`<label class="cxs-ck"><input type="checkbox" data-cxstxo="${k}"${m.txo[k]!==false?' checked':''}> ${esc(n)}</label>`).join('')}</div></div><textarea id="cxs_tx" class="inp cxs-tx" data-cxstx="1" rows="14" maxlength="4000">${cxsEsc(m.tx)}</textarea><p class="cg-meta" id="cxs_txed"${m.txe?'':' hidden'}>${esc(T('txed'))}</p><div class="cxs-acts"><button type="button" class="btn pri" data-act="cxscopy">${ci('check',15)}${esc(T('copy'))}</button><button type="button" class="btn" data-act="cxswa">${ci('ext',15)}${esc(T('wa'))}</button><button type="button" class="btn" data-act="cxsregen">${ci('repeat',15)}${esc(T('regen'))}</button></div></section>`:'';
+ const pv=art?`<section class="cg-p cxs-pv"><div class="cg-ph"><h3>${esc(T('pv'))} · ${esc(T('F')[m.fmt])}</h3></div><div class="cxs-cvw cxs-${m.fmt}"><canvas id="cxs_cv" width="1080" height="1350" aria-label="${esc(T('pv'))}"></canvas></div><p class="cg-meta cxs-miss" id="cxs_miss"${miss.length?'':' hidden'}>${esc(T('pv_miss'))}</p></section>`:`<section class="cg-p"><p class="cg-meta">${esc(T('txtonly'))}</p></section>`;
+ return `<section class="cg-p"><h3 style="margin:0 0 10px">${esc(T('what'))}</h3>${cats}${opts}</section>
+ <div class="cxs-ed"><div class="cxs-col"><section class="cg-p"><div class="cg-ph"><h3>${cxsSvg(c.ic,17)}${esc(c.n[ul])}</h3><span class="cg-meta" id="cxs_st">${m.dirty?esc(T('dirty')):m.saved?'✓ '+esc(T('okc')):''}</span></div>
+ <div class="cxs-f"><label for="cxs_nm">${esc(T('nm'))}</label><input id="cxs_nm" class="inp" data-cxsnm="1" value="${cxsEsc(m.nm)}" placeholder="${cxsEsc(cxsName(m))}" maxlength="120"></div>
+ <h4 class="cxs-h4">${esc(T('data'))}</h4><div class="cxs-grid">${c.f.map(f=>cxsField(m,f)).join('')}</div><p class="cg-meta cxs-miss" id="cxs_need"${miss.length?'':' hidden'}>${esc(T('miss').replace('{f}',miss.join(', ')))}</p>${photos}${artset}</section>${txp}</div>
+ <div class="cxs-col cxs-side">${pv}${acts}</div></div>`}
+function cxsSvg(k,s=22){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${CXS_IC[k]||CXS_IC.check}"/></svg>`}
+function cxsMdlView(){const T=cxsT,ul=cxsUL(),L=ui.cxsL;cxsLibLoad();const mine=Array.isArray(L)?L.filter(x=>x.tpl):[];
+ return `<section class="cg-p"><h3>${ci('layers',17)}${esc(T('mh'))}</h3><p class="cg-meta">${esc(T('mp'))}</p><div class="cxs-mg">${CXS_CAT.map(c=>['roxo','claro','foto'].map(md=>`<figure class="cxs-mc"><canvas data-cxsthumb="${c.k}|${md}" width="216" height="270" aria-hidden="true"></canvas><figcaption><b>${esc(c.n[ul])}</b><small>${esc(T('MD')[md])}</small><button type="button" class="btn sm pri" data-act="cxsuse" data-k="${c.k}|${md}">${esc(T('use'))}</button></figcaption></figure>`).join('')).join('')}</div></section>
+ <section class="cg-p"><h3>${esc(T('mine'))}${mine.length?' ('+mine.length+')':''}</h3>${L===null||L===undefined?`<p class="cg-empty">${esc(T('lload'))}</p>`:L===false?`<p class="cg-empty">${esc(T('lerr'))}</p>`:mine.length?`<div class="cxs-lib">${mine.map(cxsCard).join('')}</div>`:`<p class="cg-empty">${esc(T('mine0'))}</p>`}</section>`}
+function cxsTxtView(){const T=cxsT,ul=cxsUL(),l=ui.cxsTL||(ul==='pt'?'pt':'es');
+ return `<section class="cg-p"><div class="cg-ph"><h3>${ci('edit',17)}${esc(T('th'))}</h3>${cxsSeg('cxstl',l,[['pt','Português'],['es','Español']])}</div><p class="cg-meta">${esc(T('tp'))}</p><div class="cxs-rd">${CXS_READY.map(r=>`<article class="cxs-rt"><h4>${esc(r.n[ul])}</h4><pre>${esc(r[l])}</pre><div class="cg-sc"><button type="button" class="btn sm pri" data-act="cxsrc" data-k="${r.k}">${esc(T('copy'))}</button><button type="button" class="btn sm" data-act="cxsrw" data-k="${r.k}">${esc(T('wa'))}</button><button type="button" class="btn sm" data-act="cxsre" data-k="${r.k}">${esc(T('edit'))}</button></div></article>`).join('')}</div></section>`}
+function cxsCard(x){const T=cxsT,ul=cxsUL(),c=cxsCat(x.cat);return `<article class="cxs-it">${x.th?`<img src="${x.th}" alt="" loading="lazy">`:`<div class="cxs-noth">${cxsSvg('doc',30)}</div>`}<div class="cxs-itb"><b>${esc(x.nm||'—')}</b><small>${esc(c.n[ul])} · ${esc((x.ml||'').toUpperCase())}${x.mode!=='txt'?' · '+esc(T('F')[x.fmt]||''):''} · ${esc(T('M')[x.mode]||'')}${x.tpl?' · '+esc(T('tpl')):''}</small><small>${esc(T('upd'))} ${esc(String(x.up||'').slice(0,10).split('-').reverse().join('/'))}${x.by?' · '+esc(String(x.by).split('@')[0]):''}</small>
+ <div class="cg-sc">${x.tpl?`<button type="button" class="btn sm pri" data-act="cxsusetpl" data-k="${esc(x.id)}">${esc(T('use'))}</button>`:''}<button type="button" class="btn sm${x.tpl?'':' pri'}" data-act="cxsopen" data-k="${esc(x.id)}">${esc(T('open'))}</button><button type="button" class="btn sm" data-act="cxsldup" data-k="${esc(x.id)}">${esc(T('dup'))}</button>${x.mode!=='txt'?`<button type="button" class="btn sm" data-act="cxsldl" data-k="${esc(x.id)}">${ci('dl',13)}${esc(T('dl'))}</button>`:''}${x.tx?`<button type="button" class="btn sm" data-act="cxslcp" data-k="${esc(x.id)}">${esc(T('copy'))}</button>`:''}<button type="button" class="btn sm" data-act="cxsldel" data-k="${esc(x.id)}">${ci('trash',13)}${esc(T('del'))}</button></div></div></article>`}
+function cxsLibView(){const T=cxsT,ul=cxsUL(),L=ui.cxsL;cxsLibLoad();const f=ui.cxsLF||'',q=(ui.cxsLQ||'').toLowerCase().trim();
+ const list=Array.isArray(L)?L.filter(x=>!x.tpl&&(!f||x.cat===f)&&(!q||(String(x.nm||'')+' '+String(x.tx||'')).toLowerCase().includes(q))):[];
+ return `<section class="cg-p"><div class="cg-ph"><h3>${ci('dl',17)}${esc(T('lh'))}${Array.isArray(L)?' ('+L.filter(x=>!x.tpl).length+')':''}</h3><div class="cg-sc"><button type="button" class="btn sm" data-act="cxslr">${esc(cxt('r'))}</button></div></div><p class="cg-meta">${esc(T('lp'))}</p>
+ <div class="cg-sc" style="margin:8px 0">${[['',T('all')],...CXS_CAT.map(c=>[c.k,c.n[ul]])].map(([k,n])=>`<button type="button" class="btn sm${f===k?' pri':''}" data-act="cxslf" data-k="${k}">${esc(n)}</button>`).join('')}</div>
+ <input class="inp" id="cxs_lq" type="search" placeholder="${esc(T('q'))}" value="${cxsEsc(ui.cxsLQ||'')}" aria-label="${esc(T('q'))}" style="max-width:420px;margin-bottom:12px">
+ <div id="cxs_ll">${L===null||L===undefined?`<p class="cg-empty">${esc(T('lload'))}</p>`:L===false?`<p class="cg-empty">${esc(T('lerr'))}</p>`:list.length?`<div class="cxs-lib">${list.map(cxsCard).join('')}</div>`:`<p class="cg-empty">${esc(T('l0'))}</p>`}</div></section>`}
+function cxsView(){const v=ui.cxv;setTimeout(cxsPaint,0);return cxsHead()+(v==='new'?cxsNewView():v==='mdl'?cxsMdlView():v==='txt'?cxsTxtView():cxsLibView())}
+/* desenha a prévia e as miniaturas depois do render */
+let CXS_PT=null,CXS_SEQ=0;
+async function cxsPaint(){const cv=document.getElementById('cxs_cv'),m=ui.cxs;if(cv&&m){const my=++CXS_SEQ,off=document.createElement('canvas');await cxsDraw(off,m,cxsMiss(m).length?'req':false);if(my!==CXS_SEQ)return;const c2=document.getElementById('cxs_cv');if(c2){c2.width=off.width;c2.height=off.height;c2.getContext('2d').drawImage(off,0,0)}}
+ for(const el of document.querySelectorAll('canvas[data-cxsthumb]')){if(el.dataset.done)continue;el.dataset.done='1';const [cat,md]=el.dataset.cxsthumb.split('|');const off=await cxsDraw(document.createElement('canvas'),cxsNew(cat,{mdl:md,fmt:'fd',ml:cxsUL()}),'all');el.width=216;el.height=270;el.getContext('2d').drawImage(off,0,0,216,270)}}
+function cxsLater(){clearTimeout(CXS_PT);CXS_PT=setTimeout(()=>{const m=ui.cxs;if(!m)return;cxsPaint();const miss=cxsMiss(m),n=document.getElementById('cxs_need'),p=document.getElementById('cxs_miss');if(n){n.hidden=!miss.length;n.textContent=cxsT('miss').replace('{f}',miss.join(', '))}if(p)p.hidden=!miss.length;document.querySelectorAll('[data-act="cxsdl"],[data-act="cxsshare"]').forEach(b=>{if(miss.length)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled')});
+ const ta=document.getElementById('cxs_tx');if(ta&&!m.txe){m.tx=cxsText(m);ta.value=m.tx}const nm=document.getElementById('cxs_nm');if(nm)nm.placeholder=cxsName(m);const s=document.getElementById('cxs_st');if(s)s.textContent=m.dirty?cxsT('dirty'):'';cxsDraft()},140)}
+function cxsTouch(){const m=ui.cxs;if(m){m.dirty=true;m.saved=false}cxsLater()}
+async function cxsBlob(m){const c=await cxsDraw(document.createElement('canvas'),m,false);return new Promise(r=>c.toBlob(b=>r(b),'image/png'))}
+const cxsFile=m=>('conecta-'+m.cat+'-'+(cxsName(m).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'arte')+'-'+m.fmt+'-'+m.ml);
+function cxsSave(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function cxsCopy(t){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}toast(cxsT('copied'))}
+const cxsWa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+function cxsOk(){const m=ui.cxs,miss=cxsMiss(m);if(miss.length){toast(cxsT('miss').replace('{f}',miss.join(', ')),true);const f=cxsCat(m.cat).f.find(f=>f.req&&!String(m.f[f.k]||'').trim());const el=f&&document.getElementById('cxsf_'+f.k);if(el){el.focus();el.scrollIntoView({block:'center'})}return false}return true}
+async function cxsDoSave(tpl){const m=ui.cxs;if(!tpl&&!cxsOk())return;let nm=m.nm;if(tpl){nm=prompt(cxsT('q_tpl'),m.nm||cxsName(m));if(nm===null)return}
+ const btn=document.querySelector(tpl?'[data-act="cxssavetpl"]':'[data-act="cxssave"]');if(btn)btn.disabled=true;
+ try{if(tpl){const r=await cxsPut(Object.assign({},m,{id:'',tpl:true,nm:nm||cxsName(m)}));toast(cxsT('tsaved'))}else{const r=await cxsPut(m);m.id=r.id;m.nm=r.doc.nm;m.cr=r.doc.cr;m.dirty=false;m.saved=true;cxsDraft();toast(r.warn?cxsT('big'):cxsT('saved'))}render()}catch(e){console.warn(e);toast(cxsT('err'),true);if(btn)btn.disabled=false}}
+const CXS_ACTS={
+ cxsv:el=>{ui.cxv=el.dataset.k||'pub';if(ui.cxv==='lib'||ui.cxv==='mdl')cxsLibLoad(true);render();try{window.scrollTo({top:0})}catch(e){}},
+ cxscat:el=>{const m=cxsM();if(m.cat===el.dataset.k)return;const keep={mode:m.mode,ml:m.ml,fmt:m.fmt,mdl:m.mdl,txo:m.txo};const hasData=Object.values(m.f).some(v=>String(v||'').trim())||(m.ph||[]).length;
+  if(hasData&&m.dirty&&!confirm(cxsT('q_new')))return;ui.cxs=cxsNew(el.dataset.k,keep);cxsDraft();render()},
+ cxsmode:el=>{cxsM().mode=el.dataset.k;cxsTouch();render()},
+ cxsml:el=>{const m=cxsM();m.ml=el.dataset.k;if(!m.txe)m.tx='';cxsTouch();render()},
+ cxsfmt:el=>{cxsM().fmt=el.dataset.k;cxsTouch();render()},
+ cxsmdl:el=>{cxsM().mdl=el.dataset.k;cxsTouch();render()},
+ cxsphrm:el=>{const m=cxsM();m.ph.splice(+el.dataset.k,1);cxsTouch();render()},
+ cxsregen:()=>{const m=cxsM();m.txe=false;m.tx=cxsText(m);const ta=document.getElementById('cxs_tx');if(ta)ta.value=m.tx;const h=document.getElementById('cxs_txed');if(h)h.hidden=true;cxsTouch()},
+ cxscopy:()=>{const ta=document.getElementById('cxs_tx');cxsCopy(ta?ta.value:cxsM().tx)},
+ cxswa:()=>{const ta=document.getElementById('cxs_tx');cxsWa(ta?ta.value:cxsM().tx)},
+ cxsdltx:()=>{const m=cxsM(),ta=document.getElementById('cxs_tx');cxsSave(new Blob([(ta?ta.value:m.tx)+'\n'],{type:'text/plain;charset=utf-8'}),cxsFile(m)+'.txt')},
+ cxsdl:async()=>{const m=cxsM();if(!cxsOk())return;const b=await cxsBlob(m);if(b)cxsSave(b,cxsFile(m)+'.png');try{cgLog('cx','Conecta · arte baixada: '+cxsName(m))}catch(e){}},
+ cxsshare:async()=>{const m=cxsM();if(!cxsOk())return;const b=await cxsBlob(m);if(!b)return;const f=new File([b],cxsFile(m)+'.png',{type:'image/png'}),ta=document.getElementById('cxs_tx'),tx=m.mode==='art'?'':(ta?ta.value:m.tx);
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share(Object.assign({files:[f]},tx?{text:tx}:{}))}catch(e){}}else{cxsSave(b,f.name);if(tx)cxsCopy(tx)}},
+ cxssave:()=>cxsDoSave(false),
+ cxssavetpl:()=>cxsDoSave(true),
+ cxsnew:()=>{const m=cxsM();if(m.dirty&&!confirm(cxsT('q_new')))return;ui.cxs=cxsNew(m.cat,{mode:m.mode,ml:m.ml,fmt:m.fmt,mdl:m.mdl});cxsDraft();render()},
+ cxsdup:()=>{const m=cxsM();ui.cxs=cxsLoadInto(Object.assign({},m,{nm:''}),false);ui.cxs.nm=(m.nm||cxsName(m))+(cxsUL()==='pt'?' (cópia)':' (copia)');ui.cxs.dirty=true;cxsDraft();toast(cxsT('dupd'));render()},
+ cxsuse:el=>{const [cat,md]=el.dataset.k.split('|'),m=ui.cxs;if(m&&m.dirty&&!confirm(cxsT('q_new')))return;ui.cxs=cxsNew(cat,{mdl:md,ml:(m&&m.ml)||cxsUL(),fmt:(m&&m.fmt)||'fd'});ui.cxv='new';cxsDraft();render();try{window.scrollTo({top:0})}catch(e){}},
+ cxsusetpl:async el=>{const m=ui.cxs;if(m&&m.dirty&&!confirm(cxsT('q_new')))return;try{const d=await cxsGet(el.dataset.k);ui.cxs=cxsLoadInto(d,false);ui.cxs.dirty=true;ui.cxv='new';cxsDraft();render();try{window.scrollTo({top:0})}catch(e){}}catch(e){toast(cxsT('lerr'),true)}},
+ cxsopen:async el=>{const m=ui.cxs;if(m&&m.dirty&&!confirm(cxsT('q_new')))return;try{const d=await cxsGet(el.dataset.k);ui.cxs=cxsLoadInto(d,true);ui.cxv='new';cxsDraft();render();try{window.scrollTo({top:0})}catch(e){}}catch(e){toast(cxsT('lerr'),true)}},
+ cxsldup:async el=>{el.disabled=true;try{const d=await cxsGet(el.dataset.k),c=cxsLoadInto(d,false);c.tpl=!!d.tpl;c.nm=(d.nm||'')+(cxsUL()==='pt'?' (cópia)':' (copia)');await cxsPut(c);toast(cxsT('saved'));render()}catch(e){toast(cxsT('err'),true);el.disabled=false}},
+ cxsldl:async el=>{el.disabled=true;try{const d=cxsLoadInto(await cxsGet(el.dataset.k),true),b=await cxsBlob(d);if(b)cxsSave(b,cxsFile(d)+'.png')}catch(e){toast(cxsT('lerr'),true)}el.disabled=false},
+ cxslcp:el=>{const x=(ui.cxsL||[]).find(z=>z.id===el.dataset.k);if(x&&x.tx)cxsCopy(x.tx)},
+ cxsldel:async el=>{const x=(ui.cxsL||[]).find(z=>z.id===el.dataset.k);if(!x||!confirm(cxsT('q_del').replace('{n}',x.nm||'')))return;try{await cxsDel(x.id);if(ui.cxs&&ui.cxs.id===x.id){ui.cxs.id='';ui.cxs.saved=false;ui.cxs.dirty=true;cxsDraft()}try{cgLog('cx','Conecta · material apagado: '+(x.nm||x.id))}catch(e){}render()}catch(e){toast(cxsT('err'),true)}},
+ cxslf:el=>{ui.cxsLF=el.dataset.k||'';render()},
+ cxslr:()=>{cxsLibLoad(true);render()},
+ cxstl:el=>{ui.cxsTL=el.dataset.k;render()},
+ cxsrc:el=>{const r=CXS_READY.find(z=>z.k===el.dataset.k);if(r)cxsCopy(r[ui.cxsTL||(cxsUL()==='pt'?'pt':'es')])},
+ cxsrw:el=>{const r=CXS_READY.find(z=>z.k===el.dataset.k);if(r)cxsWa(r[ui.cxsTL||(cxsUL()==='pt'?'pt':'es')])},
+ cxsre:el=>{const r=CXS_READY.find(z=>z.k===el.dataset.k),m=ui.cxs;if(!r)return;if(m&&m.dirty&&!confirm(cxsT('q_new')))return;const l=ui.cxsTL||(cxsUL()==='pt'?'pt':'es');ui.cxs=cxsNew('comunicado',{mode:'txt',ml:l,nm:r.n[cxsUL()],tx:r[l],txe:true});ui.cxs.dirty=true;ui.cxv='new';cxsDraft();render();try{window.scrollTo({top:0})}catch(e){}}
+};
+Object.assign(CX_ACTS,CXS_ACTS);
+document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset)return;const d=el.dataset;
+ if(d.cxs!=null&&ui.cxs){ui.cxs.f[d.cxs]=el.value;cxsTouch();return}
+ if(d.cxso!=null&&ui.cxs){ui.cxs.o[d.cxso]=el.type==='checkbox'?el.checked:el.value;cxsTouch();return}
+ if(d.cxstxo!=null&&ui.cxs){ui.cxs.txo[d.cxstxo]=el.checked;cxsTouch();return}
+ if(d.cxstx!=null&&ui.cxs){ui.cxs.tx=el.value;ui.cxs.txe=true;const h=document.getElementById('cxs_txed');if(h)h.hidden=false;cxsTouch();return}
+ if(d.cxsnm!=null&&ui.cxs){ui.cxs.nm=el.value;cxsTouch();return}
+ if(el.id==='cxs_lq'){ui.cxsLQ=el.value;clearTimeout(ui.cxsLQT);ui.cxsLQT=setTimeout(()=>{const b=document.getElementById('cxs_ll'),L=ui.cxsL;if(!b||!Array.isArray(L))return;const f=ui.cxsLF||'',q=(ui.cxsLQ||'').toLowerCase().trim(),list=L.filter(x=>!x.tpl&&(!f||x.cat===f)&&(!q||(String(x.nm||'')+' '+String(x.tx||'')).toLowerCase().includes(q)));b.innerHTML=list.length?`<div class="cxs-lib">${list.map(cxsCard).join('')}</div>`:`<p class="cg-empty">${esc(cxsT('l0'))}</p>`},200)}});
+document.addEventListener('change',async e=>{const el=e.target;if(!el||!el.dataset||el.dataset.cxsph==null||!ui.cxs)return;const fl=el.files&&el.files[0];el.value='';if(!fl)return;const m=ui.cxs,max=cxsCat(m.cat).ph;if((m.ph||[]).length>=max)return;toast(cxsT('ph_wait'));
+ const src=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(fl)});const d=src&&await cxsShrink(src,1280,.82);if(!d){toast(cxsT('ph_bad'),true);return}m.ph=(m.ph||[]).concat([d]).slice(0,max);if(m.mdl!=='foto'&&m.cat==='imovel'&&m.ph.length===1)m.mdl='foto';cxsTouch();render()});
 function cgInstall(){if(window.__cgI||typeof acts==='undefined')return;window.__cgI=1;Object.assign(acts,CG_ACTS,CX_ACTS);const atlEv=e=>{const el=e.target;if(!el||!el.dataset||el.dataset.atl==null||!ui.cgAtl)return;const [i,f]=el.dataset.atl.split('.');const x=ui.cgAtl[+i];if(!x)return;x[f]=el.value;if(e.type==='change'&&f==='k'){if(x.k==='p'&&!x.q)x.q='unipub';if(x.k==='q'&&ATL_P[x.q])x.q='';render()}};document.addEventListener('input',atlEv);document.addEventListener('change',atlEv);
  const nm=el=>{const s=el&&el.dataset&&cgShops().find(x=>x.id===el.dataset.sid);return s?s.name:''};
  const wrap=(k,fn)=>{const o=acts[k];if(typeof o!=='function')return;acts[k]=function(el){return fn.call(this,o,el)}};
