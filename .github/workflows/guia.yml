@@ -110,6 +110,11 @@ jobs:
           f=f.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>window.GSR_REV=1</script>',1).replace('</body>',bar+'</body>',1)
           os.makedirs(os.path.dirname(sys.argv[2])+'/paraguai-da-gente',exist_ok=True)
           open(os.path.dirname(sys.argv[2])+'/paraguai-da-gente/index.html','w',encoding='utf8').write(f)
+          # 08/12: Central de Divulgação também na revisão (revision/divulgacao/); os arquivos ficam em /img/guia/divulgacao/
+          f=open(sys.argv[1].replace('index.html','divulgacao/index.html'),encoding='utf8').read()
+          f=f.replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>window.GSR_REV=1</script>',1).replace('</body>',bar+'</body>',1)
+          os.makedirs(os.path.dirname(sys.argv[2])+'/divulgacao',exist_ok=True)
+          open(os.path.dirname(sys.argv[2])+'/divulgacao/index.html','w',encoding='utf8').write(f)
           PY
           cp $S/guia/busca.php $R/busca.php # 04/12: prévia das páginas por busca (revision/busca.php?s=pizzerias)
           cp $S/guia/evento.php $R/evento.php; cp $S/guia/ev_lib.php $R/ev_lib.php; cp $S/guia/agenda.php $R/agenda.php # 05/12 (Eventos, etapa 2): prévia da página de cada evento (revision/evento.php?id=...)
