@@ -47,6 +47,9 @@ RewriteRule ^(guia/)?(divulgacion)/?$ /divulgacao/ [R=301,L]
 # 07/12: link curto do grupo oficial de WhatsApp (guiadesantarita.com/grupo), lê o link da Central
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^grupo/?$ /guia/grupo.php [L]
+# 08/12: link curto do grupo Conecta Santa Rita | Empleos y Oportunidades
+RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
+RewriteRule ^(empleos|empregos|vagas)/?$ /guia/empleos.php [L]
 # 04/12: páginas por busca comum para o Google (/santa-rita/pizzerias, /santa-rita/farmacias...)
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^santa-rita/?$ /guia/busca.php [L,QSA]
