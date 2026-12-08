@@ -24,10 +24,13 @@ function db_tx($f, $fn) { $h = @fopen($f, 'c+'); if (!$h) return [null, 'disco']
 function uid() { return bin2hex(random_bytes(6)); }
 function clean($v, $n = 200) { return mb_substr(trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', (string)$v)), 0, $n); }
 function out($a, $code = 200) { http_response_code($code); header('Content-Type: application/json; charset=utf-8'); echo json_encode($a, JSON_UNESCAPED_UNICODE); exit; }
-function pub_user($u) { return ['id' => $u['id'], 'nome' => $u['nome'], 'login' => $u['login'], 'papel' => $u['papel'], 'ativo' => !empty($u['ativo']), 'meta' => (int)($u['meta'] ?? 0)]; }
+function pub_user($u) { return ['id' => $u['id'], 'nome' => $u['nome'], 'login' => $u['login'], 'papel' => $u['papel'], 'ativo' => !empty($u['ativo']), 'meta' => (int)($u['meta'] ?? 0), 'ft' => (int)($u['ft'] ?? 0)]; }
 $setc = function ($v, $exp) { setcookie('gsr_vd', $v, ['expires' => $exp, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']); };
 $me = function ($d) { $c = (string)($_COOKIE['gsr_vd'] ?? ''); if (!preg_match('/^[a-f0-9]{48}$/', $c)) return null; $s = $d['sess'][hash('sha256', $c)] ?? null;
   if (!$s || $s['exp'] < time()) return null; foreach ($d['users'] as $u) if ($u['id'] === $s['u'] && !empty($u['ativo'])) return $u; return null; };
+// foto de perfil: só para quem está logado
+if (isset($_GET['foto'])) { $d = db_read($DB) ?: db_blank(); if (!$me($d)) { http_response_code(403); exit; } $f = $DIR . '/f/' . preg_replace('/[^a-f0-9]/', '', (string)$_GET['foto']) . '.jpg';
+  if (!is_file($f)) { http_response_code(404); exit; } header('Content-Type: image/jpeg'); header('Cache-Control: private, max-age=2592000'); readfile($f); exit; }
 // arquivo de material subido pelo administrador: só para quem está logado
 if (isset($_GET['m'])) { $d = db_read($DB) ?: db_blank(); if (!$me($d)) { http_response_code(403); exit; }
   foreach (($d['mat'] ?? []) as $x) if ($x['id'] === (string)$_GET['m'] && is_file($DIR . '/m/' . $x['f'])) {
@@ -117,6 +120,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       if ($id !== '') { foreach ($d['mat'] as $i => $x) if ($x['id'] === $id) { if ($fl && !empty($x['f'])) @unlink($DIR . '/m/' . $x['f']); $d['mat'][$i] = array_merge($x, $y, $fl ?: [], ['at' => date('c')]); return $d['mat'][$i]; } return 'Material não encontrado'; }
       $n = array_merge(['id' => uid(), 'f' => '', 'mime' => '', 'sz' => 0], $y, $fl ?: [], ['cr' => date('c'), 'por' => $u['id']]); array_unshift($d['mat'], $n); return $n; });
     if (!is_array($r)) out(['ok' => 0, 'e' => $r], 400);
+    out(['ok' => 1, 'x' => $r]);
+  }
+  if ($a === 'foto') { // foto de perfil (já recortada no celular: JPEG quadrado em base64). Admin pode trocar a de qualquer um.
+    $id = (string)($in['id'] ?? $u['id']); if ($id !== $u['id'] && !$adm) out(['ok' => 0, 'e' => 'Sem permissão'], 403);
+    $ok = false; foreach ($d['users'] as $y) if ($y['id'] === $id) $ok = true; if (!$ok) out(['ok' => 0, 'e' => 'Usuário não encontrado'], 404);
+    if (!is_dir($DIR . '/f')) @mkdir($DIR . '/f', 0750, true); $fn = $DIR . '/f/' . $id . '.jpg'; $ft = 0;
+    if (!empty($in['del'])) @unlink($fn);
+    else { $b = base64_decode(preg_replace('/^data:image\/jpeg;base64,/', '', (string)($in['img'] ?? '')), true);
+      if (!$b || strlen($b) > 1500000 || substr($b, 0, 3) !== "\xFF\xD8\xFF") out(['ok' => 0, 'e' => 'Imagem inválida'], 400);
+      if (function_exists('getimagesizefromstring') && !@getimagesizefromstring($b)) out(['ok' => 0, 'e' => 'Imagem inválida'], 400);
+      file_put_contents($fn, $b); $ft = time(); }
+    [$d2, $r] = db_tx($DB, function (&$d) use ($id, $ft) { foreach ($d['users'] as $i => $y) if ($y['id'] === $id) { $d['users'][$i]['ft'] = $ft; return pub_user($d['users'][$i]); } return 0; });
     out(['ok' => 1, 'x' => $r]);
   }
   if ($a === 'senha') {
@@ -276,6 +291,11 @@ body.lock{overflow:hidden}
 .tl.wide{grid-column:1/-1}.tl.adm{background:#FFF8E5;border-color:#F5DE9A}.tl.adm svg{color:#B26A00}
 .hd .lg{margin-left:auto}.hd .lg+.me{margin-left:4px}.hd h1{margin-left:8px}
 @media (max-width:460px){.hd h1{display:none}.hd img{height:30px}.hd .chip img{height:24px}}
+.hav.ph,.mi.ph,.av.ph{padding:0;overflow:hidden;background:#fff}.ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.hav{box-shadow:0 0 0 3px rgba(255,194,26,.35),0 8px 18px -8px rgba(0,0,0,.5)}
+.hd .me{padding:0;overflow:hidden;display:grid;place-items:center}.mi{width:100%;height:100%;display:grid;place-items:center}
+.av.adm{background:#24093F}.av{background:#7A12C4}.av.ph{border:2px solid var(--line)}
+.accp{display:flex;gap:12px;align-items:center}.acc .hav{color:var(--p);background:#F1E8FB}
 .login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 50% 30%,#8A2BE2 0,transparent 70%),linear-gradient(#3A0A6A,#1C0532)}
 .login form{background:#fff;border-radius:24px;padding:26px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .login img{height:64px;margin-bottom:10px}.login h1{font-size:22px;font-weight:900}.login p{color:var(--muted);font-size:14px;margin:6px 0 16px}
@@ -365,7 +385,7 @@ const ES={"Planos e preços":"Planes y precios","Planos da Guia (com preços)":"
 'Salvo ✓':'Guardado ✓','Apagado':'Borrado','Registrado ✓':'Registrado ✓','Resultado registrado ✓':'Resultado registrado ✓','Parabéns pelo fechamento! 🎉':'¡Felicitaciones por el cierre! 🎉','Senha trocada ✓':'Contraseña cambiada ✓','Material salvo ✓':'Material guardado ✓','Texto copiado ✓':'Texto copiado ✓','Legenda copiada. Cole na publicação.':'Texto copiado. Pegalo en la publicación.','Oculto para os vendedores':'Oculto para los vendedores','Visível de novo':'Visible de nuevo','Escolha outro horário':'Elegí otro horario','Escolha a data do próximo contato':'Elegí la fecha del próximo contacto','As senhas novas não são iguais':'Las contraseñas nuevas no son iguales','Sessão encerrada. Entre de novo.':'Sesión cerrada. Entrá de nuevo.','Arquivo baixado. Envie pelo app que quiser.':'Archivo descargado. Envialo por la app que quieras.','Texto selecionado: toque e segure para copiar':'Texto seleccionado: tocá y mantené para copiar',
 'Apagar mesmo? Não dá para desfazer.':'¿Borrar de verdad? No se puede deshacer.','Apagar o histórico deste celular?':'¿Borrar el historial de este celular?','Toda a equipe':'Todo el equipo','Equipe neste mês':'Equipo este mes','Contatos':'Contactos','Agenda hoje':'Agenda hoy','Fechou':'Cerró','Meta':'Meta','Toque num vendedor para ver só os dados dele.':'Tocá un vendedor para ver solo sus datos.','Meta batida! 🎉':'¡Meta cumplida! 🎉',
 'Informe o nome do cliente':'Escribí el nombre del cliente','Informe título e data':'Escribí título y fecha','Informe data e resumo':'Escribí fecha y resumen','Sem permissão':'Sin permiso','Registro não encontrado':'Registro no encontrado','Senha atual incorreta':'Contraseña actual incorrecta','Só o administrador':'Solo el administrador','Usuário ou senha incorretos.':'Usuario o contraseña incorrectos.','Muitas tentativas. Espere 15 minutos.':'Demasiados intentos. Esperá 15 minutos.','Sem conexão. Tente de novo.':'Sin conexión. Probá de nuevo.','Entrando…':'Entrando…','Enviando…':'Enviando…',
-'O conteúdo de vendas ainda não foi liberado. Peça para o administrador entrar uma vez na Central com a senha da equipe.':'El contenido de ventas todavía no está habilitado. Pedile al administrador que entre una vez a la Central con la contraseña del equipo.','Abrindo o conteúdo privado…':'Abriendo el contenido privado…','Convite':'Invitación','Regras':'Reglas','Sem hora':'Sin hora','sem hora':'sin hora','cancelado':'cancelado','atrasado':'atrasado'};
+'O conteúdo de vendas ainda não foi liberado. Peça para o administrador entrar uma vez na Central com a senha da equipe.':'El contenido de ventas todavía no está habilitado. Pedile al administrador que entre una vez a la Central con la contraseña del equipo.','Abrindo o conteúdo privado…':'Abriendo el contenido privado…','Convite':'Invitación','📷 Trocar foto':'📷 Cambiar foto','📷 Colocar foto':'📷 Poner foto','Tirar foto':'Quitar foto','Imagem inválida':'Imagen inválida','Regras':'Reglas','Sem hora':'Sin hora','sem hora':'sin hora','cancelado':'cancelado','atrasado':'atrasado'};
 const ESR=[[/^Olá, (.+)!$/,'¡Hola, $1!'],[/^(Visita|Ligação|Reunião|WhatsApp) \(retorno\)$/,(m,a)=>({Visita:'Visita','Ligação':'Llamada','Reunião':'Reunión',WhatsApp:'WhatsApp'}[a])+' (seguimiento)'],[/^Bom dia, (.+)!$/,'¡Buen día, $1!'],[/^Boa tarde, (.+)!$/,'¡Buenas tardes, $1!'],[/^Em negociação \((\d+)\)(.*)$/,'En negociación ($1)$2'],[/^Desempenho em (.+)$/,'Desempeño en $1'],[/^Taxa de fechamento: (\d+)% dos clientes cadastrados\.$/,'Tasa de cierre: $1% de los clientes registrados.'],
  [/^Todos (\d+)$/,'Todos $1'],[/^Em aberto (\d+)$/,'Abiertos $1'],[/^Novo contato (\d+)$/,'Nuevo contacto $1'],[/^Em contato (\d+)$/,'En contacto $1'],[/^Proposta enviada (\d+)$/,'Propuesta enviada $1'],[/^Negociando (\d+)$/,'Negociando $1'],[/^Fechado (\d+)$/,'Cerrado $1'],[/^Perdido (\d+)$/,'Perdido $1'],
  [/^(\d+) contato\(s\) registrados\.$/,'$1 contacto(s) registrados.'],[/^Compromissos de (.+)$/,'Compromisos de $1'],[/^Compromissos atrasados \((\d+)\)$/,'Compromisos atrasados ($1)'],[/^Clientes para contatar hoje \((\d+)\)$/,'Clientes para contactar hoy ($1)'],[/^Meta do mês: (\d+) de (\d+) fechamentos$/,'Meta del mes: $1 de $2 cierres'],[/^Faltam (\d+)\.$/,'Faltan $1.'],
@@ -577,6 +597,11 @@ const ORIG=['Indicação','Visita na rua','WhatsApp','Instagram','Grupo de Whats
 const TI={visita:'📍',ligacao:'📞',reuniao:'🤝',whatsapp:'💬',retorno:'🔁'};
 let ME=null,D={cli:[],cmp:[],atd:[],users:[]},VF='';
 const adm=()=>!!ME&&ME.papel==='admin';
+const avatar=(u,cls)=>{const n=esc(((u&&u.nome)||'?').trim().charAt(0).toUpperCase());return u&&u.ft?'<span class="'+cls+' ph"><img alt="" src="'+location.pathname+'?foto='+u.id+'&v='+u.ft+'"></span>':'<span class="'+cls+'">'+n+'</span>'};
+function pickPhoto(u){const i=el('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const bmp=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(f)});
+  const s=Math.min(bmp.naturalWidth,bmp.naturalHeight),c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,(bmp.naturalWidth-s)/2,(bmp.naturalHeight-s)/2,s,s,0,0,480,480);
+  toast(UL==='es'?'Subiendo foto…':'Enviando foto…');const j=await api('foto',{id:u.id,img:c.toDataURL('image/jpeg',.88)});updUser(j.x);toast(UL==='es'?'Foto actualizada ✓':'Foto atualizada ✓')}catch(e){toast(e.message||'Erro')}};i.click()}
+function updUser(x){const k=D.users.findIndex(y=>y.id===x.id);if(k>=0)D.users[k]=x;if(x.id===ME.id){ME=x;$('#meB').innerHTML=avatar(ME,'mi')}rerender();if(cur==='mais')renderMais()}
 async function api(a,b){const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},credentials:'same-origin',body:JSON.stringify(Object.assign({a},b||{}))});
  if(r.status===401){toast('Sessão encerrada. Entre de novo.');setTimeout(()=>location.reload(),1200);throw new Error('Sessão encerrada')}
  const j=await r.json().catch(()=>({ok:0,e:'Erro no servidor'}));if(!j.ok)throw new Error(j.e||'Erro');return j}
@@ -686,9 +711,9 @@ function renderInicio(){const s=$('#t-inicio');s.innerHTML='';const t=TODAY(),me
  const fol=cli.filter(c=>c.prox&&c.prox<=t&&openM(c)&&!cmp.some(m=>m.cli===c.id&&m.data===t&&m.st==='agendado')).sort((a,b)=>a.prox.localeCompare(b.prox));
  const neg=cli.filter(c=>['proposta','negociacao'].includes(c.etapa)).sort((a,b)=>num(b.valor)-num(a.valor));
  const am=atd.filter(a=>(a.data||'').slice(0,7)===mes),fech=am.filter(a=>a.res==='fechou').length,fechV=cli.filter(c=>c.etapa==='fechado'&&(c.at||'').slice(0,7)===mes).reduce((x,c)=>x+num(c.valor),0);
- const nome=VF?uname(VF):adm()?(UL==='es'?'equipo':'equipe'):ME.nome.split(' ')[0];const h=new Date().getHours();
+ const nome=VF?uname(VF):ME.nome.split(' ')[0];const h=new Date().getHours();
  const pend=hj.filter(m=>m.st==='agendado').length;
- const hero=el('div','hero');hero.innerHTML='<div class="hav">'+esc(nome.charAt(0).toUpperCase())+'</div><div><h2>'+(h<12?'Bom dia':h<18?'Boa tarde':'Olá')+', '+esc(nome)+'!</h2><p>Central do Vendedor · '+DN.pt[new Date().getDay()]+', '+new Date().getDate()+' de '+MN[new Date().getMonth()]+'</p></div>';
+ const hero=el('div','hero');const hu=VF?D.users.find(x=>x.id===VF):ME;hero.innerHTML=avatar(hu,'hav')+'<div><h2>'+(h<12?'Bom dia':h<18?'Boa tarde':'Olá')+', '+esc(nome)+'!</h2><p>Central do Vendedor · '+DN.pt[new Date().getDay()]+', '+new Date().getDate()+' de '+MN[new Date().getMonth()]+'</p></div>';
  const st=el('div','hst');st.innerHTML='<div><b>'+pend+'</b><small>hoje</small></div><div><b>'+fol.length+'</b><small>para contatar</small></div><div><b>'+neg.length+'</b><small>negociando</small></div>';hero.append(st);s.append(hero);
  s.append(sellerBar());
  const tg=el('div','tiles');[['cal','Agenda','Agendamentos, visitas e compromissos',()=>go('agenda'),pend],['meg','Divulgação','Artes, flyers e publicações prontas',()=>go('div')],['hand','Vendas','Planos, preços e argumentos comerciais',()=>go('resp')],['usr','Clientes','Contatos, negociações e acompanhamento',()=>go('cli'),fol.length],['book','Materiais','Logos, apresentações e manuais',()=>{DV='';go('div')}],['bars','Desempenho','Resultados, visitas e metas',()=>{const e=$('#desemp');if(e)e.scrollIntoView({behavior:'smooth'})}]].forEach(([i,t,d,f,n])=>{const b=el('button','tl');b.innerHTML=(n?'<em>'+n+'</em>':'')+ic(i)+'<b>'+t+'</b><small>'+d+'</small>';b.onclick=f;tg.append(b)});s.append(tg);
@@ -838,9 +863,9 @@ function renderDiv(){const sg=$('#divSeg');sg.innerHTML='';DVS.forEach(([k])=>$(
 
 /* ===================== MAIS ===================== */
 function renderMais(){const s=$('#t-mais');s.innerHTML='<h2>Minha conta e mais</h2>';
- const me=el('div','box');me.innerHTML='<b style="font-size:17px"></b><p class="note"></p><div class="row"><button class="btn f" data-pw>🔑 Trocar minha senha</button><button class="btn f" data-o>Sair</button></div>';me.querySelector('b').textContent=ME.nome;me.querySelector('p').textContent='Usuário: '+ME.login+' · '+(adm()?'Administrador (vê toda a equipe)':'Vendedor (vê só os seus dados)');
- me.querySelector('[data-o]').onclick=sair;me.querySelector('[data-pw]').onclick=()=>sheet('Trocar minha senha',[['old','Senha atual','password'],['new','Senha nova (8 ou mais)','password'],['new2','Repita a senha nova','password']],{},async x=>{if(x.new!==x.new2)throw new Error('As senhas novas não são iguais');await api('senha',{old:x.old,new:x.new});toast('Senha trocada ✓')});s.append(me);
- if(adm()){s.append(el('h3','','Equipe'));const b=el('div','box ls');D.users.forEach(u=>{const it=el('div','it');it.innerHTML='<div class="av" style="background:'+(u.papel==='admin'?'#24093F':'#7A12C4')+'">'+esc(u.nome.charAt(0).toUpperCase())+'</div><div class="bd"><b></b><small></small></div><div class="ac"><span class="tag'+(u.ativo?' done':'')+'">'+(u.ativo?'ativo':'sem acesso')+'</span></div>';it.querySelector('b').textContent=u.nome;it.querySelector('small').textContent='usuário: '+u.login+' · '+(u.papel==='admin'?'administrador':'vendedor')+(u.meta?' · meta '+u.meta+'/mês':'');it.onclick=()=>userForm(u);b.append(it)});s.append(b);
+ const me=el('div','box acc');me.innerHTML='<div class="accp">'+avatar(ME,'hav')+'<div><b style="font-size:17px"></b><p class="note"></p></div></div><div class="row"><button class="btn f" data-ft>📷 '+(ME.ft?'Trocar foto':'Colocar foto')+'</button>'+(ME.ft?'<button class="btn s" data-fx>Tirar foto</button>':'')+'</div><div class="row"><button class="btn f" data-pw>🔑 Trocar minha senha</button><button class="btn f" data-o>Sair</button></div>';me.querySelector('b').textContent=ME.nome;me.querySelector('p').textContent='Usuário: '+ME.login+' · '+(adm()?'Administrador (vê toda a equipe)':'Vendedor (vê só os seus dados)');
+ me.querySelector('[data-o]').onclick=sair;me.querySelector('[data-ft]').onclick=()=>pickPhoto(ME);if(me.querySelector('[data-fx]'))me.querySelector('[data-fx]').onclick=async()=>{const j=await api('foto',{id:ME.id,del:1});updUser(j.x)};me.querySelector('[data-pw]').onclick=()=>sheet('Trocar minha senha',[['old','Senha atual','password'],['new','Senha nova (8 ou mais)','password'],['new2','Repita a senha nova','password']],{},async x=>{if(x.new!==x.new2)throw new Error('As senhas novas não são iguais');await api('senha',{old:x.old,new:x.new});toast('Senha trocada ✓')});s.append(me);
+ if(adm()){s.append(el('h3','','Equipe'));const b=el('div','box ls');D.users.forEach(u=>{const it=el('div','it');it.innerHTML=avatar(u,'av'+(u.papel==='admin'?' adm':''))+'<div class="bd"><b></b><small></small></div><div class="ac"><span class="tag'+(u.ativo?' done':'')+'">'+(u.ativo?'ativo':'sem acesso')+'</span></div>';it.querySelector('b').textContent=u.nome;it.querySelector('small').textContent='usuário: '+u.login+' · '+(u.papel==='admin'?'administrador':'vendedor')+(u.meta?' · meta '+u.meta+'/mês':'');it.onclick=()=>userForm(u);b.append(it)});s.append(b);
   const nb=el('button','btn p');nb.style.width='100%';nb.textContent='➕ Novo vendedor';nb.onclick=()=>userForm();s.append(nb);
   s.append(el('p','note','Cada vendedor entra em guiadesantarita.com/equipe com o próprio usuário e senha e só vê a agenda, os clientes e os contatos dele. Para tirar o acesso de alguém, abra o nome e escolha "Sem acesso": sai na hora de todos os celulares.'))}
  s.append(el('h3','','Links'));
@@ -856,7 +881,7 @@ function userForm(u){const v=Object.assign({papel:'vend',ativo:'1',meta:''},u||{
   async x=>{const j=await api('usuario',{x:Object.assign(x,{id:u?u.id:'',ativo:x.ativo==='1',meta:num(x.meta)})});const i=D.users.findIndex(y=>y.id===j.x.id);if(i>=0)D.users[i]=j.x;else D.users.push(j.x);if(j.x.id===ME.id)ME=j.x;renderMais();done.inicio=0;
    if(x.senha){const msg='Seu acesso à Central do Vendedor da Guia de Santa Rita:\n\n🔗 https://guiadesantarita.com/equipe\n👤 Usuário: '+j.x.login+'\n🔑 Senha: '+x.senha+'\n\nNo primeiro acesso, troque a senha em "Minha conta".';
     const M=modal('Acesso pronto ✓');M.b.append(txBox('Mande para '+j.x.nome,msg,'',''));}else toast('Salvo ✓')},
-  {init:(inp,info)=>{inp.login.autocapitalize='none';if(!u){const g=()=>{const p='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=crypto.getRandomValues(new Uint8Array(10));a.forEach(n=>r+=p[n%p.length]);return r.slice(0,5)+'-'+r.slice(5)};inp.senha.value=g();info.innerHTML='<div class="ok">Senha sugerida já preenchida. Depois de salvar aparece a mensagem pronta para mandar ao vendedor.</div>'}}})}
+  {init:(inp,info)=>{inp.login.autocapitalize='none';if(u){const fb=el('button','btn s');fb.type='button';fb.innerHTML='📷 '+(u.ft?'Trocar foto':'Colocar foto');fb.onclick=()=>pickPhoto(u);info.before(fb)}if(!u){const g=()=>{const p='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=crypto.getRandomValues(new Uint8Array(10));a.forEach(n=>r+=p[n%p.length]);return r.slice(0,5)+'-'+r.slice(5)};inp.senha.value=g();info.innerHTML='<div class="ok">Senha sugerida já preenchida. Depois de salvar aparece a mensagem pronta para mandar ao vendedor.</div>'}}})}
 
 /* ===================== navegação ===================== */
 const TABS=[['inicio','Início','home',renderInicio],['agenda','Agenda','cal',renderAgenda],['cli','Clientes','usr',renderCli],['div','Divulgação','meg',renderDiv],['resp','Vendas','hand',renderResp],['mais','Mais','more',renderMais,1]];
@@ -875,7 +900,7 @@ const sair=()=>{location.href=location.pathname+'?sair=1'};
 (async()=>{try{localStorage.removeItem('eqP')}catch(e){}
  $('#t-inicio').innerHTML='<p class="empty">Carregando sua agenda…</p>';
  let K='';try{const m=await api('me');ME=m.u;K=m.k||'';const x=await api('dados');D={cli:x.cli,cmp:x.cmp,atd:x.atd,users:x.users,mat:x.mat||[],hid:x.hid||[]}}catch(e){$('#t-inicio').innerHTML='<p class="empty">Não foi possível carregar. <a href="">Tentar de novo</a></p>';return}
- $('#meB').textContent=(ME.nome||'?').charAt(0).toUpperCase();
+ $('#meB').innerHTML=avatar(ME,'mi');
  const h=(location.hash||'').slice(1);go(h||'inicio');
  const ok=await unlock(K);if(!ok)NOK=1;done.resp=0;if(cur==='resp')renderResp()})();
 </script></body></html>
