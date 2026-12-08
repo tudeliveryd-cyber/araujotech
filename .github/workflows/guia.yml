@@ -121,6 +121,7 @@ jobs:
           cp $S/guia/p.php $R/p.php; cp $S/sitio/conecta_lib.php $R/conecta_lib.php # 05/12: prévia da página de cada publicação do Conecta (revision/p.php?k=publicacion&id=...)
           cp $S/guia/grupo.php $R/grupo.php # 07/12: prévia do link curto do grupo (revision/grupo.php)
           cp $S/guia/empleos.php $R/empleos.php # 08/12: prévia do link curto do grupo de empleos (revision/empleos.php)
+          cp $S/guia/equipe.php $R/equipe.php # 08/12: prévia da Central da Equipe (revision/equipe.php, pede a senha)
           cp $S/guia/bio.php $R/bio.php # prévia do link (guiadesantarita.com/revision/bio.php?id=guia); usa /sitio/ do site
           echo "Destino: $DESTINO"
       - name: Certificado do servidor FTP
