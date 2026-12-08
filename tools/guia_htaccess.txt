@@ -14,7 +14,7 @@ RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^guia/?$ / [R=301,L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^guia/(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia|conecta|paraguai-da-gente)/?$ /$1/ [R=301,L]
+RewriteRule ^guia/(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia|conecta|paraguai-da-gente|divulgacao)/?$ /$1/ [R=301,L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteRule ^guia/aparecer/?$ /negocios/ [R=301,L]
@@ -26,7 +26,7 @@ RewriteRule ^(loja|vitrix|admin|painel|catalogo-digital|demo[a-z-]*)(/.*)?$ http
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^$ /guia/index.php [L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
-RewriteRule ^(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia|conecta|paraguai-da-gente)/?$ /guia/$1/ [L]
+RewriteRule ^(negocios|llegar|conoce|terminos|sobre|tu-delivery|anunciar|farmacia|conecta|paraguai-da-gente|divulgacao)/?$ /guia/$1/ [L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^l/([a-z0-9-]{2,90})/?$ /guia/bio.php?id=$1 [L,QSA]
 # 05/12: Conecta Santa Rita: página de cada categoria (/conecta/empregos, /conecta/eventos...) usa a mesma página do Conecta
@@ -41,6 +41,9 @@ RewriteRule ^conecta/agenda/?$ /guia/agenda.php [L,QSA]
 # 05/12: endereço com "y" (como escrito no pedido) leva para a página do parceiro
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^(guia/)?paraguay-da-gente/?$ /paraguai-da-gente/ [R=301,L]
+# 08/12: Central de Divulgação (endereço em espanhol também leva para ela)
+RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
+RewriteRule ^(guia/)?(divulgacion)/?$ /divulgacao/ [R=301,L]
 # 07/12: link curto do grupo oficial de WhatsApp (guiadesantarita.com/grupo), lê o link da Central
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^grupo/?$ /guia/grupo.php [L]

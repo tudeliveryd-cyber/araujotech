@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="pt"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Central de Divulgação | Guía Santa Rita</title>
+<meta name="description" content="Logos, artes, vídeos e textos oficiais da Guia de Santa Rita e do Conecta Santa Rita, em português e espanhol, prontos para baixar e compartilhar.">
+<link rel="canonical" href="https://guiadesantarita.com/divulgacao/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Guia de Santa Rita"><meta property="og:title" content="Central de Divulgação | Guía Santa Rita"><meta property="og:description" content="Materiais oficiais da Guia de Santa Rita e do Conecta Santa Rita para baixar e compartilhar, em português e espanhol."><meta property="og:url" content="https://guiadesantarita.com/divulgacao/"><meta property="og:image" content="https://guiadesantarita.com/img/guia/divulgacao/og-central.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#24093F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 08/12: Central de Divulgação da Guia + Conecta. Página só de materiais (artes, logos, vídeos, textos).
+   Os arquivos ficam em /img/guia/divulgacao/ (os modelos para refazer as artes estão nos arquivos do projeto: guia/central-divulgacao/modelo). */
+:root{--p:#7A12C4;--p2:#8A2BE2;--deep:#4A0A80;--night:#24093F;--lilac:#F3ECFB;--ink:#1A1222;--muted:#5F566B;--line:#E4DAF0;--y:#FFC21A;--g:#25D366;
+ --display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:176px}
+body{font-family:var(--text);color:var(--ink);background:#FBF8FE;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* topo */
+.hdr{background:var(--night);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 6px 20px -12px rgba(0,0,0,.6)}
+.nav{display:flex;align-items:center;gap:10px;height:60px}
+.nav img{height:34px;display:block}.nav .x{font-family:var(--display);font-weight:900;color:var(--y);font-size:20px}
+.nav .cx{height:40px;background:#fff;border-radius:10px;padding:2px 6px}
+.sp{flex:1}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:none;color:#E3D3FA;font-size:13px;font-weight:700;padding:7px 11px}
+.seg button[aria-pressed=true]{background:var(--y);color:var(--night)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 18px 12px;scrollbar-width:none;max-width:1120px;margin:0 auto}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;font-size:13px;font-weight:700;color:#E3D3FA;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.cats a.on{background:#fff;color:var(--night);border-color:#fff}
+/* hero */
+.hero{color:#fff;padding:34px 0 40px;background:radial-gradient(700px 420px at 85% 0,#8A2BE266,transparent 70%),radial-gradient(600px 400px at 0 100%,#FFC21A1f,transparent 70%),linear-gradient(#2D0A52,#24073F)}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--night);font-weight:900;font-family:var(--display);font-size:12.5px;letter-spacing:.06em;padding:6px 12px;border-radius:999px}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(32px,7vw,58px);line-height:1.02;letter-spacing:-.02em;margin-top:14px}
+.hero h1 b{color:var(--y)}
+.hero .lead{color:#E3D3FA;font-size:17px;max-width:640px;margin-top:14px}
+.duo{display:flex;align-items:center;gap:12px;margin-top:22px;background:#fff;border-radius:20px;padding:12px 18px;width:max-content;max-width:100%;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.duo img{height:58px;max-width:40vw;object-fit:contain}.duo img+b+img{height:70px}.duo b{font-family:var(--display);font-weight:900;font-size:28px;color:var(--p)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:12px 18px;border-radius:14px;text-decoration:none;border:1.5px solid transparent;line-height:1.1}
+.btn.w{background:#fff;color:var(--night)}.btn.g{background:var(--g);color:#fff}.btn.o{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+.btn.p{background:var(--p);color:#fff}.btn.l{background:var(--lilac);color:var(--deep);border-color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px;max-width:640px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-family:var(--display);font-weight:900;font-size:24px;color:var(--y)}.stats span{font-size:12.5px;color:#E3D3FA}
+/* idioma dos materiais */
+.ml{position:sticky;top:104px;z-index:20;background:#FBF8FEee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ml .wrap{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.ml small{font-weight:700;color:var(--muted);font-size:13px}@media (max-width:430px){.ml small{display:none}.ml .seg button{padding:7px 10px}}
+.ml .seg{border-color:var(--line)}.ml .seg button{color:var(--deep)}.ml .seg button[aria-pressed=true]{background:var(--p);color:#fff}
+/* seções */
+section{padding:38px 0 8px}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.sh .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--p);color:#fff;font-family:var(--display);font-weight:900;font-size:18px;display:grid;place-items:center}
+.sh h2{font-family:var(--display);font-weight:900;font-size:clamp(24px,4.6vw,32px);line-height:1.08;letter-spacing:-.01em;color:var(--night)}
+.sh p{color:var(--muted);margin-top:4px;font-size:15.5px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+/* cartão de arte */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px -24px rgba(60,10,110,.5)}
+.pv{background:linear-gradient(135deg,#F3ECFB,#FFF6DA);display:grid;place-items:center;height:300px;position:relative;cursor:zoom-in;border:0;width:100%}
+.pv img{max-width:88%;max-height:270px;border-radius:10px;box-shadow:0 14px 30px -14px rgba(40,0,80,.55);display:block;background:#fff}
+.pv .lg{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:900;font-family:var(--display);padding:4px 9px;border-radius:999px;background:var(--night);color:#fff;letter-spacing:.04em}
+.pv .lg.es{background:#D52B1E}.pv .lg.pt{background:#009B3A}
+.cb{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-family:var(--display);font-weight:900;font-size:17.5px;line-height:1.2;color:var(--night)}
+.cb .ds{font-size:13.5px;color:var(--muted);margin-top:-4px}
+.fm{display:flex;flex-wrap:wrap;gap:6px}
+.fm button{border:1px solid var(--line);background:#fff;color:var(--deep);font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:999px}
+.fm button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.meta{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.meta b{color:var(--ink);font-weight:700}
+.row{display:flex;gap:8px;margin-top:auto}
+.row .btn{flex:1;padding:11px 10px;font-size:14px;border-radius:12px}
+/* lista compacta (Instagram, WhatsApp, banners) */
+.tbl{display:grid;gap:10px}
+.tr{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.tr img{width:46px;height:64px;object-fit:cover;object-position:top;border-radius:8px;flex:none;background:var(--lilac);cursor:zoom-in}
+.tr .tt{flex:1;min-width:0}.tr .tt b{display:block;font-family:var(--display);font-weight:900;font-size:15px;color:var(--night);line-height:1.2}
+.tr .tt span{font-size:12px;color:var(--muted)}
+.tr .dl{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tr .dl a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:10px;background:var(--lilac);color:var(--deep);white-space:nowrap}
+.tr .dl a small{font-weight:500;color:var(--muted)}
+@media (max-width:640px){.tr{flex-wrap:wrap}.tr .dl{width:100%;justify-content:flex-start}}
+/* blocos */
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sw div{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:12.5px}
+.sw i{display:block;height:64px}.sw span{display:block;padding:8px 10px}.sw b{display:block;font-family:var(--display)}
+.cxc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.cxc div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.cxc .ic{width:42px;height:42px;border-radius:12px;background:var(--p);color:#fff;display:grid;place-items:center;margin-bottom:8px}
+.cxc .ic .i{width:22px;height:22px}
+.cxc b{font-family:var(--display);font-weight:900;font-size:16px;color:var(--night);display:block}.cxc span{font-size:13px;color:var(--muted)}
+.pil{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pil>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.pil .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--y);color:var(--night);display:grid;place-items:center}
+.pil b{font-family:var(--display);font-weight:900;color:var(--night);display:block;line-height:1.2}.pil span{font-size:13.5px;color:var(--muted)}
+.inst{background:linear-gradient(135deg,#2D0A52,#4A0A80);color:#fff;border-radius:24px;padding:24px;margin-bottom:16px}
+.inst h3{font-family:var(--display);font-weight:900;font-size:24px;line-height:1.1}.inst h3 b{color:var(--y)}
+.inst p{color:#E3D3FA;margin-top:10px;font-size:15.5px;max-width:760px}
+.grp{background:linear-gradient(135deg,#0E5E33,#14894A 60%,#25D366);color:#fff;border-radius:24px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:16px}
+.grp h3{font-family:var(--display);font-weight:900;font-size:26px;line-height:1.08}
+.grp p{margin-top:8px;color:#E6FFF0;font-size:15.5px}
+.grp ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.grp li{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.grp .qr{background:#fff;border-radius:16px;padding:10px;width:150px}
+.grp .qr img{width:100%;display:block}
+.grp .btn{margin-top:16px;background:#fff;color:#0E5E33;font-size:16px}
+@media (max-width:640px){.grp{grid-template-columns:1fr}.grp .qr{width:130px}}
+/* textos */
+.txs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tx{background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column}
+.tx header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tx header b{flex:1;font-family:var(--display);font-weight:900;color:var(--night);font-size:15.5px;line-height:1.2}
+.tx .lg{font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;color:#fff;background:#009B3A}.tx .lg.es{background:#D52B1E}
+.tx pre{white-space:pre-wrap;font-family:var(--text);font-size:14px;line-height:1.5;padding:12px 14px;flex:1;max-height:260px;overflow:auto;color:#2B2235}
+.tx .row{padding:0 14px 14px}
+/* links */
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.lk a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none}
+.lk .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--lilac);color:var(--p);display:grid;place-items:center}
+.lk b{display:block;font-family:var(--display);font-weight:900;color:var(--night);line-height:1.2}.lk span{font-size:13px;color:var(--muted);word-break:break-all}
+/* rodapé */
+footer{margin-top:44px;background:var(--night);color:#E3D3FA;padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:14px}
+footer .duo{margin-top:0;margin-bottom:14px}
+footer a{color:#fff}
+/* visualizador */
+.lb{position:fixed;inset:0;background:rgba(14,3,26,.92);z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.lb.on{display:flex}
+.lb img,.lb video{max-width:100%;max-height:calc(100vh - 130px);border-radius:12px;box-shadow:0 30px 60px -20px #000;background:#fff}
+.lb .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb .t{color:#fff;font-family:var(--display);font-weight:900;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--night);color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;z-index:70;transition:transform .25s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+[data-l]{display:none}html[lang=pt] [data-l=pt],html[lang=es] [data-l=es]{display:revert}
+.hide{display:none!important}
+@media (min-width:900px){.pv{height:340px}.pv img{max-height:310px}}
+</style>
+</head><body>
+<header class="hdr">
+ <div class="wrap nav">
+  <a href="/" aria-label="Guia de Santa Rita"><img src="/img/guia/guia-logo-blanco-hd.png" alt="Guia de Santa Rita"></a>
+  <span class="x">+</span>
+  <a href="/conecta/" aria-label="Conecta Santa Rita"><img class="cx" src="/img/guia/divulgacao/logos/conecta-santa-rita-logo-transparente.png" alt="Conecta Santa Rita"></a>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Idioma"><button type="button" data-ui="es">ES</button><button type="button" data-ui="pt">PT</button></div>
+ </div>
+ <nav class="cats" id="cats"></nav>
+</header>
+
+<div class="hero"><div class="wrap">
+ <span class="kick"><span data-l="pt">MATERIAIS OFICIAIS</span><span data-l="es">MATERIALES OFICIALES</span></span>
+ <h1><span data-l="pt">Central de Divulgação<br><b>Guía Santa Rita</b></span><span data-l="es">Central de Difusión<br><b>Guía Santa Rita</b></span></h1>
+ <p class="lead"><span data-l="pt">Logos, artes, vídeos e textos da Guia de Santa Rita e do Conecta Santa Rita, em português e espanhol. Escolha, baixe em alta qualidade e compartilhe no Instagram e no WhatsApp.</span><span data-l="es">Logos, artes, videos y textos de la Guía de Santa Rita y de Conecta Santa Rita, en español y portugués. Elegí, descargá en alta calidad y compartí en Instagram y WhatsApp.</span></p>
+ <div class="duo"><img src="/img/guia/divulgacao/logos/guia-santa-rita-logo-cor.png" alt="Guia de Santa Rita"><b>+</b><img src="/img/guia/divulgacao/logos/conecta-santa-rita-logo-transparente.png" alt="Conecta Santa Rita"></div>
+ <div class="acts">
+  <a class="btn w" href="#s1"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-l="pt">Baixar logos</span><span data-l="es">Descargar logos</span></a>
+  <a class="btn g" id="heroGrp" href="https://chat.whatsapp.com/KRi7StAO4sRIJ6szXvZvpq" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12z"/></svg><span data-l="pt">Entrar no grupo</span><span data-l="es">Entrar al grupo</span></a>
+  <button class="btn o" type="button" id="shareCentral"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg><span data-l="pt">Compartilhar a Central</span><span data-l="es">Compartir la Central</span></button>
+ </div>
+ <div class="stats" id="stats"></div>
+</div></div>
+
+<div class="ml"><div class="wrap">
+ <small><span data-l="pt">Idioma das artes:</span><span data-l="es">Idioma de las artes:</span></small>
+ <div class="seg" role="group" id="mlang"><button type="button" data-m="pt">🇧🇷 Português</button><button type="button" data-m="es">🇵🇾 Español</button><button type="button" data-m="all"><span data-l="pt">Os dois</span><span data-l="es">Los dos</span></button></div>
+</div></div>
+
+<main class="wrap" id="main"></main>
+
+<footer><div class="wrap">
+ <div class="duo"><img src="/img/guia/divulgacao/logos/guia-santa-rita-logo-cor.png" alt=""><b>+</b><img src="/img/guia/divulgacao/logos/conecta-santa-rita-logo-transparente.png" alt=""></div>
+ <p><span data-l="pt">Central de Divulgação da Guia de Santa Rita e do Conecta Santa Rita. Os materiais podem ser usados livremente para divulgar a Guia, o Conecta e os negócios da cidade, sem alterar os logotipos.</span><span data-l="es">Central de Difusión de la Guía de Santa Rita y de Conecta Santa Rita. Los materiales se pueden usar libremente para difundir la Guía, Conecta y los negocios de la ciudad, sin modificar los logotipos.</span></p>
+ <p style="margin-top:10px"><a href="/">guiadesantarita.com</a> · <a href="/conecta/">Conecta Santa Rita</a> · <a href="https://instagram.com/guiasantarita" target="_blank" rel="noopener">@guiasantarita</a> · <a href="https://instagram.com/conecta_santaritapy" target="_blank" rel="noopener">@conecta_santaritapy</a></p>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><div class="t" id="lbT"></div><div id="lbM"></div><div class="bar" id="lbB"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const A='/img/guia/divulgacao/', SITE='https://guiadesantarita.com', CENTRAL=SITE+'/divulgacao/';
+const GRUPO='https://chat.whatsapp.com/KRi7StAO4sRIJ6szXvZvpq', WA='595982086171';
+const SZ=/*SZ*/{"apresentacao-guia-conecta-pt.pdf":3350772,"aprovados/empresarios-sq-es.jpg":174693,"aprovados/empresarios-sq-pt.jpg":176074,"aprovados/grupo-feed-es.jpg":252892,"aprovados/grupo-feed-pt.jpg":252272,"aprovados/grupo-story-es.jpg":362755,"aprovados/grupo-story-pt.jpg":361260,"aprovados/parceria-conecta-feed-pt.jpg":208243,"aprovados/parceria-conecta-story-pt.jpg":320503,"aprovados/parceria-guia-feed-pt.jpg":214306,"aprovados/parceria-guia-story-pt.jpg":284311,"c-emp-banner-es.jpg":368211,"c-emp-banner-pt.jpg":368257,"c-emp-feed-es.jpg":263943,"c-emp-feed-pt.jpg":264275,"c-emp-flyer-es.jpg":921863,"c-emp-flyer-pt.jpg":923165,"c-emp-sq-es.jpg":225805,"c-emp-sq-pt.jpg":226175,"c-emp-story-es.jpg":337627,"c-emp-story-pt.jpg":338171,"c-inst-banner-es.jpg":213271,"c-inst-banner-pt.jpg":211091,"c-inst-feed-es.jpg":165261,"c-inst-feed-pt.jpg":164315,"c-inst-flyer-es.jpg":615852,"c-inst-flyer-pt.jpg":606414,"c-inst-sq-es.jpg":165418,"c-inst-sq-pt.jpg":163727,"c-inst-story-es.jpg":237485,"c-inst-story-pt.jpg":238496,"c-pub-banner-es.jpg":169634,"c-pub-banner-pt.jpg":173722,"c-pub-feed-es.jpg":167940,"c-pub-feed-pt.jpg":173022,"c-pub-flyer-es.jpg":574378,"c-pub-flyer-pt.jpg":590136,"c-pub-sq-es.jpg":137622,"c-pub-sq-pt.jpg":141108,"c-pub-story-es.jpg":232286,"c-pub-story-pt.jpg":238540,"c-usos-banner-es.jpg":245746,"c-usos-banner-pt.jpg":240660,"c-usos-feed-es.jpg":198902,"c-usos-feed-pt.jpg":200970,"c-usos-flyer-es.jpg":697494,"c-usos-flyer-pt.jpg":703743,"c-usos-sq-es.jpg":175607,"c-usos-sq-pt.jpg":176276,"c-usos-story-es.jpg":295512,"c-usos-story-pt.jpg":298158,"g-ben-banner-es.jpg":183372,"g-ben-banner-pt.jpg":193457,"g-ben-feed-es.jpg":161431,"g-ben-feed-pt.jpg":170097,"g-ben-flyer-es.jpg":538321,"g-ben-flyer-pt.jpg":561818,"g-ben-sq-es.jpg":139500,"g-ben-sq-pt.jpg":147352,"g-ben-story-es.jpg":221407,"g-ben-story-pt.jpg":230857,"g-cad-banner-es.jpg":186029,"g-cad-banner-pt.jpg":204672,"g-cad-feed-es.jpg":181643,"g-cad-feed-pt.jpg":193462,"g-cad-flyer-es.jpg":582610,"g-cad-flyer-pt.jpg":620435,"g-cad-sq-es.jpg":144693,"g-cad-sq-pt.jpg":147499,"g-cad-story-es.jpg":226606,"g-cad-story-pt.jpg":252020,"g-com-banner-es.jpg":221573,"g-com-banner-pt.jpg":218727,"g-com-feed-es.jpg":193955,"g-com-feed-pt.jpg":191436,"g-com-flyer-es.jpg":663089,"g-com-flyer-pt.jpg":654774,"g-com-sq-es.jpg":171155,"g-com-sq-pt.jpg":164330,"g-com-story-es.jpg":280274,"g-com-story-pt.jpg":277109,"g-emp-banner-es.jpg":369287,"g-emp-banner-pt.jpg":370492,"g-emp-feed-es.jpg":273126,"g-emp-feed-pt.jpg":274822,"g-emp-flyer-es.jpg":955149,"g-emp-flyer-pt.jpg":959703,"g-emp-sq-es.jpg":230183,"g-emp-sq-pt.jpg":231777,"g-emp-story-es.jpg":333900,"g-emp-story-pt.jpg":334889,"g-inst-banner-es.jpg":245592,"g-inst-banner-pt.jpg":241934,"g-inst-feed-es.jpg":204495,"g-inst-feed-pt.jpg":200477,"g-inst-flyer-es.jpg":706062,"g-inst-flyer-pt.jpg":696845,"g-inst-sq-es.jpg":167343,"g-inst-sq-pt.jpg":173505,"g-inst-story-es.jpg":288785,"g-inst-story-pt.jpg":298060,"g-par-banner-es.jpg":198542,"g-par-banner-pt.jpg":198795,"g-par-feed-es.jpg":157636,"g-par-feed-pt.jpg":158023,"g-par-flyer-es.jpg":600953,"g-par-flyer-pt.jpg":603804,"g-par-sq-es.jpg":136207,"g-par-sq-pt.jpg":136972,"g-par-story-es.jpg":234369,"g-par-story-pt.jpg":235163,"g-serv-banner-es.jpg":176895,"g-serv-banner-pt.jpg":175274,"g-serv-feed-es.jpg":163590,"g-serv-feed-pt.jpg":161514,"g-serv-flyer-es.jpg":541235,"g-serv-flyer-pt.jpg":537642,"g-serv-sq-es.jpg":136928,"g-serv-sq-pt.jpg":135322,"g-serv-story-es.jpg":226447,"g-serv-story-pt.jpg":223668,"logos/conecta-santa-rita-logo-completo.png":1175287,"logos/conecta-santa-rita-logo-transparente.png":992566,"logos/guia-santa-rita-logo-branco.png":409544,"logos/guia-santa-rita-logo-cor.png":560256,"logos/parceria-guia-conecta-logo-fundo-branco.png":1322638,"logos/parceria-guia-conecta-logo-fundo-roxo.png":2146066,"logos/parceria-guia-conecta-logo-transparente.png":1886567,"p-com-banner-es.jpg":206986,"p-com-banner-pt.jpg":208995,"p-com-feed-es.jpg":202572,"p-com-feed-pt.jpg":204448,"p-com-flyer-es.jpg":635884,"p-com-flyer-pt.jpg":644204,"p-com-sq-es.jpg":164353,"p-com-sq-pt.jpg":165632,"p-com-story-es.jpg":261167,"p-com-story-pt.jpg":265050,"p-uniao-banner-es.jpg":216130,"p-uniao-banner-pt.jpg":217185,"p-uniao-feed-es.jpg":213883,"p-uniao-feed-pt.jpg":214381,"p-uniao-flyer-es.jpg":678213,"p-uniao-flyer-pt.jpg":682885,"p-uniao-sq-es.jpg":174820,"p-uniao-sq-pt.jpg":176483,"p-uniao-story-es.jpg":280310,"p-uniao-story-pt.jpg":282062,"presentacion-guia-conecta-es.pdf":3331015,"video-guia-30s-es.mp4":5215310,"video-guia-30s-pt.mp4":5109657,"w-grupo-banner-es.jpg":163608,"w-grupo-banner-pt.jpg":162665,"w-grupo-feed-es.jpg":181057,"w-grupo-feed-pt.jpg":180352,"w-grupo-flyer-es.jpg":560470,"w-grupo-flyer-pt.jpg":559370,"w-grupo-sq-es.jpg":136004,"w-grupo-sq-pt.jpg":135614,"w-grupo-story-es.jpg":237986,"w-grupo-story-pt.jpg":237673}/*SZ*/;
+const html=document.documentElement;
+let UI=(()=>{try{const s=localStorage.getItem('gsrL');if(s==='pt'||s==='es')return s}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'es'})();
+let ML=UI;
+const t=(pt,es)=>UI==='pt'?pt:es;
+const kb=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const ICO={
+dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',sh:'<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',cp:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+wa:'<path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-.9.9c-1-.5-2-1.5-2.4-2.4l.9-.9-1-2-1.6 1z"/>',
+emp:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/>',opo:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>',com:'<path d="M3 11v3l11 4V7L3 11z"/><path d="M14 9.5a3 3 0 0 1 0 5M6 14.5l1 4.5h3l-1-3.5"/>',cla:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.6"/>',eve:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',cnx:'<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
+store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11.5V20h14v-8.5"/>',mega:'<path d="M3 11v3l11 4V7L3 11z"/><path d="M14 9.5a3 3 0 0 1 0 5"/>',hand:'<path d="M2 12l4-4 4 1 3-2 4 1 5 4"/><path d="M6 8l-4 4 6 6 2-1 2 1 2-1 2 1 4-4"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.7.2 4.5 2.4 4.5 5.5"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',rocket:'<path d="M5 19c1-3 2-4 4-4M14 4c3 0 6 3 6 6l-7 7-6-6z"/><circle cx="14.5" cy="9.5" r="1.6"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const ic=(k,c='i')=>'<svg class="'+c+'" viewBox="0 0 24 24">'+(ICO[k]||'')+'</svg>';
+
+/* formatos */
+const FM={story:{pt:'Story / Status',es:'Story / Estado',d:'1080 × 1920 px',w:'Instagram Story · WhatsApp Status'},feed:{pt:'Feed vertical',es:'Feed vertical',d:'1080 × 1350 px',w:'Instagram Feed 4:5'},sq:{pt:'Quadrado',es:'Cuadrado',d:'1080 × 1080 px',w:'Instagram / Facebook 1:1'},flyer:{pt:'Flyer A4',es:'Flyer A4',d:'2480 × 3508 px',w:'A4 300 dpi'},banner:{pt:'Banner',es:'Banner',d:'1920 × 1080 px',w:'16:9'}};
+/* artes geradas: nome PT/ES e descrição */
+const AR={
+'g-inst':['Apresentação institucional da Guia','Presentación institucional de la Guía','O que é a Guia de Santa Rita, para toda a cidade.','Qué es la Guía de Santa Rita, para toda la ciudad.'],
+'g-serv':['Serviços e negócios de Santa Rita','Servicios y negocios de Santa Rita','Difusão das categorias da Guia para o público.','Difusión de las categorías de la Guía para el público.'],
+'g-com':['Divulgação para comerciantes','Publicidad para comerciantes','Por que o comércio deve estar na Guia.','Por qué el comercio tiene que estar en la Guía.'],
+'g-cad':['Convite para cadastrar estabelecimentos','Invitación para registrar negocios','Passo a passo para entrar na Guia.','Paso a paso para entrar en la Guía.'],
+'g-ben':['Benefícios de fazer parte da Guia','Beneficios de ser parte de la Guía','Seis motivos para estar na Guia.','Seis motivos para estar en la Guía.'],
+'g-emp':['Divulgação para empresas','Publicidad para empresas','Presença profissional para empresas e profissionais.','Presencia profesional para empresas y profesionales.'],
+'g-par':['Parceiros comerciais da Guia','Socios comerciales de la Guía','Formas de aparecer: Recomendado, Destacado, Slider, Vitrix e Tu Delivery (sem preços).','Formas de aparecer: Recomendado, Destacado, Slider, Vitrix y Tu Delivery (sin precios).'],
+'c-inst':['Conecta Santa Rita: as 6 categorias','Conecta Santa Rita: las 6 categorías','Empregos, Oportunidades, Comunidade, Classificados, Eventos e Conexões.','Empleos, Oportunidades, Comunidad, Clasificados, Eventos y Conexiones.'],
+'c-usos':['Como a população usa o Conecta','Cómo la gente usa Conecta','Divulgar vagas, encontrar serviços, anunciar e conectar pessoas.','Difundir empleos, encontrar servicios, anunciar y conectar personas.'],
+'c-pub':['Como publicar no Conecta','Cómo publicar en Conecta','Publicar em 3 passos, grátis.','Publicar en 3 pasos, gratis.'],
+'c-emp':['Conecta para empresas: vagas e eventos','Conecta para empresas: empleos y eventos','Para empresas divulgarem vagas, eventos e avisos.','Para que las empresas difundan empleos, eventos y avisos.'],
+'p-uniao':['Apresentação da parceria Guia + Conecta','Presentación de la alianza Guía + Conecta','União pelo comércio local e pela comunidade.','Unión por el comercio local y la comunidad.'],
+'p-com':['Parceria comercial Guia + Conecta','Alianza comercial Guía + Conecta','Negócio na Guia, oportunidades no Conecta.','Negocio en la Guía, oportunidades en Conecta.'],
+'w-grupo':['Convite para o grupo oficial','Invitación al grupo oficial','Grupo Mercado & Negócios no WhatsApp.','Grupo Mercado & Negocios en WhatsApp.']};
+const ALLF=['story','feed','sq','flyer','banner'];
+/* artes já aprovadas e publicadas antes (alguns só em PT) */
+const AP={
+'grupo':{n:['Grupo Mercado & Negócios (arte com foto da cidade)','Grupo Mercado & Negocios (arte con foto de la ciudad)'],f:{story:['pt','es'],feed:['pt','es']}},
+'parceria-guia':{n:['Parceria: “Agora a Guia também conecta pessoas”','Alianza: “Agora a Guia também conecta pessoas”'],f:{story:['pt'],feed:['pt']}},
+'parceria-conecta':{n:['Parceria: “Somos parte da Guia de Santa Rita”','Alianza: “Somos parte da Guia de Santa Rita”'],f:{story:['pt'],feed:['pt']}},
+'empresarios':{n:['Post para empresários (celular com a Guia)','Post para empresarios (celular con la Guía)'],f:{sq:['pt','es']}}};
+
+/* nome de arquivo bonito no download */
+const SLUG={'g-inst':'guia-institucional','g-serv':'guia-servicos-negocios','g-com':'guia-comerciantes','g-cad':'guia-cadastre-seu-negocio','g-ben':'guia-beneficios','g-emp':'guia-empresas','g-par':'guia-parceiros-comerciais','c-inst':'conecta-categorias','c-usos':'conecta-como-usar','c-pub':'conecta-como-publicar','c-emp':'conecta-empresas','p-uniao':'parceria-guia-conecta','p-com':'parceria-comercial','w-grupo':'grupo-oficial-whatsapp'};
+const FN={story:'story-status-1080x1920',feed:'feed-1080x1350',sq:'quadrado-1080x1080',flyer:'flyer-a4',banner:'banner-1920x1080'};
+const file=(id,f,l)=>id.startsWith('ap:')?'aprovados/'+id.slice(3)+'-'+f+'-'+l+'.jpg':id+'-'+f+'-'+l+'.jpg';
+const thumb=(id,f,l)=>id.startsWith('ap:')?'p/ap-'+id.slice(3)+'-'+f+'-'+l+'.webp':'p/'+id+'-'+f+'-'+l+'.webp';
+const dname=(id,f,l)=>(id.startsWith('ap:')?'guia-'+id.slice(3):SLUG[id])+'-'+FN[f]+'-'+l+'.jpg';
+const name=(id,l)=>id.startsWith('ap:')?AP[id.slice(3)].n[UI==='pt'?0:1]:AR[id][UI==='pt'?0:1];
+const fmts=(id,l)=>id.startsWith('ap:')?Object.keys(AP[id.slice(3)].f).filter(f=>AP[id.slice(3)].f[f].includes(l)):ALLF;
+const langs=id=>id.startsWith('ap:')?[...new Set(Object.values(AP[id.slice(3)].f).flat())]:['pt','es'];
+
+/* cartão de arte */
+function card(id,l,pref){
+ const fs=fmts(id,l); let f=pref&&fs.includes(pref)?pref:fs[0];
+ const d=AR[id]; const ds=d?d[UI==='pt'?2:3]:'';
+ const el=document.createElement('article');el.className='card';el.dataset.lang=l;
+ const draw=()=>{const fn=file(id,f,l);
+  el.innerHTML='<button type="button" class="pv" aria-label="'+t('Ver em tamanho grande','Ver en tamaño grande')+'"><span class="lg '+l+'">'+(l==='pt'?'PORTUGUÊS':'ESPAÑOL')+'</span><img loading="lazy" src="'+A+thumb(id,f,l)+'" alt="'+name(id,l)+'"></button>'+
+  '<div class="cb"><h3>'+name(id,l)+'</h3>'+(ds?'<p class="ds">'+ds+'</p>':'')+
+  '<div class="fm">'+fs.map(x=>'<button type="button" data-f="'+x+'" aria-pressed="'+(x===f)+'">'+FM[x][UI]+'</button>').join('')+'</div>'+
+  '<div class="meta"><span>'+t('Idioma','Idioma')+': <b>'+(l==='pt'?'Português':'Español')+'</b></span><span>'+t('Formato','Formato')+': <b>JPG · '+FM[f].w+'</b></span><span>'+t('Dimensões','Dimensiones')+': <b>'+FM[f].d+'</b></span>'+(SZ[fn]?'<span>'+kb(SZ[fn])+'</span>':'')+'</div>'+
+  '<div class="row"><a class="btn p" href="'+A+fn+'" download="'+dname(id,f,l)+'">'+ic('dl')+t('Baixar','Descargar')+'</a><button type="button" class="btn l" data-share>'+ic('sh')+t('Compartilhar','Compartir')+'</button></div></div>';
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()});
+  el.querySelector('.pv').onclick=()=>view(A+fn,name(id,l)+' · '+FM[f][UI]+' · '+(l==='pt'?'PT':'ES'),dname(id,f,l));
+  el.querySelector('[data-share]').onclick=()=>shareFile(A+fn,dname(id,f,l),name(id,l));
+ };draw();return el}
+function cards(ids,pref){const g=document.createElement('div');g.className='grid';ids.forEach(id=>langs(id).forEach(l=>g.append(card(id,l,pref))));return g}
+/* lista compacta: uma linha por arte+idioma, botões por formato */
+function table(ids,fs){const g=document.createElement('div');g.className='tbl';
+ ids.forEach(id=>langs(id).forEach(l=>{const ok=fmts(id,l).filter(f=>fs.includes(f));if(!ok.length)return;
+  const r=document.createElement('div');r.className='tr';r.dataset.lang=l;
+  r.innerHTML='<img loading="lazy" src="'+A+thumb(id,ok[0],l)+'" alt=""><div class="tt"><b>'+name(id,l)+'</b><span>'+(l==='pt'?'🇧🇷 Português':'🇵🇾 Español')+' · JPG</span></div><div class="dl">'+ok.map(f=>'<a href="'+A+file(id,f,l)+'" download="'+dname(id,f,l)+'">'+ic('dl')+FM[f][UI]+' <small>'+FM[f].d.replace(' px','')+'</small></a>').join('')+'</div>';
+  r.querySelector('img').onclick=()=>view(A+file(id,ok[0],l),name(id,l),dname(id,ok[0],l));g.append(r)}));return g}
+function sec(n,id,h,p){const s=document.createElement('section');s.id=id;s.innerHTML='<div class="sh"><span class="n">'+n+'</span><div><h2>'+h+'</h2>'+(p?'<p>'+p+'</p>':'')+'</div></div>';return s}
+function dlBtn(href,dn,label,cls='btn p'){return '<a class="'+cls+'" href="'+href+'" download="'+dn+'">'+ic('dl')+label+'</a>'}
+
+/* textos prontos */
+const TX=[
+{k:'Apresentação institucional da Guia',e:'Presentación institucional de la Guía',pt:`A Guia de Santa Rita é o guia digital da nossa cidade, em português e espanhol.
+
+Num só lugar você encontra comércios, serviços, gastronomia, saúde, farmácias, telefones úteis, eventos e oportunidades de Santa Rita, com contato direto pelo WhatsApp.
+
+Mostra quem está aberto agora, onde comer em cada horário e o que está acontecendo na cidade.
+
+👉 guiadesantarita.com
+Instagram: @guiasantarita`,es:`La Guía de Santa Rita es la guía digital de nuestra ciudad, en español y portugués.
+
+En un solo lugar encontrás comercios, servicios, gastronomía, salud, farmacias, teléfonos útiles, eventos y oportunidades de Santa Rita, con contacto directo por WhatsApp.
+
+Muestra quién está abierto ahora, dónde comer en cada horario y lo que está pasando en la ciudad.
+
+👉 guiadesantarita.com
+Instagram: @guiasantarita`},
+{k:'Mensagem para comerciantes (WhatsApp)',e:'Mensaje para comerciantes (WhatsApp)',pt:`Olá, tudo bem? 👋
+Você já conhece a *Guia de Santa Rita*? É o guia digital da nossa cidade, em português e espanhol: as pessoas entram para achar negócios, ver quem está aberto agora, onde comer e falar direto pelo WhatsApp.
+
+Seu negócio pode aparecer lá:
+✅ Na busca e na sua categoria
+✅ Com botão direto para o seu WhatsApp
+✅ Em "Aberto agora" quando você está atendendo
+✅ Com um link próprio para colocar no seu Instagram
+
+Dá uma olhada: guiadesantarita.com
+Se tiver interesse, me responde aqui que eu te explico como funciona. 😉`,es:`¡Hola! ¿Cómo estás? 👋
+¿Ya conocés la *Guía de Santa Rita*? Es la guía digital de nuestra ciudad, en español y portugués: la gente entra para encontrar negocios, ver quién está abierto ahora, dónde comer y escribir directo por WhatsApp.
+
+Tu negocio puede aparecer ahí:
+✅ En la búsqueda y en tu rubro
+✅ Con botón directo a tu WhatsApp
+✅ En "Abierto ahora" cuando estás atendiendo
+✅ Con tu propio link para poner en tu Instagram
+
+Mirala acá: guiadesantarita.com
+Si te interesa, respondeme por acá y te explico cómo funciona. 😉`},
+{k:'Mensagem para empresas',e:'Mensaje para empresas',pt:`Bom dia! Somos da *Guia de Santa Rita*, o guia digital da cidade em português e espanhol.
+
+Queremos convidar a sua empresa para ter uma presença profissional na Guia:
+🏢 Perfil com endereço, horários, mapa e fotos
+📲 Botão direto para o WhatsApp da empresa
+⭐ Selo "Recomendado pela Guia" e link próprio para o Instagram
+📊 Relatório de visitas e contatos
+
+E no *Conecta Santa Rita*, a parte da Guia para a comunidade, a empresa pode divulgar vagas de emprego, eventos e avisos.
+
+Conheça: guiadesantarita.com/negocios
+Fale com a gente: wa.me/595982086171`,es:`¡Buen día! Somos de la *Guía de Santa Rita*, la guía digital de la ciudad en español y portugués.
+
+Queremos invitar a tu empresa a tener una presencia profesional en la Guía:
+🏢 Perfil con dirección, horarios, mapa y fotos
+📲 Botón directo al WhatsApp de la empresa
+⭐ Sello "Recomendado por la Guía" y link propio para el Instagram
+📊 Informe de visitas y contactos
+
+Y en *Conecta Santa Rita*, la parte de la Guía para la comunidad, la empresa puede publicar vacantes de empleo, eventos y avisos.
+
+Conocé más: guiadesantarita.com/negocios
+Hablá con nosotros: wa.me/595982086171`},
+{k:'Convite para cadastrar o estabelecimento',e:'Invitación para registrar el negocio',pt:`📍 Seu negócio já está na Guia de Santa Rita?
+
+Coloque seu estabelecimento no guia digital da cidade e seja encontrado por quem procura, em português e espanhol.
+
+1️⃣ Entre em guiadesantarita.com/negocios
+2️⃣ Envie nome, endereço, horários e WhatsApp
+3️⃣ A Guia confere e publica
+
+Dúvidas? Chame a Guia no WhatsApp: 0982 086 171`,es:`📍 ¿Tu negocio ya está en la Guía de Santa Rita?
+
+Poné tu negocio en la guía digital de la ciudad y que te encuentre quien busca, en español y portugués.
+
+1️⃣ Entrá a guiadesantarita.com/negocios
+2️⃣ Mandá nombre, dirección, horarios y WhatsApp
+3️⃣ La Guía revisa y publica
+
+¿Dudas? Escribile a la Guía por WhatsApp: 0982 086 171`},
+{k:'Legenda: Conecta Santa Rita',e:'Texto: Conecta Santa Rita',pt:`O Conecta Santa Rita faz parte da Guia de Santa Rita 🤝
+
+Aqui você encontra e publica vagas de emprego, coisas à venda, eventos, avisos e caronas da cidade.
+
+É grátis: entre em guiadesantarita.com/conecta, toque em Publicar e receba os contatos direto no seu WhatsApp.
+
+Conheça também a @guiasantarita, com os comércios e serviços de Santa Rita.
+
+#ConectaSantaRita #SantaRita #SantaRitaPY #GuiaDeSantaRita #Classificados`,es:`Conecta Santa Rita es parte de la Guía de Santa Rita 🤝
+
+Acá encontrás y publicás empleos, cosas en venta, eventos, avisos y viajes compartidos de la ciudad.
+
+Es gratis: entrá a guiadesantarita.com/conecta, tocá en Publicar y recibí los contactos directo en tu WhatsApp.
+
+Conocé también a @guiasantarita, con los comercios y servicios de Santa Rita.
+
+#ConectaSantaRita #SantaRita #SantaRitaPY #GuiaDeSantaRita #Clasificados`},
+{k:'Legenda: a Guia também conecta pessoas',e:'Texto: la Guía también conecta personas',pt:`Agora a Guia também conecta pessoas 💜
+
+Chegou o Conecta Santa Rita, a parte da Guia para vagas de emprego, classificados, eventos, avisos da comunidade e conexões.
+
+Publicar é grátis e o contato é direto pelo WhatsApp.
+
+👉 guiadesantarita.com/conecta
+Siga também @conecta_santaritapy
+
+#SantaRita #SantaRitaPY #GuiaDeSantaRita #ConectaSantaRita #EmpregosSantaRita`,es:`Ahora la Guía también conecta personas 💜
+
+Llegó Conecta Santa Rita, la parte de la Guía para empleos, clasificados, eventos, avisos de la comunidad y conexiones.
+
+Publicar es gratis y el contacto es directo por WhatsApp.
+
+👉 guiadesantarita.com/conecta
+Seguí también a @conecta_santaritapy
+
+#SantaRita #SantaRitaPY #GuiaDeSantaRita #ConectaSantaRita #EmpleosSantaRita`},
+{k:'Apresentação da parceria Guia + Conecta',e:'Presentación de la alianza Guía + Conecta',pt:`🤝 Guia de Santa Rita + Conecta Santa Rita
+
+Juntos para fortalecer o comércio local e a nossa comunidade.
+
+A Guia mostra os comércios, serviços e profissionais da cidade. O Conecta reúne vagas de emprego, oportunidades, classificados, eventos, avisos e conexões entre pessoas.
+
+Unidos, aproximamos comerciantes e consumidores, divulgamos empresas e profissionais, levamos oportunidades a quem precisa e ajudamos a economia de Santa Rita a crescer.
+
+Crescemos juntos, com a cidade.
+
+👉 guiadesantarita.com
+@guiasantarita · @conecta_santaritapy`,es:`🤝 Guía de Santa Rita + Conecta Santa Rita
+
+Juntos para fortalecer el comercio local y nuestra comunidad.
+
+La Guía muestra los comercios, servicios y profesionales de la ciudad. Conecta reúne empleos, oportunidades, clasificados, eventos, avisos y conexiones entre personas.
+
+Unidos, acercamos comerciantes y consumidores, difundimos empresas y profesionales, llevamos oportunidades a quien las necesita y ayudamos a que la economía de Santa Rita crezca.
+
+Crecemos juntos, con la ciudad.
+
+👉 guiadesantarita.com
+@guiasantarita · @conecta_santaritapy`},
+{k:'Convite para o grupo (status / post)',e:'Invitación al grupo (estado / post)',pt:`Já está no grupo da Guia? 📲
+Compra e venda, avisos e oportunidades de Santa Rita, tudo num lugar só.
+Entre aqui 👉 ${GRUPO}`,es:`¿Ya estás en el grupo de la Guía? 📲
+Compra y venta, avisos y oportunidades de Santa Rita, todo en un solo lugar.
+Entrá acá 👉 ${GRUPO}`},
+{k:'Mensagem fixa do grupo',e:'Mensaje fijado del grupo',pt:`Bem-vindo ao grupo da Guia de Santa Rita 👋
+
+Aqui pode anunciar o que você vende, procurar o que precisa e ficar sabendo dos avisos da cidade.
+
+Conheça também o nosso site:
+🏪 Comércios, delivery e telefones úteis: guiadesantarita.com
+🤝 Vagas, classificados e eventos (publicar é grátis): guiadesantarita.com/conecta
+
+Respeito sempre. Golpe ou anúncio falso, avise um administrador.`,es:`Bienvenido al grupo de la Guía de Santa Rita 👋
+
+Acá podés ofrecer lo que vendés, buscar lo que necesitás y enterarte de los avisos de la ciudad.
+
+Conocé también nuestra página:
+🏪 Comercios, delivery y teléfonos útiles: guiadesantarita.com
+🤝 Empleos, clasificados y eventos (publicar es gratis): guiadesantarita.com/conecta
+
+Respeto siempre. Si ves una estafa o un anuncio falso, avisá a un administrador.`},
+{k:'Regras do grupo',e:'Reglas del grupo',pt:`🛍️ *MERCADO & NEGÓCIOS*
+
+✅ *Aqui pode:* compra e venda, aluguéis, serviços, promoções, avisos, urgências e denúncias.
+
+📋 *REGRAS DO GRUPO*
+📸 Máximo *10 fotos por dia*
+💰 Todo produto *com preço*
+🚫 Mencionar status
+🚫 Spam e jogos de azar
+🚫 Conversa particular (chame no privado)
+🚫 Figurinhas e links de redes sociais
+🚫 Ofensas e confusão
+🚫 Divulgar outros grupos
+
+🙋 Precisa de uma exceção? Peça a um administrador no privado.
+⚠️ *Quem não cumprir as regras será removido.*`,es:`🛍️ *MERCADO & NEGOCIOS*
+
+✅ *Acá se puede:* compra y venta, alquileres, servicios, promociones, avisos, urgencias y denuncias.
+
+📋 *REGLAS DEL GRUPO*
+📸 Máximo *10 fotos por día*
+💰 Todo producto *con precio*
+🚫 Mencionar estados
+🚫 Spam y juegos de azar
+🚫 Conversación particular (escribí al privado)
+🚫 Stickers y links de redes sociales
+🚫 Ofender o armar lío
+🚫 Promocionar otros grupos
+
+🙋 ¿Necesitás una excepción? Pedile a un administrador por privado.
+⚠️ *Quien no cumpla las reglas será eliminado.*`},
+{k:'Convite para conhecer a Central',e:'Invitación para conocer la Central',pt:`📢 Central de Divulgação da Guia de Santa Rita
+
+Logos, artes, vídeos e textos oficiais da Guia e do Conecta Santa Rita, em português e espanhol, prontos para baixar e compartilhar.
+
+👉 ${CENTRAL}`,es:`📢 Central de Difusión de la Guía de Santa Rita
+
+Logos, artes, videos y textos oficiales de la Guía y de Conecta Santa Rita, en español y portugués, listos para descargar y compartir.
+
+👉 ${CENTRAL}`}];
+
+/* ===== montagem ===== */
+function build(){
+ html.lang=UI; try{localStorage.setItem('gsrL',UI)}catch(e){}
+ document.querySelectorAll('[data-ui]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===UI));
+ const M=document.getElementById('main');M.innerHTML='';
+ const S=[]; const add=(n,id,h,p)=>{const s=sec(n,id,h,p);M.append(s);S.push([id,n,h]);return s};
+ // 1 identidade
+ let s=add(1,'s1',t('Identidade visual e logotipos','Identidad visual y logotipos'),t('Logos oficiais em PNG de alta resolução. Use sempre os arquivos originais, sem alterar cores ou proporções.','Logos oficiales en PNG de alta resolución. Usá siempre los archivos originales, sin cambiar colores ni proporciones.'));
+ const LG=[['guia-santa-rita-logo-cor','Guia de Santa Rita · '+t('colorido','a color'),t('Fundo transparente','Fondo transparente'),'#fff'],['guia-santa-rita-logo-branco','Guia de Santa Rita · '+t('branco','blanco'),t('Para fundos escuros','Para fondos oscuros'),'#3A0A6A'],['conecta-santa-rita-logo-completo','Conecta Santa Rita · '+t('completo','completo'),t('Com categorias e slogan, fundo branco','Con categorías y slogan, fondo blanco'),'#fff'],['conecta-santa-rita-logo-transparente','Conecta Santa Rita · '+t('marca','marca'),t('Fundo transparente','Fondo transparente'),'#fff'],['parceria-guia-conecta-logo-transparente',t('Parceria','Alianza')+' Guia + Conecta',t('Fundo transparente','Fondo transparente'),'#fff'],['parceria-guia-conecta-logo-fundo-branco',t('Parceria','Alianza')+' Guia + Conecta',t('Fundo branco','Fondo blanco'),'#fff'],['parceria-guia-conecta-logo-fundo-roxo',t('Parceria','Alianza')+' Guia + Conecta',t('Fundo roxo, logo branco','Fondo violeta, logo blanco'),'#3A0A6A']];
+ const lg=document.createElement('div');lg.className='grid';
+ LG.forEach(([f,n,d,bg])=>{const fn='logos/'+f+'.png';const e=document.createElement('article');e.className='card';
+  e.innerHTML='<button type="button" class="pv" style="background:'+(bg==='#fff'?'repeating-conic-gradient(#F3ECFB 0 25%,#fff 0 50%) 0 0/22px 22px':bg)+';height:200px"><img loading="lazy" style="box-shadow:none;background:none;max-height:150px" src="'+A+'p/logo-'+f+'.webp" alt="'+n+'"></button><div class="cb"><h3>'+n+'</h3><p class="ds">'+d+'</p><div class="meta"><span>'+t('Formato','Formato')+': <b>PNG</b></span>'+(SZ[fn]?'<span>'+kb(SZ[fn])+'</span>':'')+'<span data-dim="'+fn+'"></span></div><div class="row">'+dlBtn(A+fn,f+'.png',t('Baixar PNG','Descargar PNG'))+'</div></div>';
+  e.querySelector('.pv').onclick=()=>view(A+fn,n,f+'.png');lg.append(e)});
+ s.append(lg);
+ const pal=document.createElement('div');pal.className='panel';pal.style.marginTop='16px';
+ pal.innerHTML='<h3 style="font-family:var(--display);font-weight:900;color:var(--night);margin-bottom:10px">'+t('Cores e tipografia','Colores y tipografía')+'</h3><div class="sw">'+[['#7A12C4',t('Roxo Guia','Violeta Guía')],['#24093F',t('Roxo noite','Violeta noche')],['#FFC21A',t('Amarelo','Amarillo')],['#25D366','WhatsApp'],['#FFFFFF',t('Branco','Blanco')]].map(c=>'<div><i style="background:'+c[0]+'"></i><span><b>'+c[1]+'</b>'+c[0]+'</span></div>').join('')+'</div><p style="margin-top:12px;font-size:14px;color:var(--muted)">'+t('Tipografia: <b style="font-family:var(--display)">Red Hat Display</b> (títulos) e Red Hat Text (textos), grátis no Google Fonts.','Tipografía: <b style="font-family:var(--display)">Red Hat Display</b> (títulos) y Red Hat Text (textos), gratis en Google Fonts.')+'</p>';
+ s.append(pal);
+ // 2 Guia
+ s=add(2,'s2',t('Guía de Santa Rita','Guía de Santa Rita'),t('Artes para apresentar a Guia a toda a cidade. Toque no formato para trocar a prévia e baixar.','Artes para presentar la Guía a toda la ciudad. Tocá el formato para cambiar la vista previa y descargar.'));
+ s.append(cards(['g-inst','g-serv']));
+ const vg=document.createElement('div');vg.className='grid';vg.style.marginTop='16px';
+ ['pt','es'].forEach(l=>{const fn='video-guia-30s-'+l+'.mp4';const e=document.createElement('article');e.className='card';e.dataset.lang=l;
+  e.innerHTML='<button type="button" class="pv"><span class="lg '+l+'">'+(l==='pt'?'PORTUGUÊS':'ESPAÑOL')+'</span><img loading="lazy" src="'+A+'p/video-guia-30s-'+l+'.webp" alt=""></button><div class="cb"><h3>'+t('Vídeo da Guia com a música','Video de la Guía con la música')+' ('+(l==='pt'?'“Tá na Guia”':'“Está en la Guía”')+')</h3><div class="meta"><span>'+t('Idioma','Idioma')+': <b>'+(l==='pt'?'Português':'Español')+'</b></span><span>'+t('Formato','Formato')+': <b>MP4 · 30 s · Reels / Story / Status</b></span><span>'+t('Dimensões','Dimensiones')+': <b>1080 × 1920 px</b></span>'+(SZ[fn]?'<span>'+kb(SZ[fn])+'</span>':'')+'</div><div class="row">'+dlBtn(A+fn,'guia-santa-rita-video-30s-'+l+'.mp4',t('Baixar','Descargar'))+'<button type="button" class="btn l" data-share>'+ic('sh')+t('Compartilhar','Compartir')+'</button></div></div>';
+  e.querySelector('.pv').onclick=()=>view(A+fn,t('Vídeo da Guia','Video de la Guía'),'guia-santa-rita-video-30s-'+l+'.mp4',1);
+  e.querySelector('[data-share]').onclick=()=>shareFile(A+fn,'guia-santa-rita-video-30s-'+l+'.mp4',t('Vídeo da Guia de Santa Rita','Video de la Guía de Santa Rita'));vg.append(e)});
+ s.append(vg);
+ // 3 Conecta
+ s=add(3,'s3','Conecta Santa Rita',t('A parte da Guia onde a cidade se conecta. Publicar é grátis e o contato é direto pelo WhatsApp.','La parte de la Guía donde la ciudad se conecta. Publicar es gratis y el contacto es directo por WhatsApp.'));
+ const CX=UI==='pt'?[['emp','Empregos','Vagas e pessoas procurando trabalho'],['opo','Oportunidades','Cursos, bolsas, voluntariado e negócios'],['com','Comunidade','Avisos, perdidos e achados, doações'],['cla','Classificados','Venda, aluguel, imóveis e veículos'],['eve','Eventos','Festas, feiras, cultos, esportes e mais'],['cnx','Conexões','Caronas, grupos e contatos']]:[['emp','Empleos','Vacantes y personas buscando trabajo'],['opo','Oportunidades','Cursos, becas, voluntariado y negocios'],['com','Comunidad','Avisos, perdidos y encontrados, donaciones'],['cla','Clasificados','Venta, alquiler, inmuebles y vehículos'],['eve','Eventos','Fiestas, ferias, cultos, deportes y más'],['cnx','Conexiones','Viajes compartidos, grupos y contactos']];
+ const cx=document.createElement('div');cx.className='cxc';cx.style.marginBottom='16px';
+ cx.innerHTML=CX.map(c=>'<div><span class="ic">'+ic(c[0])+'</span><b>'+c[1]+'</b><span>'+c[2]+'</span></div>').join('');s.append(cx);
+ s.append(cards(['c-inst','c-usos','c-pub','c-emp']));
+ // 4 institucional
+ s=add(4,'s4',t('Apresentação institucional','Presentación institucional'),t('A parceria entre a Guia de Santa Rita e o Conecta Santa Rita e a apresentação completa para enviar a parceiros.','La alianza entre la Guía de Santa Rita y Conecta Santa Rita y la presentación completa para enviar a socios.'));
+ const ins=document.createElement('div');ins.className='inst';
+ ins.innerHTML='<h3>'+t('Guia + Conecta: <b>juntos para fortalecer Santa Rita</b>','Guía + Conecta: <b>juntos para fortalecer Santa Rita</b>')+'</h3><p>'+t('A Guia de Santa Rita mostra os comércios, serviços e profissionais da cidade. O Conecta Santa Rita reúne vagas, oportunidades, classificados, eventos e conexões entre pessoas. Unidos, trabalhamos com seriedade e transparência para que cada negócio seja encontrado e cada oportunidade chegue a quem precisa.','La Guía de Santa Rita muestra los comercios, servicios y profesionales de la ciudad. Conecta Santa Rita reúne empleos, oportunidades, clasificados, eventos y conexiones entre personas. Unidos, trabajamos con seriedad y transparencia para que cada negocio sea encontrado y cada oportunidad llegue a quien la necesita.')+'</p>';
+ s.append(ins);
+ const PL=UI==='pt'?[['hand','Nossa união e colaboração','Duas iniciativas da cidade trabalhando lado a lado.'],['store','Comércio local mais forte','Mais visibilidade para quem vende e atende em Santa Rita.'],['mega','Empresas e profissionais em destaque','Divulgação séria, em português e espanhol.'],['users','Comerciantes e consumidores conectados','Contato direto pelo WhatsApp, sem intermediários.'],['emp','Oportunidades para a comunidade','Vagas, cursos, eventos e avisos para todos.'],['chart','Economia local em crescimento','Quando o comércio cresce, a cidade cresce.'],['rocket','Crescimento conjunto','Projetos que crescem juntos, com a cidade.']]:[['hand','Nuestra unión y colaboración','Dos iniciativas de la ciudad trabajando lado a lado.'],['store','Comercio local más fuerte','Más visibilidad para quien vende y atiende en Santa Rita.'],['mega','Empresas y profesionales destacados','Difusión seria, en español y portugués.'],['users','Comerciantes y consumidores conectados','Contacto directo por WhatsApp, sin intermediarios.'],['emp','Oportunidades para la comunidad','Empleos, cursos, eventos y avisos para todos.'],['chart','Economía local en crecimiento','Cuando el comercio crece, la ciudad crece.'],['rocket','Crecimiento conjunto','Proyectos que crecen juntos, con la ciudad.']];
+ const pl=document.createElement('div');pl.className='pil';pl.style.marginBottom='16px';pl.innerHTML=PL.map(c=>'<div><span class="ic">'+ic(c[0])+'</span><div><b>'+c[1]+'</b><span>'+c[2]+'</span></div></div>').join('');s.append(pl);
+ const pd=document.createElement('div');pd.className='grid';pd.style.marginBottom='16px';
+ [['pt','apresentacao-guia-conecta-pt','Apresentação Guia + Conecta (PDF)'],['es','presentacion-guia-conecta-es','Presentación Guía + Conecta (PDF)']].forEach(([l,f,n])=>{const fn=f+'.pdf';const e=document.createElement('article');e.className='card';e.dataset.lang=l;
+  e.innerHTML='<a class="pv" href="'+A+fn+'" target="_blank" rel="noopener" style="height:220px"><span class="lg '+l+'">'+(l==='pt'?'PORTUGUÊS':'ESPAÑOL')+'</span><img loading="lazy" src="'+A+'p/'+f+'.webp" alt=""></a><div class="cb"><h3>'+n+'</h3><p class="ds">'+t('14 páginas: Guia, Conecta, parceria, comerciantes, parceiros e grupo oficial.','14 páginas: Guía, Conecta, alianza, comerciantes, socios y grupo oficial.')+'</p><div class="meta"><span>'+t('Idioma','Idioma')+': <b>'+(l==='pt'?'Português':'Español')+'</b></span><span>'+t('Formato','Formato')+': <b>PDF</b></span><span>'+t('Dimensões','Dimensiones')+': <b>1920 × 1080 px · 16:9</b></span>'+(SZ[fn]?'<span>'+kb(SZ[fn])+'</span>':'')+'</div><div class="row">'+dlBtn(A+fn,fn,t('Baixar PDF','Descargar PDF'))+'<button type="button" class="btn l" data-share>'+ic('sh')+t('Compartilhar','Compartir')+'</button></div></div>';
+  e.querySelector('[data-share]').onclick=()=>shareFile(A+fn,fn,n);pd.append(e)});
+ s.append(pd);s.append(cards(['p-uniao']));
+ // 5 parcerias
+ s=add(5,'s5',t('Parcerias comerciais','Alianzas comerciales'),t('Para apresentar a parceiros e a negócios que querem crescer com a Guia e o Conecta.','Para presentar a socios y a negocios que quieren crecer con la Guía y Conecta.'));
+ s.append(cards(['g-par','p-com','ap:parceria-guia','ap:parceria-conecta']));
+ // 6 comerciantes
+ s=add(6,'s6',t('Divulgação para comerciantes','Publicidad para comerciantes'),t('Para convidar lojas, restaurantes e prestadores de serviço a entrar na Guia.','Para invitar tiendas, restaurantes y prestadores de servicios a entrar en la Guía.'));
+ s.append(cards(['g-com','g-cad','g-ben','ap:empresarios']));
+ // 7 empresas
+ s=add(7,'s7',t('Divulgação para empresas','Publicidad para empresas'),t('Presença profissional na Guia e vagas, eventos e avisos no Conecta.','Presencia profesional en la Guía y empleos, eventos y avisos en Conecta.'));
+ s.append(cards(['g-emp','c-emp']));
+ // 8 Instagram
+ const ALL=Object.keys(AR);
+ s=add(8,'s8',t('Materiais para Instagram','Materiales para Instagram'),t('Todas as artes nos formatos do Instagram: Story 1080 × 1920, Feed vertical 1080 × 1350 e Quadrado 1080 × 1080. Marque @guiasantarita e @conecta_santaritapy.','Todas las artes en los formatos de Instagram: Story 1080 × 1920, Feed vertical 1080 × 1350 y Cuadrado 1080 × 1080. Etiquetá a @guiasantarita y @conecta_santaritapy.'));
+ s.append(table(ALL.concat(['ap:parceria-guia','ap:parceria-conecta','ap:grupo','ap:empresarios']),['story','feed','sq']));
+ // 9 WhatsApp
+ s=add(9,'s9',t('Materiais para WhatsApp','Materiales para WhatsApp'),t('Grupo oficial, artes para o Status (1080 × 1920) e mensagens prontas.','Grupo oficial, artes para el Estado (1080 × 1920) y mensajes listos.'));
+ const gp=document.createElement('div');gp.className='grp';
+ gp.innerHTML='<div><h3>'+t('Grupo oficial Guia Santa Rita | Mercado & Negócios','Grupo oficial Guía Santa Rita | Mercado & Negocios')+'</h3><p>'+t('O grupo de WhatsApp oficial da Guia: um lugar organizado para anunciar o que você vende, procurar o que precisa, divulgar serviços e ficar sabendo dos avisos e denúncias da cidade. Com regras claras e administradores atentos.','El grupo de WhatsApp oficial de la Guía: un lugar ordenado para ofrecer lo que vendés, buscar lo que necesitás, difundir servicios y enterarte de los avisos y denuncias de la ciudad. Con reglas claras y administradores atentos.')+'</p><ul>'+(UI==='pt'?['Compra e venda','Serviços','Promoções','Avisos','Denúncias']:['Compra y venta','Servicios','Promociones','Avisos','Denuncias']).map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn" href="'+GRUPO+'" target="_blank" rel="noopener">'+ic('wa')+t('Entrar no grupo','Entrar al grupo')+'</a> <button type="button" class="btn" id="shGrp" style="background:rgba(255,255,255,.18);color:#fff;margin-top:16px">'+ic('sh')+t('Enviar convite','Enviar invitación')+'</button></div><div class="qr"><img src="/img/guia/divulgacao/qr-grupo.svg" alt="QR"></div>';
+ s.append(gp);
+ gp.querySelector('#shGrp').onclick=()=>shareText(TX[7][UI]);
+ s.append(cards(['w-grupo','ap:grupo'],'story'));
+ const st=document.createElement('div');st.style.marginTop='16px';st.innerHTML='<h3 style="font-family:var(--display);font-weight:900;color:var(--night);margin:6px 0 10px">'+t('Todas as artes para o Status (1080 × 1920)','Todas las artes para el Estado (1080 × 1920)')+'</h3>';
+ st.append(table(ALL.concat(['ap:parceria-guia','ap:parceria-conecta']),['story']));s.append(st);
+ // 10 banners e flyers
+ s=add(10,'s10',t('Banners e flyers','Banners y flyers'),t('Flyer A4 em alta resolução (2480 × 3508 px, 300 dpi, pronto para imprimir) e banner horizontal 1920 × 1080 para telas, Facebook e apresentações.','Flyer A4 en alta resolución (2480 × 3508 px, 300 dpi, listo para imprimir) y banner horizontal 1920 × 1080 para pantallas, Facebook y presentaciones.'));
+ s.append(table(ALL,['flyer','banner']));
+ // 11 textos
+ s=add(11,'s11',t('Textos prontos para publicação','Textos listos para publicar'),t('Copie e cole no Instagram, no WhatsApp ou envie direto.','Copiá y pegá en Instagram, en WhatsApp o enviá directo.'));
+ const tx=document.createElement('div');tx.className='txs';
+ TX.forEach(x=>['pt','es'].forEach(l=>{const e=document.createElement('article');e.className='tx';e.dataset.lang=l;
+  e.innerHTML='<header><b>'+(UI==='pt'?x.k:x.e)+'</b><span class="lg '+l+'">'+l.toUpperCase()+'</span></header><pre></pre><div class="row"><button type="button" class="btn p" data-cp>'+ic('cp')+t('Copiar','Copiar')+'</button><button type="button" class="btn g" data-wa>'+ic('wa')+'WhatsApp</button></div>';
+  e.querySelector('pre').textContent=x[l];
+  e.querySelector('[data-cp]').onclick=()=>copy(x[l]);e.querySelector('[data-wa]').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(x[l]),'_blank');tx.append(e)}));
+ s.append(tx);
+ // 12 links
+ s=add(12,'s12',t('Links oficiais','Links oficiales'),'');
+ const LK=[['globe','Guia de Santa Rita','https://guiadesantarita.com/'],['cnx','Conecta Santa Rita','https://guiadesantarita.com/conecta/'],['wa',t('Grupo oficial no WhatsApp','Grupo oficial en WhatsApp'),GRUPO],['wa',t('WhatsApp da Guia · 0982 086 171','WhatsApp de la Guía · 0982 086 171'),'https://wa.me/'+WA],['ig','Instagram @guiasantarita','https://instagram.com/guiasantarita'],['ig','Instagram @conecta_santaritapy','https://instagram.com/conecta_santaritapy'],['store',t('Para negócios: cadastro e planos','Para negocios: registro y planes'),'https://guiadesantarita.com/negocios/'],['link',t('Esta Central de Divulgação','Esta Central de Difusión'),CENTRAL]];
+ const lk=document.createElement('div');lk.className='lk';lk.innerHTML=LK.map(c=>'<a href="'+c[2]+'" target="_blank" rel="noopener"><span class="ic">'+ic(c[0])+'</span><span><b>'+c[1]+'</b><span>'+c[2].replace(/^https:\/\//,'').replace(/\/$/,'')+'</span></span></a>').join('');s.append(lk);
+ // navegação
+ document.getElementById('cats').innerHTML=S.map(([id,n,h])=>'<a href="#'+id+'">'+n+'. '+h+'</a>').join('');
+ const n=document.querySelectorAll('.card[data-lang]').length;
+ document.getElementById('stats').innerHTML=[[Object.keys(SZ).filter(k=>/\.(jpg|mp4|pdf)$/.test(k)).length,t('arquivos','archivos')],[2,t('idiomas','idiomas')],[5,t('formatos','formatos')],[LG.length,'logos']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ filt();spy();
+}
+function filt(){document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===ML));
+ document.querySelectorAll('[data-lang]').forEach(e=>e.classList.toggle('hide',ML!=='all'&&e.dataset.lang!==ML))}
+function spy(){const L=[...document.querySelectorAll('#cats a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}}),{rootMargin:'-140px 0px -60% 0px'});document.querySelectorAll('main section').forEach(s=>io.observe(s))}
+/* ações */
+const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+async function copy(s){try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast(t('Texto copiado ✓','Texto copiado ✓'))}
+function shareText(s){if(navigator.share)navigator.share({text:s}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(s),'_blank')}
+async function shareFile(u,fn,title){const url=new URL(u,location.href).href;
+ try{if(navigator.canShare){const r=await fetch(u);const b=await r.blob();const f=new File([b],fn,{type:b.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return}}}catch(e){if(e&&e.name==='AbortError')return}
+ shareText(title+'\n'+url)}
+function view(u,title,dn,vid){const lb=document.getElementById('lb');document.getElementById('lbT').textContent=title;
+ document.getElementById('lbM').innerHTML=vid?'<video src="'+u+'" controls autoplay playsinline></video>':'<img src="'+u+'" alt="">';
+ document.getElementById('lbB').innerHTML='<a class="btn p" href="'+u+'" download="'+dn+'">'+ic('dl')+t('Baixar','Descargar')+'</a><button type="button" class="btn l" id="lbS">'+ic('sh')+t('Compartilhar','Compartir')+'</button><button type="button" class="btn w" id="lbX">'+t('Fechar','Cerrar')+'</button>';
+ document.getElementById('lbS').onclick=()=>shareFile(u,dn,title);document.getElementById('lbX').onclick=close;lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){const lb=document.getElementById('lb');lb.classList.remove('on');document.getElementById('lbM').innerHTML='';document.body.style.overflow=''}
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{UI=b.dataset.ui;if(ML!=='all')ML=UI;build()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ML=b.dataset.m;filt()});
+document.getElementById('shareCentral').onclick=()=>{const s=t('Central de Divulgação da Guia de Santa Rita: logos, artes e textos oficiais da Guia e do Conecta.','Central de Difusión de la Guía de Santa Rita: logos, artes y textos oficiales de la Guía y de Conecta.');if(navigator.share)navigator.share({title:'Central de Divulgação | Guía Santa Rita',text:s,url:CENTRAL}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(s+'\n'+CENTRAL),'_blank')};
+build();
+})();
+</script>
+</body></html>
