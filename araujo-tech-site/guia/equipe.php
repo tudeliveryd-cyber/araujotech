@@ -56,7 +56,7 @@ function com_rule($u) { $c = is_array($u['com'] ?? null) ? $u['com'] : []; retur
 function com_calc($v, $r) { $nova = ($v['tipo'] ?? 'nova') !== 'renov'; $c = 0;
   if ($nova) { $c += $r['f'] + $v['valor'] * $r['p'] / 100 + $v['inst'] * $r['pi'] / 100; if ($r['pr1']) $c += $v['valor'] * $r['pr'] / 100; } else $c += $v['valor'] * $r['pr'] / 100;
   return (int)round($c); }
-$setc = function ($v, $exp) { setcookie('gsr_vd', $v, ['expires' => $exp, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']); };
+$setc = function ($v, $exp) { setcookie('gsr_vd', $v, ['expires' => $exp, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']); }; // Lax: o app instalado no iPhone não manda cookie Strict quando o iOS recarrega a página (ex.: ao voltar da galeria de fotos); POST continua protegido pelo cabeçalho X-Eq
 $me = function ($d) { $c = (string)($_COOKIE['gsr_vd'] ?? ''); if (!preg_match('/^[a-f0-9]{48}$/', $c)) return null; $s = $d['sess'][hash('sha256', $c)] ?? null;
   if (!$s || $s['exp'] < time()) return null; foreach ($d['users'] as $u) if ($u['id'] === $s['u'] && !empty($u['ativo'])) return $u; return null; };
 // app instalável (ícone na tela do celular)
@@ -105,7 +105,7 @@ if (isset($_GET['m'])) { $d = db_read($DB) ?: db_blank(); if (!$me($d)) { http_r
 if (($_GET['sair'] ?? '') === '1') { $c = (string)($_COOKIE['gsr_vd'] ?? ''); if ($c !== '') db_tx($DB, function (&$d) use ($c) { unset($d['sess'][hash('sha256', $c)]); }); $setc('', time() - 3600); header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'), true, 302); exit; }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  if (($_SERVER['HTTP_X_EQ'] ?? '') !== '1') out(['ok' => 0, 'e' => 'origem'], 403); // só a própria página (cabeçalho próprio + cookie SameSite=Strict)
+  if (($_SERVER['HTTP_X_EQ'] ?? '') !== '1') out(['ok' => 0, 'e' => 'origem'], 403); // só a própria página (cabeçalho próprio + cookie da sessão)
   $in = stripos((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'multipart/') === 0 ? $_POST : json_decode((string)file_get_contents('php://input'), true); if (!is_array($in)) $in = []; $a = (string)($in['a'] ?? '');
   if ($a === 'login') {
     $ip = preg_replace('/[^0-9a-f:.]/i', '', (string)($_SERVER['REMOTE_ADDR'] ?? 'x')); $rf = $DIR . '/rl_' . md5($ip) . '.php'; $now = time();
@@ -122,13 +122,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       if (!$u) return 0;
       if ($d['k'] === '' && $pw !== '' && hash_equals($H, hash('sha256', $pw))) $d['k'] = $pw;
       $d['sess'][hash('sha256', $tok)] = ['u' => $u['id'], 'exp' => $exp]; return 1; });
-    if ($res === 1) { $setc($tok, $exp); @unlink($rf); out(['ok' => 1]); }
+    if ($res === 1) { $setc($tok, $exp); @unlink($rf); out(['ok' => 1, 't' => $tok]); }
     $rl[] = $now; @file_put_contents($rf, "<?php exit; ?>\n" . json_encode($rl)); usleep(400000); out(['ok' => 0, 'e' => $res === 'disco' ? 'disco' : 'senha'], 403);
   }
+  if ($a === 'retoma') { // o iPhone (app na tela inicial) às vezes perde o cookie ao recarregar a página: o próprio aparelho guarda a chave da sessão e pede o cookie de novo
+    $t = (string)($in['t'] ?? ''); $d = db_read($DB) ?: db_blank(); $s = preg_match('/^[a-f0-9]{48}$/', $t) ? ($d['sess'][hash('sha256', $t)] ?? null) : null;
+    if (!$s || $s['exp'] < time()) out(['ok' => 0, 'e' => 'sessao'], 401); $setc($t, (int)$s['exp']); out(['ok' => 1]); }
   $d = db_read($DB) ?: db_blank(); $u = $me($d); if (!$u) out(['ok' => 0, 'e' => 'sessao'], 401);
   $adm = $u['papel'] === 'admin';
   $mine = function ($x) use ($u, $adm) { return $adm || ($x['o'] ?? '') === $u['id']; };
-  if ($a === 'me') out(['ok' => 1, 'u' => pub_user($u), 'k' => $d['k']]);
+  if ($a === 'me') out(['ok' => 1, 'u' => pub_user($u), 'k' => $d['k'], 't' => (string)$_COOKIE['gsr_vd']]);
   if ($a === 'dados') {
     $mes = preg_match('/^\d{4}-\d{2}$/', (string)($in['mes'] ?? '')) ? $in['mes'] : date('Y-m'); $rk = [];
     foreach ($d['users'] as $x) { if (empty($x['ativo']) || $x['papel'] === 'admin') continue; $f = 0; $at = 0; foreach ($d['atd'] as $y) if (($y['o'] ?? '') === $x['id'] && substr($y['data'] ?? '', 0, 7) === $mes) { $at++; if (($y['res'] ?? '') === 'fechou') $f++; }
@@ -308,6 +311,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   out(['ok' => 0, 'e' => 'acao'], 400);
 }
 $d0 = db_read($DB) ?: db_blank(); $ok = (bool)$me($d0);
+if ($ok) { $c0 = (string)$_COOKIE['gsr_vd']; $s0 = $d0['sess'][hash('sha256', $c0)] ?? null; if ($s0) $setc($c0, (int)$s0['exp']); } // regrava o cookie antigo (Strict) como Lax
 header('Content-Type: text/html; charset=utf-8');
 ?><!doctype html><html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -576,12 +580,14 @@ document.querySelectorAll('.ll button').forEach(b=>{b.setAttribute('aria-pressed
 if(UL==='es'){document.documentElement.lang='es';document.getElementById('lt').textContent='Central del Vendedor';document.getElementById('ls').textContent='Área privada del equipo de la Guía y de Conecta.';document.getElementById('ln').textContent='Cada vendedor tiene usuario y contraseña propios, creados por el administrador.';document.getElementById('us').placeholder='Usuario';document.getElementById('pw').placeholder='Contraseña';document.getElementById('bt').textContent='Entrar'}
 const f=document.getElementById('lf'),er=document.getElementById('er'),bt=document.getElementById('bt'),pw=document.getElementById('pw'),us=document.getElementById('us');
 const DEST=()=>/[?&]volta=div/.test(location.search)?(location.pathname.indexOf('/revision/')===0?'/revision/divulgacao/central.php':'/guia/divulgacao/central.php'):location.pathname+location.hash;
+const ENTER=()=>{const d=DEST();if(d===location.pathname+location.hash)location.reload();else location.replace(d)};
 async function go(u,p,auto){bt.disabled=true;bt.textContent=T('Entrando…','Entrando…');try{const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},body:JSON.stringify({a:'login',u,p}),credentials:'same-origin'});const j=await r.json().catch(()=>({}));
- if(j.ok){location.replace(DEST());return}
+ if(j.ok){try{if(j.t)localStorage.setItem('eqT',j.t)}catch(e){}ENTER();return}
  if(!auto)er.textContent=j.e==='tentativas'?T('Muitas tentativas. Espere 15 minutos.','Demasiados intentos. Esperá 15 minutos.'):j.e==='disco'?T('Erro no servidor. Avise o administrador.','Error en el servidor. Avisale al administrador.'):T('Usuário ou senha incorretos. Se não lembrar, peça ao administrador uma senha nova.','Usuario o contraseña incorrectos. Si no te acordás, pedile al administrador una contraseña nueva.')}catch(e){er.textContent=T('Sem conexão. Tente de novo.','Sin conexión. Probá de nuevo.')}bt.disabled=false;bt.textContent='Entrar'}
 f.onsubmit=e=>{e.preventDefault();go(us.value.trim().toLowerCase(),pw.value)};
-/* aberto por link de fora (WhatsApp): o cookie SameSite=Strict só vai num pedido da própria página; se a sessão existe, entra direto */
-fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},body:'{"a":"me"}',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok)location.replace(DEST())}).catch(()=>{});
+/* aberto por link de fora (WhatsApp): se a sessão existe (cookie ou chave guardada no aparelho), entra direto */
+const PQ=b=>fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},body:JSON.stringify(b),credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
+PQ({a:'me'}).then(async j=>{if(j&&j.ok)return ENTER();let t='';try{t=localStorage.getItem('eqT')||''}catch(e){}if(!t)return;const k=await PQ({a:'retoma',t});if(k&&k.ok)ENTER();else try{localStorage.removeItem('eqT')}catch(e){}});
 /* quem já usava a senha antiga da equipe neste celular entra como admin uma vez */
 try{const p=localStorage.getItem('eqP');if(p){localStorage.removeItem('eqP');go('admin',p,1)}}catch(e){}
 </script></body></html>
@@ -890,6 +896,7 @@ function pickPhoto(u){const i=el('input');i.type='file';i.accept='image/*';i.onc
   toast(UL==='es'?'Subiendo foto…':'Enviando foto…');const j=await api('foto',{id:u.id,img:c.toDataURL('image/jpeg',.88)});updUser(j.x);toast(UL==='es'?'Foto actualizada ✓':'Foto atualizada ✓')}catch(e){toast(e.message||'Erro')}};i.click()}
 function updUser(x){const k=D.users.findIndex(y=>y.id===x.id);if(k>=0)D.users[k]=x;if(x.id===ME.id){ME=x;setMe()}rerender();if(cur==='mais')renderMais()}
 async function api(a,b){const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},credentials:'same-origin',body:JSON.stringify(Object.assign({a},b||{}))});
+ if(r.status===401&&!b?.rt){let t='';try{t=localStorage.getItem('eqT')||''}catch(e){}if(t){const k=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},credentials:'same-origin',body:JSON.stringify({a:'retoma',t})}).catch(()=>null);if(k&&k.ok)return api(a,Object.assign({},b,{rt:1}))}}
  if(r.status===401){toast('Sessão encerrada. Entre de novo.');setTimeout(()=>location.reload(),1200);throw new Error('Sessão encerrada')}
  const j=await r.json().catch(()=>({ok:0,e:'Erro no servidor'}));if(!j.ok)throw new Error(j.e||'Erro');return j}
 const uname=id=>{const u=D.users.find(x=>x.id===id);return u?u.nome:'—'};
@@ -1536,11 +1543,11 @@ async function unlock(p){if(!p)return false;
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(j.s),iterations:j.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(j.i)},key,b(j.d))));R=d.r||[];ART=d.art||[];return true}catch(e){return false}}
-const sair=()=>{location.href=location.pathname+'?sair=1'};
+const sair=()=>{try{localStorage.removeItem('eqT')}catch(e){}location.href=location.pathname+'?sair=1'};
 (async()=>{try{localStorage.removeItem('eqP')}catch(e){}
  $('#t-inicio').innerHTML='<p class="empty">Carregando sua agenda…</p>';
  if(/[?&]volta=div/.test(location.search)){location.replace(CDIV());return}
- let K='';try{const m=await api('me');ME=m.u;K=m.k||'';const x=await api('dados');D={cli:x.cli,cmp:x.cmp,atd:x.atd,users:x.users,mat:x.mat||[],hid:x.hid||[],plan:Array.isArray(x.plan)?{}:(x.plan||{}),post:Array.isArray(x.post)?{}:(x.post||{}),rk:x.rk||[],bak:x.bak||[],pu:x.pu||0,ve:x.ve||[],apz:x.apz||[]};APR=x.apr||[];syncProds()}catch(e){$('#t-inicio').innerHTML='<p class="empty">Não foi possível carregar. <a href="">Tentar de novo</a></p>';return}
+ let K='';try{const m=await api('me');ME=m.u;K=m.k||'';try{if(m.t)localStorage.setItem('eqT',m.t)}catch(e){}const x=await api('dados');D={cli:x.cli,cmp:x.cmp,atd:x.atd,users:x.users,mat:x.mat||[],hid:x.hid||[],plan:Array.isArray(x.plan)?{}:(x.plan||{}),post:Array.isArray(x.post)?{}:(x.post||{}),rk:x.rk||[],bak:x.bak||[],pu:x.pu||0,ve:x.ve||[],apz:x.apz||[]};APR=x.apr||[];syncProds()}catch(e){$('#t-inicio').innerHTML='<p class="empty">Não foi possível carregar. <a href="">Tentar de novo</a></p>';return}
  setMe();setBell();
  const h=(location.hash||'').slice(1);go(h||'inicio');
  const ok=await unlock(K);if(!ok)NOK=1;done.resp=0;if(cur==='resp')renderResp()})();
