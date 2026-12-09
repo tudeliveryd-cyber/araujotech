@@ -7,7 +7,7 @@ function guia_venc($d) {
   $vg = $d['gsoc']['vg'] ?? 5; $vg = (is_numeric($vg) && (int)$vg >= 0 && (int)$vg <= 5) ? (int)$vg : 5;
   $tz = new DateTimeZone('America/Asuncion'); $hoje = (new DateTime('now', $tz))->format('Y-m-d');
   foreach ($d['gdir'] as $i => $x) {
-    if (!is_array($x) || empty($x['pr']) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['ven'] ?? ''))) continue;
+    if (!is_array($x) || empty($x['pr']) || !empty($x['cor']) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['ven'] ?? ''))) continue;
     $corte = (new DateTime($x['ven'] . ' 12:00:00', $tz))->modify('+' . $vg . ' days')->format('Y-m-d');
     if ($hoje > $corte) $d['gdir'][$i]['on'] = false;
   }
