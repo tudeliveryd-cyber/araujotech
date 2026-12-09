@@ -1,10 +1,10 @@
 // Gera img/guia/divulgacao/catalogo.json (biblioteca da Central do Vendedor) a partir da Central de Divulgação pública
-// (guia/divulgacao/index.html) e dos arquivos em img/guia/divulgacao/. Só material público (sem preços).
+// (guia/divulgacao/central.php) e dos arquivos em img/guia/divulgacao/. Só material público (sem preços).
 // Uso: node tools/equipe_catalogo.js   (rodar de novo quando a Central pública ganhar artes novas)
 // Materiais novos do dia a dia NÃO precisam disto: o administrador sobe pela própria Central do Vendedor (aba Divulgação).
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const R=path.join(__dirname,'..','araujo-tech-site');const IMG=path.join(R,'img/guia/divulgacao');
-const src=fs.readFileSync(path.join(R,'guia/divulgacao/index.html'),'utf8');
+const src=fs.readFileSync(path.join(R,'guia/divulgacao/central.php'),'utf8');
 const grab=n=>{const i=src.indexOf('\nconst '+n+'=');if(i<0)throw n;const j=src.indexOf('\nconst ',i+5),k=src.indexOf('\n/*',i+5),e=Math.min(j<0?1e9:j,k<0?1e9:k);return src.slice(i,e).replace('const '+n+'=','X.'+n+'=')};
 const X={};vm.runInNewContext(['FM','AR','ALLF','AP','SLUG','FN','TX','TXC'].map(grab).join('\n'),{X,t:(a,b)=>a,UI:'pt',A:'/img/guia/divulgacao/',SITE:'https://guiadesantarita.com',CENTRAL:'https://guiadesantarita.com/divulgacao/',GRUPO:'https://chat.whatsapp.com/KRi7StAO4sRIJ6szXvZvpq',WA:'595982086171',GRUPO2:'https://chat.whatsapp.com/LHA5SDxsDEEAcynJYgRyvS',GRUPO2S:'https://guiadesantarita.com/empleos'});
 const has=f=>fs.existsSync(path.join(IMG,f)), A='/img/guia/divulgacao/';
