@@ -125,6 +125,7 @@ jobs:
           cp $S/guia/grupo.php $R/grupo.php # 07/12: prévia do link curto do grupo (revision/grupo.php)
           cp $S/guia/empleos.php $R/empleos.php # 08/12: prévia do link curto do grupo de empleos (revision/empleos.php)
           cp $S/guia/equipe.php $R/equipe.php # 08/12: prévia da Central da Equipe (revision/equipe.php, pede a senha)
+          cp $S/guia/apres_padrao.php $R/apres_padrao.php # 09/12: conteúdo padrão das Apresentações Comerciais (só abre por dentro do equipe.php)
           cp $S/guia/bio.php $R/bio.php # prévia do link (guiadesantarita.com/revision/bio.php?id=guia); usa /sitio/ do site
           echo "Destino: $DESTINO"
       - name: Certificado do servidor FTP
