@@ -47,14 +47,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ip = preg_replace('/[^0-9a-f:.]/i', '', (string)($_SERVER['REMOTE_ADDR'] ?? 'x')); $rf = $DIR . '/rl_' . md5($ip) . '.php'; $now = time();
     $rl = db_read($rf) ?: []; $rl = array_values(array_filter($rl, function ($t) use ($now) { return $t > $now - 900; }));
     if (count($rl) >= 8) out(['ok' => 0, 'e' => 'tentativas'], 429);
-    $lg = strtolower(clean($in['u'] ?? '', 40)); $pw = (string)($in['p'] ?? '');
+    $lg = strtolower(clean($in['u'] ?? '', 80)); if (strpos($lg, ':') !== false) $lg = substr($lg, strrpos($lg, ':') + 1); $lg = preg_replace('/[^a-z0-9._-]/', '', $lg); $pw = (string)($in['p'] ?? ''); $pt = trim($pw); if (preg_match('/^[^\p{L}\p{N}]*senha\s*:\s*(.+)$/iu', $pt, $mm)) $pt = trim($mm[1]); // aceita usuário/senha colados da mensagem ("Usuário: ana", espaços, quebra de linha)
     $tok = bin2hex(random_bytes(24)); $exp = $now + 30 * 86400;
-    [$d, $res] = db_tx($DB, function (&$d) use ($lg, $pw, $H, $tok, $exp, $now) {
+    [$d, $res] = db_tx($DB, function (&$d) use ($lg, $pw, $pt, $H, $tok, $exp, $now) {
       foreach ($d['sess'] as $k => $s) if ($s['exp'] < $now) unset($d['sess'][$k]);
       $u = null;
       if (!$d['users'] && $pw !== '' && hash_equals($H, hash('sha256', $pw))) { // primeiro acesso: cria o administrador
         $u = ['id' => uid(), 'nome' => 'Administrador', 'login' => 'admin', 'h' => password_hash($pw, PASSWORD_DEFAULT), 'papel' => 'admin', 'ativo' => 1, 'cr' => date('c')]; $d['users'][] = $u; $d['k'] = $pw;
-      } else foreach ($d['users'] as $x) if ($x['login'] === $lg && !empty($x['ativo']) && password_verify($pw, $x['h'])) { $u = $x; break; }
+      } else foreach ($d['users'] as $x) if ($x['login'] === $lg && !empty($x['ativo']) && (password_verify($pw, $x['h']) || ($pt !== $pw && $pt !== '' && password_verify($pt, $x['h'])))) { $u = $x; break; }
       if (!$u) return 0;
       if ($d['k'] === '' && $pw !== '' && hash_equals($H, hash('sha256', $pw))) $d['k'] = $pw;
       $d['sess'][hash('sha256', $tok)] = ['u' => $u['id'], 'exp' => $exp]; return 1; });
@@ -370,7 +370,7 @@ if(UL==='es'){document.documentElement.lang='es';document.getElementById('lt').t
 const f=document.getElementById('lf'),er=document.getElementById('er'),bt=document.getElementById('bt'),pw=document.getElementById('pw'),us=document.getElementById('us');
 async function go(u,p,auto){bt.disabled=true;bt.textContent=T('Entrando…','Entrando…');try{const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},body:JSON.stringify({a:'login',u,p}),credentials:'same-origin'});const j=await r.json().catch(()=>({}));
  if(j.ok){location.replace(location.pathname+location.hash);return}
- if(!auto)er.textContent=j.e==='tentativas'?T('Muitas tentativas. Espere 15 minutos.','Demasiados intentos. Esperá 15 minutos.'):j.e==='disco'?T('Erro no servidor. Avise o administrador.','Error en el servidor. Avisale al administrador.'):T('Usuário ou senha incorretos.','Usuario o contraseña incorrectos.')}catch(e){er.textContent=T('Sem conexão. Tente de novo.','Sin conexión. Probá de nuevo.')}bt.disabled=false;bt.textContent='Entrar'}
+ if(!auto)er.textContent=j.e==='tentativas'?T('Muitas tentativas. Espere 15 minutos.','Demasiados intentos. Esperá 15 minutos.'):j.e==='disco'?T('Erro no servidor. Avise o administrador.','Error en el servidor. Avisale al administrador.'):T('Usuário ou senha incorretos. Se não lembrar, peça ao administrador uma senha nova.','Usuario o contraseña incorrectos. Si no te acordás, pedile al administrador una contraseña nueva.')}catch(e){er.textContent=T('Sem conexão. Tente de novo.','Sin conexión. Probá de nuevo.')}bt.disabled=false;bt.textContent='Entrar'}
 f.onsubmit=e=>{e.preventDefault();go(us.value.trim().toLowerCase(),pw.value)};
 /* quem já usava a senha antiga da equipe neste celular entra como admin uma vez */
 try{const p=localStorage.getItem('eqP');if(p){localStorage.removeItem('eqP');go('admin',p,1)}}catch(e){}
@@ -703,7 +703,7 @@ function sheet(title,fields,v,onSave,opt){opt=opt||{};const M=modal(title);const
   if(t==='select'){e=el('select');o.forEach(x=>{const[a,b]=Array.isArray(x)?x:[x,x];const op=el('option');op.value=a;op.textContent=b;e.append(op)})}
   else if(t==='area'){e=el('textarea');e.rows=3}
   else{e=el('input');e.type=t==='number'||!t?'text':t;if(t==='tel')e.inputMode='tel';if(t==='number')e.inputMode='numeric'}
-  e.name=k;e.value=v[k]??'';if(t==='select'&&e.selectedIndex<0)e.selectedIndex=0;inp[k]=e;lb.append(e);M.b.append(lb)});
+  e.name=k;if(/^(login|senha|old|new|new2)$/.test(k)){e.autocapitalize='none';e.setAttribute('autocorrect','off');e.spellcheck=false;e.autocomplete=k==='login'?'off':'new-password'}e.value=v[k]??'';if(t==='select'&&e.selectedIndex<0)e.selectedIndex=0;inp[k]=e;lb.append(e);M.b.append(lb)});
  const info=el('div','info');M.b.append(info);
  const r=el('div','row sticky');r.innerHTML='<button class="btn p f" type="submit">'+(opt.ok||'Salvar')+'</button>'+(opt.del?'<button class="btn" type="button" data-del>Apagar</button>':'');M.f.append(r);
  if(opt.del)r.querySelector('[data-del]').onclick=async()=>{if(!confirm('Apagar mesmo? Não dá para desfazer.'))return;try{await opt.del();M.close()}catch(er){toast(er.message)}};
