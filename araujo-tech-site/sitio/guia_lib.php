@@ -1,7 +1,20 @@
 <?php
 // Guía Vitrix: banners pagos (platform/sitio.gads) e lugares públicos (platform/sitio.gutil), cadastrados no Panel Araújo Tech.
 // Os banners só saem entre as datas escolhidas (hora do Paraguai). A imagem vai por gimg.php (o JSON fica leve).
-function guia_doc() {
+// 09/12: plano pago com vencimento (gdir[].ven) — passou o vencimento + tolerância (gsoc.vg, 0 a 5 dias, padrão 5) sem renovar, a ficha sai da Guía sozinha (hora do Paraguai)
+function guia_venc($d) {
+  if (!is_array($d) || empty($d['gdir']) || !is_array($d['gdir'])) return $d;
+  $vg = $d['gsoc']['vg'] ?? 5; $vg = (is_numeric($vg) && (int)$vg >= 0 && (int)$vg <= 5) ? (int)$vg : 5;
+  $tz = new DateTimeZone('America/Asuncion'); $hoje = (new DateTime('now', $tz))->format('Y-m-d');
+  foreach ($d['gdir'] as $i => $x) {
+    if (!is_array($x) || empty($x['pr']) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['ven'] ?? ''))) continue;
+    $corte = (new DateTime($x['ven'] . ' 12:00:00', $tz))->modify('+' . $vg . ' days')->format('Y-m-d');
+    if ($hoje > $corte) $d['gdir'][$i]['on'] = false;
+  }
+  return $d;
+}
+function guia_doc() { return guia_venc(guia_doc_raw()); }
+function guia_doc_raw() {
   $cache = sys_get_temp_dir() . '/at_guia8.json';
   if (is_file($cache) && time() - filemtime($cache) < 60) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; }
   $r = at_get((getenv('GUIA_FS_BASE') ?: 'https://firestore.googleapis.com') . '/v1/projects/araujotech-catalogos/databases/(default)/documents/platform/sitio?key=' . AT_KEY . '&mask.fieldPaths=gads&mask.fieldPaths=gatl&mask.fieldPaths=gcat&mask.fieldPaths=gutil&mask.fieldPaths=gpro&mask.fieldPaths=gbus&mask.fieldPaths=gturno&mask.fieldPaths=gev&mask.fieldPaths=gnews&mask.fieldPaths=gdir&mask.fieldPaths=gsoc&mask.fieldPaths=gjobs&mask.fieldPaths=gjobx&mask.fieldPaths=gclas&mask.fieldPaths=gpromo&mask.fieldPaths=genc&mask.fieldPaths=gvid&mask.fieldPaths=gnotas&mask.fieldPaths=gadsAt');
