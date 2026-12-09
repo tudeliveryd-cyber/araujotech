@@ -4814,6 +4814,7 @@ function guState(x){const d=guDay();if(!x.img)return ['off',gt('ad_noimg')];if(!
 /* atalho araujotechsistemas.com/admin/guia (ou /admin/#guia): depois de entrar, abre direto o painel da Guía */
 /* 05/12: link que abre "Crear evento en Conecta" já preenchido (#cxev=<JSON em base64url>; cartaz/logo = caminhos de imagem deste mesmo site). Só preenche: a pessoa confere e toca Publicar. */
 try{const m=location.hash.match(/^#gucm=([A-Za-z0-9_-]{4,8000})$/);if(m){sessionStorage.setItem('gucm_pre',m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+try{const m=location.hash.match(/^#guqk=([A-Za-z0-9_-]{4,6000})$/);if(m){sessionStorage.setItem('guqk_pre',m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 try{const m=location.hash.match(/^#cxev=([A-Za-z0-9_-]{4,6000})$/);if(m){sessionStorage.setItem('cxev_pre',m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 function cxPreParse(raw){try{let b=raw.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));if(!o||typeof o!=='object'||Array.isArray(o))return null;
  const e={s:'rel',qd:'one',ef:'gra',data:cxToday()},F={t:90,s:8,org:80,d:1500,qd:4,data:10,df:10,rf:10,hora:5,hf:5,local:80,end:120,z:60,wa:20,ef:4,val:40,url:160};
@@ -4830,7 +4831,18 @@ async function guCmDeep(){let raw='';try{raw=sessionStorage.getItem('gucm_pre')|
  const nm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();const ok=[],no=[];
  L0.slice(0,80).forEach(it=>{const k=nm(it&&it.n);if(!k)return;const xs=(g.dir||[]).filter(x=>nm(x.n)===k);if(!xs.length){no.push(it.n);return}xs.forEach(x=>{const tu=new Set(x.tu||[]),cm=new Set(x.cm||[]);(it.tu||[]).forEach(v=>{if(GD_TU[v])tu.add(v)});(it.cm||[]).forEach(v=>{if(GD_CM[v])cm.add(v)});x.tu=Object.keys(GD_TU).filter(v=>tu.has(v));x.cm=Object.keys(GD_CM).filter(v=>cm.has(v))});ok.push(xs[0].n)});
  if(document.querySelector('.sheet[data-k="gu"]'))guSheet();const P=lang==='pt';toast((P?'Marcado em ':'Marcado en ')+ok.length+(P?' negócio(s). Confira e toque em Salvar.':' negocio(s). Revisá y tocá Guardar.')+(no.length?(P?' Não encontrei: ':' No encontré: ')+no.join(', '):''),!!no.length)}
-function guDeep(){cxPreDeep().catch(e=>console.warn(e));guCmDeep().catch(e=>console.warn(e));try{if(location.hash!=='#guia')return;history.replaceState(null,'',location.pathname+location.search);ui.view='platform';render();setTimeout(()=>{try{acts.gusite()}catch(e){console.warn(e)}},200)}catch(e){}}
+/* 09/12: venda da Central do Vendedor (guiadesantarita.com/equipe › Clientes › Pagantes › "Cadastrar na Guia"): abre o Cadastro rápido já preenchido
+   com o que o vendedor mandou (#guqk=<JSON base64url {n,tel,d,h,ig,end,ramo,prod,ini,ven}>). Plano pago marcado pelo produto; a pessoa põe logo e categoria e toca Salvar. Se já existe ficha com o mesmo nome, abre ela. */
+async function guQkDeep(){let raw='';try{raw=sessionStorage.getItem('guqk_pre')||'';sessionStorage.removeItem('guqk_pre')}catch(e){}if(!raw)return;let o=null;try{o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((raw.length+3)%4)),c=>c.charCodeAt(0))))}catch(e){return}if(!o||typeof o!=='object')return;
+ const S=(k,n)=>typeof o[k]==='string'?o[k].trim().slice(0,n):'';const n=S('n',80);if(!n)return;
+ ui.view='platform';render();acts.guquick();for(let i=0;i<100&&!ui.gu;i++)await new Promise(r=>setTimeout(r,300));const g=ui.gu;if(!g)return;
+ const pr=S('prod',80),pk=/slider/i.test(pr)?'port':/destacado em primeiro|destacado en primero/i.test(pr)?'dest':/s[óo] na guia|presen/i.test(pr)?'pres':'rec';
+ const ex=(g.dir||[]).findIndex(x=>qkNm(x.n)===qkNm(n));const P=lang==='pt';
+ if(ex>=0){acts.qkedit({dataset:{k:'dir',i:String(ex)}});const q=ui.qk;if(q){q.t='paga';q.pk=pk;if(!q.tel&&S('tel',30))q.tel=S('tel',30);if(!q.d&&S('d',300))q.d=S('d',300);if(!q.h&&S('h',80))q.h=S('h',80);qkSheet()}}
+ else{ui.qk=Object.assign(qkNew(null),{t:'paga',pk,mant:true,n,tel:S('tel',30),d:S('d',300),h:S('h',80)});ui.qkBack='home';ui.qkV='form';qkSheet()}
+ const info=[S('ramo',60)&&(P?'O que faz: ':'Qué hace: ')+S('ramo',60),S('end',140)&&(P?'Endereço: ':'Dirección: ')+S('end',140),S('ig',60)&&'Instagram: '+S('ig',60),S('h',80)&&(P?'Horário: ':'Horario: ')+S('h',80),S('ven',10)&&(P?'Plano vence em ':'El plan vence el ')+S('ven',10).split('-').reverse().join('/')].filter(Boolean).join(' · ');
+ toast((ex>=0?(P?'Essa ficha já existe: marquei o plano pago. ':'Esa ficha ya existe: marqué el plan pago. '):(P?'Venda do vendedor: confira, ponha logo e categoria e toque Salvar. ':'Venta del vendedor: revisá, poné logo y categoría y tocá Guardar. '))+info)}
+function guDeep(){guQkDeep().catch(e=>console.warn(e));cxPreDeep().catch(e=>console.warn(e));guCmDeep().catch(e=>console.warn(e));try{if(location.hash!=='#guia')return;history.replaceState(null,'',location.pathname+location.search);ui.view='platform';render();setTimeout(()=>{try{acts.gusite()}catch(e){console.warn(e)}},200)}catch(e){}}
 
 /* 26/11: modalidade do negócio — permite empreendedor sem local físico (não exige endereço; a Guía não mostra mapa/endereço) */
 const GMO={es:{'':'Establecimiento físico',dom:'Servicio a domicilio',ped:'Venta por pedido',cit:'Atención con cita previa',del:'Solo delivery'},pt:{'':'Estabelecimento físico',dom:'Serviço a domicílio',ped:'Venda por encomenda',cit:'Atendimento com hora marcada',del:'Só delivery'}};
