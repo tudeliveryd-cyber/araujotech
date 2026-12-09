@@ -332,7 +332,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}h3{font-
 .seg{display:inline-flex;gap:2px;background:var(--line2);border-radius:10px;padding:3px;margin-bottom:12px;max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
 .seg button{border:0;background:none;border-radius:8px;padding:6px 11px;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .q{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;font-size:15px;margin-bottom:10px}.q:focus{outline:2px solid var(--p2);border-color:var(--p)}
-.srch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-bottom:10px}.srch svg{width:18px;height:18px;color:var(--muted)}.srch input{border:0;outline:0;flex:1;padding:10px 0;font-size:15px;background:none}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-bottom:10px}.srch svg{width:18px;height:18px;color:var(--muted)}.srch input{border:0;outline:0;flex:1;padding:10px 0;font-size:16px;background:none}
 /* indicadores */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
 .stats button{border:0;background:none;text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
@@ -378,7 +378,7 @@ body.lock{overflow:hidden}
 .sh .sticky{position:sticky;bottom:0;background:#fff;padding-top:10px;border-top:1px solid var(--line2);margin-top:12px}
 @media (min-width:700px){.sh-bg{align-items:center}.sh{border-radius:16px}}
 .fld{display:block;margin-bottom:10px}.fld span{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:4px}
-.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;background:#fff;min-height:42px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:16px;background:#fff;min-height:42px}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--p2);border-color:var(--p)}
 .info{font-size:13px;line-height:1.5;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px}.info:empty{display:none}.info .bad{color:var(--r)}.info .ok{color:var(--g)}.info b{color:var(--ink)}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-size:13.5px}.dl dt{color:var(--muted)}.dl dd{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -466,7 +466,7 @@ body.lock{overflow:hidden}
 .dkst{list-style:none;counter-reset:s;display:grid;gap:12px;margin:16px 0}.dkst li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:0}.dkst li::before{content:counter(s);position:static;width:32px;height:32px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;background-image:none}.dkst li>div{flex:1}.dkst b{display:block;font-size:16px}.dkst span{color:var(--muted);font-size:14px}.dkcta{display:inline-flex;margin-top:6px;padding:14px 18px;font-size:16px}
 .dkf{display:flex;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.dkdots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.dkdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dkdots i.on{background:var(--p);width:18px;border-radius:9px}.dkc2{font-size:12px;color:var(--muted);min-width:34px;text-align:center}
 .dpres{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:var(--rad);padding:14px;background:linear-gradient(135deg,#5B0E95,#7A12C4);color:#fff;text-align:left;margin:0 0 12px;box-shadow:var(--sh)}.dpres svg{width:26px;height:26px;flex:none}.dpres b{display:block;font-size:15px}.dpres small{opacity:.85;font-size:12.5px}
-</style></head><body>
+input,select,textarea{font-size:max(16px,1em)}</style></head><body>
 <?php if (!$ok) { ?>
 <div class="login"><form id="lf" autocomplete="on">
 <img src="/img/guia/divulgacao/marca/guia-santa-rita-logo-cor.png" alt="Guia de Santa Rita">

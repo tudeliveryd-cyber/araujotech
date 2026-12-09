@@ -148,7 +148,7 @@ footer a{color:#fff}
 .plan span{font-size:13px;color:var(--muted)}
 .tips{padding-left:18px;display:grid;gap:6px;font-size:14.5px}
 .srch{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.srch input{border:0;outline:0;font:inherit;font-size:14px;width:100%;background:none}
+.srch input{border:0;outline:0;font:inherit;font-size:16px;width:100%;background:none}
 .kit{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .prog{position:fixed;inset:auto 16px 16px 16px;max-width:420px;margin:0 auto;background:var(--night);color:#fff;border-radius:16px;padding:14px 16px;z-index:80;display:none;box-shadow:0 20px 40px -16px #000}
 .prog.on{display:block}.prog i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}.prog i b{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
