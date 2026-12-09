@@ -1,0 +1,16 @@
+name: Central do Vendedor - lembrete da manhã
+
+# Todo dia às 07:05 de Assunção (10:05 UTC) chama a Central para mandar o lembrete do dia
+# (postagens + agenda) aos celulares que ligaram "Lembrete de manhã" em Minha conta.
+# A Central manda no máximo uma vez por dia, então rodar de novo à mão não repete o aviso.
+on:
+  schedule:
+    - cron: '5 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  lembrete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 60 'https://guiadesantarita.com/equipe?cron=1'; echo
