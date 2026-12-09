@@ -37,7 +37,8 @@ function push_send($ep, $V) { $u = parse_url($ep); if (!$u || ($u['scheme'] ?? '
   $hd = ['Authorization: vapid t=' . $jwt . ', k=' . $V['pub'], 'TTL: 43200', 'Urgency: normal', 'Content-Length: 0'];
   if (function_exists('curl_init')) { $ch = curl_init($ep); curl_setopt_array($ch, [CURLOPT_POST => 1, CURLOPT_POSTFIELDS => '', CURLOPT_HTTPHEADER => $hd, CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 10]); curl_exec($ch); $s = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch); return $s; }
   $r = @file_get_contents($ep, false, stream_context_create(['http' => ['method' => 'POST', 'header' => implode("\r\n", $hd), 'content' => '', 'ignore_errors' => true, 'timeout' => 10]]));
-  return isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m) ? (int)$m[1] : 0; }
+  $hh = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : (get_defined_vars()['http' . '_response_header'] ?? null); // sem citar a variável antiga (aviso no PHP 8.5)
+  return isset($hh[0]) && preg_match('/\s(\d{3})\s/', $hh[0], $m) ? (int)$m[1] : 0; }
 function hoje_py() { $z = new DateTime('now', new DateTimeZone('America/Asuncion')); return [$z->format('Y-m-d'), (int)$z->format('G')]; }
 function uid() { return bin2hex(random_bytes(6)); }
 function clean($v, $n = 200) { return mb_substr(trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', (string)$v)), 0, $n); }
