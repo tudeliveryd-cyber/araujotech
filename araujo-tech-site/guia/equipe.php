@@ -1389,7 +1389,7 @@ function renovOf(v){return {cli:v.cli,cn:v.cli?'':v.cn,prod:v.prod,tipo:'renov',
 /* abre o Cadastro rápido da Central (araujotechsistemas.com/admin) já preenchido com o que o vendedor mandou; lá o administrador põe logo e categoria e salva */
 function guiaLink(v){const c=cliOf(v.cli)||{};const sy=sysOfP(v.prod);
  if(sy&&sy!=='guia'){const q=new URLSearchParams({novo:'1',sys:sy,name:v.cn||c.nome||'',wa:waNum(v.wa||c.wa||''),contact:v.wa||c.wa||'',city:'Santa Rita'});return 'https://araujotechsistemas.com/admin/?'+q.toString()}/* Vitrix e os outros sistemas: abre "Novo cliente" da Central já preenchido */
-const o={n:v.cn||c.nome||'',tel:v.wa||c.wa||'',d:v.ds||'',h:v.hrs||'',ig:v.ig||'',end:v.end||c.end||'',ramo:v.ramo||c.ramo||'',prod:v.prod||'',ini:v.ini||v.data||'',ven:venc(v)||''};
+const o={n:v.cn||c.nome||'',tel:v.wa||c.wa||'',d:v.ds||'',h:v.hrs||'',ig:v.ig||'',end:v.end||c.end||'',ramo:v.ramo||c.ramo||'',prod:v.prod||'',ini:v.ini||v.data||'',ven:venc(v)||'',vm:num(v.mens)||0};
  const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'https://araujotechsistemas.com/admin/#guqk='+b}
 async function setGf(v,gf){const j=await api('venda_gf',{id:v.id,gf:gf?1:0});const i=(D.ve||[]).findIndex(y=>y.id===v.id);if(i>=0)D.ve[i]=j.x;rerender()}
 function pagItem(v){const t=TODAY(),vv=venc(v),dd=dDiff(vv,t),es=UL==='es';const it=el('div','it');it.style.flexWrap='wrap';it.innerHTML='<div class="bd" style="flex:1 1 100%"><b></b><small></small><small class="pv" style="display:block"></small></div><div class="ac" style="flex:1 1 100%;justify-content:flex-start;flex-wrap:wrap;gap:6px;margin-left:0"></div>';
