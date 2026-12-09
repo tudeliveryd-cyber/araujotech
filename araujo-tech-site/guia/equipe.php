@@ -351,6 +351,7 @@ body.lock{overflow:hidden}
 .pday{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:14px;margin-bottom:10px}.pday .pdh{display:flex;gap:6px;flex-wrap:wrap}.pday h3{font-size:18px;font-weight:700;margin:8px 0 2px;text-transform:none;letter-spacing:0;color:var(--ink)}.pday p{color:var(--muted);font-size:13.5px}.pday .row{margin-top:10px}.tag.pr{background:var(--p1);color:var(--p)}
 .pa{display:flex;flex-direction:column;gap:6px}.pa>.ac2{flex:1}.pa.sel>.ac2{outline:2px solid var(--p);outline-offset:-2px}.pa.sel{position:relative}.pa.sel::after{content:'✓';position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
 .sec .cn{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--line2);font-size:11px;margin-left:6px;color:var(--ink2)}
+.pwr{position:relative;display:block}.pwr input{padding-right:46px!important}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:8px;padding:0}.login .pwr .eye{top:calc(50% - 5px)}.eye svg{width:20px;height:20px}.eye[aria-pressed=true]{color:var(--p)}
 </style></head><body>
 <?php if (!$ok) { ?>
 <div class="login"><form id="lf" autocomplete="on">
@@ -358,13 +359,14 @@ body.lock{overflow:hidden}
 <div class="lg ll"><button type="button" data-l="pt">PT</button><button type="button" data-l="es">ES</button></div>
 <h1 id="lt">Central do Vendedor</h1><p id="ls">Área privada da equipe da Guia e do Conecta.</p>
 <input id="us" type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Usuário" required>
-<input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Senha" required>
+<span class="pwr"><input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Senha" required><button type="button" class="eye" id="eyeB" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
 <div class="err" id="er"></div>
 <button class="btn p" style="width:100%;padding:14px" id="bt">Entrar</button>
 <p class="note" style="margin-top:14px" id="ln">Cada vendedor tem usuário e senha próprios, criados pelo administrador.</p>
 </form></div>
 <script>
 const UL=(()=>{try{return localStorage.getItem('eqUI')||(/^pt/i.test(navigator.language||'')?'pt':'es')}catch(e){return 'pt'}})(),T=(p,e)=>UL==='es'?e:p;
+{const eb=document.getElementById('eyeB'),pw=document.getElementById('pw');eb.onclick=()=>{const v=pw.type==='password';pw.type=v?'text':'password';eb.setAttribute('aria-pressed',v);eb.setAttribute('aria-label',v?T('Esconder senha','Ocultar contraseña'):T('Mostrar senha','Mostrar contraseña'));pw.focus()}}
 document.querySelectorAll('.ll button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===UL);b.onclick=()=>{try{localStorage.setItem('eqUI',b.dataset.l);localStorage.setItem('eqL',b.dataset.l)}catch(e){}location.reload()}});
 if(UL==='es'){document.documentElement.lang='es';document.getElementById('lt').textContent='Central del Vendedor';document.getElementById('ls').textContent='Área privada del equipo de la Guía y de Conecta.';document.getElementById('ln').textContent='Cada vendedor tiene usuario y contraseña propios, creados por el administrador.';document.getElementById('us').placeholder='Usuario';document.getElementById('pw').placeholder='Contraseña';document.getElementById('bt').textContent='Entrar'}
 const f=document.getElementById('lf'),er=document.getElementById('er'),bt=document.getElementById('bt'),pw=document.getElementById('pw'),us=document.getElementById('us');
@@ -703,7 +705,7 @@ function sheet(title,fields,v,onSave,opt){opt=opt||{};const M=modal(title);const
   if(t==='select'){e=el('select');o.forEach(x=>{const[a,b]=Array.isArray(x)?x:[x,x];const op=el('option');op.value=a;op.textContent=b;e.append(op)})}
   else if(t==='area'){e=el('textarea');e.rows=3}
   else{e=el('input');e.type=t==='number'||!t?'text':t;if(t==='tel')e.inputMode='tel';if(t==='number')e.inputMode='numeric'}
-  e.name=k;if(/^(login|senha|old|new|new2)$/.test(k)){e.autocapitalize='none';e.setAttribute('autocorrect','off');e.spellcheck=false;e.autocomplete=k==='login'?'off':'new-password'}e.value=v[k]??'';if(t==='select'&&e.selectedIndex<0)e.selectedIndex=0;inp[k]=e;lb.append(e);M.b.append(lb)});
+  e.name=k;if(/^(login|senha|old|new|new2)$/.test(k)){e.autocapitalize='none';e.setAttribute('autocorrect','off');e.spellcheck=false;e.autocomplete=k==='login'?'off':'new-password'}e.value=v[k]??'';if(t==='select'&&e.selectedIndex<0)e.selectedIndex=0;inp[k]=e;if(e.type==='password'){const w=el('span','pwr');const eb=el('button','eye');eb.type='button';eb.setAttribute('aria-label','Mostrar senha');eb.setAttribute('aria-pressed','false');eb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';eb.onclick=()=>{const v=e.type==='password';e.type=v?'text':'password';eb.setAttribute('aria-pressed',v)};w.append(e,eb);lb.append(w)}else lb.append(e);M.b.append(lb)});
  const info=el('div','info');M.b.append(info);
  const r=el('div','row sticky');r.innerHTML='<button class="btn p f" type="submit">'+(opt.ok||'Salvar')+'</button>'+(opt.del?'<button class="btn" type="button" data-del>Apagar</button>':'');M.f.append(r);
  if(opt.del)r.querySelector('[data-del]').onclick=async()=>{if(!confirm('Apagar mesmo? Não dá para desfazer.'))return;try{await opt.del();M.close()}catch(er){toast(er.message)}};
