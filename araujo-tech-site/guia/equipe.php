@@ -74,6 +74,9 @@ if (isset($_GET['resumo'])) { header('Content-Type: application/json; charset=ut
   $avp = []; foreach ((array)($d['av'] ?? []) as $x) if (((($x['para'] ?? 'all') === 'all' && $u['papel'] !== 'admin') || ($x['para'] ?? '') === $u['id']) && empty(((array)($x['ok'] ?? []))[$u['id']])) $avp[] = $x;
   if ($avp) { $x = end($avp); $url = ''; foreach (($d['push'][$u['id']] ?? []) as $s) { $url = $s['p'] ?? ''; break; }
     echo json_encode(['t' => '⚠️ Aviso importante', 'b' => $x['t'] . ($x['cli'] ? ' · ' . $x['cli'] : '') . (count($avp) > 1 ? ' (+' . (count($avp) - 1) . ' aviso(s))' : ''), 'u' => $url], JSON_UNESCAPED_UNICODE); exit; }
+  $nv = []; foreach ($d['cmp'] as $m) if (($m['o'] ?? '') === $u['id'] && ($m['st'] ?? '') === 'agendado' && ($m['por'] ?? '') !== $u['id'] && strtotime((string)($m['cr'] ?? '')) > time() - 10800) $nv[] = $m;
+  if ($nv) { $x = end($nv); $url = ''; foreach (($d['push'][$u['id']] ?? []) as $s) { $url = $s['p'] ?? ''; break; } $dd = explode('-', (string)$x['data']);
+    echo json_encode(['t' => '📍 ' . (count($nv) > 1 ? count($nv) . ' compromissos novos para você' : 'Compromisso novo para você'), 'b' => $x['tit'] . ' · ' . ($dd[2] ?? '') . '/' . ($dd[1] ?? '') . ($x['hora'] ? ' ' . $x['hora'] : '') . (count($nv) > 1 ? ' (+' . (count($nv) - 1) . ')' : ''), 'u' => $url], JSON_UNESCAPED_UNICODE); exit; }
   [$hj] = hoje_py(); $n = 0; foreach ($d['cmp'] as $m) if (($m['o'] ?? '') === $u['id'] && ($m['data'] ?? '') === $hj && ($m['st'] ?? '') === 'agendado') $n++;
   $p = $d['plan'][$hj] ?? null; $pt = $p ? ($p['t'] ?: 'Postagens do dia') : 'Postagens do dia'; $nm = explode(' ', trim($u['nome']))[0];
   $b = ($n ? $n . ' compromisso(s) na agenda · ' : 'Agenda livre hoje · ') . 'Postar: ' . $pt . ($p && $p['a'] ? ' (' . count($p['a']) . ' arte(s))' : '');
@@ -146,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $po = 0; foreach ((array)($d['post'][$x['id']] ?? []) as $dt => $l) if (substr($dt, 0, 7) === $mes && !empty($l['dia'])) $po++;
       $rk[] = ['id' => $x['id'], 'nome' => $x['nome'], 'ft' => (int)($x['ft'] ?? 0), 'meta' => (int)($x['meta'] ?? 0), 'f' => $f, 'at' => $at, 'po' => $po]; }
     $bk = []; if ($adm) { foreach (glob($DIR . '/bak/central-*.php') ?: [] as $g) $bk[] = substr(basename($g), 8, 10); rsort($bk); }
-    $xtra = ['rk' => $rk, 'bak' => $bk, 'pu' => count((array)($d['push'][$u['id']] ?? []))];
+    $nm = []; foreach ($d['users'] as $x) $nm[$x['id']] = $x['nome']; $xtra = ['nm' => (object)$nm, 'rk' => $rk, 'bak' => $bk, 'pu' => count((array)($d['push'][$u['id']] ?? []))];
     $f = function ($l) use ($mine) { return array_values(array_filter($l, $mine)); };
     out(['ok' => 1, 'cli' => $f($d['cli']), 'cmp' => $f($d['cmp']), 'atd' => $f($d['atd']), 'users' => $adm ? array_map('pub_user', $d['users']) : [pub_user($u)], 'mat' => array_values(array_filter($d['mat'] ?? [], function ($x) use ($adm) { return $adm || !empty($x['on']); })), 'hid' => $d['hid'] ?? [],
       'plan' => (object)($d['plan'] ?? []), 'post' => (object)($adm ? ($d['post'] ?? []) : [$u['id'] => ($d['post'][$u['id']] ?? (object)[])]), 've' => $f($d['ve'] ?? []), 'apz' => $f($d['apz'] ?? []), 'ct' => $f($d['ct'] ?? []), 'av' => array_values(array_filter((array)($d['av'] ?? []), function ($x) use ($adm, $u) { return $adm || ($x['para'] ?? 'all') === 'all' || ($x['para'] ?? '') === $u['id']; })), 'apr' => array_values(array_filter(apr_cat($d), function ($p) use ($adm) { return $adm || !empty($p['on']); }))] + $xtra);
@@ -271,6 +274,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       if ($id !== '') { foreach ($d[$t] as $i => $old) if ($old['id'] === $id) { if (!$mine($old)) return 'proibido'; $y['id'] = $id; $y['o'] = $owner($x + ['o' => $old['o']]); $y['cr'] = $old['cr'] ?? date('c'); $y['at'] = date('c'); $y['por'] = $u['id']; $d[$t][$i] = $y; return $y; } return 'sumiu'; }
       $y['id'] = uid(); $y['o'] = $owner($x); $y['cr'] = $y['at'] = date('c'); $y['por'] = $u['id']; $d[$t][] = $y; return $y; });
     if (!is_array($r)) out(['ok' => 0, 'e' => $r === 'proibido' ? 'Sem permissão' : 'Registro não encontrado'], 403);
+    // 10/12: o admin mandou um compromisso para outro vendedor: avisa no celular dele (no máximo 1 vez a cada 2 min)
+    if ($t === 'cmp' && $id === '' && $r['o'] !== $u['id']) { $lf = $DIR . '/lp_' . preg_replace('/[^a-f0-9]/', '', $r['o']) . '.txt'; if ((int)@file_get_contents($lf) < time() - 120) { @file_put_contents($lf, (string)time());
+      $V = vapid($DIR); if ($V) foreach ((array)($d2['push'][$r['o']] ?? []) as $sb) push_send($sb['e'], $V); } }
     out(['ok' => 1, 'x' => $r]);
   }
   if ($a === 'apagar' && isset($col[$in['t'] ?? ''])) {
@@ -650,6 +656,7 @@ ol.rt{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column
 .qzo{display:flex;flex-direction:column;gap:8px}.qzo button{text-align:left;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:500 14.5px Inter,sans-serif;color:var(--ink);cursor:pointer}.qzo button.ok{background:#E6F6EC;border-color:#1E9E57;color:#0E5A30}.qzo button.no{background:#FCE9E9;border-color:#D64545;color:#8A1F1F}
 .qzr{text-align:center;padding:24px 10px;border-radius:16px;background:#FFF6E0;margin:8px 0}.qzr.ok{background:#E6F6EC}.qzr b{display:block;font-size:40px}.qzr span{font-weight:600}
 .qzsum{background:var(--p1);border-radius:14px;padding:12px 14px;margin:8px 0 12px}.qzsum b{font-size:20px;margin-right:6px}.box.trn{margin:8px 0}.box.trn .row{margin-top:8px}
+.vlast{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.vrec{font-size:13px;margin-top:4px;background:#FFF6E0;border-radius:8px;padding:6px 8px;color:#5A3D00}.vfil input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:8px}
 @media print{body>*:not(.ppw){display:none!important}.ppw{position:static;background:#fff;padding:0;overflow:visible}.noprint{display:none!important}.pp{box-shadow:none;margin:0;max-width:none;padding:0}.pphero,.axnum div{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:14mm}}
 </style></head><body>
 <?php if (!$ok) { ?>
@@ -974,7 +981,7 @@ const fmtD=s=>{if(!s)return '';const d=new Date(s+'T12:00');const t=TODAY();retu
 const hm=h=>{const m=/^(\d\d):(\d\d)$/.exec(h||'');return m?+m[1]*60+ +m[2]:null}, mh=m=>p2(Math.floor(m/60))+':'+p2(m%60);
 const ETAPAS=[['lead','Novo contato','#6B5C80'],['contato','Em contato','#2F6FD6'],['proposta','Proposta enviada','#B26A00'],['negociacao','Negociando','#7A12C4'],['fechado','Fechado','#0E7A3B'],['perdido','Perdido','#C0262D']];
 const TIPOS=[['visita','Visita'],['ligacao','Ligação'],['reuniao','Reunião'],['whatsapp','WhatsApp'],['retorno','Retorno']];
-const RES=[['interessado','Interessado'],['proposta','Proposta enviada'],['fechou','Fechou negócio'],['retornar','Pediu retorno'],['nao_atendeu','Não atendeu'],['sem_interesse','Sem interesse']];
+const RES=[['interessado','Interessado'],['indeciso','Indeciso / vai pensar'],['retornar','Pediu para voltar'],['proposta','Proposta enviada'],['fechou','Fechou negócio'],['nao_estava','Dono não estava'],['nao_atendeu','Não atendeu'],['sem_interesse','Sem interesse']];
 const PLANOS=['Só na Guia','Recomendado + link','Destacado','Slider','Aliado Tu Delivery','Vitrix','Destaque no Conecta','Outro'];
 const ORIG=['Indicação','Visita na rua','WhatsApp','Instagram','Grupo de WhatsApp','Site da Guia','Cliente antigo','Outro'];
 const TI={visita:'📍',ligacao:'📞',reuniao:'🤝',whatsapp:'💬',retorno:'🔁'};
@@ -989,7 +996,7 @@ async function api(a,b){const r=await fetch(location.pathname,{method:'POST',hea
  if(r.status===401&&!b?.rt){let t='';try{t=localStorage.getItem('eqT')||''}catch(e){}if(t){const k=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Eq':'1'},credentials:'same-origin',body:JSON.stringify({a:'retoma',t})}).catch(()=>null);if(k&&k.ok)return api(a,Object.assign({},b,{rt:1}))}}
  if(r.status===401){toast('Sessão encerrada. Entre de novo.');setTimeout(()=>location.reload(),1200);throw new Error('Sessão encerrada')}
  const j=await r.json().catch(()=>({ok:0,e:'Erro no servidor'}));if(!j.ok)throw new Error(j.e||'Erro');return j}
-const uname=id=>{const u=D.users.find(x=>x.id===id);return u?u.nome:'—'};
+const uname=id=>{const u=D.users.find(x=>x.id===id);return u?u.nome:(D.nm&&D.nm[id])||'—'};
 const vis=l=>VF?l.filter(x=>x.o===VF):l;
 const cliOf=id=>D.cli.find(x=>x.id===id);
 const lab=(L,k)=>(L.find(x=>x[0]===k)||[k,k||'—'])[1];
@@ -1037,12 +1044,12 @@ function freeSlots(l,a=480,b=1080){const busy=l.map(m=>[hm(m.hora),hm(m.hora)+(+
  busy.forEach(([s,e])=>{if(s-t>=30)out.push(mh(t)+'–'+mh(Math.min(s,b)));t=Math.max(t,e)});if(b-t>=30)out.push(mh(t)+'–'+mh(b));return out.filter(x=>x.slice(0,5)<mh(b))}
 function concluir(m){const c=cliOf(m.cli);
  sheet('Registrar resultado',[['res','Como foi?','select',RES],['resumo','O que aconteceu','area'],...(c?[['etapa','Etapa do cliente ('+etp(c.etapa)[1]+')','select',[['','Manter'],...ETAPAS.map(e=>[e[0],e[1]])]],['valor','Valor mensal (Gs.)','number']]:[]),['prox','Próximo contato','date'],['ret','Já agendar o retorno?','select',[['','Não'],['ligacao','Sim, ligação'],['visita','Sim, visita'],['whatsapp','Sim, WhatsApp'],['reuniao','Sim, reunião']]],['rh','Hora do retorno','time']],{res:'interessado',valor:c?c.valor:''},
-  async x=>{if(x.ret&&!x.prox)throw new Error('Escolha a data do próximo contato');const rs=lab(RES,x.res);
+  async x=>{if(['indeciso','retornar'].includes(x.res)&&!x.prox)throw new Error('Escolha quando voltar (próximo contato)');if(x.ret&&!x.prox)throw new Error('Escolha a data do próximo contato');const rs=lab(RES,x.res);
    await save('cmp',Object.assign({},m,{st:'feito',res:rs+(x.resumo?': '+x.resumo:'')}),1);
    await save('atd',{cli:m.cli,data:m.data<TODAY()?m.data:TODAY(),tipo:m.tipo,resumo:x.resumo||rs,res:x.res,cmp:m.id,o:m.o},1);
-   if(c){const up=Object.assign({},c);up.etapa=x.etapa||(x.res==='fechou'?'fechado':x.res==='sem_interesse'?'perdido':x.res==='proposta'&&['lead','contato'].includes(c.etapa)?'proposta':c.etapa==='lead'?'contato':c.etapa);if(x.prox)up.prox=x.prox;if(x.valor)up.valor=String(num(x.valor));await save('cli',up,1)}
-   if(x.ret)await save('cmp',{cli:m.cli,tipo:x.ret,tit:'Retorno'+(c?' · '+c.nome:''),data:x.prox,hora:x.rh,dur:'30',st:'agendado',o:m.o,local:x.ret==='visita'&&c?c.end:''},1);
-   rerender();toast(x.res==='fechou'?'Parabéns pelo fechamento! 🎉':'Resultado registrado ✓');if(x.res==='fechou')setTimeout(()=>venForm({cli:m.cli||'',o:m.o}),400)},{ok:'Concluir'})}
+   if(c){const up=Object.assign({},c);up.etapa=x.etapa||(x.res==='fechou'?'fechado':x.res==='sem_interesse'?'perdido':x.res==='indeciso'&&['lead','contato'].includes(c.etapa)?'negociacao':x.res==='proposta'&&['lead','contato'].includes(c.etapa)?'proposta':c.etapa==='lead'?'contato':c.etapa);if(x.prox)up.prox=x.prox;if(x.valor)up.valor=String(num(x.valor));await save('cli',up,1)}
+   if(x.ret)await save('cmp',{cli:m.cli,tipo:x.ret,tit:'Retorno · '+cmpName(m),data:x.prox,hora:x.rh,dur:'30',st:'agendado',o:m.o,local:x.ret==='visita'?(m.local||(c&&c.end)||''):''},1);
+   rerender();toast(x.res==='fechou'?'Parabéns pelo fechamento! 🎉':'Resultado registrado ✓');if(x.res==='fechou')setTimeout(()=>venForm({cli:m.cli||'',o:m.o}),400)},{ok:'Concluir',init:(inp,info)=>{inp.res.onchange=()=>{const r=inp.res.value;if(['indeciso','retornar','nao_estava'].includes(r)){if(!inp.prox.value)inp.prox.value=addD(TODAY(),r==='nao_estava'?1:2);if(!inp.ret.value)inp.ret.value=m.tipo==='visita'?'visita':'ligacao';info.innerHTML='<div>O retorno já fica marcado na agenda e aparece no lembrete do celular nesse dia. Pode mudar a data.</div>'}else info.innerHTML=''}}})}
 function atdForm(a){const v=Object.assign({data:TODAY(),tipo:'ligacao',res:'interessado',o:VF||ME.id},a||{});
  sheet(v.id?'Editar atendimento':'Registrar ligação ou visita',[['tipo','Tipo','select',TIPOS],['cli','Cliente','select',cliOpts()],['data','Data','date'],['res','Resultado','select',RES],['resumo','Resumo *','area'],...(v.id?[]:[['prox','Próximo contato do cliente','date']]),...ownerF()],v,
   async x=>{if(!x.resumo)x.resumo=lab(RES,x.res);const c=cliOf(x.cli);await save('atd',x,1);
@@ -1396,11 +1403,11 @@ function aprEdit(p0){const nw=!p0;const p=JSON.parse(JSON.stringify(p0||{id:'',o
 function done_resp(){done.resp=0;if(cur==='resp'){done.resp=1;renderResp()}}
 
 /* ===================== AGENDA ===================== */
-const AG={d:TODAY(),v:'dia',t:'',mv:0};
+const AG={d:TODAY(),v:'dia',t:'',mv:0,q:'',r:''};
 function renderAgenda(){const s=$('#t-agenda');s.innerHTML='';pageHead(s,'Agenda','Visitas, ligações e compromissos. Toque no ✓ para registrar como foi.','Novo',()=>cmpForm({data:AG.v==='dia'?AG.d:TODAY()}));s.append(sellerBar());{const rb=el('button','btn rtbtn');rb.innerHTML=ic('pin')+'Rota do dia no mapa';rb.onclick=()=>rotaView(AG.v==='dia'?AG.d:TODAY());s.append(rb)}
- const sg=el('div','seg');[['dia','Calendário'],['lista','Próximos'],['lemb','Lembretes'],['atr','Atrasados'],['feitos','Histórico']].forEach(([k,l])=>{const b=el('button');b.textContent=l;b.setAttribute('aria-pressed',AG.v===k);b.onclick=()=>{AG.v=k;renderAgenda()};sg.append(b)});s.append(sg);
+ const sg=el('div','seg');[['dia','Calendário'],['vis','Visitas'],['lista','Próximos'],['lemb','Lembretes'],['atr','Atrasados'],['feitos','Histórico']].forEach(([k,l])=>{const b=el('button');b.textContent=l;b.setAttribute('aria-pressed',AG.v===k);b.onclick=()=>{AG.v=k;renderAgenda()};sg.append(b)});s.append(sg);
  const t=TODAY();const cmp=vis(D.cmp).filter(m=>!AG.t||m.tipo===AG.t);
- if(AG.v!=='lemb'){const ch=el('div','chips');[['','Todos'],...TIPOS].forEach(([k,l])=>{const b=el('button');b.textContent=k===''?l:l+(k==='visita'?'s':'');b.setAttribute('aria-pressed',AG.t===k);b.onclick=()=>{AG.t=k;renderAgenda()};ch.append(b)});s.append(ch)}
+ if(AG.v!=='lemb'&&AG.v!=='vis'){const ch=el('div','chips');[['','Todos'],...TIPOS].forEach(([k,l])=>{const b=el('button');b.textContent=k===''?l:l+(k==='visita'?'s':'');b.setAttribute('aria-pressed',AG.t===k);b.onclick=()=>{AG.t=k;renderAgenda()};ch.append(b)});s.append(ch)}
  if(AG.v==='dia'){const d=new Date(AG.d+'T12:00');const MC=MN[d.getMonth()];const has=x=>cmp.some(m=>m.data===x&&m.st!=='cancelado');
   let days=[];if(AG.mv){const f=new Date(d.getFullYear(),d.getMonth(),1);const st=addD(ymd(f),-f.getDay());for(let i=0;i<42;i++)days.push(addD(st,i));if(days[35].slice(5,7)!==ymd(f).slice(5,7))days=days.slice(0,35)}else{const ws=addD(AG.d,-d.getDay());for(let i=0;i<7;i++)days.push(addD(ws,i))}
   const cal=el('div','cal');cal.innerHTML='<div class="mh"><b>'+MC.charAt(0).toUpperCase()+MC.slice(1)+' '+d.getFullYear()+'</b>'+(AG.d!==t?'<button class="vt" data-h>Hoje</button>':'')+'<button class="vt" data-m>'+(AG.mv?'Semana':'Mês')+'</button><button data-p aria-label="Anterior">'+ic('back')+'</button><button data-n aria-label="Próximo" style="transform:scaleX(-1)">'+ic('back')+'</button></div><div class="wd">'+(UL==='es'?['D','L','M','M','J','V','S']:['D','S','T','Q','Q','S','S']).map(x=>'<span>'+x+'</span>').join('')+'</div><div class="wn">'+days.map(x=>'<button data-d="'+x+'" class="'+(x===AG.d?'on ':'')+(x===t?'td ':'')+(has(x)?'hv ':'')+(AG.mv&&x.slice(5,7)!==AG.d.slice(5,7)?'ot':'')+'">'+new Date(x+'T12:00').getDate()+'<i></i></button>').join('')+'</div>';
@@ -1409,6 +1416,7 @@ function renderAgenda(){const s=$('#t-agenda');s.innerHTML='';pageHead(s,'Agenda
   const l=cmp.filter(m=>m.data===AG.d).sort(byDH);
   secHead(s,esc(fmtD(AG.d))+' · '+AG.d.split('-').reverse().join('/')+' <span class="cnt">'+l.length+'</span>');s.append(list(l,m=>cmpItem(m),'Dia livre.'));
   const own=VF||(!adm()?ME.id:'');if(own){const fs=freeSlots(dayList(own,AG.d));s.append(el('p','note free',ic('clk')+' Horários livres (8h às 18h): '+esc(fs.join(', ')||'nenhum')))}}
+ else if(AG.v==='vis')visitasView(s);
  else if(AG.v==='lemb'){const C=counts();s.append(el('p','note','Compromissos atrasados e clientes com contato marcado para hoje ou antes.'));
   secHead(s,'Compromissos atrasados <span class="cnt">'+C.atr.length+'</span>');s.append(list(C.atr.sort(byDH),m=>cmpItem(m,1),'Nenhum compromisso atrasado.'));
   secHead(s,'Clientes para contatar <span class="cnt">'+C.fol.length+'</span>');s.append(list(C.fol.sort((a,b)=>a.prox.localeCompare(b.prox)),cliItem,'Nenhum contato pendente.'));
@@ -1684,6 +1692,38 @@ function userForm(u){const v=Object.assign({papel:'vend',ativo:'1',meta:''},u||{
     const M=modal('Acesso pronto ✓');M.b.append(txBox('Mande para '+j.x.nome,msg,'',''));}else toast('Salvo ✓')},
   {init:(inp,info)=>{inp.login.autocapitalize='none';if(u){const fb=el('button','btn s');fb.type='button';fb.innerHTML=ic('cam')+(u.ft?'Trocar foto':'Colocar foto');fb.onclick=()=>pickPhoto(u);info.before(fb)}if(!u){const g=()=>{const p='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=crypto.getRandomValues(new Uint8Array(10));a.forEach(n=>r+=p[n%p.length]);return r.slice(0,5)+'-'+r.slice(5)};inp.senha.value=g();info.innerHTML='<div class="ok">Senha sugerida já preenchida. Depois de salvar aparece a mensagem pronta para mandar ao vendedor.</div>'}}})}
 
+/* ===================== 10/12 VISITAS: o admin manda visitar, o vendedor marca o resultado, todos veem o histórico ===================== */
+const VRES={fechou:['Fechou','#0E7A3B'],indeciso:['Indeciso','#B26A00'],retornar:['Voltar','#2F6FD6'],interessado:['Interessado','#7A12C4'],proposta:['Proposta','#7A12C4'],nao_estava:['Não estava','#6B5C80'],nao_atendeu:['Não atendeu','#6B5C80'],sem_interesse:['Sem interesse','#C0262D']};
+const vTag=r=>{const x=VRES[r]||[lab(RES,r)||r,'#6B5C80'];return '<span class="tag" style="background:'+x[1]+'1A;color:'+x[1]+'">'+esc(x[0])+'</span>'};
+const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const cmpName=m=>{const c=cliOf(m.cli);return c?c.nome:String(m.tit||'').replace(/^(Visita|Retorno)\s*·\s*/,'')};
+/* histórico: cada visita concluída vira um atendimento (D.atd) do tipo visita */
+function visHist(){const out=vis(D.atd).filter(a=>a.tipo==='visita').map(a=>{const m=a.cmp?D.cmp.find(x=>x.id===a.cmp):null;return {a,m,n:(cliOf(a.cli)||{}).nome||(m?cmpName(m):'Sem nome'),d:a.data,o:a.o,r:a.res}});return out.sort((x,y)=>(y.d+(y.a.cr||'')).localeCompare(x.d+(x.a.cr||'')))}
+function lastVisit(name,cliId){const k=nrm(name);return visHist().find(h=>(cliId&&h.a.cli===cliId)||(k&&nrm(h.n)===k))}
+function visitasView(s){const t=TODAY(),wk=addD(t,-6),cmp=vis(D.cmp);const pend=cmp.filter(m=>m.tipo==='visita'&&m.st==='agendado').sort(byDH);const H=visHist();
+ if(adm()){const b=el('button','btn p big');b.innerHTML=ic('plus')+'Mandar visitar';b.onclick=()=>visitForm();s.append(b)}
+ const k=el('div','kpi');[['Para visitar',pend.length],['Atrasadas',pend.filter(m=>m.data<t).length],['Visitadas em 7 dias',H.filter(h=>h.d>=wk).length],['Fecharam',H.filter(h=>h.r==='fechou').length],['Retornos marcados',cmp.filter(m=>m.st==='agendado'&&/^Retorno/.test(m.tit||'')).length]].forEach(([l,v])=>k.append(el('div','','<b>'+v+'</b><small>'+l+'</small>')));s.append(k);
+ secHead(s,'Para visitar <span class="cnt">'+pend.length+'</span>');
+ s.append(list(pend,m=>{const n=cmpItem(m,1);n.querySelector('.bd b').textContent=cmpName(m)+(/^Retorno/.test(m.tit||'')?' (voltar)':'');if(m.por&&m.por!==m.o){const sm=n.querySelector('.bd small');sm.textContent='📌 Pedido por '+uname(m.por)+(sm.textContent?' · '+sm.textContent:'')}const lv=lastVisit(cmpName(m),m.cli);if(lv&&(!lv.m||lv.m.id!==m.id)){const p=el('div','vlast');p.innerHTML='Última visita: '+esc(fmtD(lv.d))+' · '+esc(uname(lv.o))+' '+vTag(lv.r);n.querySelector('.bd').append(p)}if(/^Recado: /.test(m.res||'')){const r=el('div','vrec');r.textContent='💬 '+m.res.slice(8);n.querySelector('.bd').append(r)}return n},adm()?'Nenhuma visita pendente. Toque em "Mandar visitar".':'Nenhuma visita pendente.'));
+ if(adm()&&!VF){const us=D.users.filter(u=>u.ativo&&(u.papel!=='admin'||pend.some(m=>m.o===u.id)||H.some(h=>h.o===u.id)));const tb=el('div','box tbw');tb.innerHTML='<table class="tb"><tr><th>Vendedor</th><th>Para visitar</th><th>Atrasadas</th><th>Visitou (7 dias)</th><th>Fechou</th><th>Voltar</th></tr>'+us.map(u=>{const P=pend.filter(m=>m.o===u.id),V=H.filter(h=>h.o===u.id);return '<tr><td>'+esc(u.nome)+'</td><td>'+P.length+'</td><td>'+(P.filter(m=>m.data<t).length||'—')+'</td><td>'+V.filter(h=>h.d>=wk).length+'</td><td>'+V.filter(h=>h.r==='fechou').length+'</td><td>'+V.filter(h=>['indeciso','retornar','nao_estava'].includes(h.r)).length+'</td></tr>'}).join('')+'</table>';secHead(s,'Equipe');s.append(tb)}
+ secHead(s,'Histórico de visitas <span class="cnt">'+H.length+'</span>');
+ const f=el('div','vfil');f.innerHTML='<input type="search" placeholder="Buscar empresa">';const sr=f.querySelector('input');sr.value=AG.q||'';const ch=el('div','chips');[['','Todas'],['fechou','Fechou'],['indeciso','Indeciso'],['retornar','Voltar'],['nao_estava','Não estava'],['sem_interesse','Sem interesse']].forEach(([r,l])=>{const x=el('button');x.textContent=l;x.setAttribute('aria-pressed',(AG.r||'')===r);x.onclick=()=>{AG.r=r;renderAgenda()};ch.append(x)});f.append(ch);s.append(f);
+ const box=el('div');s.append(box);const draw=()=>{const q=nrm(sr.value);AG.q=sr.value;const L=H.filter(h=>(!AG.r||h.r===AG.r)&&(!q||nrm(h.n).includes(q))).slice(0,150);box.innerHTML='';
+  box.append(list(L,h=>{const it=el('div','it');it.innerHTML='<div class="ti" style="color:#1FAF54;background:#1FAF5414">'+ic('pin')+'</div><div class="tm"><small>'+esc(fmtD(h.d))+'</small></div><div class="bd"><b></b><small></small><p></p></div><div class="ac">'+vTag(h.r)+'</div>';
+   it.querySelector('.bd b').textContent=h.n;const c=cliOf(h.a.cli);it.querySelector('.bd small').textContent=[uname(h.o)+' visitou',c&&c.prox&&openM(c)&&h.r!=='fechou'?'voltar '+fmtD(c.prox):''].filter(Boolean).join(' · ');it.querySelector('.bd p').textContent=h.a.resumo&&h.a.resumo!==lab(RES,h.r)?h.a.resumo:'';
+   it.onclick=()=>c?cliView(c):atdForm(h.a);return it},'Nenhuma visita registrada ainda.'))};sr.oninput=draw;draw()}
+/* admin: uma ou várias empresas de uma vez para um vendedor */
+function visitForm(){const us=D.users.filter(u=>u.ativo);const v={o:VF||(us.find(u=>u.papel!=='admin')||ME).id,cli:'',lst:'',end:'',data:TODAY(),hora:'',obs:''};
+ sheet('Mandar visitar',[['o','Vendedor','select',us.map(u=>[u.id,u.nome])],['cli','Cliente já cadastrado','select',cliOpts()],['lst','Ou escreva as empresas (uma por linha)','area'],['end','Endereço (se for uma empresa só)'],['data','Visitar em','date'],['hora','Hora (opcional)','time'],['obs','Recado para o vendedor (opcional)','area']],v,
+  async x=>{const names=String(x.lst||'').split('\n').map(z=>z.trim()).filter(Boolean);const c0=cliOf(x.cli);if(!c0&&!names.length)throw new Error('Escolha um cliente ou escreva as empresas');if(!x.data)throw new Error('Escolha a data');
+   const todo=[];if(c0)todo.push({c:c0,n:c0.nome,a:c0.end||x.end});names.forEach(n=>{const c=D.cli.find(y=>nrm(y.nome)===nrm(n));todo.push({c,n:c?c.nome:n,a:(c&&c.end)||(names.length===1?x.end:'')})});
+   let k=0;for(const it of todo){let c=it.c;if(!c)c=await save('cli',{nome:it.n,etapa:'lead',origem:'Lista do administrador',end:it.a,o:x.o},1);
+    await save('cmp',{tipo:'visita',cli:c&&c.o===x.o?c.id:'',tit:'Visita · '+it.n,data:x.data,hora:x.hora,dur:'30',st:'agendado',local:it.a||'',res:x.obs?'Recado: '+x.obs:'',o:x.o},1);k++}
+   rerender();toast(k+(k>1?' visitas enviadas para ':' visita enviada para ')+uname(x.o)+' ✓')},
+  {ok:'Enviar para o vendedor',init:(inp,info)=>{const up=()=>{const ns=[...(cliOf(inp.cli.value)?[cliOf(inp.cli.value).nome]:[]),...inp.lst.value.split('\n').map(z=>z.trim()).filter(Boolean)];
+    const w=ns.map(n=>{const c=D.cli.find(y=>nrm(y.nome)===nrm(n));const h=lastVisit(n,c&&c.id);const p=D.cmp.find(m=>m.tipo==='visita'&&m.st==='agendado'&&nrm(cmpName(m))===nrm(n));return h||p?'<div class="bad">⚠ '+esc(n)+': '+(h?'visitada em '+esc(fmtD(h.d))+' por '+esc(uname(h.o))+' ('+esc((VRES[h.r]||[h.r])[0])+')':'')+(p?(h?' · ':'')+'já está para '+esc(uname(p.o))+' visitar em '+esc(fmtD(p.data)):'')+'</div>':''}).join('');
+    info.innerHTML='<div>O vendedor recebe a visita na agenda e uma notificação no celular. Quando for, ele marca como foi (fechou, indeciso, voltar…) e tudo fica no histórico.</div>'+w};inp.cli.onchange=up;inp.lst.oninput=up;up()}})}
+
 /* ===================== 10/12 FERRAMENTAS PROFISSIONAIS DO VENDEDOR ===================== */
 /* demonstração com a loja do cliente (nome, logo e cor vão no endereço da demo: #vxt=…) */
 let DTRY=null;
@@ -1892,7 +1932,7 @@ const sair=()=>{try{localStorage.removeItem('eqT')}catch(e){}location.href=locat
 (async()=>{try{localStorage.removeItem('eqP')}catch(e){}
  $('#t-inicio').innerHTML='<p class="empty">Carregando sua agenda…</p>';
  if(/[?&]volta=div/.test(location.search)){location.replace(CDIV());return}
- let K='';try{const m=await api('me');ME=m.u;K=m.k||'';try{if(m.t)localStorage.setItem('eqT',m.t)}catch(e){}const x=await api('dados');D={cli:x.cli,cmp:x.cmp,atd:x.atd,users:x.users,mat:x.mat||[],hid:x.hid||[],plan:Array.isArray(x.plan)?{}:(x.plan||{}),post:Array.isArray(x.post)?{}:(x.post||{}),rk:x.rk||[],bak:x.bak||[],pu:x.pu||0,ve:x.ve||[],apz:x.apz||[],av:x.av||[],ct:x.ct||[]};APR=x.apr||[];syncProds()}catch(e){$('#t-inicio').innerHTML='<p class="empty">Não foi possível carregar. <a href="">Tentar de novo</a></p>';return}
+ let K='';try{const m=await api('me');ME=m.u;K=m.k||'';try{if(m.t)localStorage.setItem('eqT',m.t)}catch(e){}const x=await api('dados');D={cli:x.cli,cmp:x.cmp,atd:x.atd,users:x.users,mat:x.mat||[],hid:x.hid||[],plan:Array.isArray(x.plan)?{}:(x.plan||{}),post:Array.isArray(x.post)?{}:(x.post||{}),rk:x.rk||[],bak:x.bak||[],pu:x.pu||0,ve:x.ve||[],apz:x.apz||[],av:x.av||[],ct:x.ct||[],nm:x.nm||{}};APR=x.apr||[];syncProds()}catch(e){$('#t-inicio').innerHTML='<p class="empty">Não foi possível carregar. <a href="">Tentar de novo</a></p>';return}
  setMe();setBell();
  const h=(location.hash||'').slice(1);go(h||'inicio');try{setTimeout(avPopup,600)}catch(e){}
  const ok=await unlock(K);if(!ok)NOK=1;done.resp=0;if(cur==='resp')renderResp()})();
