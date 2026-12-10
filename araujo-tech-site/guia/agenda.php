@@ -83,7 +83,7 @@ $ld = json_encode(['@context' => 'https://schema.org', '@type' => 'ItemList', 'n
 :root{--p:#6A11C9;--deep:#3B0A6B;--night:#22073F;--y:#FFC21A;--lilac:#F3ECFB;--ink:#1A1222;--muted:#5F566B;--line:#E7DDF3;--ok:#15803D;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}body{font-family:var(--text);color:var(--ink);background:#FBF8FE;line-height:1.5}
 a{color:inherit}
-.hdr{background:var(--night);color:#fff}.nav{max-width:960px;margin:0 auto;padding:0 16px;height:62px;display:flex;align-items:center;gap:12px}.nav .lg{height:34px;width:auto;display:block}.nav .sp{flex:1}
+.hdr{background:var(--night);color:#fff}.nav{max-width:960px;margin:0 auto;padding:0 16px;height:62px;display:flex;align-items:center;gap:12px}.nav .lgc{background:#fff;border-radius:12px;padding:4px 8px;display:flex;flex:none}.nav .lg{height:38px;width:auto;display:block}.nav .bk{white-space:nowrap;min-width:0}@media(max-width:420px){.nav{gap:8px}.nav .bk{font-size:13px;padding:7px 10px}.nav .lgc{padding:3px 6px}.nav .lg{height:32px}}.nav .sp{flex:1}
 .bk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px}
 main{max-width:960px;margin:0 auto;padding:18px 16px 40px}
 .hero{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px 20px 18px;box-shadow:0 24px 50px -34px rgba(34,7,63,.5)}
@@ -109,7 +109,7 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:26px 0 10px}
 .eb{min-width:0;flex:1}.eb b{display:block;font-size:16px;line-height:1.25}.eb small{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tg{display:flex;gap:6px;margin-top:3px}.tg i{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}.tg .fr{background:#E6F6EC;color:var(--ok)}.tg .tp{background:#FFF4D1;color:#7A5200}
 .empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:24px;text-align:center;color:var(--muted)}
-.ft{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}.ft img{height:26px;width:auto;vertical-align:middle;margin-right:6px}
+.ft{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}.ft img{height:40px;width:auto;vertical-align:middle;margin-right:6px}
 a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .rev{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9;background:var(--y);color:var(--night);font:700 13px/1.2 system-ui,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none}
 <?= $lgCss ?>
@@ -117,7 +117,7 @@ a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(-
 <?= $lgJs() ?>
 </head>
 <body>
-<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>">← Conecta Santa Rita</a><span class="sp"></span><?= $lgSw() ?><a href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>" aria-label="Conecta Santa Rita"><img class="lg" src="/img/guia/conecta-logo.webp" alt="Conecta Santa Rita" height="34"></a></div></header>
+<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>">← Conecta Santa Rita</a><span class="sp"></span><?= $lgSw() ?><a href="<?= $e($REV ? '/revision/conecta/' : $host . '/conecta/') ?>" aria-label="Conecta Santa Rita" class="lgc"><img class="lg" src="/img/guia/conecta-marca.webp?v=2" alt="Conecta Santa Rita" width="480" height="309"></a></div></header>
 <main>
 <section class="hero">
 <h1>AGENDA DE SANTA RITA</h1>
@@ -142,7 +142,7 @@ a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(-
 <h3 class="gh"><?= $e($g) ?></h3><div class="ls"><?php foreach ($xs as $x) echo $card($x); ?></div>
 <?php endforeach; endif; ?>
 
-<div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26"><?= $e($tx('Agenda de Conecta Santa Rita, parte de la', 'Agenda do Conecta Santa Rita, parte do')) ?> <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>"><?= $e($tx('Guía de Santa Rita', 'Guia de Santa Rita')) ?></a>.</span><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div>
+<div class="ft"><span><img src="/img/guia/conecta-marca.webp?v=2" alt="" width="480" height="309"><?= $e($tx('Agenda de Conecta Santa Rita, parte de la', 'Agenda do Conecta Santa Rita, parte do')) ?> <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>"><?= $e($tx('Guía de Santa Rita', 'Guia de Santa Rita')) ?></a>.</span><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div>
 </main>
 <?php if ($REV): ?><div class="rev">Versión de revisión · todavía no publicada</div><?php endif; ?>
 </body></html>

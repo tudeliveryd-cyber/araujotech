@@ -70,7 +70,7 @@ $card = function ($x) use ($e, $evU, $ds, $EK, $hrs) {
 :root{--p:#6A11C9;--deep:#3B0A6B;--night:#22073F;--y:#FFC21A;--lilac:#F3ECFB;--ink:#1A1222;--muted:#5F566B;--line:#E7DDF3;--ok:#15803D;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}body{font-family:var(--text);color:var(--ink);background:#FBF8FE;line-height:1.55}
 a{color:inherit}
-.hdr{background:var(--night);color:#fff}.nav{max-width:820px;margin:0 auto;padding:0 16px;height:62px;display:flex;align-items:center;gap:12px}.nav .lg{height:34px;width:auto;display:block}.nav .sp{flex:1}
+.hdr{background:var(--night);color:#fff}.nav{max-width:820px;margin:0 auto;padding:0 16px;height:62px;display:flex;align-items:center;gap:12px}.nav .lgc{background:#fff;border-radius:12px;padding:4px 8px;display:flex;flex:none}.nav .lg{height:38px;width:auto;display:block}.nav .bk{white-space:nowrap;min-width:0}@media(max-width:420px){.nav{gap:8px}.nav .bk{font-size:13px;padding:7px 10px}.nav .lgc{padding:3px 6px}.nav .lg{height:32px}}.nav .sp{flex:1}
 .bk{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px}
 main{max-width:820px;margin:0 auto;padding:18px 16px 40px}
 .box{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(34,7,63,.5)}
@@ -92,7 +92,7 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 .mc{display:flex;gap:12px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}.mc img,.mc .mi{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--lilac)}.mc .mi{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;color:var(--p);font-size:14px}
 .mb{min-width:0}.mb b{display:block;font-size:15.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb small{display:block;font-size:12.5px;color:var(--muted)}
 .end{text-align:center;padding:32px 20px}.end h1{font-size:28px}.end p{margin-top:8px;color:var(--muted)}
-.ft{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}.ft img{height:26px;width:auto;vertical-align:middle;margin-right:6px}
+.ft{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}.ft img{height:40px;width:auto;vertical-align:middle;margin-right:6px}
 .free{color:var(--ok);font-weight:700}
 .dif{margin-top:16px;background:linear-gradient(135deg,var(--deep),var(--p));color:#fff;border-radius:24px;padding:20px}.dif h2{margin:0;color:#fff}.dif p{margin-top:4px;font-size:15px;opacity:.92}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}@media(min-width:620px){.dg{grid-template-columns:repeat(4,1fr)}}.dg .btn{width:100%}.dif .btn.pri{background:var(--y);border-color:var(--y);color:var(--night)}.btn.fb{background:#1877F2;border-color:#1877F2;color:#fff}
@@ -110,7 +110,7 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 <?= $lgJs() ?>
 </head>
 <body>
-<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($cxHome) ?>">← <?= $e($tx('Ver todos los eventos', 'Ver todos os eventos')) ?></a><span class="sp"></span><?= $lgSw() ?><a href="<?= $e($REV ? '/revision/conecta/' : ($GH ? $host . '/conecta/' : $host . '/conecta/')) ?>" aria-label="Conecta Santa Rita"><img class="lg" src="/img/guia/conecta-logo.webp" alt="Conecta Santa Rita" height="34"></a></div></header>
+<header class="hdr"><div class="nav"><a class="bk" href="<?= $e($cxHome) ?>">← <?= $e($tx('Ver todos los eventos', 'Ver todos os eventos')) ?></a><span class="sp"></span><?= $lgSw() ?><a href="<?= $e($REV ? '/revision/conecta/' : ($GH ? $host . '/conecta/' : $host . '/conecta/')) ?>" aria-label="Conecta Santa Rita" class="lgc"><img class="lg" src="/img/guia/conecta-marca.webp?v=2" alt="Conecta Santa Rita" width="480" height="309"></a></div></header>
 <main>
 <?php if (!$ev): ?>
 <div class="box end"><h1><?= $e($tx('Este evento ya terminó', 'Este evento já terminou')) ?></h1><p><?= $e($tx('Pasó la fecha o quien lo publicó lo retiró. Mirá lo que viene en Santa Rita.', 'A data passou ou quem publicou retirou. Veja o que vem por aí em Santa Rita.')) ?></p><div class="act" style="justify-content:center"><a class="btn pri" href="<?= $e($cxHome) ?>"><?= $e($tx('Ver la agenda de eventos', 'Ver a agenda de eventos')) ?></a><a class="btn" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div></div>
@@ -156,7 +156,7 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin:28px 0 10px}
 <script type="application/json" id="cdat"><?= json_encode($cart, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php if ($more): ?><h2><?= $e($tx('Otros eventos en Santa Rita', 'Outros eventos em Santa Rita')) ?></h2><div class="ml"><?php foreach ($more as $x) echo $card($x); ?></div><?php endif; ?>
 <?php endif; ?>
-<div class="ft"><span><img src="/img/guia/conecta-logo.webp" alt="" height="26"><?= $e($tx('Publicado en Conecta Santa Rita, parte de la', 'Publicado no Conecta Santa Rita, parte do')) ?> <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>"><?= $e($tx('Guía de Santa Rita', 'Guia de Santa Rita')) ?></a>.</span><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div>
+<div class="ft"><span><img src="/img/guia/conecta-marca.webp?v=2" alt="" width="480" height="309"><?= $e($tx('Publicado en Conecta Santa Rita, parte de la', 'Publicado no Conecta Santa Rita, parte do')) ?> <a href="<?= $e($REV ? '/revision/' : 'https://guiadesantarita.com/') ?>"><?= $e($tx('Guía de Santa Rita', 'Guia de Santa Rita')) ?></a>.</span><a class="btn pri" href="<?= $e($pubU) ?>"><?= $e($tx('Publicá tu evento gratis', 'Publique seu evento grátis')) ?></a></div>
 </main>
 <?php if ($REV): ?><div class="rev">Versión de revisión · todavía no publicada</div><?php endif; ?>
 <script>
