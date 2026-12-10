@@ -71,6 +71,9 @@ if (isset($_GET['sw'])) { header('Content-Type: application/javascript; charset=
     "self.addEventListener('notificationclick',e=>{e.notification.close();const u=e.notification.data&&e.notification.data.u;e.waitUntil(clients.matchAll({type:'window'}).then(l=>{for(const c of l){if(c.url.indexOf(u)===0&&'focus' in c)return c.focus()}return clients.openWindow(u)}))});\n"; exit; }
 // resumo do dia para a notificação (só com sessão)
 if (isset($_GET['resumo'])) { header('Content-Type: application/json; charset=utf-8'); $d = db_read($DB) ?: db_blank(); $u = $me($d); if (!$u) { echo json_encode(['t' => 'Central do Vendedor', 'b' => 'Entre para ver o plano de hoje.']); exit; }
+  $avp = []; if ($u['papel'] !== 'admin') foreach ((array)($d['av'] ?? []) as $x) if ((($x['para'] ?? 'all') === 'all' || ($x['para'] ?? '') === $u['id']) && empty(((array)($x['ok'] ?? []))[$u['id']])) $avp[] = $x;
+  if ($avp) { $x = end($avp); $url = ''; foreach (($d['push'][$u['id']] ?? []) as $s) { $url = $s['p'] ?? ''; break; }
+    echo json_encode(['t' => '⚠️ Aviso importante', 'b' => $x['t'] . ($x['cli'] ? ' · ' . $x['cli'] : '') . (count($avp) > 1 ? ' (+' . (count($avp) - 1) . ' aviso(s))' : ''), 'u' => $url], JSON_UNESCAPED_UNICODE); exit; }
   [$hj] = hoje_py(); $n = 0; foreach ($d['cmp'] as $m) if (($m['o'] ?? '') === $u['id'] && ($m['data'] ?? '') === $hj && ($m['st'] ?? '') === 'agendado') $n++;
   $p = $d['plan'][$hj] ?? null; $pt = $p ? ($p['t'] ?: 'Postagens do dia') : 'Postagens do dia'; $nm = explode(' ', trim($u['nome']))[0];
   $b = ($n ? $n . ' compromisso(s) na agenda · ' : 'Agenda livre hoje · ') . 'Postar: ' . $pt . ($p && $p['a'] ? ' (' . count($p['a']) . ' arte(s))' : '');
@@ -141,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $xtra = ['rk' => $rk, 'bak' => $bk, 'pu' => count((array)($d['push'][$u['id']] ?? []))];
     $f = function ($l) use ($mine) { return array_values(array_filter($l, $mine)); };
     out(['ok' => 1, 'cli' => $f($d['cli']), 'cmp' => $f($d['cmp']), 'atd' => $f($d['atd']), 'users' => $adm ? array_map('pub_user', $d['users']) : [pub_user($u)], 'mat' => array_values(array_filter($d['mat'] ?? [], function ($x) use ($adm) { return $adm || !empty($x['on']); })), 'hid' => $d['hid'] ?? [],
-      'plan' => (object)($d['plan'] ?? []), 'post' => (object)($adm ? ($d['post'] ?? []) : [$u['id'] => ($d['post'][$u['id']] ?? (object)[])]), 've' => $f($d['ve'] ?? []), 'apz' => $f($d['apz'] ?? []), 'apr' => array_values(array_filter(apr_cat($d), function ($p) use ($adm) { return $adm || !empty($p['on']); }))] + $xtra);
+      'plan' => (object)($d['plan'] ?? []), 'post' => (object)($adm ? ($d['post'] ?? []) : [$u['id'] => ($d['post'][$u['id']] ?? (object)[])]), 've' => $f($d['ve'] ?? []), 'apz' => $f($d['apz'] ?? []), 'av' => array_values(array_filter((array)($d['av'] ?? []), function ($x) use ($adm, $u) { return $adm || ($x['para'] ?? 'all') === 'all' || ($x['para'] ?? '') === $u['id']; })), 'apr' => array_values(array_filter(apr_cat($d), function ($p) use ($adm) { return $adm || !empty($p['on']); }))] + $xtra);
   }
   if ($a === 'push') { // liga/desliga o lembrete deste aparelho
     $s = is_array($in['s'] ?? null) ? $in['s'] : []; $ep = (string)($s['endpoint'] ?? ''); $uid = $u['id'];
@@ -171,6 +174,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $l = (array)($m[$dt] ?? []); unset($l[$k]); if ($on) $l[$k] = date('c'); if (count($l) > 20) $l = array_slice($l, -20, null, true);
       if ($l) $m[$dt] = $l; else unset($m[$dt]); $p[$uid] = $m; $d['post'] = $p; return $m; });
     out(['ok' => 1, 'x' => (object)$r]);
+  }
+  // ---------- avisos importantes (10/12): o admin escreve, o vendedor recebe em destaque + notificação no celular e marca Feito ----------
+  if ($a === 'aviso') {
+    if (!$adm) out(['ok' => 0, 'e' => 'Só o administrador'], 403);
+    $id = (string)($in['id'] ?? '');
+    if (!empty($in['del'])) { db_tx($DB, function (&$d) use ($id) { $d['av'] = array_values(array_filter((array)($d['av'] ?? []), function ($x) use ($id) { return ($x['id'] ?? '') !== $id; })); }); out(['ok' => 1]); }
+    $x = is_array($in['x'] ?? null) ? $in['x'] : []; $t = clean($x['t'] ?? '', 500); if ($t === '') out(['ok' => 0, 'e' => 'Escreva o aviso'], 400);
+    $para = (string)($x['para'] ?? 'all'); $okp = $para === 'all'; foreach ($d['users'] as $y) if ($y['id'] === $para) $okp = true; if (!$okp) $para = 'all';
+    $dt = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['dt'] ?? '')) ? (string)$x['dt'] : ''; $cl = clean($x['cli'] ?? '', 120); $uid = $u['id'];
+    [$d2, $y] = db_tx($DB, function (&$d) use ($id, $t, $para, $dt, $cl, $uid) { $d['av'] = (array)($d['av'] ?? []);
+      foreach ($d['av'] as $i => $z) if (($z['id'] ?? '') === $id && $id !== '') { $d['av'][$i] = array_merge($z, ['t' => $t, 'para' => $para, 'dt' => $dt, 'cli' => $cl]); return $d['av'][$i]; }
+      $n = ['id' => uid(), 't' => $t, 'para' => $para, 'dt' => $dt, 'cli' => $cl, 'por' => $uid, 'at' => date('c'), 'ok' => []]; $d['av'][] = $n; $d['av'] = array_slice($d['av'], -200); return $n; });
+    if ($id === '') { $V = vapid($DIR); if ($V) { $at = []; foreach ($d2['users'] as $z) if (!empty($z['ativo'])) $at[$z['id']] = 1;
+      foreach ((array)($d2['push'] ?? []) as $pu => $l) { if ($pu === $uid || empty($at[$pu]) || ($para !== 'all' && $pu !== $para)) continue; foreach ((array)$l as $sb) push_send($sb['e'], $V); } } }
+    out(['ok' => 1, 'x' => $y]);
+  }
+  if ($a === 'aviso_ok') {
+    $id = (string)($in['id'] ?? ''); $on = !isset($in['on']) || !empty($in['on']); $uid = $u['id'];
+    [$d2, $y] = db_tx($DB, function (&$d) use ($id, $on, $uid) { $d['av'] = (array)($d['av'] ?? []);
+      foreach ($d['av'] as $i => $z) if (($z['id'] ?? '') === $id) { $o = (array)($z['ok'] ?? []); if ($on) $o[$uid] = date('c'); else unset($o[$uid]); $d['av'][$i]['ok'] = $o; return $d['av'][$i]; } return null; });
+    out(['ok' => $y ? 1 : 0, 'x' => $y]);
   }
   $owner = function ($x) use ($u, $adm, $d) { $o = (string)($x['o'] ?? ''); if ($adm && $o !== '') { foreach ($d['users'] as $y) if ($y['id'] === $o) return $o; } return $u['id']; };
   $col = ['cli' => 'cli', 'cmp' => 'cmp', 'atd' => 'atd', 'apz' => 'apz'];
@@ -1016,10 +1040,27 @@ function secHead(s,t,link,fn){const h=el('div','sec');h.innerHTML='<h3></h3>';h.
 function counts(){const t=TODAY(),cmp=vis(D.cmp),cli=vis(D.cli);const hj=cmp.filter(m=>m.data===t&&m.st==='agendado');const atr=cmp.filter(m=>m.data<t&&m.st==='agendado');
  const fol=cli.filter(c=>c.prox&&c.prox<=t&&openM(c)&&!cmp.some(m=>m.cli===c.id&&m.data===t&&m.st==='agendado'));const neg=cli.filter(c=>['proposta','negociacao'].includes(c.etapa));
  const prox=cmp.filter(m=>m.data>t&&m.data<=addD(t,7)&&m.st==='agendado');return {hj,atr,fol,neg,prox}}
+/* 10/12: avisos importantes. O admin escreve (para um vendedor ou todos), o vendedor vê em destaque no Início, no sino e ao abrir o app, recebe notificação no celular e marca Feito */
+const avMine=()=>(D.av||[]).filter(a=>a.para==='all'||a.para===ME.id);
+const avPend=()=>adm()?[]:avMine().filter(a=>!(a.ok||{})[ME.id]);
+const avDt=a=>{if(!a.dt)return '';const t=TODAY();const tx=fmtD(a.dt);return a.dt<t?'<b style="color:#DC2626">atrasado · '+tx+'</b>':a.dt===t?'<b style="color:#DC2626">hoje</b>':'para '+tx};
+function avCard(a,onDone){const b=el('div','box');b.style.cssText='border:2px solid #F5B800;background:#FFFBEB;border-left:6px solid #DC2626';
+ b.innerHTML='<div style="font-size:12px;font-weight:800;letter-spacing:.04em;color:#B91C1C">⚠️ AVISO IMPORTANTE</div><p style="margin:6px 0;font-size:16px;font-weight:600;white-space:pre-wrap"></p><p class="note" style="margin:0 0 8px"></p><button type="button" class="btn p">✓ Feito</button>';
+ b.querySelector('p').textContent=a.t;b.querySelector('.note').innerHTML=[a.cli?'Cliente: '+esc(a.cli):'',avDt(a),'enviado '+fmtD(String(a.at||'').slice(0,10))].filter(Boolean).join(' · ');
+ b.querySelector('button').onclick=async e=>{e.target.disabled=true;try{const j=await api('aviso_ok',{id:a.id,on:1});if(j.x){const i=D.av.findIndex(y=>y.id===a.id);if(i>=0)D.av[i]=j.x}toast('Aviso marcado como feito ✓');onDone&&onDone();rerender()}catch(er){e.target.disabled=false;toast(er.message||'Erro')}};return b}
+function avForm(a){const us=D.users.filter(u=>u.ativo&&u.papel!=='admin');const v=Object.assign({t:'',para:'all',cli:'',dt:''},a||{});
+ sheet(a?'Editar aviso':'Aviso importante',[['head','O vendedor recebe em destaque no app e uma notificação no celular.'],['t','Aviso','area'],['para','Para quem','select',[['all','Todos os vendedores'],...us.map(u=>[u.id,u.nome])]],['cli','Cliente (opcional)'],['dt','Para quando (opcional)','date']],v,async x=>{const j=await api('aviso',{id:a?a.id:'',x:{t:x.t,para:x.para,cli:x.cli,dt:x.dt}});const i=D.av.findIndex(y=>y.id===j.x.id);if(i>=0)D.av[i]=j.x;else D.av.push(j.x);rerender();toast(a?'Aviso salvo ✓':'Aviso enviado ✓')},{ok:a?'Salvar':'Enviar aviso',del:a?async()=>{await api('aviso',{id:a.id,del:1});D.av=D.av.filter(y=>y.id!==a.id);rerender()}:null})}
+function avAdminBox(){const w=el('div');const L=(D.av||[]).slice().sort((x,y)=>String(y.at).localeCompare(String(x.at))).slice(0,8);const us=D.users.filter(u=>u.ativo&&u.papel!=='admin');
+ const hd=el('div','box');hd.style.cssText='display:flex;align-items:center;gap:10px;border-left:4px solid #DC2626';hd.innerHTML='<div style="flex:1"><b>Avisos importantes</b><p class="note" style="margin:2px 0 0">Escreva um aviso e ele aparece em destaque para o vendedor.</p></div><button type="button" class="btn p">+ Aviso</button>';hd.querySelector('button').onclick=()=>avForm();w.append(hd);
+ L.forEach(a=>{const tg=a.para==='all'?us:us.filter(u=>u.id===a.para);const ok=a.ok||{};const f=tg.filter(u=>ok[u.id]),p=tg.filter(u=>!ok[u.id]);const b=el('button','box');b.type='button';b.style.cssText='display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-left:4px solid '+(p.length?'#F5B800':'#16A34A');
+  b.innerHTML='<b style="display:block;white-space:pre-wrap"></b><p class="note" style="margin:4px 0 0"></p>';b.querySelector('b').textContent=a.t;b.querySelector('.note').innerHTML=[(a.para==='all'?'Todos':esc(uname(a.para))),a.cli?esc(a.cli):'',avDt(a),f.length?'<span style="color:#16A34A">✓ feito: '+f.map(u=>esc(u.nome.split(' ')[0])).join(', ')+'</span>':'',p.length?'<span style="color:#B45309">pendente: '+p.map(u=>esc(u.nome.split(' ')[0])).join(', ')+'</span>':''].filter(Boolean).join(' · ');b.onclick=()=>avForm(a);w.append(b)});return w}
+function avPopup(){const P=avPend();if(!P.length)return;let seen='';try{seen=sessionStorage.getItem('avSeen')||''}catch(e){}const k=P.map(a=>a.id).join(',');if(seen===k)return;try{sessionStorage.setItem('avSeen',k)}catch(e){}
+ const M=modal(P.length>1?P.length+' avisos importantes':'Aviso importante');P.forEach(a=>M.b.append(avCard(a,()=>{if(!avPend().length)M.close()})))}
 function renderInicio(){const s=$('#t-inicio');s.innerHTML='';const t=TODAY();const cmp=vis(D.cmp);const C=counts();
  const nome=VF?uname(VF):ME.nome.split(' ')[0];const h=new Date().getHours();const hu=VF?D.users.find(x=>x.id===VF):ME;
  const g=el('div','greet');g.innerHTML=avatar(hu,'hav')+'<div><h2>'+(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+esc(nome)+'</h2><p>'+DN.pt[new Date().getDay()]+', '+new Date().getDate()+' de '+MN[new Date().getMonth()]+'</p></div>';s.append(g);
  s.append(sellerBar());
+ if(adm()&&!VF)s.append(avAdminBox());else avPend().forEach(a=>s.append(avCard(a)));
  const st=el('div','stats');[[C.hj.length,'Agendamentos hoje','#7A12C4',()=>{AG.v='dia';AG.d=t;go('agenda')}],[C.fol.length+C.atr.length,'Contatos pendentes',C.fol.length+C.atr.length?'#DC2626':'#C9C6D1',()=>{AG.v='lemb';go('agenda')}],[C.neg.length,'Negociações em andamento','#C2410C',()=>{CL.v='cli';CL.e='negociar';go('cli')}],[C.prox.length,'Próximos 7 dias','#2563EB',()=>{AG.v='lista';go('agenda')}]].forEach(([n,l,c,f])=>{const b=el('button');b.innerHTML='<b><i style="background:'+c+'"></i>'+n+'</b><small>'+l+'</small>';b.onclick=f;st.append(b)});s.append(st);
  const qa=el('div','qa');[['plus','Novo agendamento',()=>cmpForm()],['usr','Novo cliente',()=>cliForm()],['doc','Registrar contato',()=>atdForm()],['meg','Postar hoje',()=>go('hoje')]].forEach(([i,l,f])=>{const b=el('button');b.innerHTML='<span>'+ic(i)+'</span>'+l;b.onclick=f;qa.append(b)});s.append(qa);
  {const L=pagList(),fp=adm()?L.filter(v=>isGuiaP(v.prod)&&!v.gf).length:0,vv=L.filter(v=>venc(v)<=addD(t,7)).length;if(fp||vv){const b=el('button','box');b.style.cssText='display:block;width:100%;text-align:left;border-left:4px solid #F5B800;cursor:pointer;font:inherit;color:inherit';const es=UL==='es';
@@ -1595,9 +1636,10 @@ $('#nav').innerHTML=TABS.filter(x=>!x[4]).map(([k,t,i])=>'<button data-t="'+k+'"
 $('#meB').onclick=()=>go('mais');$('#bellB').onclick=bellSheet;trDom(document.body);
 const d0=new Date();$('#hdD').textContent='Guía + Conecta · '+DN.pt[d0.getDay()]+', '+d0.getDate()+'/'+(d0.getMonth()+1);
 function setMe(){$('#meB').innerHTML=avatar(ME,'mi')+'<span class="pn"></span>';$('#meB .pn').textContent=ME.nome}
-function setBell(){if(!ME)return;const C=counts();const n=C.atr.length+C.fol.length+C.hj.length;$('#bellB').innerHTML=ic('bell')+(n?'<em>'+(n>99?'99+':n)+'</em>':'')}
+function setBell(){if(!ME)return;const C=counts();const n=C.atr.length+C.fol.length+C.hj.length+avPend().length;$('#bellB').innerHTML=ic('bell')+(n?'<em>'+(n>99?'99+':n)+'</em>':'')}
 function bellSheet(){const C=counts();const M=modal(UL==='es'?'Notificaciones':'Notificações');const b=M.b;
  const sec=(t,arr,fn)=>{if(!arr.length)return;b.append(el('h3','',t+' ('+arr.length+')'));const l=list(arr,fn,'');l.querySelectorAll('.it').forEach(n=>n.addEventListener('click',()=>M.close(),true));b.append(l)};
+ {const P=avPend();if(P.length){b.append(el('h3','','⚠️ Avisos importantes ('+P.length+')'));P.forEach(a=>b.append(avCard(a,()=>M.close())))}}
  sec('Compromissos atrasados',C.atr.sort(byDH),m=>cmpItem(m,1));sec('Clientes para contatar',C.fol.sort((a,b)=>a.prox.localeCompare(b.prox)),cliItem);sec('Agendados para hoje',C.hj.sort(byDH),m=>cmpItem(m));
  if(!b.children.length)b.innerHTML='<p class="empty">Tudo em dia. Nenhuma pendência.</p>'}
 let ART=[],NOK=0;
@@ -1610,8 +1652,8 @@ const sair=()=>{try{localStorage.removeItem('eqT')}catch(e){}location.href=locat
 (async()=>{try{localStorage.removeItem('eqP')}catch(e){}
  $('#t-inicio').innerHTML='<p class="empty">Carregando sua agenda…</p>';
  if(/[?&]volta=div/.test(location.search)){location.replace(CDIV());return}
- let K='';try{const m=await api('me');ME=m.u;K=m.k||'';try{if(m.t)localStorage.setItem('eqT',m.t)}catch(e){}const x=await api('dados');D={cli:x.cli,cmp:x.cmp,atd:x.atd,users:x.users,mat:x.mat||[],hid:x.hid||[],plan:Array.isArray(x.plan)?{}:(x.plan||{}),post:Array.isArray(x.post)?{}:(x.post||{}),rk:x.rk||[],bak:x.bak||[],pu:x.pu||0,ve:x.ve||[],apz:x.apz||[]};APR=x.apr||[];syncProds()}catch(e){$('#t-inicio').innerHTML='<p class="empty">Não foi possível carregar. <a href="">Tentar de novo</a></p>';return}
+ let K='';try{const m=await api('me');ME=m.u;K=m.k||'';try{if(m.t)localStorage.setItem('eqT',m.t)}catch(e){}const x=await api('dados');D={cli:x.cli,cmp:x.cmp,atd:x.atd,users:x.users,mat:x.mat||[],hid:x.hid||[],plan:Array.isArray(x.plan)?{}:(x.plan||{}),post:Array.isArray(x.post)?{}:(x.post||{}),rk:x.rk||[],bak:x.bak||[],pu:x.pu||0,ve:x.ve||[],apz:x.apz||[],av:x.av||[]};APR=x.apr||[];syncProds()}catch(e){$('#t-inicio').innerHTML='<p class="empty">Não foi possível carregar. <a href="">Tentar de novo</a></p>';return}
  setMe();setBell();
- const h=(location.hash||'').slice(1);go(h||'inicio');
+ const h=(location.hash||'').slice(1);go(h||'inicio');try{setTimeout(avPopup,600)}catch(e){}
  const ok=await unlock(K);if(!ok)NOK=1;done.resp=0;if(cur==='resp')renderResp()})();
 </script></body></html>
