@@ -1,0 +1,2 @@
+Fontes Red Hat Display / Red Hat Text (SIL Open Font License 1.1, https://github.com/RedHatOfficial/RedHatFont).
+Usadas pelo guia/og.php para desenhar a prévia das fichas no WhatsApp.
