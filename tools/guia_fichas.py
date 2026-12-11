@@ -18,8 +18,8 @@ def status(x):
     if x.get('vs') == 'fue': return 'NÃO aparece: fora de Santa Rita'
     pr, td, qk = bool(x.get('pr')), bool(x.get('td')), bool(x.get('qk'))
     if not (pr or td or qk): return 'NÃO aparece: sem plano, não é aliado nem cadastro rápido'
-    if pr and (x.get('po') or x.get('dp')): sec = 'Destacados' + (' + Slider' if x.get('po') else '')
-    elif pr and x.get('rc'): sec = 'Recomendados'
+    if pr and (x.get('po') or x.get('dp')): sec = 'Destacados + Recomendados' + (' + Slider' if x.get('po') else '')  # 11/12: plano maior inclui os de baixo
+    elif pr and (x.get('rc') or x.get('dp') or x.get('po')): sec = 'Recomendados'
     elif td: sec = 'Aliados Tu Delivery'
     else: sec = 'só nas categorias/busca'
     return 'aparece: ' + sec + (' (fechado temporariamente)' if x.get('vs') == 'tmp' else '')
