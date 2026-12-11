@@ -25,15 +25,36 @@ if ($x) {
   $self = $host . '/santa-rita/' . $s;
   $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => $h1, 'itemListElement' => []];
   foreach ($x['l'] as $i => $it) $ld['itemListElement'][] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => $host . $it['u'], 'name' => $it['n']];
+  // 11/12: perguntas frequentes (aparecem na página e vão para o Google como FAQPage) + trilha Guía › Rubros › tema
+  $lst = function ($l) { $n = array_map(function ($i) { return $i['n']; }, array_slice($l, 0, 6)); return implode(', ', $n) . (count($l) > 6 ? '…' : ''); };
+  $tdL = array_values(array_filter($x['l'], function ($i) { return $i['td']; }));
+  $rcL = array_values(array_filter($x['l'], function ($i) { return $i['rc']; }));
+  $faq = ['es' => [], 'pt' => []];
+  $faq['es'][] = ['¿Dónde encontrar ' . mb_strtolower($x['es']) . ' en Santa Rita?', 'La Guía de Santa Rita tiene ' . $n . ' ' . ($n === 1 ? 'opción' : 'opciones') . ': ' . $lst($x['l']) . '. Cada una con dirección, horario y WhatsApp.'];
+  $faq['pt'][] = ['Onde encontrar ' . mb_strtolower($x['pt']) . ' em Santa Rita?', 'O Guia de Santa Rita tem ' . $n . ' ' . ($n === 1 ? 'opção' : 'opções') . ': ' . $lst($x['l']) . '. Cada uma com endereço, horário e WhatsApp.'];
+  if ($rcL) { $faq['es'][] = ['¿Cuáles recomienda la Guía?', 'Recomendados por la Guía: ' . $lst($rcL) . '.']; $faq['pt'][] = ['Quais o Guia recomenda?', 'Recomendados pelo Guia: ' . $lst($rcL) . '.']; }
+  if ($tdL) { $faq['es'][] = ['¿Cuáles tienen delivery?', 'Con delivery de Tu Delivery: ' . $lst($tdL) . '.']; $faq['pt'][] = ['Quais têm delivery?', 'Com delivery da Tu Delivery: ' . $lst($tdL) . '.']; }
+  $faq['es'][] = ['¿Cómo hago una consulta o un pedido?', 'Tocá el nombre para ver la dirección, el horario y si está abierto ahora, o el botón verde para escribir directo por WhatsApp. No hace falta registrarse.'];
+  $faq['pt'][] = ['Como faço uma consulta ou um pedido?', 'Toque no nome para ver o endereço, o horário e se está aberto agora, ou no botão verde para chamar direto no WhatsApp. Não precisa se cadastrar.'];
+  $fl = $LQ === 'pt' ? 'pt' : 'es';
+  $ldF = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(function ($q) { return ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]]; }, $faq[$fl])];
+  $ldB = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Guía de Santa Rita', 'item' => $G],
+    ['@type' => 'ListItem', 'position' => 2, 'name' => $fl === 'pt' ? 'Ramos' : 'Rubros', 'item' => $host . '/santa-rita/'],
+    ['@type' => 'ListItem', 'position' => 3, 'name' => $x[$fl], 'item' => $self]]];
 } else {
   $title = 'Negocios de Santa Rita por rubro';
   $h1 = 'Negocios de Santa Rita por rubro'; $sub = 'Negócios de Santa Rita por ramo';
   $desc = 'Pizzerías, farmacias, supermercados, talleres y más en Santa Rita, Paraguay. Pizzaria, farmácia, mercado e muito mais em Santa Rita.';
   $self = $host . '/santa-rita/'; $ld = null;
+  $faq = null; $ldF = null;
+  $ldB = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Guía de Santa Rita', 'item' => $G],
+    ['@type' => 'ListItem', 'position' => 2, 'name' => $LQ === 'pt' ? 'Ramos' : 'Rubros', 'item' => $self]]];
 }
 ?><!doctype html>
 <html lang="<?= $LQ === 'pt' ? 'pt' : 'es' ?>"><head>
-<script>/* 11/12: ?l=pt ou ?l=es no endereço escolhe o idioma (uma vez; depois vale o botão ES/PT) */try{var q=/[?&]l=(es|pt)(&|$)/.exec(location.search),k='gl:'+location.pathname+location.search;if(q&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');localStorage.setItem('at_lang',q[1])}}catch(e){}</script>
+<script>/* 11/12: ?l=pt ou ?l=es no endereço escolhe o idioma (uma vez; depois vale o botão ES/PT) */try{var q=/[?&]l=(es|pt)(&|$)/.exec(location.search),k='gl:'+location.pathname+location.search;if(q&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');localStorage.setItem('at_lang',q[1])}}catch(e){}</script><script>/* 11/12: letra maior escolhida no menu Más */try{var z=+localStorage.getItem('at_fs');if(z>1&&z<1.3)document.documentElement.style.zoom=z}catch(e){}</script><script>/* 11/12: erro de JS no celular do visitante vai para a Central (só a mensagem, sem dados pessoais) */(function(){var n=0,S={};function snd(m,s){try{if(n>=5||navigator.webdriver||location.protocol!=='https:')return;m=String(m||'').slice(0,200);if(!m||/Failed to fetch|NetworkError|Load failed|AbortError|cancelad|Script error/i.test(m))return;var k=m+s;if(S[k])return;S[k]=1;n++;var d=JSON.stringify({m:m,s:String(s||'').slice(0,100),p:location.pathname.slice(0,60)}),u=(/guiadesantarita\.com$/.test(location.hostname)?'https://araujotechsistemas.com':'')+'/sitio/guia_err.php';if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:'POST',body:d,keepalive:true,mode:'no-cors'})}catch(e){}}addEventListener('error',function(e){if(!e.message||/-extension:|^(?!https?:)/.test(e.filename||'https:'))return;snd(e.message,(e.filename||'').replace(/^.*\//,'').replace(/\?.*/,'')+':'+(e.lineno||0)+':'+(e.colno||0))});addEventListener('unhandledrejection',function(e){var r=e.reason;if(!r||!(r instanceof Error))return;snd('Promise: '+r.message,String(r.stack||'').split('\n')[1]||'')})})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= $e($title) ?> | Guía de Santa Rita</title>
 <meta name="description" content="<?= $e($desc) ?>">
@@ -43,6 +64,7 @@ if ($x) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <?php if ($ld): ?><script type="application/ld+json"><?= str_replace('</', '<\/', json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?></script><?php endif; ?>
+<?php foreach ([$ldB, $ldF] as $j) if ($j): ?><script type="application/ld+json"><?= str_replace('</', '<\/', json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?></script><?php endif; ?>
 <style>
 :root{--purple:#8A12D6;--deep:#4A0A80;--night:#24093F;--lilac:#F3ECFB;--ink:#1A1222;--muted:#5F566B;--line:#E4DAF0;--yellow:#FFC21A;--display:"Red Hat Display",system-ui,sans-serif;--text:"Red Hat Text",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}body{font-family:var(--text);color:var(--ink);background:#FBF8FE;line-height:1.55}
@@ -64,12 +86,15 @@ h2{font-family:var(--display);font-weight:900;font-size:21px;margin-top:30px}
 .cta{margin-top:26px;padding:18px;border-radius:18px;background:var(--lilac);font-size:15px}.cta a{color:var(--deep);font-weight:800}
 .go{display:inline-flex;margin-top:18px;background:var(--deep);color:#fff;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:14px}
 a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.bc{font-size:13.5px;color:var(--muted);margin-bottom:10px}.bc a{color:var(--deep);font-weight:700;text-decoration:none}.bc a:hover{text-decoration:underline}.bc span{margin:0 6px;opacity:.6}
+.faq{margin-top:12px;display:grid;gap:10px}.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}.faq summary{font-weight:800;cursor:pointer;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--purple);font-size:20px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{margin-top:8px;color:var(--muted);font-size:15px}
 @media(max-width:480px){.wa span{display:none}.wa{padding:10px 12px}}
 </style>
 </head>
 <body>
 <header class="hdr"><div class="nav"><a class="bk" href="<?= $e($G) ?>">Volver a la Guía</a><span class="sp"></span><a href="<?= $e($G) ?>" aria-label="Guía de Santa Rita"><img src="/img/guia/guia-logo-s.webp" alt="Guía de Santa Rita" width="83" height="40"></a></div></header>
-<main>
+<main id="main">
+<nav class="bc" aria-label="Ruta"><a href="<?= $e($G) ?>">Guía</a><span>›</span><?php if ($x): ?><a href="<?= $e($host . '/santa-rita/') ?>">Rubros</a><span>›</span><b><?= $e($x['es']) ?></b><?php else: ?><b>Rubros</b><?php endif; ?></nav>
 <h1><?= $e($h1) ?></h1>
 <p class="sub"><?= $e($sub) ?></p>
 <?php if ($x): ?>
@@ -81,6 +106,9 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 </ul>
 <a class="go" href="<?= $e($G) ?>">Ver todo en la Guía de Santa Rita</a>
 <?php endif; ?>
+<?php if (!empty($faq)): foreach (['es', 'pt'] as $fq): ?>
+<section class="fqw" data-fl="<?= $fq ?>"<?= $fq === 'pt' ? ' hidden' : '' ?>><h2><?= $fq === 'pt' ? 'Perguntas frequentes' : 'Preguntas frecuentes' ?></h2><div class="faq"><?php foreach ($faq[$fq] as $i => $q): ?><details<?= $i === 0 ? ' open' : '' ?>><summary><?= $e($q[0]) ?></summary><p><?= $e($q[1]) ?></p></details><?php endforeach; ?></div></section>
+<?php endforeach; endif; ?>
 <?php $oth = array_diff_key($T, [$s => 1]); if ($oth): ?>
 <h2><?= $x ? 'Otros rubros en Santa Rita' : 'Elegí un rubro' ?></h2>
 <div class="tp"><?php foreach ($oth as $k => $t): ?><a href="<?= $e($host . '/santa-rita/' . $k) ?>"><?= $e($t['es']) ?><b><?= count($t['l']) ?></b></a><?php endforeach; ?></div>
@@ -90,9 +118,9 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 <footer id="gft"></footer><script src="/guia/rodape.js" defer></script>
 <script>/* quem escolheu português vê os textos fixos da página em português */
 (function(){try{if((function(){var v;try{v=localStorage.getItem('at_lang')}catch(e){}return v==='es'||v==='pt'?v:(/^pt/i.test(navigator.language||'')?'pt':'es')})()!=='pt')return}catch(e){return}document.documentElement.lang='pt';
-var U={'Volver a la Guía':'Voltar ao Guia','Ver todo en la Guía de Santa Rita':'Ver tudo no Guia de Santa Rita','Otros rubros en Santa Rita':'Outros ramos em Santa Rita','Elegí un rubro':'Escolha um ramo','Escribinos por WhatsApp':'Fale com a gente no WhatsApp','planes de la Guía':'planos do Guia'};
+var U={'Volver a la Guía':'Voltar ao Guia','Ver todo en la Guía de Santa Rita':'Ver tudo no Guia de Santa Rita','Otros rubros en Santa Rita':'Outros ramos em Santa Rita','Elegí un rubro':'Escolha um ramo','Escribinos por WhatsApp':'Fale com a gente no WhatsApp','planes de la Guía':'planos do Guia','Rubros':'Ramos','Guía':'Guia'};
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){var k=n.nodeValue.trim();if(U[k])n.nodeValue=n.nodeValue.replace(k,U[k])});
-var h=document.querySelector('h1'),s=document.querySelector('.sub');if(h&&s){var t=h.textContent;h.textContent=s.textContent;s.textContent=t}})();</script>
+var h=document.querySelector('h1'),s=document.querySelector('.sub');if(h&&s){var t=h.textContent;h.textContent=s.textContent;s.textContent=t};[].forEach.call(document.querySelectorAll('.fqw'),function(f){f.hidden=f.getAttribute('data-fl')!=='pt'});var bb=document.querySelector('.bc b');if(bb&&s&&h&&document.querySelector('.fqw'))bb.textContent=h.textContent.replace(/ em Santa Rita$/,'')})();</script>
 <script>/* 05/12: botão ES/PT (a página abre no idioma do celular ou no escolhido antes) */
 (function(){var L;try{L=localStorage.getItem('at_lang')}catch(e){}if(L!=='es'&&L!=='pt')L=/^pt/i.test(navigator.language||'')?'pt':'es';
 var d=document.createElement('div');d.className='lgfx';d.setAttribute('role','group');d.setAttribute('aria-label','Idioma');

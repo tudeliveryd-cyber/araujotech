@@ -30,7 +30,8 @@ $open = []; $names = [];
 foreach ((array)($p['dir'] ?? []) as $x) {
   $names['d:' . $x['id']] = [$x['n'], ($x['sl'] ?? '') !== '' ? $host . '/negocio/' . $x['sl'] : ''];
   if (!empty($x['tc']) || trim((string)($x['ci'] ?? '')) !== '') continue; // fechado temporariamente ou de outra cidade
-  $u = $openUntil($x['dy'] ?? null); if ($u === null || ($x['sl'] ?? '') === '') continue;
+  $ho = function_exists('guia_hx_open') ? guia_hx_open('d:' . $x['id']) : null; // 11/12: horário especial de feriado
+  $u = $ho ? ($ho['on'] ? $ho['until'] : null) : $openUntil($x['dy'] ?? null); if ($u === null || ($x['sl'] ?? '') === '') continue;
   $open[] = ['n' => $x['n'], 'u' => $u, 'url' => $host . '/negocio/' . $x['sl'], 'lg' => $x['lg'] ?? '', 'food' => ($x['g'] ?? '') === 'food', 's' => (!empty($x['pr']) ? 4 : 0) + (!empty($x['td']) ? 2 : 0) + (($x['g'] ?? '') === 'food' ? 1 : 0)];
 }
 try { foreach (guia_clients() as $c) $names['v:' . $c['id']] = [$c['name'], $host . '/' . $c['id']]; } catch (Throwable $t) {}
@@ -45,6 +46,7 @@ usort($ev, function ($a, $b) { return strcmp($a['h'] ?: '99', $b['h'] ?: '99'); 
 // vagas novas (últimos 3 dias)
 $jobs = []; try { foreach (guia_jobs(false) as $j) { if (($j['d'] ?? '') !== '' && strtotime($j['d']) < strtotime($day) - 3 * 86400) continue; $jobs[] = ['t' => $j['t'], 'co' => is_array($j['co'] ?? null) ? ($j['co']['n'] ?? '') : '', 'url' => $host . '/vacante/' . str_replace(':', '.', $j['id'])]; if (count($jobs) >= 6) break; } } catch (Throwable $t) {}
 $turno = $p['turno'] ?? null;
+$hxT = function_exists('guia_hx') ? guia_hx('-') : null; // 11/12: hoje é feriado com horário especial?
 $ic = function ($d, $s = 20) { return '<svg aria-hidden="true" width="' . $s . '" height="' . $s . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $d . '</svg>'; };
 $I = ['sun' => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 'fx' => '<path d="M4 7h13l-3-3M20 17H7l3 3"/>', 'plus' => '<path d="M12 5v14M5 12h14"/>', 'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'tag' => '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>', 'cal' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', 'job' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', 'wa' => '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>', 'tel' => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', 'pin' => '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 'arr' => '<path d="M5 12h14M13 6l6 6-6 6"/>'];
 $desc = 'Hoy en Santa Rita: clima, cambio, farmacia de turno, quién está abierto ahora, promociones, eventos y empleos nuevos. Todo en la Guía de Santa Rita.';
@@ -52,7 +54,7 @@ $share = "Hoy en Santa Rita · " . $dES . "\nClima, cambio, farmacia de turno, q
 $shareP = "Hoje em Santa Rita · " . $dPT . "\nClima, câmbio, farmácia de plantão, quem está aberto agora, eventos e vagas:\n" . $self . '?l=pt';
 ?><!doctype html>
 <html lang="<?= $LQ === 'pt' ? 'pt' : 'es' ?>"><head>
-<script>try{var q=/[?&]l=(es|pt)(&|$)/.exec(location.search),k='gl:'+location.pathname+location.search;if(q&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');localStorage.setItem('at_lang',q[1])}}catch(e){}</script>
+<script>try{var q=/[?&]l=(es|pt)(&|$)/.exec(location.search),k='gl:'+location.pathname+location.search;if(q&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');localStorage.setItem('at_lang',q[1])}}catch(e){}</script><script>/* 11/12: letra maior escolhida no menu Más */try{var z=+localStorage.getItem('at_fs');if(z>1&&z<1.3)document.documentElement.style.zoom=z}catch(e){}</script><script>/* 11/12: erro de JS no celular do visitante vai para a Central (só a mensagem, sem dados pessoais) */(function(){var n=0,S={};function snd(m,s){try{if(n>=5||navigator.webdriver||location.protocol!=='https:')return;m=String(m||'').slice(0,200);if(!m||/Failed to fetch|NetworkError|Load failed|AbortError|cancelad|Script error/i.test(m))return;var k=m+s;if(S[k])return;S[k]=1;n++;var d=JSON.stringify({m:m,s:String(s||'').slice(0,100),p:location.pathname.slice(0,60)}),u=(/guiadesantarita\.com$/.test(location.hostname)?'https://araujotechsistemas.com':'')+'/sitio/guia_err.php';if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:'POST',body:d,keepalive:true,mode:'no-cors'})}catch(e){}}addEventListener('error',function(e){if(!e.message||/-extension:|^(?!https?:)/.test(e.filename||'https:'))return;snd(e.message,(e.filename||'').replace(/^.*\//,'').replace(/\?.*/,'')+':'+(e.lineno||0)+':'+(e.colno||0))});addEventListener('unhandledrejection',function(e){var r=e.reason;if(!r||!(r instanceof Error))return;snd('Promise: '+r.message,String(r.stack||'').split('\n')[1]||'')})})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= $LQ === 'pt' ? 'Hoje em Santa Rita · ' . $e($dPT) : 'Hoy en Santa Rita · ' . $e($dES) ?> | Guía de Santa Rita</title>
 <meta name="description" content="<?= $e($desc) ?>">
@@ -84,10 +86,12 @@ main{max-width:760px;margin:0 auto;padding:6px 16px 40px}
 .cta{margin-top:20px;border-radius:20px;padding:20px;background:linear-gradient(120deg,var(--deep),var(--purple));color:#fff;text-align:center}.cta b{font-family:var(--display);font-size:20px;display:block}.cta a{display:inline-block;margin-top:12px;background:#fff;color:var(--deep);text-decoration:none;font-weight:800;padding:11px 18px;border-radius:12px}
 footer{padding:22px 0 36px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:420px){.g2{grid-template-columns:1fr}}
+.hxb{margin-top:12px;background:var(--yellow);color:var(--night);font-weight:800;font-size:14.5px;padding:10px 14px;border-radius:14px}
 </style></head>
 <body>
 <header class="hdr"><div class="nav"><a class="bk" href="<?= $e($G) ?>" data-pt="Voltar ao Guia">Volver a la Guía</a><span class="sp"></span><a href="<?= $e($G) ?>" aria-label="Guía de Santa Rita"><img src="/img/guia/guia-logo-s.webp" alt="Guía de Santa Rita" width="83" height="40"></a></div></header>
 <section class="hero"><div><small data-pt="HOJE">HOY</small><h1 data-pt="Hoje em Santa Rita">Hoy en Santa Rita</h1><p data-pt="<?= $e($dPT) ?>"><?= $e($dES) ?></p>
+<?php if ($hxT): ?><p class="hxb" data-pt="<?= $e(($hxT['np'] ?: $hxT['n']) . ': os horários podem mudar hoje. Os negócios com horário especial já aparecem certos aqui.') ?>"><?= $e($hxT['n'] . ': los horarios pueden cambiar hoy. Los negocios con horario especial ya aparecen bien acá.') ?></p><?php endif; ?>
 <button class="shb" type="button" id="hs"><?= $ic($I['wa'], 20) ?><span data-pt="Mandar o dia no WhatsApp">Mandar el día por WhatsApp</span></button></div></section>
 <main>
 <div class="g2" id="wfx" hidden>

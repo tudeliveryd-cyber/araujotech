@@ -54,4 +54,12 @@ foreach (array_unique([$from->format('Y-m'), $now->format('Y-m')]) as $m) {
 }
 if ($shop !== '') { echo json_encode(['ok' => true, 'shop' => $shop, 'c' => (int)($out['c'][$shop] ?? 0), 's' => (int)($out['s']['c-' . $shop] ?? 0), 'k' => (int)($out['k']['c-' . $shop] ?? 0)]); exit; }
 if (!$admin) { echo '{"ok":false}'; exit; }
+// 11/12: erros de JS dos visitantes (guia_err.php), deste mês e do anterior; errclr = limpar a lista depois de consertar
+$em = [$now->format('Y-m'), (clone $now)->modify('first day of last month')->format('Y-m')];
+if (!empty($in['errclr'])) { foreach ($em as $m) @unlink(__DIR__ . '/datos/errs-' . $m . '.json'); echo '{"ok":true}'; exit; }
+$er = [];
+foreach ($em as $m) { $d = json_decode((string)@file_get_contents(__DIR__ . '/datos/errs-' . $m . '.json'), true); if (!is_array($d)) continue;
+  foreach ($d as $k => $e) { if (!isset($er[$k])) $er[$k] = $e; else { $er[$k]['n'] += $e['n']; $er[$k]['l'] = max($er[$k]['l'], $e['l']); $er[$k]['f'] = min($er[$k]['f'], $e['f']); foreach (['p', 'b'] as $z) foreach (($e[$z] ?? []) as $x => $n) $er[$k][$z][$x] = ($er[$k][$z][$x] ?? 0) + $n; } } }
+uasort($er, function ($a, $b) { return strcmp($b['l'], $a['l']); });
+$out['err'] = array_values(array_slice($er, 0, 40));
 echo json_encode($out);
