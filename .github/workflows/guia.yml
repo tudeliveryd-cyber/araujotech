@@ -27,6 +27,7 @@ on:
       - 'araujo-tech-site/sitio/img_traer.php'
       - 'araujo-tech-site/clientes.js'
       - 'tools/guia_htaccess.txt'
+      - 'tools/guia_split.py'
       - '.github/workflows/guia.yml'
   workflow_dispatch:
     inputs:
@@ -70,6 +71,7 @@ jobs:
         run: |
           S=araujo-tech-site; D=out; rm -rf $D; mkdir -p $D/sitio
           cp -r $S/guia $S/img $D/
+          python3 tools/guia_split.py $D/guia/index.html $D/guia/a /guia/a # 11/12: CSS e JS da capa em arquivos que o celular guarda (abre mais rápido)
           for f in guia.php guia_lib.php guia_seo.php conecta.php conecta_lib.php prods_lib.php gimg.php pimg.php img.php img_lib.php img_busca.php img_traer.php; do cp $S/sitio/$f $D/sitio/; done
           # busca de fotos do painel Vitrix: fica neste domínio porque o painel no subdomínio não pode chamar
           # araujotechsistemas.com no iPhone (erro 421). A chave vem do secret e nunca entra no repositório.
@@ -138,6 +140,9 @@ jobs:
           cp $S/guia/empleos.php $R/empleos.php # 08/12: prévia do link curto do grupo de empleos (revision/empleos.php)
           cp $S/guia/equipe.php $R/equipe.php # 08/12: prévia da Central da Equipe (revision/equipe.php, pede a senha)
           cp $S/guia/apres_padrao.php $R/apres_padrao.php # 09/12: conteúdo padrão das Apresentações Comerciais (só abre por dentro do equipe.php)
+          python3 tools/guia_split.py $R/index.html $R/a /revision/a # 11/12: a prévia também com a capa separada
+          cp $S/guia/sw.js $R/sw.js # 11/12: modo offline na prévia (escopo /revision/)
+          cp $S/guia/hoy.php $R/hoy.php # 11/12: prévia da página Hoy en Santa Rita (revision/hoy.php)
           cp $S/guia/bio.php $R/bio.php # prévia do link (guiadesantarita.com/revision/bio.php?id=guia); usa /sitio/ do site
           echo "Destino: $DESTINO"
       - name: Certificado do servidor FTP
@@ -189,6 +194,8 @@ jobs:
           for u in / /googled512b2ecce5b9097.html /negocios/ /sobre/ /terminos/ /manifest.webmanifest /sitemap.xml /guia/qr.js /img/guia/favicon.png; do
             c=$(curl -s -o /dev/null -w '%{http_code}' "https://guiadesantarita.com$u"); echo "$c $u"; [ "$c" = 200 ] || ok=0
           done
+          if [ "$DESTINO" = producao ]; then for u in /sw.js /hoy; do c=$(curl -s -o /dev/null -w '%{http_code}' "https://guiadesantarita.com$u"); echo "$c $u"; [ "$c" = 200 ] || ok=0; done; fi # 11/12: modo offline e Hoy en Santa Rita
+          for u in /revision/sw.js /revision/hoy.php; do c=$(curl -s -o /dev/null -w '%{http_code}' "https://guiadesantarita.com$u"); echo "$c $u"; [ "$c" = 200 ] || ok=0; done
           curl -s https://guiadesantarita.com/ | grep -q 'Guía de Santa Rita' && echo "página da Guía OK" || { echo "a página inicial não é a Guía"; ok=0; }
           c=$(curl -s -o /dev/null -w '%{http_code}' "https://guiadesantarita.com/sitio/guia.php?g=1"); echo "$c dados da Guía"; [ "$c" = 200 ] || ok=0
           [ $ok = 1 ] || { echo "Alguma coisa não respondeu como esperado (veja acima)."; exit 1; }

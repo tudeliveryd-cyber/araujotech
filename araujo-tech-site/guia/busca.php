@@ -6,6 +6,7 @@ header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: public, max-age=900');
 require __DIR__ . '/../sitio/prods_lib.php';
 require __DIR__ . '/../sitio/guia_lib.php';
+$LQ = in_array($_GET['l'] ?? '', ['pt', 'es'], true) ? $_GET['l'] : ''; // 11/12: ?l=pt = mesma página em português (para o Google achar a versão PT)
 require __DIR__ . '/../sitio/guia_seo.php';
 $e = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
 $host = preg_match('/(^|\.)guiadesantarita\.com$/i', (string)($_SERVER['HTTP_HOST'] ?? '')) ? 'https://guiadesantarita.com' : 'https://araujotechsistemas.com/guia';
@@ -31,11 +32,12 @@ if ($x) {
   $self = $host . '/santa-rita/'; $ld = null;
 }
 ?><!doctype html>
-<html lang="es"><head>
+<html lang="<?= $LQ === 'pt' ? 'pt' : 'es' ?>"><head>
+<script>/* 11/12: ?l=pt ou ?l=es no endereço escolhe o idioma (uma vez; depois vale o botão ES/PT) */try{var q=/[?&]l=(es|pt)(&|$)/.exec(location.search),k='gl:'+location.pathname+location.search;if(q&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');localStorage.setItem('at_lang',q[1])}}catch(e){}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= $e($title) ?> | Guía de Santa Rita</title>
 <meta name="description" content="<?= $e($desc) ?>">
-<link rel="canonical" href="<?= $e($self) ?>">
+<link rel="canonical" href="<?= $e($self . ($LQ === 'pt' ? '?l=pt' : '')) ?>"><link rel="alternate" hreflang="es" href="<?= $e($self) ?>"><link rel="alternate" hreflang="pt" href="<?= $e($self) ?>?l=pt"><link rel="alternate" hreflang="x-default" href="<?= $e($self) ?>">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Guía de Santa Rita"><meta property="og:title" content="<?= $e($title) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:image" content="https://araujotechsistemas.com/img/guia/og-guia-capa.jpg"><meta property="og:url" content="<?= $e($self) ?>">
 <link rel="icon" href="/img/guia/favicon.png?v=4"><meta name="theme-color" content="#24093F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

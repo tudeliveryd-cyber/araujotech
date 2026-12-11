@@ -46,6 +46,9 @@ RewriteRule ^(guia/)?(invertir|investir-no-paraguai|invertir-en-paraguay|empreen
 # 08/12: Central de Divulgação (endereço em espanhol também leva para ela)
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^(guia/)?(divulgacion)/?$ /divulgacao/ [R=301,L]
+# 11/12: Hoy en Santa Rita (resumo do dia)
+RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
+RewriteRule ^(hoy|hoje)/?$ /guia/hoy.php [L,QSA]
 # 07/12: link curto do grupo oficial de WhatsApp (guiadesantarita.com/grupo), lê o link da Central
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^grupo/?$ /guia/grupo.php [L]
@@ -66,6 +69,9 @@ RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^(icon-(180|192|512)\.png|robots\.txt)$ /guia/$1 [L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^manifest\.webmanifest$ /guia/manifest-gsr.webmanifest [L]
+# 11/12: modo offline (service worker na raiz para valer no site todo)
+RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
+RewriteRule ^sw\.js$ /guia/sw.js [L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
 RewriteRule ^sitemap\.xml$ /guia/sitemap.php [L]
 RewriteCond %{HTTP_HOST} ^guiadesantarita\.com$ [NC]
@@ -83,6 +89,14 @@ Header set Cache-Control "no-cache"
 <FilesMatch "\.(png|jpe?g|webp|svg|ico|woff2?)$">
 Header set Cache-Control "public, max-age=604800"
 </FilesMatch>
+# 11/12: CSS e JS da capa com carimbo no nome (gsr-<hash>): o celular guarda por 1 ano
+<FilesMatch "^gsr-[0-9a-f]{10}\.(css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
+# 11/12: páginas, CSS e JS comprimidos (chegam 3 a 4 vezes menores no celular)
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
 </IfModule>
 ErrorDocument 404 /nao-encontrado.html
 # END guia-santa-rita

@@ -32,4 +32,11 @@ if (strtolower(preg_replace('/^www\./', '', (string)($_SERVER['HTTP_HOST'] ?? ''
   $html = str_replace('href="/guia/manifest.webmanifest"', 'href="/manifest.webmanifest"', $html);
   $html = str_replace(['https://guiadesantarita.com/', 'href="/guia/'], ['https://guiadesantarita.com/', 'href="/'], $html);
 }
+// 11/12: guiadesantarita.com/?l=pt = a capa em português para o Google (título, descrição e endereço próprios)
+if (($_GET['l'] ?? '') === 'pt') {
+  $html = str_replace('<html lang="es">', '<html lang="pt">', $html);
+  $html = str_replace('<link rel="canonical" href="https://guiadesantarita.com/">', '<link rel="canonical" href="https://guiadesantarita.com/?l=pt">', $html);
+  $html = preg_replace('#<title>[^<]*</title>#', '<title>Guia de Santa Rita · Negócios, delivery e o que comer agora</title>', $html, 1);
+  $html = preg_replace('#<meta name="description" content="[^"]*">#', '<meta name="description" content="Guia de Santa Rita: negócios, delivery, farmácias, igrejas, escolas, empregos, eventos e classificados de Santa Rita, Paraguai. Grátis, em português e espanhol.">', $html, 1);
+}
 echo $html;
