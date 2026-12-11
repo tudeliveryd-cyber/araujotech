@@ -9,7 +9,7 @@ require __DIR__ . '/../sitio/guia_lib.php';
 $FB = 'https://araujotechsistemas.com/img/guia/og-guia-capa.jpg';
 $fail = function () use ($FB) { header('Cache-Control: public, max-age=600'); header('Location: ' . $FB, true, 302); exit; };
 if (!function_exists('imagettftext') || !function_exists('imagecreatetruecolor')) $fail();
-$n = strtolower((string)($_GET['n'] ?? '')); $d = (string)($_GET['d'] ?? '');
+$n = strtolower((string)($_GET['n'] ?? '')); $d = (string)($_GET['d'] ?? ''); $jv = (string)($_GET['j'] ?? ''); // 11/12: j = vaga de emprego (/vacante/<id>)
 $name = ''; $sub = ''; $logo = ''; $cover = ''; $badge = '';
 $tx = function ($v) { if (is_array($v)) return trim((string)($v['es'] ?? $v['pt'] ?? '')); return trim((string)$v); };
 if (preg_match('/^[a-z0-9][a-z0-9-]{1,60}$/', $n)) {
@@ -20,6 +20,14 @@ if (preg_match('/^[a-z0-9][a-z0-9-]{1,60}$/', $n)) {
     $sh = at_shop_cfg($n); $st = $sh['cfg']['store'] ?? [];
     if (!$name) $name = $tx($st['name'] ?? $n);
     if (preg_match('/^m:([a-z0-9]{2,24})$/', (string)($st['cover'] ?? ''), $m)) $cover = 'https://araujotechsistemas.com/sitio/pimg.php?s=' . rawurlencode($n) . '&k=' . $m[1];
+    break;
+  }
+} elseif (preg_match('/^[A-Za-z0-9._:-]{2,90}$/', $jv)) {
+  $jid = str_replace('.', ':', $jv);
+  foreach (guia_jobs(false) as $j) if ($j['id'] === $jid) {
+    $name = (string)$j['t']; $co = is_array($j['co'] ?? null) ? (string)($j['co']['n'] ?? '') : '';
+    $sub = implode(' · ', array_filter([$co, 'Santa Rita'])); $badge = 'Empleo · Emprego';
+    $lo = is_array($j['co'] ?? null) ? (string)($j['co']['logo'] ?? '') : ''; if ($lo !== '') $logo = preg_match('#^https://#', $lo) ? $lo : 'https://guiadesantarita.com' . $lo;
     break;
   }
 } elseif (preg_match('/^[A-Za-z0-9_-]{2,90}$/', $d)) {

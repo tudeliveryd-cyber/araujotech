@@ -5,7 +5,7 @@
    - Dados (lista de negócios, horários): internet primeiro (até 5 s), senão o último guardado.
    Nada da área da equipe, do painel nem das contagens passa por aqui.
    Endereço: guiadesantarita.com/sw.js (regra no .htaccess) e /revision/sw.js na prévia. */
-var V = '20261211a';
+var V = '20261211b';
 var PG = 'gsr-pg-' + V, AS = 'gsr-as-' + V, IM = 'gsr-im-' + V, DT = 'gsr-dt-' + V;
 var BASE = self.registration.scope; // https://guiadesantarita.com/ ou .../revision/
 
@@ -64,4 +64,26 @@ self.addEventListener('fetch', function (e) {
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(cacheFirst(req, AS)); return; }
   if (u.hostname === 'firestore.googleapis.com' && /\/documents\/platform\/sitio/.test(p)) { e.respondWith(netFirst(req, DT, 5000)); return; }
   if (u.hostname === 'araujotechsistemas.com' && /^\/(img\/|sitio\/(gimg|pimg|img|logo)\.php)/.test(p)) { e.respondWith(swr(req, IM, 250)); return; }
+});
+
+// 11/12: avisos no celular. O envio chega vazio (sem dados); aqui o celular busca o último aviso e mostra.
+var PUSH = 'https://araujotechsistemas.com/sitio/guia_push.php';
+self.addEventListener('push', function (e) {
+  e.waitUntil(fetch(PUSH + '?last=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (m) {
+    var es = !/^pt/i.test((self.navigator && navigator.language) || '');
+    return self.registration.showNotification(m.t || 'Guía de Santa Rita', {
+      body: m.b || (es ? 'Hay novedades en la Guía de Santa Rita.' : 'Tem novidade no Guia de Santa Rita.'),
+      icon: 'https://araujotechsistemas.com/guia/icon-192.png?v=3', tag: 'gsr-' + (m.id || 'aviso'),
+      data: { u: m.u || BASE }
+    });
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var u = (e.notification.data && e.notification.data.u) || BASE;
+  try { var x = new URL(u); x.searchParams.set('utm_source', 'aviso'); u = x.href; } catch (er) {}
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) if (cs[i].url.split('#')[0].split('?')[0] === u.split('#')[0].split('?')[0] && 'focus' in cs[i]) return cs[i].focus();
+    return self.clients.openWindow(u);
+  }));
 });
