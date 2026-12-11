@@ -15,9 +15,9 @@ function guia_venc($d) {
 }
 function guia_doc() { return guia_venc(guia_doc_raw()); }
 function guia_doc_raw() {
-  $cache = sys_get_temp_dir() . '/at_guia8.json';
+  $cache = sys_get_temp_dir() . '/at_guia9.json'; // 11/12: 9 = com o horário de feriados (ghx)
   if (is_file($cache) && time() - filemtime($cache) < 60) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; }
-  $r = at_get((getenv('GUIA_FS_BASE') ?: 'https://firestore.googleapis.com') . '/v1/projects/araujotech-catalogos/databases/(default)/documents/platform/sitio?key=' . AT_KEY . '&mask.fieldPaths=gads&mask.fieldPaths=gatl&mask.fieldPaths=gcat&mask.fieldPaths=gutil&mask.fieldPaths=gpro&mask.fieldPaths=gbus&mask.fieldPaths=gturno&mask.fieldPaths=gev&mask.fieldPaths=gnews&mask.fieldPaths=gdir&mask.fieldPaths=gsoc&mask.fieldPaths=gjobs&mask.fieldPaths=gjobx&mask.fieldPaths=gclas&mask.fieldPaths=gpromo&mask.fieldPaths=genc&mask.fieldPaths=gvid&mask.fieldPaths=gnotas&mask.fieldPaths=gadsAt');
+  $r = at_get((getenv('GUIA_FS_BASE') ?: 'https://firestore.googleapis.com') . '/v1/projects/araujotech-catalogos/databases/(default)/documents/platform/sitio?key=' . AT_KEY . '&mask.fieldPaths=gads&mask.fieldPaths=gatl&mask.fieldPaths=gcat&mask.fieldPaths=gutil&mask.fieldPaths=gpro&mask.fieldPaths=gbus&mask.fieldPaths=gturno&mask.fieldPaths=gev&mask.fieldPaths=gnews&mask.fieldPaths=gdir&mask.fieldPaths=gsoc&mask.fieldPaths=gjobs&mask.fieldPaths=gjobx&mask.fieldPaths=gclas&mask.fieldPaths=gpromo&mask.fieldPaths=genc&mask.fieldPaths=gvid&mask.fieldPaths=gnotas&mask.fieldPaths=gadsAt&mask.fieldPaths=ghx');
   if ($r === null) { if (is_file($cache)) { $d = json_decode((string)@file_get_contents($cache), true); if (is_array($d)) return $d; } return []; }
   $f = json_decode($r, true)['fields'] ?? [];
   $val = function ($v) use (&$val) {
@@ -643,6 +643,30 @@ function guia_nov() {
   return array_map(function ($x) { unset($x['at'], $x['i']); return $x; }, array_slice($o, 0, 8));
 }
 // uma vaga, um aviso ou um evento pelo id (página própria /vacante/<id>, /aviso/<id>, /evento/<id>)
+// 11/12: horário especial de feriados (Central > Configuração > "Horário de fim de ano"), em platform/sitio.ghx:
+// {list:[{d:'2026-12-25', n:'Navidad', np:'Natal', av:true, x:[{f:'d:<ficha>'|'v:<catálogo>', h:'x' (fechado) | '08:00-12:00'}]}]}
+// guia_hx('d:abc') devolve o dia de hoje (ou $day) com 'h' da ficha (null = horário normal), ou null se hoje não é dia especial.
+function guia_hx($key, $day = null) {
+  static $L = null;
+  if ($L === null) { $L = [];
+    $g = guia_doc_raw()['ghx'] ?? []; foreach ((array)($g['list'] ?? []) as $x) {
+      if (!is_array($x) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($x['d'] ?? ''))) continue; $m = [];
+      foreach ((array)($x['x'] ?? []) as $y) if (is_array($y) && preg_match('/^[dv]:[A-Za-z0-9_-]{1,70}$/', (string)($y['f'] ?? '')) && preg_match('/^(x|\d{1,2}:\d{2}-\d{1,2}:\d{2})$/', (string)($y['h'] ?? ''))) $m[$y['f']] = $y['h'];
+      $L[$x['d']] = ['n' => mb_substr(trim((string)($x['n'] ?? '')), 0, 40), 'np' => mb_substr(trim((string)($x['np'] ?? '')), 0, 40), 'av' => !empty($x['av']), 'm' => $m]; } }
+  $day = $day ?: (new DateTime('now', new DateTimeZone('America/Asuncion')))->format('Y-m-d');
+  if (!isset($L[$day])) return null; $r = $L[$day]; $r['h'] = $r['m'][$key] ?? null; unset($r['m']); return $r;
+}
+// aberto agora considerando o horário especial: devolve ['on'=>bool,'until'=>'HH:MM','hx'=>nome] ou null quando hoje não é dia especial para essa ficha
+function guia_hx_open($key) {
+  $tz = new DateTimeZone('America/Asuncion'); $now = new DateTime('now', $tz); $nm = (int)$now->format('G') * 60 + (int)$now->format('i');
+  $y = (clone $now)->modify('-1 day')->format('Y-m-d');
+  $t = guia_hx($key); $yd = guia_hx($key, $y);
+  $iv = function ($h) { if (!preg_match('/^(\d{1,2}):(\d{2})-(\d{1,2}):(\d{2})$/', (string)$h, $m)) return null; $a = $m[1] * 60 + $m[2]; $b = $m[3] * 60 + $m[4]; if ($b <= $a) $b += 1440; return [$a, $b, sprintf('%02d:%02d', $m[3], $m[4])]; };
+  if ($yd && $yd['h'] && ($v = $iv($yd['h'])) && $v[1] > 1440 && $nm < $v[1] - 1440) return ['on' => true, 'until' => $v[2], 'hx' => $yd['n'], 'hxp' => $yd['np'] ?: $yd['n']];
+  if (!$t || $t['h'] === null) return null;
+  if ($t['h'] === 'x') return ['on' => false, 'hx' => $t['n'], 'hxp' => $t['np'] ?: $t['n']];
+  $v = $iv($t['h']); return $v ? ['on' => $nm >= $v[0] && $nm < $v[1], 'until' => $v[2], 'hx' => $t['n'], 'hxp' => $t['np'] ?: $t['n']] : null;
+}
 function guia_item($k, $id) {
   if ($k === 'lugar') { foreach (guia_lugares() as $l) if ($l['slug'] === $id) return $l; return null; }
   if ($k === 'negocio') { $d = guia_pub()['dir']; foreach ($d as $x) if (($x['sl'] ?? '') === $id) return $x; foreach ($d as $x) if (($x['sa'] ?? '') === $id) return $x; return null; } // 'sa': link antigo, de antes do nome personalizado
