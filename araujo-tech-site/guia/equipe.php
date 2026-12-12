@@ -63,11 +63,11 @@ $me = function ($d) { $c = (string)($_COOKIE['gsr_vd'] ?? ''); if (!preg_match('
 if (isset($_GET['manifest'])) { $p = (string)($_GET['p'] ?? '/equipe'); if (!preg_match('#^/[a-z0-9/._-]{0,80}$#i', $p)) $p = '/equipe';
   header('Content-Type: application/manifest+json; charset=utf-8'); header('Cache-Control: public, max-age=3600');
   echo json_encode(['name' => 'Central do Vendedor · Guia de Santa Rita', 'short_name' => 'Central Vendedor', 'start_url' => $p, 'scope' => $p, 'display' => 'standalone', 'background_color' => '#F6F6F8', 'theme_color' => '#7A12C4', 'lang' => 'pt',
-    'icons' => [['src' => '/guia/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'], ['src' => '/guia/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any']]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
+    'icons' => [['src' => '/guia/eq-icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'], ['src' => '/guia/eq-icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any']]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
 if (isset($_GET['sw'])) { header('Content-Type: application/javascript; charset=utf-8'); header('Cache-Control: no-cache');
   echo "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));\n",
     "self.addEventListener('push',e=>{e.waitUntil((async()=>{let j={t:'Central do Vendedor',b:'Veja o plano de postagens e a agenda de hoje.',u:''};try{const r=await fetch(self.location.pathname+'?resumo=1',{credentials:'include',cache:'no-store'});if(r.ok)j=Object.assign(j,await r.json())}catch(x){}\n",
-    "return self.registration.showNotification(j.t,{body:j.b,icon:'/guia/icon-192.png',badge:'/guia/icon-192.png',tag:'eq-dia',data:{u:j.u||self.registration.scope}})})())});\n",
+    "return self.registration.showNotification(j.t,{body:j.b,icon:'/guia/eq-icon-192.png',badge:'/guia/icon-192.png',tag:'eq-dia',data:{u:j.u||self.registration.scope}})})())});\n",
     "self.addEventListener('notificationclick',e=>{e.notification.close();const u=e.notification.data&&e.notification.data.u;e.waitUntil(clients.matchAll({type:'window'}).then(l=>{for(const c of l){if(c.url.indexOf(u)===0&&'focus' in c)return c.focus()}return clients.openWindow(u)}))});\n"; exit; }
 // resumo do dia para a notificação (só com sessão)
 if (isset($_GET['resumo'])) { header('Content-Type: application/json; charset=utf-8'); $d = db_read($DB) ?: db_blank(); $u = $me($d); if (!$u) { echo json_encode(['t' => 'Central do Vendedor', 'b' => 'Entre para ver o plano de hoje.']); exit; }
@@ -395,8 +395,8 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#24093F">
 <title>Central do Vendedor · Guia + Conecta</title>
-<link rel="icon" href="/guia/icon-192.png">
-<link rel="manifest" href="?manifest=1&amp;p=<?php echo htmlspecialchars(strtok((string)($_SERVER['REQUEST_URI'] ?? '/equipe'), '?'), ENT_QUOTES); ?>"><link rel="apple-touch-icon" href="/guia/icon-180.png"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Central Vendedor">
+<link rel="icon" href="/guia/eq-icon-192.png">
+<link rel="manifest" href="?manifest=1&amp;p=<?php echo htmlspecialchars(strtok((string)($_SERVER['REQUEST_URI'] ?? '/equipe'), '?'), ENT_QUOTES); ?>"><link rel="apple-touch-icon" href="/guia/eq-icon-180.png"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Central Vendedor">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Red+Hat+Display:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
