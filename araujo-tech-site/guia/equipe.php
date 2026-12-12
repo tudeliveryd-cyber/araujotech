@@ -409,7 +409,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 svg{flex:none}
 /* cabeçalho */
 .hd{background:#fff;border-bottom:1px solid var(--line);height:56px;padding:0 14px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px}
-.hd .lgo{height:30px;width:auto}.hd .sep{width:1px;height:24px;background:var(--line)}
+.hd .lgo{height:34px;width:auto}.hd .sep{width:1px;height:24px;background:var(--line)}
 .hd .ttl{display:flex;flex-direction:column;line-height:1.15;min-width:0}.hd .ttl b{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}.hd .ttl small{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .hd .sp{flex:1}
 .icb{position:relative;width:38px;height:38px;border-radius:10px;border:0;background:none;color:var(--ink2);display:grid;place-items:center}.icb:hover{background:var(--line2)}.icb svg{width:21px;height:21px}
@@ -548,7 +548,7 @@ body.lock{overflow:hidden}
 /* login */
 .login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
 .login form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px -18px rgba(22,19,31,.25)}
-.login img{height:52px;margin-bottom:14px}.login h1{font-size:19px;font-weight:700}.login p{color:var(--muted);font-size:13.5px;margin:4px 0 18px}
+.login img{height:52px;margin-bottom:14px}.login img.mk{height:auto;width:100%;max-width:290px;margin:0 auto 8px;display:block}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.login h1{font-size:19px;font-weight:700}.login p{color:var(--muted);font-size:13.5px;margin:4px 0 18px}
 .login input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;margin-bottom:10px}.login input:focus{outline:2px solid var(--p2);border-color:var(--p)}
 .login .err{color:var(--r);font-weight:600;font-size:13.5px;min-height:20px;margin-bottom:6px}
 .lg{display:inline-flex;gap:2px;background:var(--line2);border-radius:9px;padding:3px}.lg button{border:0;background:none;border-radius:7px;padding:5px 11px;font-weight:600;font-size:12.5px;color:var(--muted)}.lg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -661,9 +661,9 @@ ol.rt{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column
 </style></head><body>
 <?php if (!$ok) { ?>
 <div class="login"><form id="lf" autocomplete="on">
-<img src="/img/guia/divulgacao/marca/guia-santa-rita-logo-cor.png" alt="Guia de Santa Rita">
+<img class="mk" src="/guia/eq-marca.png" alt="Central de Vendas · Guia de Santa Rita" width="900" height="363">
 <div class="lg ll"><button type="button" data-l="pt">PT</button><button type="button" data-l="es">ES</button></div>
-<h1 id="lt">Central do Vendedor</h1><p id="ls">Área privada da equipe da Guia e do Conecta.</p>
+<h1 id="lt" class="vh">Central do Vendedor</h1><p id="ls">Área privada da equipe da Guia e do Conecta.</p>
 <input id="us" type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Usuário" required>
 <span class="pwr"><input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Senha" required><button type="button" class="eye" id="eyeB" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
 <div class="err" id="er"></div>
@@ -689,7 +689,7 @@ PQ({a:'me'}).then(async j=>{if(j&&j.ok)return ENTER();let t='';try{t=localStorag
 try{const p=localStorage.getItem('eqP');if(p){localStorage.removeItem('eqP');go('admin',p,1)}}catch(e){}
 </script></body></html>
 <?php exit; } ?>
-<header class="hd"><img class="lgo" src="/img/guia/divulgacao/marca/guia-santa-rita-logo-cor.png" alt="Guía de Santa Rita"><span class="sep"></span><div class="ttl"><b>Central do Vendedor</b><small id="hdD"></small></div><span class="sp"></span><button class="icb" id="bellB" aria-label="Notificações"></button><button class="pf" id="meB" aria-label="Meu perfil"></button></header>
+<header class="hd"><img class="lgo" src="/guia/eq-simbolo.png" alt="Central de Vendas" width="149" height="160"><span class="sep"></span><div class="ttl"><b>Central do Vendedor</b><small id="hdD"></small></div><span class="sp"></span><button class="icb" id="bellB" aria-label="Notificações"></button><button class="pf" id="meB" aria-label="Meu perfil"></button></header>
 <nav class="nav" id="nav"></nav>
 <main>
 <section class="tab on" id="t-inicio"></section>
