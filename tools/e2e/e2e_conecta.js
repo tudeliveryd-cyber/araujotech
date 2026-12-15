@@ -282,6 +282,7 @@ const { sec, check } = L;
   check(((await L.fsReq(P, 'GET', 'cpub?pageSize=60', 'owner')).json.documents || []).length === nPub && ad.errs.length === 0, 'link só preenche: nada é publicado sem tocar Publicar, sem erros', ad.errs.join(' | '));
   await ad.click('[data-act="cxevsave"]'); await ad.w(800);
   check(/./.test(await ad.txt('#cxe_m')) && ((await L.fsReq(P, 'GET', 'cpub?pageSize=60', 'owner')).json.documents || []).length === nPub, 'sem horário e WhatsApp o Publicar pede para completar');
+  check(await ad.$eval('#cxe_hora', e => e.style.borderColor) !== '' && await ad.$eval('#cxe_wa', e => e.style.borderColor) !== '' && await ad.$eval('#cxe_t', e => e.style.borderColor) === '', 'Publicar marca em vermelho só os campos que faltam (horário e WhatsApp)');
   const bad = Buffer.from(JSON.stringify({ t: 'X<img src=x onerror=alert(1)>', ph: 'https://evil.example/a.jpg', lg: '//evil.example/b.png', s: 'zz' })).toString('base64url');
   await ad.goto('about:blank'); await ad.goto('https://araujotechsistemas.com/admin/#cxev=' + bad); await ad.w(4000);
   check(await ad.locator('.sheet[data-k="cxev"] img').count() === 0 && await ad.$eval('#cxe_s', e => e.value) === 'otr' && await ad.locator('img[src="x"]').count() === 0, 'link preenchido ignora imagens de fora e tipo inválido');
@@ -320,6 +321,20 @@ const { sec, check } = L;
     await c.click('#cdx'); await c.w(300);
     const [dlo] = await Promise.all([c.waitForEvent('download', { timeout: 8000 }).catch(() => null), c.click('#gco')]);
     check(dlo && dlo.suggestedFilename() === 'cartel-congreso-de-familias-2026.jpg', 'quem já tem a arte pronta baixa o cartaz original', dlo && dlo.suggestedFilename());
+    { // iPhone: "Descargar" não baixa no Safari/apps; mostra a imagem para salvar com o dedo
+      const ip = await c.context().newPage(); const ie = []; ip.on('pageerror', x => ie.push(String(x)));
+      await ip.addInitScript(() => { Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148' }); });
+      await ip.route(/araujotechsistemas\.com\/sitio\/conecta\.php\?/, async r => { const u = new URL(r.request().url()); const rs = await fetch('http://127.0.0.1:8199/sitio/conecta.php' + u.search); const h = {}; rs.headers.forEach((v, k) => { h[k] = v; }); return r.fulfill({ status: rs.status, headers: h, body: Buffer.from(await rs.arrayBuffer()) }); });
+      await ip.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k1.sl + '#cartel'); await ip.waitForTimeout(3000);
+      let gotDl = false; ip.on('download', () => { gotDl = true; });
+      await ip.click('#cdl'); await ip.waitForTimeout(600);
+      const iv = await ip.evaluate(() => ({ v: !document.getElementById('csv').hidden, s: document.getElementById('csi').src.slice(0, 22), t: document.getElementById('csv').innerText }));
+      check(iv.v && iv.s === 'data:image/png;base64,' && /Guardar en Fotos|Salvar imagem/.test(iv.t) && !gotDl && ie.length === 0, 'iPhone: Descargar mostra o cartaz para salvar com o dedo (Guardar en Fotos)', JSON.stringify(iv) + ie.join(' | '));
+      await ip.click('#csx'); await ip.waitForTimeout(200); await ip.click('#cdx'); await ip.waitForTimeout(200); await ip.click('#gco'); await ip.waitForTimeout(1500);
+      const io = await ip.evaluate(() => ({ v: !document.getElementById('csv').hidden, s: document.getElementById('csi').src, ok: document.getElementById('csi').naturalWidth > 0 }));
+      check(io.v && /conecta\.php\?.*&cv=1$/.test(io.s) && io.ok, 'iPhone: Descargar el cartel original também mostra a imagem para salvar', JSON.stringify(io));
+      await ip.close();
+    }
     await c.click('#gcb'); await c.w(1500);
     if (process.env.CX_SHOT) for (const f of ['s', 'p', 'q']) { await c.click('.cf [data-f="' + f + '"]'); await c.w(500); fs.writeFileSync(process.env.CX_SHOT + '/cartel-' + f + '.png', Buffer.from((await c.$eval('#cdl', a => a.href)).split(',')[1], 'base64')); }
     const g2 = await get('/guia/evento.php?id=' + k2.sl); await c.goto('http://127.0.0.1:8199/guia/evento.php?id=' + k2.sl); await c.w(1500); await c.click('#gcb'); await c.w(2500);
