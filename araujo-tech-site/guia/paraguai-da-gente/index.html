@@ -143,7 +143,7 @@ var h=document.documentElement,REV=!!window.GSR_REV,GUIA=/(^|\.)guiadesantarita\
 /* 05/12: página voltada para brasileiros: abre sempre em português; o botão ES/PT continua valendo (a escolha fica só nesta página) */
 var L='pt';try{if(localStorage.getItem('pdg_lang')==='es')L='es'}catch(e){}
 var TT={es:'Vivir en Paraguay · Paraguai da Gente, aliado oficial | Guía de Santa Rita',pt:'Viver no Paraguai · Paraguai da Gente, parceiro oficial | Guia de Santa Rita'};
-function setL(l){L=l;h.lang=l;try{localStorage.setItem('at_lang',l)}catch(e){}document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});document.title=TT[l];document.getElementById('bk').setAttribute('aria-label',l==='pt'?'Voltar ao Guia':'Volver a la Guía')}
+function setL(l){L=l;h.lang=l;/* 23/12: não grava at_lang: abrir esta página mudava o idioma do Guia inteiro para português */document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});document.title=TT[l];document.getElementById('bk').setAttribute('aria-label',l==='pt'?'Voltar ao Guia':'Volver a la Guía')}
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setL(b.dataset.lang);try{localStorage.setItem('pdg_lang',b.dataset.lang)}catch(e){}}});
 setL(L);
 /* contagem (só números, sem dados de quem visitou): visita da página e toques nos botões, vistos na Central */

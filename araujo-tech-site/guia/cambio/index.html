@@ -180,7 +180,7 @@ var MS={pt:{geral:'Olá Andresa! Vi seu contato no Guia de Santa Rita e quero fa
  es:{geral:'¡Hola Andresa! Vi tu contacto en la Guía de Santa Rita y quiero hacer un cambio.',pix:'¡Hola Andresa! Vi en la Guía de Santa Rita. Quiero hacer Pix por guaraníes (o guaraníes por Pix).\nValor: ',troca:'¡Hola Andresa! Vi en la Guía de Santa Rita. Quiero cambiar reales y guaraníes. ¿Cuál es la cotización de hoy?\nValor: ',boleto:'¡Hola Andresa! Vi en la Guía de Santa Rita. Quiero pagar un boleto de Brasil.\nValor: ',tiktok:'¡Hola Andresa! Vi en la Guía de Santa Rita. Quiero retirar dinero de TikTok.'}};
 var WA='595994197761';
 function waFix(){document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(MS[L][a.dataset.wa]||MS[L].geral)})}
-function setL(l){L=l;h.lang=l;try{localStorage.setItem('at_lang',l)}catch(e){}document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});document.title=TT[l];document.getElementById('bk').setAttribute('aria-label',l==='pt'?'Voltar ao Guia':'Volver a la Guía');waFix()}
+function setL(l){L=l;h.lang=l;/* 23/12: não grava at_lang: abrir esta página mudava o idioma do Guia inteiro para português */document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});document.title=TT[l];document.getElementById('bk').setAttribute('aria-label',l==='pt'?'Voltar ao Guia':'Volver a la Guía');waFix()}
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setL(b.dataset.lang);try{localStorage.setItem('cbx_lang',b.dataset.lang)}catch(e){}}});
 setL(L);
 /* contagem (só números): visita da página e toques no WhatsApp, vistos na Central */

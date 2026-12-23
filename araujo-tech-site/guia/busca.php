@@ -98,7 +98,7 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 <h1><?= $e($h1) ?></h1>
 <p class="sub"><?= $e($sub) ?></p>
 <?php if ($x): ?>
-<p class="lead"><?= count($x['l']) ?> <?= count($x['l']) === 1 ? 'negocio' : 'negocios' ?> de Santa Rita, Paraguay, en la Guía. Tocá para ver la dirección, el horario y escribir por WhatsApp.</p>
+<p class="lead" data-pt="<?= $e(count($x['l']) . ' ' . (count($x['l']) === 1 ? 'negócio' : 'negócios') . ' de Santa Rita, Paraguai, no Guia. Toque para ver o endereço, o horário e chamar no WhatsApp.') ?>"><?= count($x['l']) ?> <?= count($x['l']) === 1 ? 'negocio' : 'negocios' ?> de Santa Rita, Paraguay, en la Guía. Tocá para ver la dirección, el horario y escribir por WhatsApp.</p>
 <ul class="ls">
 <?php foreach ($x['l'] as $it): $w = $wa($it['wa']); $ini = mb_strtoupper(implode('', array_map(function ($p) { return mb_substr($p, 0, 1); }, array_slice(preg_split('/\s+/', trim($it['n'])), 0, 2)))); ?>
 <li class="it<?= $it['rc'] ? ' rc' : '' ?>"><span class="lg"><?php if ($it['lg'] !== ''): ?><img src="<?= $e($it['lg']) ?>" alt="" loading="lazy" width="56" height="56"><?php else: ?><?= $e($ini) ?><?php endif; ?></span><span class="tx"><a href="<?= $e($host . $it['u']) ?>"><?= $e($it['n']) ?></a><?php if ($it['rc']): ?><span class="tg">Recomendado</span><?php endif; ?><?php if ($it['d'] !== ''): ?><small><?= $e($it['d']) ?></small><?php endif; ?></span><?php if (strlen($w) >= 10): ?><a class="wa" href="<?= $e('https://wa.me/' . $w . '?text=' . rawurlencode('¡Hola! Te encontré en la Guía de Santa Rita.')) ?>" target="_blank" rel="noopener nofollow" aria-label="WhatsApp de <?= $e($it['n']) ?>">WhatsApp<span>&nbsp;→</span></a><?php endif; ?></li>
@@ -111,15 +111,15 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 <?php endforeach; endif; ?>
 <?php $oth = array_diff_key($T, [$s => 1]); if ($oth): ?>
 <h2><?= $x ? 'Otros rubros en Santa Rita' : 'Elegí un rubro' ?></h2>
-<div class="tp"><?php foreach ($oth as $k => $t): ?><a href="<?= $e($host . '/santa-rita/' . $k) ?>"><?= $e($t['es']) ?><b><?= count($t['l']) ?></b></a><?php endforeach; ?></div>
+<div class="tp"><?php foreach ($oth as $k => $t): ?><a href="<?= $e($host . '/santa-rita/' . $k) ?>"><span data-pt="<?= $e($t['pt']) ?>"><?= $e($t['es']) ?></span><b><?= count($t['l']) ?></b></a><?php endforeach; ?></div>
 <?php endif; ?>
-<p class="cta">¿Tenés un negocio en Santa Rita y no está acá? <a href="<?= $e('https://wa.me/595982086171?text=' . rawurlencode('¡Hola! Quiero aparecer en la Guía de Santa Rita' . ($x ? ' (' . $x['es'] . ')' : '') . '.')) ?>" target="_blank" rel="noopener">Escribinos por WhatsApp</a> o mirá los <a href="<?= $e($G) ?>anunciar/">planes de la Guía</a>.</p>
+<p class="cta"><span data-pt="Tem um negócio em Santa Rita e ele não está aqui?">¿Tenés un negocio en Santa Rita y no está acá?</span> <a href="<?= $e('https://wa.me/595982086171?text=' . rawurlencode('¡Hola! Quiero aparecer en la Guía de Santa Rita' . ($x ? ' (' . $x['es'] . ')' : '') . '.')) ?>" target="_blank" rel="noopener">Escribinos por WhatsApp</a> <span data-pt="ou veja os">o mirá los</span> <a href="<?= $e($G) ?>anunciar/">planes de la Guía</a>.</p>
 </main>
 <footer id="gft"></footer><script src="/guia/rodape.js" defer></script>
 <script>/* quem escolheu português vê os textos fixos da página em português */
 (function(){try{if((function(){var v;try{v=localStorage.getItem('at_lang')}catch(e){}return v==='es'||v==='pt'?v:(/^pt/i.test(navigator.language||'')?'pt':'es')})()!=='pt')return}catch(e){return}document.documentElement.lang='pt';
 var U={'Volver a la Guía':'Voltar ao Guia','Ver todo en la Guía de Santa Rita':'Ver tudo no Guia de Santa Rita','Otros rubros en Santa Rita':'Outros ramos em Santa Rita','Elegí un rubro':'Escolha um ramo','Escribinos por WhatsApp':'Fale com a gente no WhatsApp','planes de la Guía':'planos do Guia','Rubros':'Ramos','Guía':'Guia'};
-var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){var k=n.nodeValue.trim();if(U[k])n.nodeValue=n.nodeValue.replace(k,U[k])});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){var k=n.nodeValue.trim();if(U[k])n.nodeValue=n.nodeValue.replace(k,U[k])});[].forEach.call(document.querySelectorAll('[data-pt]'),function(x){x.textContent=x.getAttribute('data-pt')});
 var h=document.querySelector('h1'),s=document.querySelector('.sub');if(h&&s){var t=h.textContent;h.textContent=s.textContent;s.textContent=t};[].forEach.call(document.querySelectorAll('.fqw'),function(f){f.hidden=f.getAttribute('data-fl')!=='pt'});var bb=document.querySelector('.bc b');if(bb&&s&&h&&document.querySelector('.fqw'))bb.textContent=h.textContent.replace(/ em Santa Rita$/,'')})();</script>
 <script>/* 05/12: botão ES/PT (a página abre no idioma do celular ou no escolhido antes) */
 (function(){var L;try{L=localStorage.getItem('at_lang')}catch(e){}if(L!=='es'&&L!=='pt')L=/^pt/i.test(navigator.language||'')?'pt':'es';
