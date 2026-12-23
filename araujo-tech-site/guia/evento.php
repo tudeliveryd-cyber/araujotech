@@ -55,6 +55,7 @@ $card = function ($x) use ($e, $evU, $ds, $EK, $hrs) {
 ?><!doctype html>
 <html lang="<?= $LG === 'pt' ? 'pt-BR' : 'es' ?>"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<?php if (!isset($_GET['l'])): ?><script>/* 23/12: sem idioma no endereço, abre no idioma escolhido ou no do celular */(function(){try{var v=localStorage.getItem('at_lang')}catch(e){}if(v!=='es'&&v!=='pt')v=/^pt/i.test(navigator.language||'')?'pt':'es';if(v==='pt')location.replace(location.pathname+location.search+(location.search?'&':'?')+'l=pt'+location.hash)})();</script><?php endif; ?>
 <title><?= $e($title) ?></title>
 <meta name="description" content="<?= $e($desc) ?>">
 <?php if ($REV || !$ev): ?><meta name="robots" content="noindex"><?php else: ?><link rel="canonical" href="<?= $e($self) ?>"><?php endif; ?>
