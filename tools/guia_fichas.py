@@ -22,6 +22,9 @@ def status(x):
     elif pr and (x.get('rc') or x.get('dp') or x.get('po')): sec = 'Recomendados'
     elif td: sec = 'Aliados Tu Delivery'
     else: sec = 'só nas categorias/busca'
+    ci = str(x.get('ci') or '').strip()
+    if ci and ci.lower() != 'santa rita':  # 11/12: empresa de outra cidade: seção própria, fora das listas de Santa Rita
+        sec = ('Recomendados de outras cidades' if pr else 'só nas categorias/busca (outras cidades)') + (' + Destacados' if pr and (x.get('po') or x.get('dp')) else '') + (' + Slider' if pr and x.get('po') else '') + f' [{ci}]'
     return 'aparece: ' + sec + (' (fechado temporariamente)' if x.get('vs') == 'tmp' else '')
 
 d = json.loads(urllib.request.urlopen(U, timeout=40).read())
